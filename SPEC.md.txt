@@ -1,0 +1,88 @@
+# BharatRail 3D — Project Specification
+
+## 1. Product Vision
+**BharatRail 3D** is an interactive 3D railway corridor and live train tracking web application built for Indian Railways.
+- **Phase 1 Scope:** Bengaluru ↔ Chennai (`SBC ↔ MAS`, ~362 km across SWR/SR zones), focusing exclusively on live/simulated 3D train tracking, station timelines, and multi-perspective camera views (no ticket booking or seat selection).
+- **Future Scalability:** All route, station, and schedule schemas must be corridor-agnostic (`corridorId`, geo-coordinates, kilometer markers, junction flags) so additional Indian Railways corridors can be loaded dynamically without changing the 3D rendering engine.
+
+---
+
+## 2. Tech Stack & Performance Targets
+- **Framework:** Vite + React 18 + TypeScript
+- **3D Engine:** Three.js + `@react-three/fiber` + `@react-three/drei`
+- **Styling:** Tailwind CSS (dark, high-contrast telemetry HUD)
+- **Hardware & GPU Guardrails:**
+  - Cap renderer pixel ratio (`dpr={[1, 1.5]}`) for smooth performance on integrated/entry-level GPUs.
+  - Reuse geometries and materials across track segments, sleepers, catenary gantries, and train coaches (`InstancedMesh` where applicable).
+  - Cleanly dispose Three.js resources when switching corridors or unmounting scenes.
+
+---
+
+## 3. Directory Structure
+```text
+bharatrail-3d/
+├── SPEC.md
+├── public/
+│   └── data/
+│       └── corridors/
+│           └── sbc-mas.json       # Bengaluru <-> Chennai route, stops & schedules
+├── src/
+│   ├── types/
+│   │   └── railway.ts             # Corridor, Station, Train, Telemetry types
+│   ├── engine/
+│   │   ├── routeMath.ts           # Spline mapping, km-to-progress, ETA & delay calculations
+│   │   └── telemetrySim.ts        # Multi-train simulation + signal dead-zone fallback
+│   ├── scene/
+│   │   ├── RailwayCanvas.tsx      # R3F Canvas, lighting, fog, environment
+│   │   ├── CorridorTrack.tsx      # 3D CatmullRomCurve3 double track, stations, junctions
+│   │   ├── TrainFleet.tsx         # 3D locomotives & coaches oriented along spline tangent
+│   │   └── CameraRig.tsx          # Smooth camera presets (Overview, Follow, Cab POV, Station)
+│   ├── components/
+│   │   ├── TrainSelector.tsx      # Active corridor train list & search filter
+│   │   ├── JourneyTimeline.tsx    # Station-by-station progress, scheduled vs. live ETA
+│   │   └── TelemetryHUD.tsx       # Speed, delay badge, signal source, sim speed controls
+│   └── App.tsx
+
+
+
+
+4. Data Schema (public/data/corridors/sbc-mas.json)
+Corridor: id ("SBC-MAS"), name ("Bengaluru – Chennai Corridor"), zones (["SWR", "SR"]), totalDistanceKm (362), waypoints ([{ lat, lng, worldX, worldY, worldZ }]).
+
+Stations: code (SBC, KJM, BWT, JTJ, KPD, AJJ, MAS), name, distanceKm, isJunction (boolean), platforms (number).
+
+Trains: trainNumber, name, category ("Shatabdi" | "Mail/Express" | "Intercity"), direction ("UP" | "DOWN"), stops ([{ stationCode, arr, dep, haltMins, distanceKm }]).
+
+Live Telemetry State: trainNumber, currentKm, speedKmph, delayMins, status ("RUNNING" | "HALTED" | "SIGNAL_ESTIMATED"), signalSource ("GPS" | "CELL_TOWER" | "SCHEDULE_INTERPOLATED"), lastUpdated.
+
+5. Core Features (Phase 1 — SBC ↔ MAS)
+3D Corridor & Stations:
+
+Double-track spline (UP and DOWN lines) connecting SBC to MAS with station platforms, junction highlights (JTJ, KPD, AJJ), and clean floating station code/name labels.
+
+Multi-Train Live Movement:
+
+At least 3 trains running simultaneously (12658 Chennai Mail, 12008 Shatabdi Express, 12610 Intercity Express), smoothly decelerating into station platforms during halts and orienting along track curves.
+
+4 Camera Modes with Smooth Transitions:
+
+Overview: Full corridor bird's-eye view.
+
+Follow Train: Dynamic chase/side camera locked onto the active train.
+
+Cab POV: Forward-looking driver perspective from the locomotive.
+
+Station View: Focus on any clicked station platform.
+
+Telemetry HUD & Signal Fallback Simulation:
+
+Displays current speed (km/h), delay status (On Time / +X min), next station & ETA, and active signal source (GPS, Cell Tower, or Estimated).
+
+Simulation controls (Pause, 1x, 10x, 60x) plus a "Simulate Dead Zone" toggle to demonstrate graceful fallback to schedule-based interpolation when live pings drop.
+
+6. Antigravity Implementation Milestones
+Milestone 1 (Foundation & Math): Initialize Vite + React + TS + Tailwind + R3F, create src/types/railway.ts, public/data/corridors/sbc-mas.json, and src/engine/routeMath.ts.
+
+Milestone 2 (3D Scene & Camera Rig): Build RailwayCanvas, CorridorTrack, TrainFleet, and CameraRig with smooth damped transitions and dpr <= 1.5.
+
+Milestone 3 (HUD & Telemetry Engine): Wire up telemetrySim.ts, TrainSelector, JourneyTimeline, and TelemetryHUD.

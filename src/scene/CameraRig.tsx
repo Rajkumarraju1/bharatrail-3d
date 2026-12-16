@@ -1,0 +1,814 @@
+import { OrbitControls } from '@react-three/drei';
+import { useFrame, useThree } from '@react-three/fiber';
+import { type ComponentRef, type MutableRefObject, useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import {
+  BERTH_BAY_CENTERS_4,
+  COACH_LONGITUDINAL_SCALE,
+  type CoachClassType,
+  LOCOMOTIVE_SCENE_HALF_LEN,
+  type SeatSpec,
+} from '../engine/coachLayout';
+import { buildCorridorCurve, sampleRouteAtKm } from '../engine/routeMath';
+import type { Corridor, Station } from '../types/railway';
+import { computeDeccanTerrainY } from './IndiaMap';
+import type { SeatCameraPose, TrainPose } from './TrainFleet';
+
+export type CameraMode = 'OVERVIEW' | 'FOLLOW' | 'CAB' | 'SEAT_POV' | 'STATION';
+
+export interface CameraFocusRequest {
+  point: [number, number, number];
+  seq: number;
+}
+
+export interface CameraRigProps {
+  corridor: Corridor;
+  stations: Station[];
+  cameraMode: CameraMode;
+  selectedTrainNumber: string | null;
+  selectedStationCode: string | null;
+  selectedCoachUnitIdx?: number | null;
+  selectedSeatNumber?: number | null;
+  cameraResetSeq?: number;
+  focusRequest?: CameraFocusRequest | null;
+  trainPoseMapRef: MutableRefObject<Record<string, TrainPose>>;
+  activeSeatPoseRef?: MutableRefObject<SeatCameraPose | null>;
+}
+
+export const CAMERA_ZOOM_BOUNDS = {
+  minDistance: 0.72,
+  maxDistance: 14000,
+  maxPolarAngle: Math.PI * 0.485,
+} as const;
+
+export const CAMERA_FLOOR_CLEARANCE = {
+  targetOffset: 0.08,
+  cameraOffset: 0.25,
+} as const;
+
+export const HORIZONTAL_RAKE_CAMERA = {
+  sideDistanceZ: 1.56,
+  obliqueOffsetX: -0.58,
+  camHeightY: 0.34,
+  targetHeightY: 0.145,
+} as const;
+
+export const HORIZONTAL_INTERIOR_CAMERA = {
+  sideDistanceZ: 0.56,
+  obliqueOffsetX: -0.44,
+  camHeightY: 0.32,
+  targetHeightY: 0.185,
+} as const;
+
+export const HORIZONTAL_INTERIOR_ZOOM_BOUNDS = {
+  minDistance: 0.14,
+  maxDistance: 3.8,
+  minPolarAngle: 0.08,
+  maxPolarAngle: Math.PI * 0.72,
+  panHalfX: 1.05,
+  minTargetOffsetY: 0.06,
+  maxTargetOffsetY: 0.34,
+  panHalfZ: 0.24,
+} as const;
+
+export const HORIZONTAL_SEAT_POV_ZOOM_BOUNDS = {
+  minDistance: 0.012,
+  maxDistance: 0.058,
+  minPolarAngle: 0.24,
+  maxPolarAngle: Math.PI * 0.8,
+  minOffsetY: 0.098,
+  maxOffsetY: 0.22,
+  panHalfX: 0.68,
+  panHalfZ: 0.1,
+} as const;
+
+export interface HorizontalCabinClearanceBounds {
+  minLocalX: number;
+  maxLocalX: number;
+  minLocalY: number;
+  maxLocalY: number;
+  minLocalZ: number;
+  maxLocalZ: number;
+}
+
+/**
+ * Returns physical interior cabin clearance bounds (in post-LSCALE coach-local coordinates)
+ * inset safely from walls, windows, bay partitions, floor/cushions, and ceiling/AC ducts.
+ */
+export function getHorizontalCabinClearanceBounds(
+  coachClass: CoachClassType,
+  seat: SeatSpec | null
+): HorizontalCabinClearanceBounds {
+  if (coachClass === 'FIRST_AC' && seat) {
+    const bayIdx = Math.max(
+      0,
+      Math.min(BERTH_BAY_CENTERS_4.length - 1, BERTH_BAY_CENTERS_4.length - 1 - seat.rowIdx)
+    );
+    const bayCenter = BERTH_BAY_CENTERS_4[bayIdx]!;
+    return {
+      minLocalX: -0.072,
+      maxLocalX: 0.015,
+      minLocalY: 0.098,
+      maxLocalY: 0.218,
+      minLocalZ: (bayCenter - 0.025) * COACH_LONGITUDINAL_SCALE,
+      maxLocalZ: (bayCenter + 0.025) * COACH_LONGITUDINAL_SCALE,
+    };
+  }
+
+  if (
+    seat &&
+    (coachClass === 'AC_2_TIER' || coachClass === 'AC_3_TIER' || coachClass === 'SLEEPER_SL')
+  ) {
+    const bayIdx = Math.max(
+      0,
+      Math.min(BERTH_BAY_CENTERS_4.length - 1, BERTH_BAY_CENTERS_4.length - 1 - seat.rowIdx)
+    );
+    const bayCenter = BERTH_BAY_CENTERS_4[bayIdx]!;
+    if (seat.side === 'LEFT') {
+      // Main bay berths stay bounded inside their solid bay partition blocks while permitting wide aisle gaze
+      return {
+        minLocalX: -0.072,
+        maxLocalX: 0.056,
+        minLocalY: 0.098,
+        maxLocalY: 0.22,
+        minLocalZ: (bayCenter - 0.025) * COACH_LONGITUDINAL_SCALE,
+        maxLocalZ: (bayCenter + 0.025) * COACH_LONGITUDINAL_SCALE,
+      };
+    }
+    // Side berths keep clear of main-bay partition edges along the -X side while seeing down the aisle & +X window
+    return {
+      minLocalX: -0.016,
+      maxLocalX: 0.072,
+      minLocalY: 0.098,
+      maxLocalY: 0.22,
+      minLocalZ: -0.158 * COACH_LONGITUDINAL_SCALE,
+      maxLocalZ: 0.158 * COACH_LONGITUDINAL_SCALE,
+    };
+  }
+
+  return {
+    minLocalX: -0.072,
+    maxLocalX: 0.072,
+    minLocalY: 0.098,
+    maxLocalY: 0.22,
+    minLocalZ: -0.158 * COACH_LONGITUDINAL_SCALE,
+    maxLocalZ: 0.158 * COACH_LONGITUDINAL_SCALE,
+  };
+}
+
+/**
+ * Clamps both `cameraPos` and `targetPos` strictly inside physical cabin walls, ceiling, floor,
+ * and coupe partitions (using zero heap allocations) while keeping valid eye-to-target separation.
+ */
+export function clampHorizontalSeatPovInsideCabin(
+  coachWorldX: number,
+  stageY: number,
+  scaleUniform: number,
+  scaleLongitudinal: number,
+  reverseNose: boolean,
+  bounds: HorizontalCabinClearanceBounds,
+  cameraPos: THREE.Vector3,
+  targetPos: THREE.Vector3,
+  minEyeTargetDist = HORIZONTAL_SEAT_POV_ZOOM_BOUNDS.minDistance
+): void {
+  const safeCoachX = Number.isFinite(coachWorldX) ? coachWorldX : 0;
+  const rotSign = reverseNose ? 1 : -1;
+
+  const xA = safeCoachX + rotSign * bounds.minLocalZ * scaleLongitudinal;
+  const xB = safeCoachX + rotSign * bounds.maxLocalZ * scaleLongitudinal;
+  const minWX = Math.min(xA, xB);
+  const maxWX = Math.max(xA, xB);
+
+  const minWY = stageY + bounds.minLocalY * scaleUniform;
+  const maxWY = stageY + bounds.maxLocalY * scaleUniform;
+
+  const zA = -rotSign * bounds.minLocalX * scaleUniform;
+  const zB = -rotSign * bounds.maxLocalX * scaleUniform;
+  const minWZ = Math.min(zA, zB);
+  const maxWZ = Math.max(zA, zB);
+
+  targetPos.x = Math.min(maxWX, Math.max(minWX, targetPos.x));
+  targetPos.y = Math.min(maxWY, Math.max(minWY, targetPos.y));
+  targetPos.z = Math.min(maxWZ, Math.max(minWZ, targetPos.z));
+
+  cameraPos.x = Math.min(maxWX, Math.max(minWX, cameraPos.x));
+  cameraPos.y = Math.min(maxWY, Math.max(minWY, cameraPos.y));
+  cameraPos.z = Math.min(maxWZ, Math.max(minWZ, cameraPos.z));
+
+  const dx = cameraPos.x - targetPos.x;
+  const dy = cameraPos.y - targetPos.y;
+  const dz = cameraPos.z - targetPos.z;
+  const distSq = dx * dx + dy * dy + dz * dz;
+  if (distSq < minEyeTargetDist * minEyeTargetDist) {
+    // Nudge target inward toward cabin center rather than pushing camera outside a wall
+    const midWX = (minWX + maxWX) * 0.5;
+    const midWZ = (minWZ + maxWZ) * 0.5;
+    const dirX = midWX - cameraPos.x;
+    const dirZ = midWZ - cameraPos.z;
+    const horizLen = Math.hypot(dirX, dirZ);
+    if (horizLen > 1e-5) {
+      targetPos.x = Math.min(maxWX, Math.max(minWX, cameraPos.x + (dirX / horizLen) * minEyeTargetDist));
+      targetPos.z = Math.min(maxWZ, Math.max(minWZ, cameraPos.z + (dirZ / horizLen) * minEyeTargetDist));
+    } else {
+      targetPos.x = Math.min(maxWX, Math.max(minWX, midWX));
+    }
+  }
+}
+
+/**
+ * Computes zero-allocation 3/4 side-oblique camera framing for the horizontal engine-to-end
+ * rake explorer, zooming smoothly into a large cutaway framing when `interiorOpen` is true.
+ */
+export function computeHorizontalRakeCameraPose(
+  panX: number,
+  stageY: number,
+  outCameraPos: THREE.Vector3,
+  outLookTarget: THREE.Vector3,
+  interiorOpen = false
+): void {
+  const safePanX = Number.isFinite(panX) ? panX : 0;
+  const preset = interiorOpen ? HORIZONTAL_INTERIOR_CAMERA : HORIZONTAL_RAKE_CAMERA;
+  outCameraPos.set(
+    safePanX + preset.obliqueOffsetX,
+    stageY + preset.camHeightY,
+    preset.sideDistanceZ
+  );
+  outLookTarget.set(safePanX, stageY + preset.targetHeightY, 0);
+}
+
+/**
+ * Computes zero-allocation passenger Seat POV eye position and gaze target directly
+ * inside the isolated HorizontalRakeScene compartment so walls, ceiling, and bay windows
+ * surround the viewer without leaving the compartment.
+ */
+export function computeHorizontalSeatPovPose(
+  coachWorldX: number,
+  stageY: number,
+  scaleUniform: number,
+  scaleLongitudinal: number,
+  reverseNose: boolean,
+  seat: SeatSpec,
+  outCameraPos: THREE.Vector3,
+  outLookTarget: THREE.Vector3
+): void {
+  const safeCoachX = Number.isFinite(coachWorldX) ? coachWorldX : 0;
+  const rotSign = reverseNose ? 1 : -1;
+  outCameraPos.set(
+    safeCoachX + rotSign * seat.povEyeLocalZ * scaleLongitudinal,
+    stageY + seat.povEyeLocalY * scaleUniform,
+    -rotSign * seat.povEyeLocalX * scaleUniform
+  );
+  outLookTarget.set(
+    safeCoachX + rotSign * seat.povLookLocalZ * scaleLongitudinal,
+    stageY + seat.povLookLocalY * scaleUniform,
+    -rotSign * seat.povLookLocalX * scaleUniform
+  );
+}
+
+const MAX_FOLLOW_TELEPORT_DIST_SQ = 400;
+
+/**
+ * Packs uniform xyz samples along `curve` into a flat Float32Array for zero-allocation floor lookups.
+ */
+export function buildCorridorFloorSamples(
+  curve: THREE.CatmullRomCurve3,
+  sampleCount = 128
+): Float32Array {
+  const count = Math.max(2, sampleCount);
+  const packed = new Float32Array(count * 3);
+  const tmp = new THREE.Vector3();
+  for (let i = 0; i < count; i++) {
+    curve.getPointAt(i / (count - 1), tmp);
+    const base = i * 3;
+    packed[base] = tmp.x;
+    packed[base + 1] = tmp.y;
+    packed[base + 2] = tmp.z;
+  }
+  return packed;
+}
+
+/**
+ * Returns local terrain / track-embankment surface Y at `(x, z)` using zero per-frame allocations.
+ */
+export function sampleLocalFloorY(
+  x: number,
+  z: number,
+  corridorSamples?: Float32Array
+): number {
+  const terrainY = Math.max(-0.25, computeDeccanTerrainY(x, z));
+  if (!corridorSamples || corridorSamples.length < 3) {
+    return terrainY;
+  }
+
+  let bestDistSq = Infinity;
+  let bestTrackY = terrainY;
+  for (let i = 0; i < corridorSamples.length; i += 3) {
+    const dx = x - corridorSamples[i]!;
+    const dz = z - corridorSamples[i + 2]!;
+    const dSq = dx * dx + dz * dz;
+    if (dSq < bestDistSq) {
+      bestDistSq = dSq;
+      bestTrackY = corridorSamples[i + 1]!;
+    }
+  }
+
+  const blendRadius = 26;
+  if (bestDistSq >= blendRadius * blendRadius) {
+    return terrainY;
+  }
+
+  const dist = Math.sqrt(bestDistSq);
+  const weight = dist <= 10 ? 1 : 1 - (dist - 10) / (blendRadius - 10);
+  return Math.max(terrainY, terrainY + (bestTrackY - terrainY) * weight);
+}
+
+/**
+ * Clamps OrbitControls target and camera position strictly above ground/embankment floor.
+ * Returns `true` when either vector was adjusted.
+ */
+export function clampCameraAboveFloor(
+  cameraPos: THREE.Vector3,
+  targetPos: THREE.Vector3,
+  minTargetY: number,
+  minCameraY: number
+): boolean {
+  let clamped = false;
+  if (Number.isFinite(minTargetY) && targetPos.y < minTargetY) {
+    targetPos.y = minTargetY;
+    clamped = true;
+  }
+  const effectiveCamFloor = Math.max(minCameraY, targetPos.y + 0.02);
+  if (Number.isFinite(effectiveCamFloor) && cameraPos.y < effectiveCamFloor) {
+    cameraPos.y = effectiveCamFloor;
+    clamped = true;
+  }
+  return clamped;
+}
+
+const _desiredPos = new THREE.Vector3();
+const _desiredTarget = new THREE.Vector3();
+const _lookTarget = new THREE.Vector3();
+const _prevFollowTrainPos = new THREE.Vector3();
+const _prevSeatEyePos = new THREE.Vector3();
+const _followDelta = new THREE.Vector3();
+const _focusCamGoal = new THREE.Vector3();
+const _focusTargetGoal = new THREE.Vector3();
+const _focusClicked = new THREE.Vector3();
+
+function isFiniteVec3(v: THREE.Vector3): boolean {
+  return Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
+}
+
+function dampVector(
+  current: THREE.Vector3,
+  target: THREE.Vector3,
+  lambda: number,
+  delta: number
+): void {
+  if (!isFiniteVec3(target) || !Number.isFinite(delta) || delta < 0) return;
+  if (!isFiniteVec3(current)) {
+    current.copy(target);
+    return;
+  }
+  current.x = THREE.MathUtils.damp(current.x, target.x, lambda, delta);
+  current.y = THREE.MathUtils.damp(current.y, target.y, lambda, delta);
+  current.z = THREE.MathUtils.damp(current.z, target.z, lambda, delta);
+}
+
+/**
+ * Translates both camera and OrbitControls target by the train's frame-to-frame
+ * displacement (`currentTrainPos - prevTrainPos`) so manual zoom distance, orbit angle,
+ * and pan offset remain completely intact while following a moving train.
+ * Returns `false` if a large teleport occurred (e.g. schedule cycle wrap) so callers can re-frame.
+ */
+export function applyFollowDisplacement(
+  cameraPos: THREE.Vector3,
+  targetPos: THREE.Vector3,
+  currentTrainPos: THREE.Vector3,
+  prevTrainPos: THREE.Vector3,
+  outDelta: THREE.Vector3
+): boolean {
+  if (
+    !isFiniteVec3(cameraPos) ||
+    !isFiniteVec3(targetPos) ||
+    !isFiniteVec3(currentTrainPos) ||
+    !isFiniteVec3(prevTrainPos)
+  ) {
+    return false;
+  }
+
+  outDelta.subVectors(currentTrainPos, prevTrainPos);
+  if (outDelta.lengthSq() > MAX_FOLLOW_TELEPORT_DIST_SQ) {
+    return false;
+  }
+
+  cameraPos.add(outDelta);
+  targetPos.add(outDelta);
+  return true;
+}
+
+/**
+ * Computes target focus goals when double-clicking a 3D point:
+ * preserves current viewing offset when already inspecting up close, or pulls smoothly closer
+ * along the existing viewing ray when zoomed far out.
+ */
+export function computeDoubleClickFocusState(
+  currentCameraPos: THREE.Vector3,
+  currentTargetPos: THREE.Vector3,
+  clickedPoint: THREE.Vector3,
+  outCameraGoal: THREE.Vector3,
+  outTargetGoal: THREE.Vector3
+): void {
+  outTargetGoal.copy(clickedPoint);
+  outCameraGoal.subVectors(currentCameraPos, currentTargetPos);
+  const dist = outCameraGoal.length();
+
+  if (dist < 1e-4) {
+    outCameraGoal.copy(clickedPoint).add(new THREE.Vector3(0, 2.5, 4.5));
+    return;
+  }
+
+  if (dist > 28) {
+    const pulledDist = Math.min(24, Math.max(8, dist * 0.35));
+    outCameraGoal.multiplyScalar(pulledDist / dist);
+  }
+  outCameraGoal.add(clickedPoint);
+}
+
+/**
+ * Computes passenger eye-level Seat POV camera and target goals clamped safely above local ground/track floor.
+ */
+export function computeSeatPovTargets(
+  seatEye: THREE.Vector3,
+  seatLook: THREE.Vector3,
+  minFloorY: number,
+  outCamGoal: THREE.Vector3,
+  outTargetGoal: THREE.Vector3
+): void {
+  outCamGoal.copy(seatEye);
+  outTargetGoal.copy(seatLook);
+  const minTargetY = minFloorY + CAMERA_FLOOR_CLEARANCE.targetOffset;
+  const minCamY = minFloorY + CAMERA_FLOOR_CLEARANCE.cameraOffset;
+  if (outCamGoal.y < minCamY) outCamGoal.y = minCamY;
+  if (outTargetGoal.y < minTargetY) outTargetGoal.y = minTargetY;
+}
+
+export function CameraRig({
+  corridor,
+  stations,
+  cameraMode,
+  selectedTrainNumber,
+  selectedStationCode,
+  selectedCoachUnitIdx = null,
+  selectedSeatNumber = null,
+  cameraResetSeq = 0,
+  focusRequest = null,
+  trainPoseMapRef,
+  activeSeatPoseRef,
+}: CameraRigProps) {
+  const { camera } = useThree();
+  const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
+  const isTransitioningRef = useRef(true);
+  const isFocusingRef = useRef(false);
+  const hasPrevFollowPosRef = useRef(false);
+  const hasPrevSeatPosRef = useRef(false);
+  const lastHandledFocusSeqRef = useRef(-1);
+
+  const curve = useMemo(() => buildCorridorCurve(corridor.waypoints), [corridor.waypoints]);
+  const corridorFloorSamples = useMemo(() => buildCorridorFloorSamples(curve, 256), [curve]);
+
+  const overviewAnchors = useMemo(() => {
+    const box = new THREE.Box3();
+    for (const wp of corridor.waypoints) {
+      box.expandByPoint(new THREE.Vector3(wp.worldX, wp.worldY, wp.worldZ));
+    }
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const span = Math.max(60, size.x, size.z);
+    return {
+      target: center,
+      position: new THREE.Vector3(center.x, center.y + span * 0.38, center.z + span * 0.56),
+    };
+  }, [corridor.waypoints]);
+
+  const stationAnchors = useMemo(() => {
+    const targetStation =
+      stations.find((s) => s.code === selectedStationCode) ?? stations[0];
+    if (!targetStation) {
+      return {
+        target: overviewAnchors.target.clone(),
+        position: overviewAnchors.position.clone(),
+      };
+    }
+
+    const sample = sampleRouteAtKm(
+      curve,
+      targetStation.distanceKm,
+      corridor.totalDistanceKm,
+      'DOWN',
+      0
+    );
+    const pos = new THREE.Vector3(sample.position.x, sample.position.y, sample.position.z);
+    const tan = new THREE.Vector3(sample.tangent.x, sample.tangent.y, sample.tangent.z).normalize();
+    const lat = new THREE.Vector3(sample.lateral.x, sample.lateral.y, sample.lateral.z).normalize();
+
+    const target = pos.clone().add(new THREE.Vector3(0, 0.35, 0));
+    const camPos = pos
+      .clone()
+      .addScaledVector(tan, -6.2)
+      .addScaledVector(lat, 6.8)
+      .add(new THREE.Vector3(0, 4.6, 0));
+
+    return { target, position: camPos };
+  }, [corridor.totalDistanceKm, curve, overviewAnchors, selectedStationCode, stations]);
+
+  // Trigger smooth framing whenever mode, target station, selected train/coach/seat, or reset sequence changes
+  useEffect(() => {
+    isTransitioningRef.current = true;
+    isFocusingRef.current = false;
+    hasPrevFollowPosRef.current = false;
+    hasPrevSeatPosRef.current = false;
+  }, [
+    cameraMode,
+    selectedStationCode,
+    selectedTrainNumber,
+    selectedCoachUnitIdx,
+    selectedSeatNumber,
+    cameraResetSeq,
+    corridor.id,
+  ]);
+
+  // Trigger smooth one-shot focus onto a double-clicked 3D point (preserving user freedom immediately after)
+  useEffect(() => {
+    if (!focusRequest || focusRequest.seq === lastHandledFocusSeqRef.current) return;
+    if (cameraMode === 'CAB') return;
+
+    lastHandledFocusSeqRef.current = focusRequest.seq;
+    const controls = controlsRef.current;
+    _focusClicked.set(focusRequest.point[0], focusRequest.point[1], focusRequest.point[2]);
+
+    const currentTarget = controls ? controls.target : _lookTarget;
+    computeDoubleClickFocusState(
+      camera.position,
+      currentTarget,
+      _focusClicked,
+      _focusCamGoal,
+      _focusTargetGoal
+    );
+
+    isTransitioningRef.current = false;
+    isFocusingRef.current = true;
+  }, [camera, cameraMode, focusRequest]);
+
+  // Initialize look target on first mount (snap down if returning from horizontal stage)
+  useEffect(() => {
+    if (camera.position.y > 500) {
+      const pose = selectedTrainNumber ? trainPoseMapRef.current[selectedTrainNumber] : undefined;
+      if ((cameraMode === 'FOLLOW' || cameraMode === 'CAB') && pose) {
+        _lookTarget.copy(pose.position);
+        camera.position.set(
+          pose.position.x + 2.8,
+          Math.max(pose.position.y + 1.5, 1.5),
+          pose.position.z + 2.8
+        );
+      } else {
+        _lookTarget.copy(overviewAnchors.target);
+        camera.position.copy(overviewAnchors.position);
+      }
+    } else {
+      _lookTarget.copy(overviewAnchors.target);
+    }
+    if (controlsRef.current) {
+      controlsRef.current.target.copy(_lookTarget);
+      controlsRef.current.update();
+    }
+  }, [overviewAnchors]);
+
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05);
+    const controls = controlsRef.current;
+
+    const applyFocusAndFloorBounds = (lambdaCam: number, lambdaTarget: number) => {
+      if (!controls) return;
+      if (isFocusingRef.current) {
+        dampVector(camera.position, _focusCamGoal, lambdaCam, delta);
+        dampVector(controls.target, _focusTargetGoal, lambdaTarget, delta);
+        controls.update();
+        if (
+          controls.target.distanceToSquared(_focusTargetGoal) < 0.005 &&
+          camera.position.distanceToSquared(_focusCamGoal) < 0.02
+        ) {
+          isFocusingRef.current = false;
+        }
+      }
+      const floorTarget =
+        sampleLocalFloorY(controls.target.x, controls.target.z, corridorFloorSamples) +
+        CAMERA_FLOOR_CLEARANCE.targetOffset;
+      const floorCam =
+        sampleLocalFloorY(camera.position.x, camera.position.z, corridorFloorSamples) +
+        CAMERA_FLOOR_CLEARANCE.cameraOffset;
+      if (clampCameraAboveFloor(camera.position, controls.target, floorTarget, floorCam)) {
+        controls.update();
+      }
+    };
+
+    if (cameraMode === 'OVERVIEW') {
+      if (isTransitioningRef.current) {
+        dampVector(camera.position, overviewAnchors.position, 4.5, delta);
+        if (controls) {
+          dampVector(controls.target, overviewAnchors.target, 5.0, delta);
+          controls.update();
+        }
+        if (camera.position.distanceToSquared(overviewAnchors.position) < 0.04) {
+          isTransitioningRef.current = false;
+        }
+      } else {
+        applyFocusAndFloorBounds(6.0, 7.0);
+      }
+      return;
+    }
+
+    if (cameraMode === 'STATION') {
+      if (isTransitioningRef.current) {
+        dampVector(camera.position, stationAnchors.position, 5.5, delta);
+        if (controls) {
+          dampVector(controls.target, stationAnchors.target, 6.0, delta);
+          controls.update();
+        }
+        if (camera.position.distanceToSquared(stationAnchors.position) < 0.02) {
+          isTransitioningRef.current = false;
+        }
+      } else {
+        applyFocusAndFloorBounds(6.5, 7.5);
+      }
+      return;
+    }
+
+    // Active train pose for FOLLOW and CAB modes
+    const poseMap = trainPoseMapRef.current;
+    const activePose =
+      (selectedTrainNumber ? poseMap[selectedTrainNumber] : undefined) ??
+      Object.values(poseMap)[0];
+    if (
+      !activePose ||
+      !isFiniteVec3(activePose.position) ||
+      !isFiniteVec3(activePose.tangent) ||
+      !isFiniteVec3(activePose.lateral)
+    ) {
+      return;
+    }
+
+    if (cameraMode === 'SEAT_POV') {
+      const seatPose = activeSeatPoseRef?.current;
+      const targetObj = controls ? controls.target : _lookTarget;
+
+      if (
+        seatPose &&
+        isFiniteVec3(seatPose.eyePosition) &&
+        isFiniteVec3(seatPose.lookTarget)
+      ) {
+        if (hasPrevSeatPosRef.current) {
+          const validStep = applyFollowDisplacement(
+            camera.position,
+            targetObj,
+            seatPose.eyePosition,
+            _prevSeatEyePos,
+            _followDelta
+          );
+          if (!validStep) {
+            isTransitioningRef.current = true;
+            isFocusingRef.current = false;
+          } else if (isFocusingRef.current) {
+            _focusCamGoal.add(_followDelta);
+            _focusTargetGoal.add(_followDelta);
+          }
+        }
+        _prevSeatEyePos.copy(seatPose.eyePosition);
+        hasPrevSeatPosRef.current = true;
+
+        const floorBase = sampleLocalFloorY(
+          seatPose.eyePosition.x,
+          seatPose.eyePosition.z,
+          corridorFloorSamples
+        );
+        computeSeatPovTargets(
+          seatPose.eyePosition,
+          seatPose.lookTarget,
+          floorBase,
+          _desiredPos,
+          _desiredTarget
+        );
+
+        if (isTransitioningRef.current) {
+          dampVector(camera.position, _desiredPos, 8.5, delta);
+          dampVector(targetObj, _desiredTarget, 9.0, delta);
+          if (controls) controls.update();
+          if (
+            camera.position.distanceToSquared(_desiredPos) < 0.0025 &&
+            targetObj.distanceToSquared(_desiredTarget) < 0.01
+          ) {
+            isTransitioningRef.current = false;
+          }
+        } else {
+          applyFocusAndFloorBounds(8.0, 9.0);
+        }
+        return;
+      }
+      // Safe fallback to FOLLOW if seat pose is not yet seeded on frame 0
+    }
+
+    if (cameraMode === 'FOLLOW' || cameraMode === 'SEAT_POV') {
+      const targetObj = controls ? controls.target : _lookTarget;
+
+      // Apply exact frame-to-frame train displacement first so both transitions & manual views stay locked onto the moving train
+      if (hasPrevFollowPosRef.current) {
+        const validStep = applyFollowDisplacement(
+          camera.position,
+          targetObj,
+          activePose.position,
+          _prevFollowTrainPos,
+          _followDelta
+        );
+        if (!validStep) {
+          isTransitioningRef.current = true;
+          isFocusingRef.current = false;
+        } else if (isFocusingRef.current) {
+          _focusCamGoal.add(_followDelta);
+          _focusTargetGoal.add(_followDelta);
+        }
+      }
+      _prevFollowTrainPos.copy(activePose.position);
+      hasPrevFollowPosRef.current = true;
+
+      if (isTransitioningRef.current) {
+        _desiredPos
+          .copy(activePose.position)
+          .addScaledVector(activePose.tangent, -5.6)
+          .addScaledVector(activePose.lateral, 3.0);
+        _desiredPos.y += 2.35;
+
+        _desiredTarget
+          .copy(activePose.position)
+          .addScaledVector(activePose.tangent, 1.4);
+        _desiredTarget.y += 0.28;
+
+        dampVector(camera.position, _desiredPos, 6.0, delta);
+        dampVector(targetObj, _desiredTarget, 7.0, delta);
+        if (controls) controls.update();
+
+        if (
+          camera.position.distanceToSquared(_desiredPos) < 0.03 &&
+          targetObj.distanceToSquared(_desiredTarget) < 0.015
+        ) {
+          isTransitioningRef.current = false;
+        }
+      } else {
+        applyFocusAndFloorBounds(6.5, 7.5);
+      }
+      return;
+    }
+
+    if (cameraMode === 'CAB') {
+      _desiredPos
+        .copy(activePose.position)
+        .addScaledVector(activePose.tangent, LOCOMOTIVE_SCENE_HALF_LEN + 0.16);
+      _desiredPos.y += 0.28;
+
+      _desiredTarget
+        .copy(activePose.position)
+        .addScaledVector(activePose.tangent, 14.0);
+      _desiredTarget.y += 0.22;
+
+      dampVector(camera.position, _desiredPos, 12.0, delta);
+      dampVector(_lookTarget, _desiredTarget, 12.0, delta);
+      camera.lookAt(_lookTarget);
+      if (controls) controls.target.copy(_lookTarget);
+    }
+  });
+
+  const orbitEnabled = cameraMode !== 'CAB';
+
+  return (
+    <OrbitControls
+      ref={controlsRef}
+      makeDefault
+      enabled={orbitEnabled}
+      enableDamping
+      dampingFactor={0.08}
+      enableRotate
+      enableZoom
+      enablePan
+      screenSpacePanning
+      zoomToCursor
+      zoomSpeed={1.15}
+      panSpeed={0.95}
+      minDistance={cameraMode === 'SEAT_POV' ? 0.25 : CAMERA_ZOOM_BOUNDS.minDistance}
+      maxDistance={CAMERA_ZOOM_BOUNDS.maxDistance}
+      maxPolarAngle={cameraMode === 'SEAT_POV' ? Math.PI * 0.56 : CAMERA_ZOOM_BOUNDS.maxPolarAngle}
+      onStart={() => {
+        isTransitioningRef.current = false;
+        isFocusingRef.current = false;
+      }}
+    />
+  );
+}

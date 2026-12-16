@@ -1,0 +1,643 @@
+{
+  "corridor": {
+    "id": "SBC-MAS",
+    "name": "Bengaluru – Chennai Corridor",
+    "zones": [
+      "SWR",
+      "SR"
+    ],
+    "totalDistanceKm": 362,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9905,
+        "lng": 77.6525,
+        "worldX": -577.7,
+        "worldY": 6.83,
+        "worldZ": 4.18
+      },
+      {
+        "lat": 13.0005,
+        "lng": 77.6956,
+        "worldX": -559.23,
+        "worldY": 6.75,
+        "worldZ": -0.22
+      },
+      {
+        "lat": 12.9968,
+        "lng": 77.761,
+        "worldX": -531.19,
+        "worldY": 6.64,
+        "worldZ": 1.41
+      },
+      {
+        "lat": 13.002,
+        "lng": 77.939,
+        "worldX": -454.87,
+        "worldY": 6.56,
+        "worldZ": -0.88
+      },
+      {
+        "lat": 12.981,
+        "lng": 78.065,
+        "worldX": -400.86,
+        "worldY": 6.45,
+        "worldZ": 8.36
+      },
+      {
+        "lat": 12.9906,
+        "lng": 78.1806,
+        "worldX": -351.3,
+        "worldY": 6.34,
+        "worldZ": 4.14
+      },
+      {
+        "lat": 12.878,
+        "lng": 78.258,
+        "worldX": -318.11,
+        "worldY": 5.7,
+        "worldZ": 53.68
+      },
+      {
+        "lat": 12.7485,
+        "lng": 78.3422,
+        "worldX": -282.01,
+        "worldY": 4.95,
+        "worldZ": 110.66
+      },
+      {
+        "lat": 12.642,
+        "lng": 78.468,
+        "worldX": -228.08,
+        "worldY": 3.82,
+        "worldZ": 157.52
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.6815,
+        "lng": 78.6188,
+        "worldX": -163.43,
+        "worldY": 2.74,
+        "worldZ": 140.14
+      },
+      {
+        "lat": 12.7918,
+        "lng": 78.7164,
+        "worldX": -121.59,
+        "worldY": 2.36,
+        "worldZ": 91.61
+      },
+      {
+        "lat": 12.912,
+        "lng": 78.898,
+        "worldX": -43.73,
+        "worldY": 1.99,
+        "worldZ": 38.72
+      },
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      },
+      {
+        "lat": 12.961,
+        "lng": 79.255,
+        "worldX": 109.32,
+        "worldY": 1.46,
+        "worldZ": 17.16
+      },
+      {
+        "lat": 12.9532,
+        "lng": 79.3545,
+        "worldX": 151.98,
+        "worldY": 1.31,
+        "worldZ": 20.59
+      },
+      {
+        "lat": 13.018,
+        "lng": 79.512,
+        "worldX": 219.51,
+        "worldY": 1.01,
+        "worldZ": -7.92
+      },
+      {
+        "lat": 13.0816,
+        "lng": 79.671,
+        "worldX": 287.67,
+        "worldY": 0.67,
+        "worldZ": -35.9
+      },
+      {
+        "lat": 13.118,
+        "lng": 79.795,
+        "worldX": 340.83,
+        "worldY": 0.49,
+        "worldZ": -51.92
+      },
+      {
+        "lat": 13.1332,
+        "lng": 79.9102,
+        "worldX": 390.22,
+        "worldY": 0.34,
+        "worldZ": -58.61
+      },
+      {
+        "lat": 13.1155,
+        "lng": 80.1014,
+        "worldX": 472.2,
+        "worldY": 0.19,
+        "worldZ": -50.82
+      },
+      {
+        "lat": 13.105,
+        "lng": 80.195,
+        "worldX": 512.32,
+        "worldY": 0.1,
+        "worldZ": -46.2
+      },
+      {
+        "lat": 13.0965,
+        "lng": 80.228,
+        "worldX": 526.47,
+        "worldY": 0.07,
+        "worldZ": -42.46
+      },
+      {
+        "lat": 13.0895,
+        "lng": 80.252,
+        "worldX": 536.76,
+        "worldY": 0.06,
+        "worldZ": -39.38
+      },
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "KJM",
+      "name": "Krishnarajapuram",
+      "distanceKm": 14,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.0005,
+      "lng": 77.6956,
+      "elevationM": 900
+    },
+    {
+      "code": "WFD",
+      "name": "Whitefield",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.9968,
+      "lng": 77.761,
+      "elevationM": 885
+    },
+    {
+      "code": "BWT",
+      "name": "Bangarapet",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 12.9906,
+      "lng": 78.1806,
+      "elevationM": 845
+    },
+    {
+      "code": "KPN",
+      "name": "Kuppam",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.7485,
+      "lng": 78.3422,
+      "elevationM": 660
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Junction",
+      "distanceKm": 148,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "VN",
+      "name": "Vaniyambadi",
+      "distanceKm": 164,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.6815,
+      "lng": 78.6188,
+      "elevationM": 365
+    },
+    {
+      "code": "AB",
+      "name": "Ambur",
+      "distanceKm": 180,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.7918,
+      "lng": 78.7164,
+      "elevationM": 315
+    },
+    {
+      "code": "KPD",
+      "name": "Katpadi Junction",
+      "distanceKm": 232,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    },
+    {
+      "code": "WJR",
+      "name": "Walajah Road",
+      "distanceKm": 256,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.9532,
+      "lng": 79.3545,
+      "elevationM": 175
+    },
+    {
+      "code": "AJJ",
+      "name": "Arakkonam Junction",
+      "distanceKm": 293,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.0816,
+      "lng": 79.671,
+      "elevationM": 90
+    },
+    {
+      "code": "TRL",
+      "name": "Tiruvallur",
+      "distanceKm": 318,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.1332,
+      "lng": 79.9102,
+      "elevationM": 45
+    },
+    {
+      "code": "AVD",
+      "name": "Avadi",
+      "distanceKm": 334,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.1155,
+      "lng": 80.1014,
+      "elevationM": 25
+    },
+    {
+      "code": "PER",
+      "name": "Perambur",
+      "distanceKm": 349,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.105,
+      "lng": 80.195,
+      "elevationM": 14
+    },
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 362,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12658",
+      "name": "Chennai Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KJM",
+          "arr": "22:58",
+          "dep": "23:00",
+          "haltMins": 2,
+          "distanceKm": 14,
+          "platform": 1
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "23:43",
+          "dep": "23:45",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 3
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 148,
+          "platform": 4
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "02:13",
+          "dep": "02:15",
+          "haltMins": 2,
+          "distanceKm": 232,
+          "platform": 5
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "03:08",
+          "dep": "03:10",
+          "haltMins": 2,
+          "distanceKm": 293,
+          "platform": 3
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "04:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 362,
+          "platform": 6
+        }
+      ]
+    },
+    {
+      "trainNumber": "12008",
+      "name": "Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "19:13",
+          "dep": "19:15",
+          "haltMins": 2,
+          "distanceKm": 232,
+          "platform": 3
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "21:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 362,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12610",
+      "name": "Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "08:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KJM",
+          "arr": "08:23",
+          "dep": "08:25",
+          "haltMins": 2,
+          "distanceKm": 14,
+          "platform": 3
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "09:16",
+          "dep": "09:18",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 1
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "10:33",
+          "dep": "10:35",
+          "haltMins": 2,
+          "distanceKm": 148,
+          "platform": 1
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "11:48",
+          "dep": "11:50",
+          "haltMins": 2,
+          "distanceKm": 232,
+          "platform": 2
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "12:43",
+          "dep": "12:45",
+          "haltMins": 2,
+          "distanceKm": 293,
+          "platform": 5
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "14:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 362,
+          "platform": 8
+        }
+      ]
+    },
+    {
+      "trainNumber": "12007",
+      "name": "Chennai–Mysuru Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "06:00",
+          "haltMins": 0,
+          "distanceKm": 362,
+          "platform": 2
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "07:40",
+          "dep": "07:42",
+          "haltMins": 2,
+          "distanceKm": 232,
+          "platform": 4
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "10:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12609",
+      "name": "Chennai–Bengaluru Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "13:35",
+          "haltMins": 0,
+          "distanceKm": 362,
+          "platform": 10
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "14:38",
+          "dep": "14:40",
+          "haltMins": 2,
+          "distanceKm": 293,
+          "platform": 2
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "15:28",
+          "dep": "15:30",
+          "haltMins": 2,
+          "distanceKm": 232,
+          "platform": 1
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "16:53",
+          "dep": "16:55",
+          "haltMins": 2,
+          "distanceKm": 148,
+          "platform": 5
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "18:13",
+          "dep": "18:15",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 2
+        },
+        {
+          "stationCode": "KJM",
+          "arr": "19:08",
+          "dep": "19:10",
+          "haltMins": 2,
+          "distanceKm": 14,
+          "platform": 4
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 7
+        }
+      ]
+    },
+    {
+      "trainNumber": "20608",
+      "name": "Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "14:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 7
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "16:58",
+          "dep": "17:00",
+          "haltMins": 2,
+          "distanceKm": 232,
+          "platform": 4
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "18:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 362,
+          "platform": 2
+        }
+      ]
+    }
+  ]
+}
