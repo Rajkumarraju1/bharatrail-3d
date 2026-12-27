@@ -113,8 +113,9 @@ export default defineConfig(({ mode }) => {
     server: {
       host: true,
     },
-    // Prevent VITE_RAIL*_API_KEY secrets from ever being embedded into client bundle JS
-    envPrefix: 'PUBLIC_',
+    // Keep server-side VITE_RAILRADAR/RAILCORE/RAILKIT keys out of browser bundles;
+    // only PUBLIC_* and explicit browser-only VITE_RAILWAY_API_* slots reach import.meta.env.
+    envPrefix: ['PUBLIC_', 'VITE_RAILWAY_API_'],
     define: {
       __RAIL_LIVE_CONFIGURED__: JSON.stringify(providerChain.length > 0),
     },

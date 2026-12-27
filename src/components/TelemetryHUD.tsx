@@ -5,7 +5,11 @@ import { formatCorridorHighlightChipLabel } from '../engine/corridorHighlight';
 import type { SignalAspect } from '../engine/signaling';
 import type { FleetActivitySummary, NextStationInfo } from '../engine/telemetrySim';
 import { formatClockTime, type TimeFormat } from '../engine/trainSearch';
-import { computeRemainingStopKm, computeTripKmProgress } from '../engine/tripMetrics';
+import {
+  computeRemainingStopKm,
+  computeTripKmProgress,
+  resolveActiveTelemetryLastUpdated,
+} from '../engine/tripMetrics';
 import { type CameraMode, type DragInteractionMode, isMapOrbitMode } from '../scene/CameraRig';
 import type { CorridorFeedSource, RailProviderId } from '../services/liveRailFeed';
 import type {
@@ -760,7 +764,18 @@ export function TelemetryHUD({
               />
             </div>
             <span className="shrink-0 font-mono text-[10px] text-slate-400">
-              Last ping: {formatLastPing(activeTelemetry.lastUpdated, timeFormat)}
+              Last ping:{' '}
+              {formatLastPing(
+                resolveActiveTelemetryLastUpdated({
+                  signalSource: activeTelemetry.signalSource,
+                  deadZoneActive,
+                  liveFetchedAtIso:
+                    liveTrainStatus?.source === 'live' ? liveTrainStatus.fetchedAtIso : null,
+                  fleetLastUpdatedIso: activeTelemetry.lastUpdated,
+                  fallbackAnchorIso: activeTelemetry.lastUpdated,
+                }),
+                timeFormat
+              )}
             </span>
           </div>
         </section>

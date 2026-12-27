@@ -2723,6 +2723,14 @@ export const CORRIDOR_REGISTRY: readonly CorridorRegistryEntry[] = [
     totalDistanceKm: 685,
     dataUrl: '/data/corridors/ypr-vsg.json',
   },
+  {
+    id: 'TBM-SPE',
+    shortLabel: 'TBM ↔ MS ↔ MSB ↔ SPE',
+    name: 'Tambaram – Chennai Egmore – Chennai Beach – Sullurpeta Connector',
+    zones: ['SR'],
+    totalDistanceKm: 85.2,
+    dataUrl: '/data/corridors/tbm-spe.json',
+  },
 ] as const;
 
 export const DEFAULT_CORRIDOR_ID = 'SBC-MAS';
@@ -5107,6 +5115,13 @@ export const CORRIDOR_TRAIN_INDEX: readonly CorridorTrainIndexEntry[] = [
   { trainNumber: '17314', name: 'Vasco-da-Gama–Yesvantpur Braganza Express', corridorId: 'YPR-VSG' },
   { trainNumber: '17347', name: 'Yesvantpur–Vasco-da-Gama Weekly Express', corridorId: 'YPR-VSG' },
   { trainNumber: '17348', name: 'Vasco-da-Gama–Yesvantpur Weekly Express', corridorId: 'YPR-VSG' },
+  // TBM-SPE
+  { trainNumber: '20605', name: 'Tambaram–Sullurpeta Vande Bharat Shuttle', corridorId: 'TBM-SPE' },
+  { trainNumber: '20606', name: 'Sullurpeta–Tambaram Vande Bharat Shuttle', corridorId: 'TBM-SPE' },
+  { trainNumber: '16111', name: 'Tambaram–Sullurpeta Intercity Express', corridorId: 'TBM-SPE' },
+  { trainNumber: '16112', name: 'Sullurpeta–Tambaram Intercity Express', corridorId: 'TBM-SPE' },
+  { trainNumber: '42801', name: 'Tambaram–Sullurpeta Coastal EMU Express', corridorId: 'TBM-SPE' },
+  { trainNumber: '42802', name: 'Sullurpeta–Tambaram Coastal EMU Express', corridorId: 'TBM-SPE' },
 ] as const;
 
 export function resolveCorridorForTrainNumber(

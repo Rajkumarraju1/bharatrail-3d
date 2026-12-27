@@ -458,24 +458,28 @@ function normalizeLiveTrainRecord(
   if (!rawBody || typeof rawBody !== 'object') return null;
   const body = rawBody as Record<string, unknown>;
 
-  const trainNumber = String(
-    body.trainNumber ?? body.train_number ?? body.trainNo ?? fallbackTrainNumber
-  ).trim();
+  const explicitTrainRaw = body.trainNumber ?? body.train_number ?? body.trainNo;
+  const hasExplicitTrainNumber =
+    explicitTrainRaw !== undefined &&
+    explicitTrainRaw !== null &&
+    String(explicitTrainRaw).trim().length > 0;
+  const trainNumber = hasExplicitTrainNumber
+    ? String(explicitTrainRaw).trim()
+    : fallbackTrainNumber.trim();
   if (!trainNumber) return null;
 
   const stops = parseNormalizedStops(
     body.stops ?? body.route ?? body.stations ?? body.upcoming_stations ?? body.previous_stations
   );
 
-  const rawDelay =
+  const rawDelayField =
     toFiniteNumber(body.delayMinutes) ??
     toFiniteNumber(body.delay) ??
     toFiniteNumber(body.delayMins) ??
     toFiniteNumber(body.delay_mins) ??
     toFiniteNumber(body.late_mins) ??
-    toFiniteNumber(body.delayInMinutes) ??
-    0;
-  const delayMinutes = Math.max(0, Math.round(rawDelay));
+    toFiniteNumber(body.delayInMinutes);
+  const delayMinutes = Math.max(0, Math.round(rawDelayField ?? 0));
 
   const originCodeRaw =
     body.originCode ?? body.origin_code ?? body.source_stn_code ?? body.source ?? stops[0]?.stationCode;
@@ -504,6 +508,17 @@ function normalizeLiveTrainRecord(
     typeof nextStationCodeRaw === 'string' && nextStationCodeRaw.trim()
       ? nextStationCodeRaw.trim().toUpperCase()
       : undefined;
+
+  // Reject empty HTTP 200 payloads (e.g. {}, missing trainNumber, and empty stops with no live telemetry)
+  // instead of synthesizing a phantom "On Time Live" result.
+  const hasLiveSignal =
+    stops.length > 0 ||
+    rawDelayField !== null ||
+    Boolean(currentStationCode) ||
+    Boolean(nextStationCode);
+  if (!hasLiveSignal) {
+    return null;
+  }
 
   const platformRaw = body.platform ?? body.platform_number ?? body.expected_platform;
   const platform =

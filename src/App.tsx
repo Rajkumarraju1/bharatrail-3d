@@ -42,7 +42,12 @@ import { getTrainMaxSpeedKmph } from './engine/routeMath';
 import {
   type DelayAdjustedProgressResult,
   computeRemainingStopKm,
+  mergeCanvasTelemetryOverride,
+  mergeLiveFeedResults,
+  resolveActiveTelemetryLastUpdated,
   resolveDelayAdjustedTrainProgress,
+  resolveLiveFeedStatusForTrain,
+  resolveSearchFallbackDelayMins,
 } from './engine/tripMetrics';
 import {
   buildCorridorSignals,
@@ -71,6 +76,7 @@ import {
   syncSimulationToRealIst,
 } from './engine/telemetrySim';
 import {
+  alignTrainModelToStitchedCorridor,
   buildRealTrainCorridorModel,
   formatClockTime,
   getLocalTodayIsoDate,
@@ -78,6 +84,7 @@ import {
   type RealTimetableRouteMatch,
   resolveCorridorStationFocus,
   type RunDayOffset,
+  stitchTbmSpeWithHybMasDataset,
   type TimeFormat,
 } from './engine/trainSearch';
 import {
@@ -91,6 +98,7 @@ import {
   type LiveCorridorFeedResult,
   createSimulationFallbackResult,
   getCachedCorridorStatus,
+  getCachedFeedForQuery,
   hasConfiguredLiveFeedProviders,
   syncLiveCorridorStatus,
   syncLiveRouteSearch,
@@ -120,6 +128,12 @@ export function App() {
     corridorId: string;
     match: RealTimetableRouteMatch;
   } | null>(null);
+  const [tbmSpeConnectorDataset, setTbmSpeConnectorDataset] = useState<CorridorDataset | null>(
+    null
+  );
+  const [gdrOglConnectorDataset, setGdrOglConnectorDataset] = useState<CorridorDataset | null>(
+    null
+  );
   const [loadError, setLoadError] = useState<string | null>(null);
   const [simState, setSimState] = useState<SimulationState | null>(null);
   const [cameraMode, setCameraMode] = useState<CameraMode>('OVERVIEW');
@@ -133,6 +147,9 @@ export function App() {
     trainNumber: string;
     dayOffset: RunDayOffset;
     nextCameraMode: CameraMode;
+    targetStationCode?: string | null;
+    preserveTimelineSelection?: string | null;
+    highlightFullCorridor?: boolean;
   } | null>(null);
   const [selectedRunDay, setSelectedRunDay] = useState<RunDayOffset>(0);
   const [timeFormat, setTimeFormat] = useState<TimeFormat>(() => {
@@ -173,6 +190,7 @@ export function App() {
     Readonly<Record<string, LiveTrainEnrichment>>
   >({});
   const [liveStatusChecking, setLiveStatusChecking] = useState(false);
+  const [schedulePingAnchorIso] = useState<string>(() => new Date().toISOString());
   const [outsideCorridorNotice, setOutsideCorridorNotice] = useState<string | null>(null);
   const [realTimetableMeta, setRealTimetableMeta] = useState<RealTimetableData | null>(
     () => getCachedRealTimetable()
@@ -188,6 +206,26 @@ export function App() {
       cancelled = true;
     };
   }, [realTimetableMeta]);
+
+  useEffect(() => {
+    if (dataset?.corridor.id !== 'HYB-MAS' || tbmSpeConnectorDataset) return;
+    let cancelled = false;
+    const entry = getCorridorRegistryEntry('TBM-SPE');
+    fetch(entry.dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<CorridorDataset>;
+      })
+      .then((data) => {
+        if (!cancelled) setTbmSpeConnectorDataset(data);
+      })
+      .catch(() => {
+        // Non-fatal fallback: SPE anchor notice stays active if connector fails to fetch
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [dataset?.corridor.id, tbmSpeConnectorDataset]);
 
   useEffect(() => {
     let cancelled = false;
@@ -206,7 +244,7 @@ export function App() {
         let initialSim = createSimulationState(data);
         // Cache-first check only; never triggers automatic bulk live API calls on corridor load/switch
         const cachedFeed = getCachedCorridorStatus(data.corridor.id);
-        setLiveFeedStatus(cachedFeed);
+        setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, cachedFeed));
         if (cachedFeed.source === 'LIVE CACHE') {
           initialSim = applyLiveFeedOverridesToSimulation(initialSim, cachedFeed.trainOverrides);
         }
@@ -223,10 +261,9 @@ export function App() {
             initialSim = setTrainRunDayOffset(initialSim, activeNum, pendingSwitch.dayOffset);
             setSimState(initialSim);
           }
-          const nextHighlight = highlightTrainInCorridor(
-            activeNum ? data.corridor.id : null,
-            activeNum
-          );
+          const nextHighlight = pendingSwitch.highlightFullCorridor
+            ? highlightCorridorOnRouteSelect(data.corridor.id)
+            : highlightTrainInCorridor(activeNum ? data.corridor.id : null, activeNum);
           setSelectedTrainNumber(activeNum);
           setHighlightedTrainNumber(nextHighlight.highlightedTrainNumber);
           setHighlightedCorridorId(nextHighlight.highlightedCorridorId ?? data.corridor.id);
@@ -245,12 +282,15 @@ export function App() {
                 )
               : null;
           const stopStation =
+            pendingSwitch.targetStationCode ??
             resolvedFocus?.focusStationCode ??
             matchedTrain?.stops[0]?.stationCode ??
             data.stations[0]?.code ??
             null;
           setSelectedStationCode(stopStation);
-          setTimelineSelectedStationCode(realMatch?.match.fromCode ?? stopStation);
+          setTimelineSelectedStationCode(
+            pendingSwitch.preserveTimelineSelection ?? realMatch?.match.fromCode ?? stopStation
+          );
           setStationBoardOpen(false);
           setCoachExplorerOpen(false);
           setCoachInteriorOpen(false);
@@ -373,14 +413,7 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [cameraMode, coachExplorerOpen]);
 
-  const fleetSnapshot = useMemo<FleetTelemetrySnapshot>(() => {
-    if (!dataset || !simState) {
-      return { telemetryByTrain: {}, nextStationByTrain: {}, clockMinsByTrain: {} };
-    }
-    return computeFleetTelemetry(dataset, simState);
-  }, [dataset, simState]);
-
-  const fleetActiveTrain = useMemo(() => {
+  const baseFleetActiveTrain = useMemo(() => {
     if (!dataset) return null;
     return (
       dataset.trains.find((t) => t.trainNumber === selectedTrainNumber) ??
@@ -389,9 +422,114 @@ export function App() {
     );
   }, [dataset, selectedTrainNumber]);
 
+  const isCharminar12759Active = useMemo(() => {
+    if (!dataset || dataset.corridor.id !== 'HYB-MAS') return false;
+    if (selectedRealTrainOverlay && selectedRealTrainOverlay.corridorId === 'HYB-MAS') {
+      return normalizeTrainNumber(selectedRealTrainOverlay.match.trainNumber) === '12759';
+    }
+    return Boolean(
+      baseFleetActiveTrain && normalizeTrainNumber(baseFleetActiveTrain.trainNumber) === '12759'
+    );
+  }, [baseFleetActiveTrain, dataset, selectedRealTrainOverlay]);
+
+  useEffect(() => {
+    if (dataset?.corridor.id !== 'HYB-MAS' || !isCharminar12759Active || gdrOglConnectorDataset) {
+      return;
+    }
+    let cancelled = false;
+    const entry = getCorridorRegistryEntry('GDR-OGL');
+    fetch(entry.dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<CorridorDataset>;
+      })
+      .then((data) => {
+        if (!cancelled) setGdrOglConnectorDataset(data);
+      })
+      .catch(() => {
+        // Non-fatal fallback: NLR anchor notice stays active if GDR-OGL fails to fetch
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [dataset?.corridor.id, gdrOglConnectorDataset, isCharminar12759Active]);
+
+  const sceneDataset = useMemo(() => {
+    if (!dataset) return null;
+    if (!isCharminar12759Active || !tbmSpeConnectorDataset) return dataset;
+    return stitchTbmSpeWithHybMasDataset(
+      tbmSpeConnectorDataset,
+      dataset,
+      gdrOglConnectorDataset ?? undefined
+    );
+  }, [dataset, gdrOglConnectorDataset, isCharminar12759Active, tbmSpeConnectorDataset]);
+
+  const isStitchedCharminar = Boolean(dataset && sceneDataset && sceneDataset !== dataset);
+
+  const stitchedSimBase = useMemo(() => {
+    if (!sceneDataset || !dataset || sceneDataset === dataset) return null;
+    return createSimulationState(sceneDataset);
+  }, [dataset, sceneDataset]);
+
+  const sceneSimState = useMemo(() => {
+    if (!simState) return null;
+    if (!stitchedSimBase) return simState;
+    return {
+      ...stitchedSimBase,
+      elapsedSimMins: simState.elapsedSimMins,
+      baseClockMins: simState.baseClockMins,
+      istSynced: simState.istSynced,
+      deadZoneActive: simState.deadZoneActive,
+      runDayOffsetByTrain: simState.runDayOffsetByTrain,
+      holdShiftMinsByTrain: simState.holdShiftMinsByTrain,
+    };
+  }, [simState, stitchedSimBase]);
+
+  useEffect(() => {
+    if (!isStitchedCharminar || !sceneDataset || !timelineSelectedStationCode) return;
+    const code = timelineSelectedStationCode.trim().toUpperCase();
+    if (code !== 'TBM' && code !== 'MS' && code !== 'MSB' && code !== 'KVZ') return;
+    if (!sceneDataset.stations.some((s) => s.code.toUpperCase() === code)) return;
+    setSelectedStationCode(code);
+    setOutsideCorridorNotice(null);
+  }, [isStitchedCharminar, sceneDataset, timelineSelectedStationCode]);
+
+  const fleetSnapshot = useMemo<FleetTelemetrySnapshot>(() => {
+    if (!sceneDataset || !sceneSimState) {
+      return { telemetryByTrain: {}, nextStationByTrain: {}, clockMinsByTrain: {} };
+    }
+    return computeFleetTelemetry(sceneDataset, sceneSimState);
+  }, [sceneDataset, sceneSimState]);
+
+  const fleetActiveTrain = useMemo(() => {
+    if (!sceneDataset) return null;
+    return (
+      sceneDataset.trains.find((t) => t.trainNumber === selectedTrainNumber) ??
+      sceneDataset.trains[0] ??
+      null
+    );
+  }, [sceneDataset, selectedTrainNumber]);
+
+  const telemetryReferenceDistanceKm = useMemo(() => {
+    if (!sceneDataset) return 1;
+    if (
+      selectedRealTrainOverlay &&
+      selectedRealTrainOverlay.corridorId === sceneDataset.corridor.id
+    ) {
+      return Math.max(
+        sceneDataset.corridor.totalDistanceKm,
+        selectedRealTrainOverlay.match.corridorDistanceKm
+      );
+    }
+    return sceneDataset.corridor.totalDistanceKm;
+  }, [sceneDataset, selectedRealTrainOverlay]);
+
   const activeTrain = useMemo(() => {
-    if (!dataset) return fleetActiveTrain;
-    if (selectedRealTrainOverlay && selectedRealTrainOverlay.corridorId === dataset.corridor.id) {
+    if (!sceneDataset) return fleetActiveTrain;
+    if (
+      selectedRealTrainOverlay &&
+      selectedRealTrainOverlay.corridorId === sceneDataset.corridor.id
+    ) {
       const targetNorm = normalizeTrainNumber(selectedRealTrainOverlay.match.trainNumber);
       const overlayForTrain =
         liveTrainStatus &&
@@ -402,10 +540,21 @@ export function App() {
             liveStatusByTrain[targetNorm];
       const realModel = buildRealTrainCorridorModel(
         selectedRealTrainOverlay.match,
-        dataset.corridor.totalDistanceKm,
+        telemetryReferenceDistanceKm,
         overlayForTrain
       );
-      return applyTrainModelTimetableOverride(realModel, dataset.stations, overlayForTrain);
+      const overriddenModel = applyTrainModelTimetableOverride(
+        realModel,
+        sceneDataset.stations,
+        overlayForTrain
+      );
+      return isStitchedCharminar
+        ? alignTrainModelToStitchedCorridor(
+            overriddenModel,
+            sceneDataset.stations,
+            selectedRealTrainOverlay.match.realStops
+          )
+        : overriddenModel;
     }
     if (!fleetActiveTrain) return null;
     const fleetNorm = normalizeTrainNumber(fleetActiveTrain.trainNumber);
@@ -415,66 +564,78 @@ export function App() {
       normalizeTrainNumber(liveTrainStatus.trainNumber) === fleetNorm
         ? liveTrainStatus
         : liveStatusByTrain[fleetActiveTrain.trainNumber] ?? liveStatusByTrain[fleetNorm];
-    return applyTrainModelTimetableOverride(fleetActiveTrain, dataset.stations, fleetLiveOverlay);
+    const overriddenFleet = applyTrainModelTimetableOverride(
+      fleetActiveTrain,
+      sceneDataset.stations,
+      fleetLiveOverlay
+    );
+    return isStitchedCharminar
+      ? alignTrainModelToStitchedCorridor(overriddenFleet, sceneDataset.stations)
+      : overriddenFleet;
   }, [
-    dataset,
     fleetActiveTrain,
+    isStitchedCharminar,
     liveStatusByTrain,
     liveTrainStatus,
+    sceneDataset,
     selectedRealTrainOverlay,
+    telemetryReferenceDistanceKm,
   ]);
 
   const activeEffectiveSimMins = useMemo(() => {
-    if (!simState || !activeTrain) return 0;
-    if (selectedRealTrainOverlay && selectedRealTrainOverlay.corridorId === dataset?.corridor.id) {
-      return getCorridorClockMinutes(simState);
+    if (!sceneSimState || !activeTrain) return 0;
+    if (
+      selectedRealTrainOverlay &&
+      selectedRealTrainOverlay.corridorId === sceneDataset?.corridor.id
+    ) {
+      return getCorridorClockMinutes(sceneSimState);
     }
-    return getTrainEffectiveClockMinutes(simState, activeTrain);
-  }, [activeTrain, dataset?.corridor.id, selectedRealTrainOverlay, simState]);
+    return getTrainEffectiveClockMinutes(sceneSimState, activeTrain);
+  }, [activeTrain, sceneDataset?.corridor.id, sceneSimState, selectedRealTrainOverlay]);
 
   const corridorSignals = useMemo(() => {
-    if (!dataset) return null;
-    return buildCorridorSignals(dataset.stations, dataset.corridor.totalDistanceKm);
-  }, [dataset]);
+    if (!sceneDataset) return null;
+    return buildCorridorSignals(sceneDataset.stations, sceneDataset.corridor.totalDistanceKm);
+  }, [sceneDataset]);
 
   const evaluatedSignals = useMemo(() => {
-    if (!dataset || !corridorSignals) return undefined;
+    if (!sceneDataset || !corridorSignals) return undefined;
     return evaluateBlockSignals(
       corridorSignals,
-      dataset.trains,
+      sceneDataset.trains,
       fleetSnapshot.telemetryByTrain,
-      dataset.corridor.totalDistanceKm
+      sceneDataset.corridor.totalDistanceKm
     );
-  }, [corridorSignals, dataset, fleetSnapshot.telemetryByTrain]);
+  }, [corridorSignals, fleetSnapshot.telemetryByTrain, sceneDataset]);
 
   const selectedStation = useMemo(() => {
-    if (!dataset || !selectedStationCode) return null;
-    return dataset.stations.find((s) => s.code === selectedStationCode) ?? null;
-  }, [dataset, selectedStationCode]);
+    if (!sceneDataset || !selectedStationCode) return null;
+    return sceneDataset.stations.find((s) => s.code === selectedStationCode) ?? null;
+  }, [sceneDataset, selectedStationCode]);
 
   const fleetSummary = useMemo(() => {
-    if (!dataset || !simState) return undefined;
+    if (!sceneDataset || !sceneSimState) return undefined;
     return summarizeFleetActivity(
-      dataset.trains,
+      sceneDataset.trains,
       fleetSnapshot.telemetryByTrain,
-      getCorridorClockMinutes(simState)
+      getCorridorClockMinutes(sceneSimState)
     );
-  }, [dataset, fleetSnapshot.telemetryByTrain, simState]);
+  }, [fleetSnapshot.telemetryByTrain, sceneDataset, sceneSimState]);
 
   const corridorHighlighted = isActiveCorridorHighlighted(
     highlightedCorridorId,
-    dataset?.corridor.id
+    sceneDataset?.corridor.id
   );
   const highlightedStopCodes = useMemo(() => {
-    if (!corridorHighlighted || !dataset || !highlightedTrainNumber) return [];
-    const targetTrain = dataset.trains.find((t) => t.trainNumber === highlightedTrainNumber);
+    if (!corridorHighlighted || !sceneDataset || !highlightedTrainNumber) return [];
+    const targetTrain = sceneDataset.trains.find((t) => t.trainNumber === highlightedTrainNumber);
     return targetTrain ? targetTrain.stops.map((s) => s.stationCode) : [];
-  }, [corridorHighlighted, dataset, highlightedTrainNumber]);
+  }, [corridorHighlighted, highlightedTrainNumber, sceneDataset]);
 
   const isRealTrainActive = Boolean(
-    dataset &&
+    sceneDataset &&
       selectedRealTrainOverlay &&
-      selectedRealTrainOverlay.corridorId === dataset.corridor.id &&
+      selectedRealTrainOverlay.corridorId === sceneDataset.corridor.id &&
       activeTrain
   );
 
@@ -483,20 +644,20 @@ export function App() {
   );
 
   const dynamicRouteResolution = useMemo(() => {
-    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !activeTrain || !dataset) {
+    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !activeTrain || !sceneDataset) {
       return null;
     }
     return resolveDynamicRealTrainRoute(activeTrain.stops, {
-      corridorStations: dataset.stations,
-      corridorWaypoints: dataset.corridor.waypoints,
+      corridorStations: sceneDataset.stations,
+      corridorWaypoints: sceneDataset.corridor.waypoints,
       stationIndex: realTimetableMeta?.stationIndex ?? null,
     });
   }, [
     activeTrain,
-    dataset,
     hasTrainTimetableOverride,
     isRealTrainActive,
     realTimetableMeta?.stationIndex,
+    sceneDataset,
   ]);
 
   const dynamicRouteActive = Boolean(
@@ -507,37 +668,59 @@ export function App() {
   const activeLiveStatus = useMemo(() => {
     if (!activeTrain) return null;
     const activeNorm = normalizeTrainNumber(activeTrain.trainNumber);
-    if (liveTrainStatus && normalizeTrainNumber(liveTrainStatus.trainNumber) === activeNorm) {
-      return liveTrainStatus;
-    }
-    const fromMap = liveStatusByTrain[activeTrain.trainNumber] ?? liveStatusByTrain[activeNorm];
-    return fromMap?.source === 'live' ? fromMap : null;
-  }, [activeTrain, liveStatusByTrain, liveTrainStatus]);
+    const directLiveStatus =
+      liveTrainStatus && normalizeTrainNumber(liveTrainStatus.trainNumber) === activeNorm
+        ? liveTrainStatus
+        : liveStatusByTrain[activeTrain.trainNumber] ?? liveStatusByTrain[activeNorm] ?? null;
+    const fleetBase = fleetActiveTrain
+      ? fleetSnapshot.telemetryByTrain[fleetActiveTrain.trainNumber]
+      : undefined;
+    return resolveLiveFeedStatusForTrain({
+      trainNumber: activeTrain.trainNumber,
+      directLiveStatus,
+      liveFeedStatus,
+      fleetTrainDelayMins: fleetBase?.delayMins,
+      fleetTrainLastUpdatedIso: fleetBase?.lastUpdated ?? null,
+    });
+  }, [
+    activeTrain,
+    fleetActiveTrain,
+    fleetSnapshot.telemetryByTrain,
+    liveFeedStatus,
+    liveStatusByTrain,
+    liveTrainStatus,
+  ]);
 
   const realTrainScheduledState = useMemo<DelayAdjustedProgressResult | null>(() => {
-    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !activeTrain || !dataset) {
+    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !activeTrain || !sceneDataset) {
       return null;
     }
     const fleetBaseDelay = fleetActiveTrain
       ? (fleetSnapshot.telemetryByTrain[fleetActiveTrain.trainNumber]?.delayMins ?? 0)
       : 0;
-    const fallbackDelay = isRealTrainActive ? 0 : fleetBaseDelay;
+    const fallbackDelay = resolveSearchFallbackDelayMins({
+      isRealTrainActive,
+      fleetBaseDelayMins: fleetBaseDelay,
+      liveFeedSource: liveFeedStatus.source,
+    });
     return resolveDelayAdjustedTrainProgress(
       activeTrain,
       activeEffectiveSimMins,
       fallbackDelay,
-      dataset.corridor.totalDistanceKm,
+      telemetryReferenceDistanceKm,
       activeLiveStatus
     );
   }, [
     activeEffectiveSimMins,
     activeLiveStatus,
     activeTrain,
-    dataset,
     fleetActiveTrain,
     fleetSnapshot.telemetryByTrain,
     hasTrainTimetableOverride,
     isRealTrainActive,
+    liveFeedStatus.source,
+    sceneDataset,
+    telemetryReferenceDistanceKm,
   ]);
 
   const activeTelemetry = useMemo(() => {
@@ -546,19 +729,31 @@ export function App() {
       : undefined;
 
     if ((isRealTrainActive || hasTrainTimetableOverride) && activeTrain && realTrainScheduledState) {
+      const deadZoneActive = Boolean(sceneSimState?.deadZoneActive);
+      const signalSource = realTrainScheduledState.hasLiveDelay
+        ? ('GPS' as const)
+        : deadZoneActive || isRealTrainActive
+          ? ('SCHEDULE_INTERPOLATED' as const)
+          : (fleetBase?.signalSource ?? ('GPS' as const));
+      const status =
+        deadZoneActive && !realTrainScheduledState.hasLiveDelay
+          ? ('SIGNAL_ESTIMATED' as const)
+          : realTrainScheduledState.status;
       return {
         trainNumber: activeTrain.trainNumber,
         currentKm: realTrainScheduledState.currentKm,
         speedKmph: realTrainScheduledState.speedKmph,
         delayMins: realTrainScheduledState.delayMins,
-        status: realTrainScheduledState.status,
-        signalSource:
-          realTrainScheduledState.hasLiveDelay
-            ? ('GPS' as const)
-            : isRealTrainActive
-              ? ('SCHEDULE_INTERPOLATED' as const)
-              : (fleetBase?.signalSource ?? ('GPS' as const)),
-        lastUpdated: new Date().toISOString(),
+        status,
+        signalSource,
+        lastUpdated: resolveActiveTelemetryLastUpdated({
+          signalSource,
+          deadZoneActive,
+          liveFetchedAtIso:
+            activeLiveStatus?.source === 'live' ? activeLiveStatus.fetchedAtIso : null,
+          fleetLastUpdatedIso: fleetBase?.lastUpdated ?? null,
+          fallbackAnchorIso: schedulePingAnchorIso,
+        }),
       };
     }
 
@@ -567,6 +762,7 @@ export function App() {
       return {
         ...fleetBase,
         delayMins: activeLiveStatus.delayMinutes,
+        lastUpdated: activeLiveStatus.fetchedAtIso || fleetBase.lastUpdated,
       };
     }
     return fleetBase;
@@ -578,7 +774,20 @@ export function App() {
     hasTrainTimetableOverride,
     isRealTrainActive,
     realTrainScheduledState,
+    sceneSimState?.deadZoneActive,
+    schedulePingAnchorIso,
   ]);
+
+  const canvasTelemetryByTrain = useMemo(
+    () =>
+      mergeCanvasTelemetryOverride(
+        fleetSnapshot.telemetryByTrain,
+        fleetActiveTrain?.trainNumber,
+        activeTrain,
+        activeTelemetry
+      ),
+    [activeTelemetry, activeTrain, fleetActiveTrain?.trainNumber, fleetSnapshot.telemetryByTrain]
+  );
 
   useEffect(() => {
     if (!activeTrain || !liveApiConfigured) {
@@ -636,24 +845,29 @@ export function App() {
   }, [isRealTrainActive, selectedRealTrainOverlay]);
 
   const nearbyTrackCorridorLabel = useMemo(() => {
-    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !dataset || !activeTrain) {
+    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !sceneDataset || !activeTrain) {
       return null;
     }
     const trainOrigin = activeTrain.stops[0]?.stationCode;
     const trainDest = activeTrain.stops[activeTrain.stops.length - 1]?.stationCode;
-    const corrFirst = dataset.stations[0]?.code;
-    const corrLast = dataset.stations[dataset.stations.length - 1]?.code;
+    const corrFirst = sceneDataset.stations[0]?.code;
+    const corrLast = sceneDataset.stations[sceneDataset.stations.length - 1]?.code;
     const sameEndpoints =
       (trainOrigin === corrFirst && trainDest === corrLast) ||
       (trainOrigin === corrLast && trainDest === corrFirst);
     if (sameEndpoints) return null;
-    const num = getCorridorNumber(dataset.corridor.id);
-    const shortId = dataset.corridor.id.replace('-', '–');
+    const num = getCorridorNumber(sceneDataset.corridor.id);
+    const shortId = sceneDataset.corridor.id.replace('-', '–');
     return `3D track: ${num !== null ? `#${num} ` : ''}${shortId}`;
-  }, [activeTrain, dataset, hasTrainTimetableOverride, isRealTrainActive]);
+  }, [activeTrain, hasTrainTimetableOverride, isRealTrainActive, sceneDataset]);
 
   const activeNextStation = useMemo(() => {
-    if ((isRealTrainActive || hasTrainTimetableOverride) && activeTrain && realTrainScheduledState && dataset) {
+    if (
+      (isRealTrainActive || hasTrainTimetableOverride) &&
+      activeTrain &&
+      realTrainScheduledState &&
+      sceneDataset
+    ) {
       const code =
         realTrainScheduledState.currentStationCode ??
         realTrainScheduledState.nextStationCode ??
@@ -664,12 +878,12 @@ export function App() {
         : Number.NaN;
       const livePlatformNum =
         Number.isInteger(parsedLivePf) && parsedLivePf > 0 ? parsedLivePf : null;
-      const isCorridorStation = dataset.stations.some((s) => s.code === code);
+      const isCorridorStation = sceneDataset.stations.some((s) => s.code === code);
       const remainingKm = computeRemainingStopKm(
         activeTrain,
         realTrainScheduledState.currentKm,
         code,
-        dataset.stations
+        sceneDataset.stations
       );
 
       return {
@@ -678,7 +892,7 @@ export function App() {
           (realTrainScheduledState.currentStationCode && activeLiveStatus?.currentStationName) ||
           resolveStationDisplayName(
             code,
-            dataset.stations.find((s) => s.code === code)?.name,
+            sceneDataset.stations.find((s) => s.code === code)?.name,
             realTimetableMeta?.stationIndex
           ),
         etaMins: realTrainScheduledState.nextStationEtaMins,
@@ -697,13 +911,13 @@ export function App() {
   }, [
     activeLiveStatus,
     activeTrain,
-    dataset,
     fleetActiveTrain,
     fleetSnapshot.nextStationByTrain,
     hasTrainTimetableOverride,
     isRealTrainActive,
     realTrainScheduledState,
     realTimetableMeta?.stationIndex,
+    sceneDataset,
   ]);
 
   if (loadError) {
@@ -716,7 +930,7 @@ export function App() {
     );
   }
 
-  if (!dataset || !simState) {
+  if (!dataset || !sceneDataset || !simState || !sceneSimState) {
     return (
       <main className="flex h-full w-full items-center justify-center bg-rail-bg text-sm text-slate-400">
         Loading #1 SBC ↔ MAS 3D telemetry corridor...
@@ -725,7 +939,7 @@ export function App() {
   }
 
   const syncDefaultCoachForTrain = (trainNumber: string) => {
-    const found = dataset?.trains.find((t) => t.trainNumber === trainNumber);
+    const found = sceneDataset.trains.find((t) => t.trainNumber === trainNumber);
     if (found) {
       setSelectedCoachUnitIdx(getDefaultPassengerCoachIdx(found));
       setSelectedSeatNumber(1);
@@ -784,6 +998,7 @@ export function App() {
     setTimelineSelectedStationCode(null);
     setSecondaryHighlightCorridorId(null);
     setViewMode('CORRIDOR');
+    setLiveFeedStatus(createSimulationFallbackResult('UNCACHED'));
     const routeHighlight = highlightCorridorOnRouteSelect(nextCorridorId);
     setHighlightedTrainNumber(routeHighlight.highlightedTrainNumber);
     setHighlightedCorridorId(routeHighlight.highlightedCorridorId);
@@ -844,11 +1059,55 @@ export function App() {
     setSelectedRealTrainOverlay({ corridorId: match.corridorId, match });
     setOutsideCorridorNotice(null);
     triggerLiveEnrichment(match.trainNumber, false);
+    if (hasLiveApiKey) {
+      const cachedTrainFeed = getCachedFeedForQuery({
+        scope: 'train',
+        corridorId: match.corridorId,
+        trainNumber: match.trainNumber,
+      });
+      if (cachedTrainFeed.source === 'LIVE CACHE') {
+        setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, cachedTrainFeed));
+        setSimState((prev) =>
+          prev ? applyLiveFeedOverridesToSimulation(prev, cachedTrainFeed.trainOverrides) : prev
+        );
+      } else {
+        setLiveFeedSyncing(true);
+        void syncLiveSingleTrain({
+          corridorId: match.corridorId,
+          trainNumber: match.trainNumber,
+        })
+          .then((result) => {
+            setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, result));
+            if (result.source === 'LIVE CACHE') {
+              setSimState((prev) =>
+                prev ? applyLiveFeedOverridesToSimulation(prev, result.trainOverrides) : prev
+              );
+            }
+          })
+          .finally(() => {
+            setLiveFeedSyncing(false);
+          });
+      }
+    }
     previewIntentRef.current = false;
     setViewMode('CORRIDOR');
+    const activeTargetDataset =
+      match.corridorId === dataset.corridor.id &&
+      normalizeTrainNumber(match.trainNumber) === '12759' &&
+      tbmSpeConnectorDataset
+        ? stitchTbmSpeWithHybMasDataset(
+            tbmSpeConnectorDataset,
+            dataset,
+            gdrOglConnectorDataset ?? undefined
+          )
+        : sceneDataset;
     const proxyTrain =
       match.corridorId === dataset.corridor.id
-        ? (dataset.trains.find((t) => t.direction === match.direction) ?? dataset.trains[0])
+        ? (activeTargetDataset.trains.find(
+            (t) => normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(match.trainNumber)
+          ) ??
+          activeTargetDataset.trains.find((t) => t.direction === match.direction) ??
+          activeTargetDataset.trains[0])
         : undefined;
     const proxyNum = proxyTrain?.trainNumber ?? '';
 
@@ -861,7 +1120,7 @@ export function App() {
       if (proxyNum) syncDefaultCoachForTrain(proxyNum);
       const focusRes = resolveCorridorStationFocus(
         match.fromCode,
-        dataset.stations,
+        activeTargetDataset.stations,
         match.realStops.map((rs) => ({ stationCode: rs[0] }))
       );
       setSelectedStationCode(focusRes.focusStationCode);
@@ -929,7 +1188,7 @@ export function App() {
     setLiveFeedSyncing(true);
     try {
       const result = await syncFn(dataset.corridor.id);
-      setLiveFeedStatus(result);
+      setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, result));
       if (result.source === 'LIVE CACHE') {
         setSimState((prev) =>
           prev ? applyLiveFeedOverridesToSimulation(prev, result.trainOverrides) : prev
@@ -986,13 +1245,13 @@ export function App() {
     setTimelineSelectedStationCode(stationCode);
     const focusRes = resolveCorridorStationFocus(
       stationCode,
-      dataset.stations,
+      sceneDataset.stations,
       activeTrain?.stops
     );
     if (focusRes.outsideCorridorMap) {
-      const shortTrack =
-        nearbyTrackCorridorLabel?.replace(/^3D track:\s*/i, '') ??
-        formatCorridorIdWithNumber(dataset.corridor.id);
+      const shortTrack = nearbyTrackCorridorLabel
+        ? nearbyTrackCorridorLabel.replace(/^3D track:\s*/i, '')
+        : formatCorridorIdWithNumber(sceneDataset.corridor.id);
       const displayName = resolveStationDisplayName(
         stationCode,
         null,
@@ -1004,18 +1263,12 @@ export function App() {
           focusRes.focusStationCode ? ` · 3D camera anchored at ${focusRes.focusStationCode}` : ''
         }`
       );
-      if (focusRes.focusStationCode) {
-        const next = selectStationForUnobstructedView(focusRes.focusStationCode);
-        setSelectedStationCode(next.selectedStationCode);
-        setStationBoardOpen(next.stationBoardOpen);
-        setCameraMode(next.cameraMode);
-        setCameraResetSeq((n) => n + 1);
-      }
-      return;
+    } else {
+      setOutsideCorridorNotice(null);
     }
 
-    setOutsideCorridorNotice(null);
-    const next = selectStationForUnobstructedView(stationCode);
+    const focusCode = focusRes.focusStationCode ?? stationCode;
+    const next = selectStationForUnobstructedView(focusCode);
     setSelectedStationCode(next.selectedStationCode);
     setStationBoardOpen(next.stationBoardOpen);
     setCameraMode(next.cameraMode);
@@ -1032,7 +1285,7 @@ export function App() {
 
   const handleFocusTrainFromBoard = (trainNumber: string) => {
     setSelectedRealTrainOverlay(null);
-    const nextHighlight = highlightTrainInCorridor(dataset.corridor.id, trainNumber);
+    const nextHighlight = highlightTrainInCorridor(sceneDataset.corridor.id, trainNumber);
     setSelectedTrainNumber(trainNumber);
     setTimelineSelectedStationCode(null);
     setHighlightedTrainNumber(nextHighlight.highlightedTrainNumber);
@@ -1066,21 +1319,43 @@ export function App() {
   };
 
   const handleSyncLiveFeed = async () => {
-    await runOnDemandFeedSync((corridorId) => syncLiveCorridorStatus({ corridorId }));
+    if (!dataset || !hasLiveApiKey || liveFeedSyncing) return;
+    setLiveFeedSyncing(true);
+    try {
+      let result = await syncLiveCorridorStatus({ corridorId: dataset.corridor.id });
+      const activeTrainNum = activeTrain?.trainNumber ?? selectedTrainNumber;
+      if (result.source !== 'LIVE CACHE' && activeTrainNum) {
+        const trainResult = await syncLiveSingleTrain({
+          corridorId: dataset.corridor.id,
+          trainNumber: activeTrainNum,
+        });
+        if (trainResult.source === 'LIVE CACHE') {
+          result = trainResult;
+        }
+      }
+      setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, result));
+      if (result.source === 'LIVE CACHE') {
+        setSimState((prev) =>
+          prev ? applyLiveFeedOverridesToSimulation(prev, result.trainOverrides) : prev
+        );
+      }
+    } finally {
+      setLiveFeedSyncing(false);
+    }
   };
 
   const handleToggleDeadZone = () => {
     setSimState((prev) => (prev ? { ...prev, deadZoneActive: !prev.deadZoneActive } : prev));
   };
 
-  const corridorClockMins = getCorridorClockMinutes(simState);
+  const corridorClockMins = getCorridorClockMinutes(sceneSimState);
   const istSnapshotInfo = formatIstClockAndDate(new Date());
 
   const activeSignalAspect =
-    fleetActiveTrain && fleetSnapshot.telemetryByTrain[fleetActiveTrain.trainNumber] && evaluatedSignals
+    fleetActiveTrain && canvasTelemetryByTrain[fleetActiveTrain.trainNumber] && evaluatedSignals
       ? evaluateTrainSignalControl(
           fleetActiveTrain,
-          fleetSnapshot.telemetryByTrain[fleetActiveTrain.trainNumber]!.currentKm,
+          canvasTelemetryByTrain[fleetActiveTrain.trainNumber]!.currentKm,
           getTrainMaxSpeedKmph(fleetActiveTrain),
           evaluatedSignals
         ).nextSignal?.aspect ?? null
@@ -1089,8 +1364,8 @@ export function App() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-rail-bg text-slate-100">
       <RailwayCanvas
-        dataset={dataset}
-        telemetryByTrain={fleetSnapshot.telemetryByTrain}
+        dataset={sceneDataset}
+        telemetryByTrain={canvasTelemetryByTrain}
         assignedPlatformsByTrain={fleetSnapshot.assignedPlatformsByTrain}
         simSpeed={REAL_TIME_SIM_SPEED}
         cameraMode={cameraMode}
@@ -1135,7 +1410,7 @@ export function App() {
 
       {/* Non-blocking HUD Layer */}
       <TelemetryHUD
-        corridor={dataset.corridor}
+        corridor={sceneDataset.corridor}
         selectedCorridorId={selectedCorridorId}
         corridorLoading={corridorLoading}
         onSelectCorridor={handleSelectManualCorridor}
@@ -1244,16 +1519,16 @@ export function App() {
           ) : (
             <TrainSearchBar
               key="pan-india-search-bar"
-              corridorId={dataset.corridor.id}
-              stations={dataset.stations}
-              trains={dataset.trains}
+              corridorId={sceneDataset.corridor.id}
+              stations={sceneDataset.stations}
+              trains={sceneDataset.trains}
               activeTrain={activeTrain}
               activeTelemetry={activeTelemetry}
               activeNextStation={activeNextStation}
               highlightedTrainNumber={highlightedTrainNumber}
               highlightedCorridorId={highlightedCorridorId}
               selectedRunDay={selectedRunDay}
-              elapsedSimMins={simState.elapsedSimMins}
+              elapsedSimMins={sceneSimState.elapsedSimMins}
               corridorClockMins={corridorClockMins}
               currentTimeMinutes={corridorClockMins}
               timeFormat={timeFormat}
@@ -1293,9 +1568,9 @@ export function App() {
         }
       >
         <TrainSelector
-          key={`fleet-${dataset.corridor.id}`}
-          corridorId={dataset.corridor.id}
-          trains={dataset.trains}
+          key={`fleet-${sceneDataset.corridor.id}`}
+          corridorId={sceneDataset.corridor.id}
+          trains={sceneDataset.trains}
           telemetryByTrain={fleetSnapshot.telemetryByTrain}
           selectedTrainNumber={fleetActiveTrain?.trainNumber ?? null}
           highlightedTrainNumber={highlightedTrainNumber}
@@ -1316,8 +1591,8 @@ export function App() {
             <div className="flex max-h-full min-h-0 flex-1 justify-center">
               <StationBoardOverlay
                 station={selectedStation}
-                stations={dataset.stations}
-                trains={dataset.trains}
+                stations={sceneDataset.stations}
+                trains={sceneDataset.trains}
                 telemetryByTrain={fleetSnapshot.telemetryByTrain}
                 nextStationByTrain={fleetSnapshot.nextStationByTrain}
                 clockMinsByTrain={fleetSnapshot.clockMinsByTrain}
@@ -1335,9 +1610,9 @@ export function App() {
           )}
 
         <JourneyTimeline
-          key={`timeline-${dataset.corridor.id}`}
+          key={`timeline-${activeTrain?.trainNumber ?? sceneDataset.corridor.id}`}
           train={activeTrain}
-          stations={dataset.stations}
+          stations={sceneDataset.stations}
           telemetry={activeTelemetry}
           effectiveSimMins={activeEffectiveSimMins}
           selectedStationCode={timelineSelectedStationCode ?? selectedStationCode}

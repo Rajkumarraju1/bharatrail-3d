@@ -13,6 +13,7 @@ import {
   computeStopTripKm,
   getTrainOriginChainageKm,
   reconcileTimelineStopsWithDelay,
+  resolveTimelineStatusBadge,
 } from '../engine/tripMetrics';
 import type { CameraMode } from '../scene/CameraRig';
 import type { Station, StationEta, Train, TrainTelemetry } from '../types/railway';
@@ -254,6 +255,13 @@ export function JourneyTimeline({
   const delayMins = effectiveDelayMins;
   const intermediateCount = timelineStops.filter((s) => s.isIntermediate).length;
 
+  const headerStatusBadge = resolveTimelineStatusBadge({
+    liveMatchesTrain,
+    liveStatus,
+    delayMins,
+    signalSource: telemetry.signalSource,
+  });
+
   const activeLiveCurCode =
     liveMatchesTrain && liveStatus?.source === 'live'
       ? liveStatus.currentStationCode?.trim().toUpperCase()
@@ -306,27 +314,26 @@ export function JourneyTimeline({
                 3D Polyline
               </span>
             )}
-            {liveMatchesTrain && liveStatus?.source === 'live' ? (
-              <span
-                className={`rounded border px-1 py-0.5 font-mono text-[9px] font-semibold ${
-                  delayMins > 0
+            {(() => {
+              const badgeClass =
+                headerStatusBadge.kind === 'live'
+                  ? delayMins > 0
                     ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
                     : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                }`}
-                title={liveStatus.statusText ?? 'Live railway status synced'}
-              >
-                {activeLiveCurCode ? `At ${activeLiveCurCode} · ` : ''}
-                {delayMins > 0 ? `Delayed ${delayMins}m` : 'On Time Live'}
-                {liveStatus.platform ? ` · PF ${liveStatus.platform}` : ''}
-              </span>
-            ) : (
-              <span
-                className="rounded border border-slate-700 bg-slate-900/80 px-1 py-0.5 font-mono text-[9px] text-slate-400"
-                title="Live delay/position unavailable; showing static schedule estimates"
-              >
-                Schedule Est (no live delay)
-              </span>
-            )}
+                  : headerStatusBadge.kind === 'sim_delayed' || headerStatusBadge.kind === 'schedule_delayed'
+                    ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                    : headerStatusBadge.kind === 'sim_ontime'
+                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                      : 'border-slate-700 bg-slate-900/80 text-slate-400';
+              return (
+                <span
+                  className={`rounded border px-1 py-0.5 font-mono text-[9px] font-semibold ${badgeClass}`}
+                  title={headerStatusBadge.title}
+                >
+                  {headerStatusBadge.label}
+                </span>
+              );
+            })()}
           </div>
           {outsideCorridorNotice && (
             <div className="mt-1.5 rounded-md border border-sky-500/35 bg-sky-950/40 px-2 py-1 text-[10px] text-sky-200">

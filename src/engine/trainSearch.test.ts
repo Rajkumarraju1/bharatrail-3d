@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import hybMasRawDataset from '../../public/data/corridors/hyb-mas.json';
+import tbmSpeRawDataset from '../../public/data/corridors/tbm-spe.json';
+import gdrOglRawDataset from '../../public/data/corridors/gdr-ogl.json';
 import { buildJourneyTimelineStations } from '../components/JourneyTimeline';
 import { computeCorridorJourneyTimeline } from './routeMath';
 import { searchAllCorridorTrains, searchCorridors } from '../data/corridors';
@@ -23,6 +25,7 @@ import {
   setTrainRunDayOffset,
 } from './telemetrySim';
 import {
+  alignTrainModelToStitchedCorridor,
   buildRealTrainCorridorModel,
   CITY_STATE_STATION_ALIASES,
   formatClockTime,
@@ -32,6 +35,7 @@ import {
   getLegDepartureStatus,
   parseIsoDateToWeekday,
   parseOriginDestinationQuery,
+  resolveCorridorJunctionHandoff,
   resolveCorridorStationFocus,
   resolveStationQueryCodes,
   resolveTrainRunMetadata,
@@ -40,6 +44,7 @@ import {
   searchRealTrainsByQuery,
   searchTrainsBetweenStations,
   searchTrainsByQuery,
+  stitchTbmSpeWithHybMasDataset,
 } from './trainSearch';
 
 const dataset = rawDataset as CorridorDataset;
@@ -729,6 +734,68 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     expect(kvzFocus.outsideCorridorMap).toBe(true);
     expect(kvzFocus.focusStationCode).toBe('NLR');
     expect(kvzFocus.focusStationCode).not.toBe('HYB');
+
+    // Junction handoff swap at SPE between #4 HYB-MAS and #340 TBM-SPE:
+    for (const connectorStop of ['TBM', 'MS', 'MSB']) {
+      const toConnector = resolveCorridorJunctionHandoff(
+        connectorStop,
+        'HYB-MAS',
+        hybMasCorridor.stations,
+        modelWithKvz.stops
+      );
+      expect(toConnector).toEqual({
+        targetCorridorId: 'TBM-SPE',
+        shouldSwapCorridor: true,
+        focusStationCode: connectorStop,
+        outsideCorridorMap: false,
+        junctionCode: 'SPE',
+        requestedCode: connectorStop,
+      });
+    }
+
+    // While on TBM-SPE, clicking SPE/GDR/NLR/HYB swaps cleanly back to #4 HYB-MAS
+    for (const mainlineStop of ['SPE', 'GDR', 'NLR', 'HYB']) {
+      const backToMainline = resolveCorridorJunctionHandoff(
+        mainlineStop,
+        'TBM-SPE',
+        [
+          { code: 'TBM', distanceKm: 0 },
+          { code: 'MS', distanceKm: 25 },
+          { code: 'MSB', distanceKm: 29 },
+          { code: 'SPE', distanceKm: 85.2 },
+        ],
+        modelWithKvz.stops
+      );
+      expect(backToMainline).toEqual({
+        targetCorridorId: 'HYB-MAS',
+        shouldSwapCorridor: true,
+        focusStationCode: mainlineStop,
+        outsideCorridorMap: false,
+        junctionCode: 'SPE',
+        requestedCode: mainlineStop,
+      });
+    }
+
+    // Un-modeled intermediate stop (KVZ / NYP) retains fallback outsideCorridorMap anchor notice
+    const kvzFromConnector = resolveCorridorJunctionHandoff(
+      'KVZ',
+      'TBM-SPE',
+      [
+        { code: 'TBM', distanceKm: 0 },
+        { code: 'MS', distanceKm: 25 },
+        { code: 'MSB', distanceKm: 29 },
+        { code: 'SPE', distanceKm: 85.2 },
+      ],
+      modelWithKvz.stops
+    );
+    expect(kvzFromConnector).toEqual({
+      targetCorridorId: 'HYB-MAS',
+      shouldSwapCorridor: true,
+      focusStationCode: 'NLR',
+      outsideCorridorMap: true,
+      junctionCode: 'SPE',
+      requestedCode: 'KVZ',
+    });
   });
 
   it('enforces 12759 override at the JourneyTimeline boundary even for corridor/live-merged train objects starting at MAS', () => {
@@ -790,5 +857,176 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     expect(timeline.some((eta) => eta.stationCode === 'MAS')).toBe(false);
     const passingCodes = timeline.filter((eta) => eta.isIntermediate).map((eta) => eta.stationCode);
     expect(passingCodes).toEqual(['CLX', 'NDKD', 'MRGA']);
+  });
+
+  it('stitches #340 TBM-SPE and #4 HYB-MAS into a continuous TBM->MS->MSB->SPE->GDR->NLR->HYB 3D track without swapping at SPE', () => {
+    const tbmSpe = tbmSpeRawDataset as CorridorDataset;
+    const hybMas = hybMasRawDataset as CorridorDataset;
+    const stitched = stitchTbmSpeWithHybMasDataset(tbmSpe, hybMas);
+
+    expect(stitched.corridor.id).toBe('HYB-MAS');
+    expect(stitched.stations).toHaveLength(15);
+
+    const codes = stitched.stations.map((s) => s.code);
+    expect(codes.slice(0, 6)).toEqual(['TBM', 'MS', 'MSB', 'SPE', 'GDR', 'NLR']);
+    expect(codes[codes.length - 1]).toBe('HYB');
+    expect(new Set(codes).size).toBe(codes.length);
+    expect(codes).not.toContain('MAS');
+
+    // Real terminal/connector platform counts + single deduplicated SPE (4 PF)
+    expect(stitched.stations.find((s) => s.code === 'TBM')?.platforms).toBe(10);
+    expect(stitched.stations.find((s) => s.code === 'MS')?.platforms).toBe(11);
+    expect(stitched.stations.find((s) => s.code === 'MSB')?.platforms).toBe(10);
+    expect(stitched.stations.filter((s) => s.code === 'SPE')).toHaveLength(1);
+    expect(stitched.stations.find((s) => s.code === 'SPE')?.platforms).toBe(4);
+
+    // Strictly monotonically increasing chainage across SPE junction (0 -> 85.2 -> 139.2 -> ... -> 717.2)
+    for (let i = 1; i < stitched.stations.length; i++) {
+      expect(stitched.stations[i]!.distanceKm).toBeGreaterThan(
+        stitched.stations[i - 1]!.distanceKm
+      );
+    }
+    expect(stitched.stations[0]!.distanceKm).toBe(0);
+    expect(stitched.stations.find((s) => s.code === 'SPE')?.distanceKm).toBe(85.2);
+    expect(stitched.stations.find((s) => s.code === 'GDR')?.distanceKm).toBe(139.2);
+    expect(stitched.stations[stitched.stations.length - 1]!.distanceKm).toBe(717.2);
+    expect(stitched.corridor.totalDistanceKm).toBe(717.2);
+
+    // Continuous waypoints with no duplicate vertices across SPE
+    expect(stitched.corridor.waypoints.length).toBe(28);
+    for (let i = 1; i < stitched.corridor.waypoints.length; i++) {
+      const wp1 = stitched.corridor.waypoints[i - 1]!;
+      const wp2 = stitched.corridor.waypoints[i]!;
+      expect(Math.hypot(wp2.lat - wp1.lat, wp2.lng - wp1.lng)).toBeGreaterThan(1e-5);
+    }
+
+    // Verify smooth approach/exit tangent through MS (no V-kink across Chennai Chennai Egmore yard)
+    for (let i = 1; i <= 6; i++) {
+      const a = stitched.corridor.waypoints[i - 1]!;
+      const b = stitched.corridor.waypoints[i]!;
+      const c = stitched.corridor.waypoints[i + 1]!;
+      const v1x = b.worldX - a.worldX;
+      const v1z = b.worldZ - a.worldZ;
+      const v2x = c.worldX - b.worldX;
+      const v2z = c.worldZ - b.worldZ;
+      const dot = (v1x * v2x + v1z * v2z) / (Math.hypot(v1x, v1z) * Math.hypot(v2x, v2z));
+      const deltaDeg = (Math.acos(Math.max(-1, Math.min(1, dot))) * 180) / Math.PI;
+      expect(deltaDeg).toBeLessThan(20);
+    }
+
+    // Align 12759 stops (including off-corridor NYP & KVZ) onto stitched continuous curve
+    const base12759 = hybMas.trains.find((t) => t.trainNumber === '12759')!;
+    const realWithIntermediates = {
+      ...applyTrainModelTimetableOverride(base12759, stitched.stations),
+      stops: [
+        { stationCode: 'TBM', arr: null, dep: '17:30', haltMins: 0, distanceKm: 0 },
+        { stationCode: 'MS', arr: '18:00', dep: '18:05', haltMins: 5, distanceKm: 25 },
+        { stationCode: 'MSB', arr: '18:18', dep: '18:20', haltMins: 2, distanceKm: 29 },
+        { stationCode: 'SPE', arr: '19:28', dep: '19:30', haltMins: 2, distanceKm: 112, platform: 2 },
+        { stationCode: 'NYP', arr: '19:44', dep: '19:45', haltMins: 1, distanceKm: 139 },
+        { stationCode: 'GDR', arr: '20:28', dep: '20:30', haltMins: 2, distanceKm: 166 },
+        { stationCode: 'NLR', arr: '20:58', dep: '21:00', haltMins: 2, distanceKm: 205 },
+        { stationCode: 'KVZ', arr: '21:48', dep: '21:49', haltMins: 1, distanceKm: 255 },
+        { stationCode: 'OGL', arr: '22:30', dep: '22:32', haltMins: 2, distanceKm: 322 },
+        { stationCode: 'HYB', arr: '07:50', dep: null, haltMins: 0, distanceKm: 744 },
+      ],
+    };
+    const aligned = alignTrainModelToStitchedCorridor(realWithIntermediates, stitched.stations);
+    expect(aligned.direction).toBe('DOWN');
+    for (let i = 1; i < aligned.stops.length; i++) {
+      expect(aligned.stops[i]!.distanceKm).toBeGreaterThan(aligned.stops[i - 1]!.distanceKm);
+    }
+    expect(aligned.stops.find((s) => s.stationCode === 'SPE')?.distanceKm).toBe(85.2);
+    expect(aligned.stops.find((s) => s.stationCode === 'GDR')?.distanceKm).toBe(139.2);
+    const nypKm = aligned.stops.find((s) => s.stationCode === 'NYP')!.distanceKm;
+    expect(nypKm).toBeGreaterThan(85.2);
+    expect(nypKm).toBeLessThan(139.2);
+
+    // Zero corridor swap: TBM, MS, MSB, SPE, GDR, NLR, HYB all pan smoothly on stitched curve
+    for (const directStop of ['TBM', 'MS', 'MSB', 'SPE', 'GDR', 'NLR', 'HYB']) {
+      const focus = resolveCorridorStationFocus(directStop, stitched.stations, aligned.stops);
+      expect(focus.outsideCorridorMap).toBe(false);
+      expect(focus.focusStationCode).toBe(directStop);
+    }
+
+    // Un-modeled intermediate stops still anchor to nearest stitched stop with outsideCorridorMap: true
+    const nypFocus = resolveCorridorStationFocus('NYP', stitched.stations, aligned.stops);
+    expect(nypFocus.outsideCorridorMap).toBe(true);
+    expect(nypFocus.focusStationCode).toBe('SPE');
+    const kvzFocus = resolveCorridorStationFocus('KVZ', stitched.stations, aligned.stops);
+    expect(kvzFocus.outsideCorridorMap).toBe(true);
+    expect(kvzFocus.focusStationCode).toBe('NLR');
+  });
+
+  it('splices KVZ (4 PF, 14.9132, 79.9929) from #103 GDR-OGL between NLR and OGL without minor halts or corridor swap', () => {
+    const tbmSpe = tbmSpeRawDataset as CorridorDataset;
+    const hybMas = hybMasRawDataset as CorridorDataset;
+    const gdrOgl = gdrOglRawDataset as CorridorDataset;
+    const stitched = stitchTbmSpeWithHybMasDataset(tbmSpe, hybMas, gdrOgl);
+
+    // Exactly KVZ spliced in alongside existing 15 stations (none of VKT/KJJ/BTTR/TTU/SKM pulled in)
+    expect(stitched.stations).toHaveLength(16);
+    const codes = stitched.stations.map((s) => s.code);
+    expect(codes.slice(0, 8)).toEqual(['TBM', 'MS', 'MSB', 'SPE', 'GDR', 'NLR', 'KVZ', 'OGL']);
+    for (const minorCode of ['VKT', 'KJJ', 'BTTR', 'TTU', 'SKM']) {
+      expect(codes).not.toContain(minorCode);
+    }
+
+    const nlr = stitched.stations.find((s) => s.code === 'NLR')!;
+    const kvz = stitched.stations.find((s) => s.code === 'KVZ')!;
+    const ogl = stitched.stations.find((s) => s.code === 'OGL')!;
+    expect(kvz.platforms).toBe(4);
+    expect(kvz.lat).toBe(14.9132);
+    expect(kvz.lng).toBe(79.9929);
+    expect(kvz.distanceKm).toBeGreaterThan(nlr.distanceKm);
+    expect(kvz.distanceKm).toBeLessThan(ogl.distanceKm);
+    expect(kvz.distanceKm - nlr.distanceKm).toBeGreaterThanOrEqual(56);
+    expect(ogl.distanceKm - kvz.distanceKm).toBeGreaterThanOrEqual(56);
+
+    // Strictly monotonic station chainage + KVZ waypoint spliced cleanly with worldY >= 0.04
+    for (let i = 1; i < stitched.stations.length; i++) {
+      expect(stitched.stations[i]!.distanceKm).toBeGreaterThan(
+        stitched.stations[i - 1]!.distanceKm
+      );
+    }
+    const kvzWp = stitched.corridor.waypoints.find(
+      (w) => Math.hypot(w.lat - 14.9132, w.lng - 79.9929) < 1e-4
+    );
+    expect(kvzWp).toBeDefined();
+    expect(kvzWp?.worldY ?? 0.14).toBeGreaterThanOrEqual(0.04);
+
+    // alignTrainModelToStitchedCorridor pins 12759 KVZ directly onto stitched KVZ chainage
+    const base12759 = hybMas.trains.find((t) => t.trainNumber === '12759')!;
+    const model12759 = {
+      ...applyTrainModelTimetableOverride(base12759, stitched.stations),
+      stops: [
+        { stationCode: 'TBM', arr: null, dep: '17:30', haltMins: 0, distanceKm: 0 },
+        { stationCode: 'MS', arr: '18:00', dep: '18:05', haltMins: 5, distanceKm: 25 },
+        { stationCode: 'MSB', arr: '18:18', dep: '18:20', haltMins: 2, distanceKm: 29 },
+        { stationCode: 'SPE', arr: '19:28', dep: '19:30', haltMins: 2, distanceKm: 112, platform: 2 },
+        { stationCode: 'NYP', arr: '19:44', dep: '19:45', haltMins: 1, distanceKm: 139 },
+        { stationCode: 'GDR', arr: '20:28', dep: '20:30', haltMins: 2, distanceKm: 166 },
+        { stationCode: 'NLR', arr: '20:58', dep: '21:00', haltMins: 2, distanceKm: 205 },
+        { stationCode: 'KVZ', arr: '21:48', dep: '21:49', haltMins: 1, distanceKm: 255 },
+        { stationCode: 'OGL', arr: '22:30', dep: '22:32', haltMins: 2, distanceKm: 322 },
+        { stationCode: 'HYB', arr: '07:50', dep: null, haltMins: 0, distanceKm: 744 },
+      ],
+    };
+    const aligned = alignTrainModelToStitchedCorridor(model12759, stitched.stations);
+    expect(aligned.stops.find((s) => s.stationCode === 'KVZ')?.distanceKm).toBe(kvz.distanceKm);
+
+    // Clicking KVZ focuses KVZ directly (outsideCorridorMap: false); NYP still anchors at SPE
+    const kvzFocus = resolveCorridorStationFocus('KVZ', stitched.stations, aligned.stops);
+    expect(kvzFocus).toEqual({
+      focusStationCode: 'KVZ',
+      outsideCorridorMap: false,
+      requestedCode: 'KVZ',
+    });
+    const nypFocus = resolveCorridorStationFocus('NYP', stitched.stations, aligned.stops);
+    expect(nypFocus).toEqual({
+      focusStationCode: 'SPE',
+      outsideCorridorMap: true,
+      requestedCode: 'NYP',
+    });
   });
 });

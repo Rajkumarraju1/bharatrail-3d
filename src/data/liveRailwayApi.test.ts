@@ -278,4 +278,71 @@ describe('liveRailwayApi 4-provider failover & caching layer', () => {
     expect(recovered.status).toBe('live');
     expect(recovered.providerUsed).toBe('provider-1');
   });
+
+  it('rejects empty HTTP 200 payloads (missing trainNumber, empty stops, no delay/station) instead of returning phantom source: live', async () => {
+    const storage = createMemoryStorage();
+    const envOverride = {
+      VITE_RAILWAY_API_1_BASE_URL: 'https://p1.example.com',
+      VITE_RAILWAY_API_1_KEY: 'k1',
+      VITE_RAILWAY_API_2_BASE_URL: 'https://p2.example.com',
+      VITE_RAILWAY_API_2_KEY: 'k2',
+    };
+
+    // All providers return HTTP 200 with empty {} / empty stops and no live fields
+    const empty200Fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const host = new URL(String(url)).hostname;
+      if (host === 'p1.example.com') {
+        return { ok: true, status: 200, json: async () => ({}) } as unknown as Response;
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ status: true, data: { stops: [] } }),
+      } as unknown as Response;
+    });
+
+    const t0 = 20_000_000;
+    const missRes = await fetchLiveTrainStatus('12759', '2026-12-27', {
+      envOverride,
+      fetchImpl: empty200Fetch as unknown as typeof fetch,
+      storage,
+      nowMs: t0,
+    });
+    expect(missRes.status).toBe('exhausted');
+    expect(missRes.source).toBe('static');
+    expect(getProviderCooldownUntil('provider-1', t0, storage)).toBe(t0 + ERROR_COOLDOWN_MS);
+    expect(getProviderCooldownUntil('provider-2', t0, storage)).toBe(t0 + ERROR_COOLDOWN_MS);
+
+    // If provider-1 returns empty 200 {} while provider-2 returns real telemetry, failover promotes provider-2
+    clearCooldowns(storage);
+    const failoverFetch = vi.fn(async (url: RequestInfo | URL) => {
+      const host = new URL(String(url)).hostname;
+      if (host === 'p1.example.com') {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ status: true, data: {} }),
+        } as unknown as Response;
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          status: true,
+          data: { trainNumber: '12759', delay: 29, currentStationCode: 'NLR' },
+        }),
+      } as unknown as Response;
+    });
+
+    const res = await fetchLiveTrainStatus('12759', '2026-12-27', {
+      envOverride,
+      fetchImpl: failoverFetch as unknown as typeof fetch,
+      storage,
+      nowMs: t0 + 5_000,
+    });
+    expect(res.status).toBe('live');
+    expect(res.providerUsed).toBe('provider-2');
+    expect(res.delayMinutes).toBe(29);
+    expect(res.currentStationCode).toBe('NLR');
+  });
 });

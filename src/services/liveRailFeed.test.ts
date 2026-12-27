@@ -11,7 +11,7 @@ import {
   syncLiveSingleTrain,
   syncLiveStationBoard,
 } from './liveRailFeed';
-import { buildProviderChainFromEnv, queryProvidersInOrder } from './railProviderChain';
+import { buildProviderChainFromEnv, parseLiveFeedOverrides, queryProvidersInOrder } from './railProviderChain';
 
 function createMemoryStorage(): StorageLike {
   const store = new Map<string, string>();
@@ -259,5 +259,65 @@ describe('liveRailFeed multi-key proxy & quota-safe adapter', () => {
     expect(allFailRes.provider).toBeNull();
     expect(allFailRes.reason).toBe('HTTP_ERROR');
     expect(allFailRes.attempts).toHaveLength(3);
+  });
+
+  it('unwraps RailRadar single-object data payload (delayMinutes, currentLocation, nextHalt, distanceFromOriginKm, lastUpdatedAt) on scope=train', async () => {
+    const railRadarPayload = {
+      success: true,
+      data: {
+        trainNumber: '12759',
+        trainName: 'Hyderabad CHARMINAR SF EXP',
+        lastUpdatedAt: '2026-12-27T23:08:19+05:30',
+        status: 'running',
+        delayMinutes: 33,
+        previousHalt: { stationCode: 'KVZ', stationName: 'Kavali' },
+        nextHalt: { stationCode: 'OGL', stationName: 'Ongole' },
+        currentLocation: {
+          stationCode: 'SDM',
+          stationName: 'Surareddipalem',
+          status: 'at-station',
+          distanceFromOriginKm: 311.8,
+          speedKmh: 0,
+          delayMinutes: 33,
+        },
+        route: [
+          { stationCode: 'TBM', platform: '6' },
+          { stationCode: 'SDM', platform: '1' },
+        ],
+      },
+    };
+
+    const directParsed = parseLiveFeedOverrides(railRadarPayload);
+    expect(directParsed?.['12759']).toMatchObject({
+      trainNumber: '12759',
+      delayMins: 33,
+      currentKm: 311.8,
+      speedKmph: 0,
+      status: 'HALTED',
+      currentStationCode: 'SDM',
+      currentStationName: 'Surareddipalem',
+      nextStationCode: 'OGL',
+      platform: '1',
+      reportedAtIso: '2026-12-27T23:08:19+05:30',
+    });
+
+    const storage = createMemoryStorage();
+    const fetchSpy = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => railRadarPayload,
+    });
+    const res = await syncLiveSingleTrain({
+      corridorId: 'HYB-MAS',
+      trainNumber: '12759',
+      envOverride: { VITE_RAILRADAR_API_KEY: 'radar-1' },
+      fetchImpl: fetchSpy as unknown as typeof fetch,
+      storage,
+      isOnline: true,
+    });
+    expect(res.source).toBe('LIVE CACHE');
+    expect(res.provider).toBe('RAILRADAR');
+    expect(res.trainOverrides['12759']?.delayMins).toBe(33);
+    expect(res.trainOverrides['12759']?.nextStationCode).toBe('OGL');
   });
 });

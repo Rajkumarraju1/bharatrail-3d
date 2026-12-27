@@ -17,9 +17,21 @@ import {
   normalizeTrainNumber,
   resolveOverriddenStops,
 } from '../data/timetableOverrides';
-import type { Station, Train, TrainCategory, TrainDirection, TrainStop } from '../types/railway';
+import type {
+  CorridorDataset,
+  Station,
+  Train,
+  TrainCategory,
+  TrainDirection,
+  TrainStop,
+  Waypoint,
+} from '../types/railway';
 import {
+  GEO_ORIGIN_LAT,
+  GEO_ORIGIN_LNG,
   MINUTES_PER_DAY,
+  WORLD_UNITS_PER_DEG_LAT,
+  WORLD_UNITS_PER_DEG_LNG,
   parseTimeToMinutes,
   resolveScheduleTimeline,
 } from './routeMath';
@@ -1757,5 +1769,430 @@ export function resolveCorridorStationFocus(
     focusStationCode: corridorStations[corridorStations.length - 1]?.code ?? corridorStations[0]?.code ?? null,
     outsideCorridorMap: true,
     requestedCode: cleanReq,
+  };
+}
+
+export interface CorridorJunctionHandoffResult {
+  targetCorridorId: string;
+  shouldSwapCorridor: boolean;
+  focusStationCode: string | null;
+  outsideCorridorMap: boolean;
+  junctionCode: string | null;
+  requestedCode: string;
+}
+
+const TBM_SPE_CONNECTOR_STATIONS = new Set(['TBM', 'MS', 'MSB']);
+const HYB_MAS_MAINLINE_STATIONS = new Set([
+  'HYB',
+  'CTYL',
+  'NLDA',
+  'MRGA',
+  'NDKD',
+  'GNT',
+  'TEL',
+  'CLX',
+  'OGL',
+  'NLR',
+  'GDR',
+  'SPE',
+  'MAS',
+]);
+
+/**
+ * Resolves a seamless junction handoff between `#340 TBM-SPE` and `#4 HYB-MAS` at `SPE`
+ * when viewing `12759 Charminar Express` (or any through-running train traversing `TBM/MS/MSB`
+ * and `SPE/HYB-MAS`), while falling back to `resolveCorridorStationFocus` for un-modeled
+ * off-corridor stops such as `NYP` or `KVZ`.
+ */
+export function resolveCorridorJunctionHandoff(
+  requestedCode: string,
+  activeCorridorId: string,
+  activeCorridorStations: readonly Pick<Station, 'code' | 'distanceKm'>[],
+  trainStops?: readonly { stationCode: string }[]
+): CorridorJunctionHandoffResult {
+  const cleanReq = requestedCode.trim().toUpperCase();
+  const stopCodes = new Set((trainStops ?? []).map((s) => s.stationCode.trim().toUpperCase()));
+  const touchesTbmSpeConnector =
+    TBM_SPE_CONNECTOR_STATIONS.has(cleanReq) ||
+    stopCodes.has('TBM') ||
+    stopCodes.has('MS') ||
+    stopCodes.has('MSB');
+  const isTbmSpePair =
+    (activeCorridorId === 'HYB-MAS' || activeCorridorId === 'TBM-SPE') &&
+    touchesTbmSpeConnector;
+
+  if (isTbmSpePair) {
+    if (TBM_SPE_CONNECTOR_STATIONS.has(cleanReq)) {
+      return {
+        targetCorridorId: 'TBM-SPE',
+        shouldSwapCorridor: activeCorridorId !== 'TBM-SPE',
+        focusStationCode: cleanReq,
+        outsideCorridorMap: false,
+        junctionCode: 'SPE',
+        requestedCode: cleanReq,
+      };
+    }
+
+    if (activeCorridorId === 'TBM-SPE') {
+      if (HYB_MAS_MAINLINE_STATIONS.has(cleanReq)) {
+        return {
+          targetCorridorId: 'HYB-MAS',
+          shouldSwapCorridor: true,
+          focusStationCode: cleanReq,
+          outsideCorridorMap: false,
+          junctionCode: 'SPE',
+          requestedCode: cleanReq,
+        };
+      }
+      // Un-modeled mainline stop (e.g., NYP or KVZ) while inspecting TBM-SPE:
+      // swap back to #4 HYB-MAS and anchor cleanly using mainline station order.
+      const hybMasProxyStations = Array.from(HYB_MAS_MAINLINE_STATIONS).map((code, idx) => ({
+        code,
+        distanceKm: idx,
+      }));
+      const anchored = resolveCorridorStationFocus(cleanReq, hybMasProxyStations, trainStops);
+      return {
+        targetCorridorId: 'HYB-MAS',
+        shouldSwapCorridor: true,
+        focusStationCode: anchored.focusStationCode,
+        outsideCorridorMap: anchored.outsideCorridorMap,
+        junctionCode: 'SPE',
+        requestedCode: cleanReq,
+      };
+    }
+  }
+
+  const localFocus = resolveCorridorStationFocus(cleanReq, activeCorridorStations, trainStops);
+  return {
+    targetCorridorId: activeCorridorId,
+    shouldSwapCorridor: false,
+    focusStationCode: localFocus.focusStationCode,
+    outsideCorridorMap: localFocus.outsideCorridorMap,
+    junctionCode: null,
+    requestedCode: localFocus.requestedCode,
+  };
+}
+
+/**
+ * Stitches `#340 TBM-SPE` (`TBM -> MS -> MSB -> SPE`) and `#4 HYB-MAS` (`SPE -> ... -> HYB`)
+ * in memory at runtime into one continuous 3D corridor from Tambaram to Hyderabad Deccan:
+ * - Preserves `TBM` (10 PF), `MS` (11 PF), `MSB` (10 PF), and deduplicates the shared `SPE` (4 PF)
+ *   junction station without duplicate vertices or reversed spline segments.
+ * - Shifts upstream `HYB-MAS` stations (`GDR`..`HYB`) to monotonically ascending `distanceKm`
+ *   starting from `tbmSpe.corridor.totalDistanceKm` (`85.2 -> 717.2 km`).
+ * - Optionally splices `KVZ` (`4 PF`, `14.9132, 79.9929`) from `#103 GDR-OGL` into `[NLR .. OGL]`
+ *   without pulling in minor `GDR-OGL` halts, preserving `>= 56 km` spacing and `worldY >= 0.04`.
+ * - Remaps train stop distances/directions onto the continuous stitched chainage cleanly.
+ */
+export function stitchTbmSpeWithHybMasDataset(
+  tbmSpeDataset: CorridorDataset,
+  hybMasDataset: CorridorDataset,
+  gdrOglDataset?: CorridorDataset
+): CorridorDataset {
+  const speFallbackWp = tbmSpeDataset.corridor.waypoints[tbmSpeDataset.corridor.waypoints.length - 1];
+  const speTbmStation =
+    tbmSpeDataset.stations.find((s) => s.code === 'SPE') ??
+    tbmSpeDataset.stations[tbmSpeDataset.stations.length - 1];
+  const speHybStation = hybMasDataset.stations.find((s) => s.code === 'SPE');
+  const speLat = speHybStation?.lat ?? speTbmStation?.lat ?? speFallbackWp?.lat ?? 13.7024;
+  const speLng = speHybStation?.lng ?? speTbmStation?.lng ?? speFallbackWp?.lng ?? 80.0205;
+  const tbmSpeLenKm = tbmSpeDataset.corridor.totalDistanceKm;
+  const hybSpeKm = speHybStation?.distanceKm ?? 632;
+
+  const kvzSourceStation = gdrOglDataset?.stations.find(
+    (s) => s.code.trim().toUpperCase() === 'KVZ'
+  );
+  const kvzWaypoint: Waypoint | null = kvzSourceStation
+    ? (() => {
+        const matchedWp = gdrOglDataset?.corridor.waypoints.find(
+          (w) =>
+            kvzSourceStation.lat !== undefined &&
+            kvzSourceStation.lng !== undefined &&
+            Math.hypot(w.lat - kvzSourceStation.lat, w.lng - kvzSourceStation.lng) < 0.02
+        );
+        if (matchedWp) {
+          return {
+            ...matchedWp,
+            worldY: Math.max(0.04, Number.isFinite(matchedWp.worldY) ? matchedWp.worldY : 0.14),
+          };
+        }
+        const lat = kvzSourceStation.lat ?? 14.9132;
+        const lng = kvzSourceStation.lng ?? 79.9929;
+        return {
+          lat,
+          lng,
+          worldX: Math.round((lng - GEO_ORIGIN_LNG) * WORLD_UNITS_PER_DEG_LNG * 100) / 100,
+          worldY: 0.14,
+          worldZ: Math.round(-(lat - GEO_ORIGIN_LAT) * WORLD_UNITS_PER_DEG_LAT * 100) / 100,
+        };
+      })()
+    : null;
+
+  // 1. Continuous non-overlapping waypoints: TBM -> ... -> SPE -> GDR -> NLR -> (KVZ) -> OGL -> ... -> HYB
+  const hybWps = hybMasDataset.corridor.waypoints;
+  let hybSpeWpIdx = hybWps.findIndex(
+    (w) => Math.hypot(w.lat - speLat, w.lng - speLng) < 0.03
+  );
+  if (hybSpeWpIdx < 0) {
+    let bestDist = Infinity;
+    for (let i = 0; i < hybWps.length; i++) {
+      const w = hybWps[i]!;
+      const d = Math.hypot(w.lat - speLat, w.lng - speLng);
+      if (d < bestDist) {
+        bestDist = d;
+        hybSpeWpIdx = i;
+      }
+    }
+  }
+
+  const combinedWaypoints: Waypoint[] = [];
+  const pushUniqueWp = (wp: Waypoint) => {
+    const prev = combinedWaypoints[combinedWaypoints.length - 1];
+    if (prev && Math.hypot(prev.lat - wp.lat, prev.lng - wp.lng) < 1e-5) return;
+    combinedWaypoints.push({ ...wp });
+  };
+
+  for (const wp of tbmSpeDataset.corridor.waypoints) {
+    pushUniqueWp(wp);
+  }
+  const upstreamWps = hybSpeWpIdx > 0 ? hybWps.slice(0, hybSpeWpIdx).reverse() : [];
+  const nlrHybStation = hybMasDataset.stations.find((s) => s.code.trim().toUpperCase() === 'NLR');
+  const oglHybStation = hybMasDataset.stations.find((s) => s.code.trim().toUpperCase() === 'OGL');
+  let patchedUpstreamWps: Waypoint[] = upstreamWps;
+  if (kvzWaypoint && nlrHybStation?.lat !== undefined && oglHybStation?.lat !== undefined) {
+    const minSpanLat = Math.min(nlrHybStation.lat, oglHybStation.lat) + 0.05;
+    const maxSpanLat = Math.max(nlrHybStation.lat, oglHybStation.lat) - 0.05;
+    let replacedMid = false;
+    patchedUpstreamWps = [];
+    for (const wp of upstreamWps) {
+      if (!replacedMid && wp.lat >= minSpanLat && wp.lat <= maxSpanLat) {
+        patchedUpstreamWps.push(kvzWaypoint);
+        replacedMid = true;
+        continue;
+      }
+      patchedUpstreamWps.push(wp);
+    }
+    if (!replacedMid) {
+      const nlrIdx = patchedUpstreamWps.findIndex(
+        (w) =>
+          Math.hypot(w.lat - nlrHybStation.lat!, w.lng - (nlrHybStation.lng ?? w.lng)) < 0.03
+      );
+      if (nlrIdx >= 0) {
+        patchedUpstreamWps = [
+          ...patchedUpstreamWps.slice(0, nlrIdx + 1),
+          kvzWaypoint,
+          ...patchedUpstreamWps.slice(nlrIdx + 1),
+        ];
+      }
+    }
+  }
+  for (const wp of patchedUpstreamWps) {
+    pushUniqueWp(wp);
+  }
+
+  // 2. Deduplicated station list with monotonically ascending distanceKm
+  const prefixStations: Station[] = tbmSpeDataset.stations.map((s) => ({ ...s }));
+  const seenCodes = new Set(prefixStations.map((s) => s.code.trim().toUpperCase()));
+  const upstreamStations: Station[] = hybMasDataset.stations
+    .filter((s) => {
+      const code = s.code.trim().toUpperCase();
+      return (
+        code !== 'MAS' &&
+        code !== 'SPE' &&
+        !seenCodes.has(code) &&
+        s.distanceKm <= hybSpeKm + 0.01
+      );
+    })
+    .sort((a, b) => b.distanceKm - a.distanceKm)
+    .map((s) => {
+      const shiftedKm = Math.round((tbmSpeLenKm + (hybSpeKm - s.distanceKm)) * 10) / 10;
+      seenCodes.add(s.code.trim().toUpperCase());
+      return {
+        ...s,
+        distanceKm: shiftedKm,
+      };
+    });
+
+  if (kvzSourceStation && !seenCodes.has('KVZ')) {
+    const stitchedNlr = upstreamStations.find((s) => s.code.trim().toUpperCase() === 'NLR');
+    const stitchedOgl = upstreamStations.find((s) => s.code.trim().toUpperCase() === 'OGL');
+    const gdrOglNlr = gdrOglDataset?.stations.find((s) => s.code.trim().toUpperCase() === 'NLR');
+    const gdrOglOgl = gdrOglDataset?.stations.find((s) => s.code.trim().toUpperCase() === 'OGL');
+    if (stitchedNlr && stitchedOgl) {
+      const nlrSrcKm = gdrOglNlr?.distanceKm ?? 38;
+      const oglSrcKm = gdrOglOgl?.distanceKm ?? 154;
+      const frac =
+        oglSrcKm > nlrSrcKm
+          ? Math.max(
+              0.15,
+              Math.min(0.85, (kvzSourceStation.distanceKm - nlrSrcKm) / (oglSrcKm - nlrSrcKm))
+            )
+          : 0.5;
+      const kvzStitchedKm =
+        Math.round(
+          (stitchedNlr.distanceKm + frac * (stitchedOgl.distanceKm - stitchedNlr.distanceKm)) * 10
+        ) / 10;
+      seenCodes.add('KVZ');
+      upstreamStations.push({
+        ...kvzSourceStation,
+        distanceKm: kvzStitchedKm,
+      });
+      upstreamStations.sort((a, b) => a.distanceKm - b.distanceKm);
+    }
+  }
+
+  const stations: Station[] = [...prefixStations, ...upstreamStations];
+  const totalDistanceKm =
+    stations[stations.length - 1]?.distanceKm ?? Math.round((tbmSpeLenKm + hybSpeKm) * 10) / 10;
+
+  // 3. Remap HYB-MAS trains onto the continuous TBM (0) -> HYB (totalDistanceKm) chainage
+  const mapHybKmToStitched = (hybKm: number): number =>
+    Math.round((tbmSpeLenKm + (hybSpeKm - hybKm)) * 10) / 10;
+
+  const trains: Train[] = [];
+  for (const t of hybMasDataset.trains) {
+    const normNum = normalizeTrainNumber(t.trainNumber);
+    if (normNum === '12759') {
+      const downstreamStops: TrainStop[] = t.stops
+        .filter((s) => {
+          const c = s.stationCode.trim().toUpperCase();
+          return c !== 'MAS' && s.distanceKm <= hybSpeKm + 0.01;
+        })
+        .map((s) => ({
+          ...s,
+          distanceKm:
+            s.stationCode.trim().toUpperCase() === 'SPE'
+              ? tbmSpeLenKm
+              : mapHybKmToStitched(s.distanceKm),
+        }));
+      trains.push({
+        ...t,
+        direction: 'DOWN',
+        stops: [
+          { stationCode: 'TBM', arr: null, dep: '17:30', haltMins: 0, distanceKm: 0 },
+          { stationCode: 'MS', arr: '18:00', dep: '18:05', haltMins: 5, distanceKm: 25 },
+          { stationCode: 'MSB', arr: '18:18', dep: '18:20', haltMins: 2, distanceKm: 50 },
+          ...downstreamStops,
+        ],
+      });
+      continue;
+    }
+
+    const mappedStops = t.stops
+      .filter((s) => s.distanceKm <= hybSpeKm + 0.01)
+      .map((s) => ({
+        ...s,
+        distanceKm: mapHybKmToStitched(s.distanceKm),
+      }));
+    if (mappedStops.length >= 2) {
+      trains.push({
+        ...t,
+        direction: t.direction === 'DOWN' ? 'UP' : 'DOWN',
+        stops: mappedStops,
+      });
+    }
+  }
+
+  return {
+    corridor: {
+      id: hybMasDataset.corridor.id,
+      name: 'Tambaram – Chennai Beach – Gudur – Hyderabad Corridor',
+      zones: ['SR', 'SCR'],
+      totalDistanceKm,
+      waypoints: combinedWaypoints,
+    },
+    stations,
+    trains,
+  };
+}
+
+/**
+ * Aligns a train model's stops onto exact station chainage coordinates of a stitched
+ * corridor (`TBM -> MS -> MSB -> SPE -> ... -> HYB`), preserving off-corridor stops
+ * (e.g., `NYP`, `KVZ`, `BZA`) via piecewise-linear interpolation between anchors.
+ */
+export function alignTrainModelToStitchedCorridor(
+  train: Train,
+  stitchedStations: readonly Station[],
+  realStops?: readonly RealTrainStopTuple[]
+): Train {
+  if (train.stops.length === 0 || stitchedStations.length === 0) return train;
+  const stitchedByCode = new Map<string, Station>();
+  for (const s of stitchedStations) {
+    stitchedByCode.set(s.code.trim().toUpperCase(), s);
+  }
+  const realKmByCode = new Map<string, number>();
+  for (const rs of realStops ?? []) {
+    realKmByCode.set(rs[0].trim().toUpperCase(), rs[3]);
+  }
+
+  // Locate stops that sit directly on stitched corridor stations
+  const anchorIndices: number[] = [];
+  for (let i = 0; i < train.stops.length; i++) {
+    const code = train.stops[i]!.stationCode.trim().toUpperCase();
+    if (stitchedByCode.has(code)) {
+      anchorIndices.push(i);
+    }
+  }
+  if (anchorIndices.length === 0) return train;
+
+  const getSourceKm = (idx: number): number => {
+    const stop = train.stops[idx]!;
+    return realKmByCode.get(stop.stationCode.trim().toUpperCase()) ?? stop.distanceKm;
+  };
+
+  const alignedStops: TrainStop[] = train.stops.map((stop, idx) => {
+    const code = stop.stationCode.trim().toUpperCase();
+    const direct = stitchedByCode.get(code);
+    if (direct) {
+      return { ...stop, distanceKm: direct.distanceKm };
+    }
+
+    let prevAnchorIdx = -1;
+    let nextAnchorIdx = -1;
+    for (const aIdx of anchorIndices) {
+      if (aIdx < idx) prevAnchorIdx = aIdx;
+      else if (aIdx > idx && nextAnchorIdx < 0) nextAnchorIdx = aIdx;
+    }
+
+    if (prevAnchorIdx >= 0 && nextAnchorIdx >= 0) {
+      const prevDist = stitchedByCode.get(
+        train.stops[prevAnchorIdx]!.stationCode.trim().toUpperCase()
+      )!.distanceKm;
+      const nextDist = stitchedByCode.get(
+        train.stops[nextAnchorIdx]!.stationCode.trim().toUpperCase()
+      )!.distanceKm;
+      const srcPrev = getSourceKm(prevAnchorIdx);
+      const srcNext = getSourceKm(nextAnchorIdx);
+      const srcCur = getSourceKm(idx);
+      const span = srcNext - srcPrev;
+      const frac = Math.abs(span) > 1e-4 ? Math.max(0, Math.min(1, (srcCur - srcPrev) / span)) : 0.5;
+      const interpKm = Math.round((prevDist + frac * (nextDist - prevDist)) * 10) / 10;
+      return { ...stop, distanceKm: interpKm };
+    }
+
+    if (prevAnchorIdx >= 0) {
+      return {
+        ...stop,
+        distanceKm: stitchedByCode.get(
+          train.stops[prevAnchorIdx]!.stationCode.trim().toUpperCase()
+        )!.distanceKm,
+      };
+    }
+
+    return {
+      ...stop,
+      distanceKm: stitchedByCode.get(
+        train.stops[nextAnchorIdx]!.stationCode.trim().toUpperCase()
+      )!.distanceKm,
+    };
+  });
+
+  const firstDist = alignedStops[0]!.distanceKm;
+  const lastDist = alignedStops[alignedStops.length - 1]!.distanceKm;
+  return {
+    ...train,
+    direction: lastDist >= firstDist ? 'DOWN' : 'UP',
+    stops: alignedStops,
   };
 }

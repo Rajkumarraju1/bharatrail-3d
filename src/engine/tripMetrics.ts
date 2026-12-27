@@ -1,6 +1,7 @@
 import type { LiveTrainEnrichment } from '../data/liveRailwayApi';
 import { normalizeTrainNumber } from '../data/timetableOverrides';
-import type { StationEta, TelemetryStatus, Train } from '../types/railway';
+import type { LiveCorridorFeedResult, LiveTrainOverride } from '../services/liveRailFeed';
+import type { SignalSource, StationEta, TelemetryStatus, Train, TrainTelemetry } from '../types/railway';
 import {
   MINUTES_PER_DAY,
   formatMinutesToTime,
@@ -95,6 +96,259 @@ export function computeRemainingStopKm(
   if (targetKm === undefined || !Number.isFinite(targetKm)) return null;
 
   return Math.max(0, Math.round(Math.abs(targetKm - currentChainageKm) * 10) / 10);
+}
+
+export const STATIC_SCHEDULE_PING_ANCHOR_ISO = '2026-01-01T00:00:00.000Z';
+
+function findFeedOverrideForTrain(
+  overrides: Readonly<Record<string, LiveTrainOverride>> | undefined,
+  trainNumber: string
+): LiveTrainOverride | null {
+  if (!overrides) return null;
+  const direct = overrides[trainNumber] ?? overrides[trainNumber.trim()];
+  if (direct) return direct;
+  const targetNorm = normalizeTrainNumber(trainNumber);
+  if (!targetNorm) return null;
+  for (const [key, value] of Object.entries(overrides)) {
+    if (
+      normalizeTrainNumber(key) === targetNorm ||
+      normalizeTrainNumber(value.trainNumber) === targetNorm
+    ) {
+      return value;
+    }
+  }
+  return null;
+}
+
+/**
+ * Bridges `/api/rail-feed` (`LIVE CACHE`) overrides into the shared `LiveTrainEnrichment`
+ * shape consumed by `resolveDelayAdjustedTrainProgress`, `activeTelemetry`, and `JourneyTimeline`
+ * whenever direct browser-side `liveRailwayApi` status is not active.
+ */
+export function resolveLiveFeedStatusForTrain(params: {
+  trainNumber: string;
+  directLiveStatus?: LiveTrainEnrichment | null;
+  liveFeedStatus?: Pick<
+    LiveCorridorFeedResult,
+    'source' | 'provider' | 'syncedAtIso' | 'trainOverrides'
+  > | null;
+  fleetTrainDelayMins?: number;
+  fleetTrainLastUpdatedIso?: string | null;
+}): LiveTrainEnrichment | null {
+  const targetNorm = normalizeTrainNumber(params.trainNumber);
+  if (
+    params.directLiveStatus &&
+    params.directLiveStatus.source === 'live' &&
+    normalizeTrainNumber(params.directLiveStatus.trainNumber) === targetNorm
+  ) {
+    return params.directLiveStatus;
+  }
+
+  if (params.liveFeedStatus?.source !== 'LIVE CACHE') {
+    return null;
+  }
+
+  const feedOverride = findFeedOverrideForTrain(
+    params.liveFeedStatus.trainOverrides,
+    params.trainNumber
+  );
+  if (!feedOverride) {
+    return null;
+  }
+
+  const resolvedDelayMins = Math.max(
+    0,
+    Math.round(feedOverride.delayMins ?? params.fleetTrainDelayMins ?? 0)
+  );
+  const statusText =
+    feedOverride.statusText ??
+    (feedOverride.currentStationCode
+      ? `LIVE CACHE · At ${feedOverride.currentStationCode}${resolvedDelayMins > 0 ? ` (+${resolvedDelayMins}m)` : ''}`
+      : undefined);
+
+  return {
+    trainNumber: feedOverride.trainNumber || params.trainNumber,
+    stops: [],
+    journeyDate: '',
+    delayMinutes: resolvedDelayMins,
+    delayMins: resolvedDelayMins,
+    ...(feedOverride.currentStationCode
+      ? { currentStationCode: feedOverride.currentStationCode }
+      : {}),
+    ...(feedOverride.currentStationName
+      ? { currentStationName: feedOverride.currentStationName }
+      : {}),
+    ...(feedOverride.nextStationCode ? { nextStationCode: feedOverride.nextStationCode } : {}),
+    ...(feedOverride.platform ? { platform: feedOverride.platform } : {}),
+    ...(statusText ? { statusText, statusMessage: statusText } : {}),
+    fetchedAtIso:
+      feedOverride.reportedAtIso ??
+      params.liveFeedStatus.syncedAtIso ??
+      params.fleetTrainLastUpdatedIso ??
+      STATIC_SCHEDULE_PING_ANCHOR_ISO,
+    status: 'live',
+    providerUsed: params.liveFeedStatus.provider ?? 'LIVE CACHE',
+    source: 'live',
+    fromCache: true,
+  };
+}
+
+/**
+ * Resolves the fallback delay applied before `activeLiveStatus`: never erases synced
+ * `/api/rail-feed` (`LIVE CACHE`) overrides to `0` when viewing a train in Search mode.
+ */
+export function resolveSearchFallbackDelayMins(params: {
+  isRealTrainActive: boolean;
+  fleetBaseDelayMins: number;
+  liveFeedSource?: LiveCorridorFeedResult['source'];
+}): number {
+  if (!params.isRealTrainActive) {
+    return params.fleetBaseDelayMins;
+  }
+  return params.liveFeedSource === 'LIVE CACHE' ? params.fleetBaseDelayMins : 0;
+}
+
+/**
+ * Merges incoming `/api/rail-feed` sync responses without erasing existing `LIVE CACHE`
+ * per-train overrides when a corridor-scope query fails over with `SIMULATION` (e.g., 404).
+ */
+export function mergeLiveFeedResults(
+  prev: LiveCorridorFeedResult,
+  next: LiveCorridorFeedResult
+): LiveCorridorFeedResult {
+  if (next.source === 'LIVE CACHE') {
+    return {
+      ...next,
+      trainOverrides: {
+        ...prev.trainOverrides,
+        ...next.trainOverrides,
+      },
+    };
+  }
+  if (prev.source === 'LIVE CACHE' && Object.keys(prev.trainOverrides).length > 0) {
+    return prev;
+  }
+  return next;
+}
+
+/**
+ * Resolves a non-ticking `lastUpdated` ISO timestamp for `activeTelemetry`:
+ * - Live API responses anchor to `liveFetchedAtIso`.
+ * - `SCHEDULE_INTERPOLATED` and `deadZoneActive` freeze to the fleet/schedule anchor
+ *   instead of ticking on every animation frame.
+ */
+export function resolveActiveTelemetryLastUpdated(params: {
+  signalSource: SignalSource;
+  deadZoneActive: boolean;
+  liveFetchedAtIso?: string | null;
+  fleetLastUpdatedIso?: string | null;
+  fallbackAnchorIso?: string | null;
+}): string {
+  if (params.liveFetchedAtIso) {
+    return params.liveFetchedAtIso;
+  }
+  if (params.signalSource === 'SCHEDULE_INTERPOLATED') {
+    return params.fallbackAnchorIso || STATIC_SCHEDULE_PING_ANCHOR_ISO;
+  }
+  if (params.deadZoneActive) {
+    return (
+      params.fleetLastUpdatedIso ||
+      params.fallbackAnchorIso ||
+      STATIC_SCHEDULE_PING_ANCHOR_ISO
+    );
+  }
+  return (
+    params.fleetLastUpdatedIso ||
+    params.fallbackAnchorIso ||
+    STATIC_SCHEDULE_PING_ANCHOR_ISO
+  );
+}
+
+/**
+ * Overrides `[fleetTargetTrainNumber]` in `fleetTelemetryByTrain` with `activeTelemetry`
+ * whenever the active HUD/live/real train state diverges from the synthetic fleet snapshot,
+ * keeping 3D mesh, Follow Train, and Cab POV synchronized with HUD and JourneyTimeline km.
+ */
+export function mergeCanvasTelemetryOverride(
+  fleetTelemetryByTrain: Readonly<Record<string, TrainTelemetry>>,
+  fleetTargetTrainNumber: string | null | undefined,
+  activeTrain: Pick<Train, 'trainNumber'> | null | undefined,
+  activeTelemetry: TrainTelemetry | undefined
+): Record<string, TrainTelemetry> {
+  if (!fleetTargetTrainNumber || !activeTrain || !activeTelemetry) {
+    return fleetTelemetryByTrain as Record<string, TrainTelemetry>;
+  }
+  const fleetEntry = fleetTelemetryByTrain[fleetTargetTrainNumber];
+  const diverges =
+    !fleetEntry ||
+    Math.abs(fleetEntry.currentKm - activeTelemetry.currentKm) > 1e-3 ||
+    fleetEntry.delayMins !== activeTelemetry.delayMins ||
+    fleetEntry.status !== activeTelemetry.status ||
+    fleetEntry.signalSource !== activeTelemetry.signalSource;
+  if (!diverges) {
+    return fleetTelemetryByTrain as Record<string, TrainTelemetry>;
+  }
+  return {
+    ...fleetTelemetryByTrain,
+    [fleetTargetTrainNumber]: {
+      ...activeTelemetry,
+      trainNumber: fleetTargetTrainNumber,
+    },
+  };
+}
+
+export interface TimelineStatusBadge {
+  kind: 'live' | 'schedule_delayed' | 'schedule_fallback' | 'sim_delayed' | 'sim_ontime';
+  label: string;
+  title: string;
+}
+
+/**
+ * Resolves the JourneyTimeline header status pill consistently across live API,
+ * CORRIDOR FLEET simulation (`GPS` / `CELL_TOWER`), and schedule fallback states.
+ */
+export function resolveTimelineStatusBadge(params: {
+  liveMatchesTrain: boolean;
+  liveStatus?: LiveTrainEnrichment | null;
+  delayMins: number;
+  signalSource?: SignalSource;
+}): TimelineStatusBadge {
+  const safeDelay = Math.max(0, Math.round(params.delayMins || 0));
+  if (params.liveMatchesTrain && params.liveStatus?.source === 'live') {
+    const cur = params.liveStatus.currentStationCode?.trim().toUpperCase();
+    const pf = params.liveStatus.platform?.trim();
+    return {
+      kind: 'live',
+      label: `${cur ? `At ${cur} · ` : ''}${safeDelay > 0 ? `Delayed ${safeDelay}m` : 'On Time Live'}${pf ? ` · PF ${pf}` : ''}`,
+      title: params.liveStatus.statusText ?? 'Live railway status synced',
+    };
+  }
+  if (params.signalSource && params.signalSource !== 'SCHEDULE_INTERPOLATED') {
+    if (safeDelay > 0) {
+      return {
+        kind: 'sim_delayed',
+        label: `Sim · +${safeDelay}m`,
+        title: `Corridor telemetry simulation (${params.signalSource}) running +${safeDelay}m behind schedule`,
+      };
+    }
+    return {
+      kind: 'sim_ontime',
+      label: 'Sim · On Time',
+      title: `Corridor telemetry simulation (${params.signalSource}) running on time`,
+    };
+  }
+  if (safeDelay > 0) {
+    return {
+      kind: 'schedule_delayed',
+      label: `Schedule Est (+${safeDelay}m)`,
+      title: `Schedule-interpolated estimate with +${safeDelay}m delay offset`,
+    };
+  }
+  return {
+    kind: 'schedule_fallback',
+    label: 'Schedule Est (no live delay)',
+    title: 'Live delay/position unavailable; showing static schedule estimates',
+  };
 }
 
 export interface DelayAdjustedProgressResult {

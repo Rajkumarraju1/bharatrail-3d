@@ -5,12 +5,19 @@ import type { LiveTrainEnrichment } from '../data/liveRailwayApi';
 import type { CorridorDataset, Train } from '../types/railway';
 import { computeCorridorJourneyTimeline } from './routeMath';
 import {
+  STATIC_SCHEDULE_PING_ANCHOR_ISO,
   computeRemainingStopKm,
   computeStopTripKm,
   computeTripKmProgress,
   getTrainOriginChainageKm,
+  mergeCanvasTelemetryOverride,
+  mergeLiveFeedResults,
   reconcileTimelineStopsWithDelay,
+  resolveActiveTelemetryLastUpdated,
   resolveDelayAdjustedTrainProgress,
+  resolveLiveFeedStatusForTrain,
+  resolveSearchFallbackDelayMins,
+  resolveTimelineStatusBadge,
 } from './tripMetrics';
 
 const askDvgUbl = askDvgUblRaw as CorridorDataset;
@@ -233,5 +240,257 @@ describe('tripMetrics UI trip-odometer conversion', () => {
     expect(fixedNyp.status).toBe('UPCOMING');
     expect(fixedNyp.estimatedArr).toBe('20:03');
     expect(fixedNyp.estimatedDep).toBe('20:04');
+  });
+
+  it('merges diverging activeTelemetry into canvasTelemetryByTrain and anchors Last ping cleanly across live, SCHEDULE_INTERPOLATED, deadZone, and fleet states', () => {
+    const fleetSnapshotByTrain = {
+      '12759': {
+        trainNumber: '12759',
+        currentKm: 240.0,
+        speedKmph: 95,
+        delayMins: 8,
+        status: 'RUNNING' as const,
+        signalSource: 'GPS' as const,
+        lastUpdated: '2026-12-27T16:10:05.000Z',
+      },
+      '12727': {
+        trainNumber: '12727',
+        currentKm: 110.0,
+        speedKmph: 88,
+        delayMins: 0,
+        status: 'RUNNING' as const,
+        signalSource: 'GPS' as const,
+        lastUpdated: '2026-12-27T16:10:05.000Z',
+      },
+    };
+
+    // Unchanged telemetry keeps original reference cleanly
+    const synced = mergeCanvasTelemetryOverride(
+      fleetSnapshotByTrain,
+      '12759',
+      { trainNumber: '12759' },
+      fleetSnapshotByTrain['12759']
+    );
+    expect(synced).toBe(fleetSnapshotByTrain);
+
+    // Diverging real/live 12759 override replaces [fleetActiveTrain.trainNumber] so Follow Train / Cab POV match HUD km & delay
+    const liveActiveTelemetry = {
+      trainNumber: '12759',
+      currentKm: 229.7,
+      speedKmph: 72,
+      delayMins: 19,
+      status: 'RUNNING' as const,
+      signalSource: 'GPS' as const,
+      lastUpdated: '2026-12-27T16:08:00.000Z',
+    };
+    const mergedCanvas = mergeCanvasTelemetryOverride(
+      fleetSnapshotByTrain,
+      '12759',
+      { trainNumber: '12759' },
+      liveActiveTelemetry
+    );
+    expect(mergedCanvas).not.toBe(fleetSnapshotByTrain);
+    expect(mergedCanvas['12759']?.currentKm).toBe(229.7);
+    expect(mergedCanvas['12759']?.delayMins).toBe(19);
+    expect(mergedCanvas['12727']).toBe(fleetSnapshotByTrain['12727']);
+
+    // Last ping anchoring:
+    // 1. Live fetch wins even when signalSource or fleet clocks exist
+    expect(
+      resolveActiveTelemetryLastUpdated({
+        signalSource: 'GPS',
+        deadZoneActive: false,
+        liveFetchedAtIso: '2026-12-27T16:08:00.000Z',
+        fleetLastUpdatedIso: '2026-12-27T16:10:05.000Z',
+        fallbackAnchorIso: '2026-12-27T16:00:00.000Z',
+      })
+    ).toBe('2026-12-27T16:08:00.000Z');
+
+    // 2. SCHEDULE_INTERPOLATED ignores ticking fleet clock and freezes to fallbackAnchorIso
+    expect(
+      resolveActiveTelemetryLastUpdated({
+        signalSource: 'SCHEDULE_INTERPOLATED',
+        deadZoneActive: false,
+        liveFetchedAtIso: null,
+        fleetLastUpdatedIso: '2026-12-27T16:10:05.000Z',
+        fallbackAnchorIso: '2026-12-27T16:00:00.000Z',
+      })
+    ).toBe('2026-12-27T16:00:00.000Z');
+
+    // 3. Dead Zone / missing anchors stay static and never return current wall-clock time
+    expect(
+      resolveActiveTelemetryLastUpdated({
+        signalSource: 'SCHEDULE_INTERPOLATED',
+        deadZoneActive: true,
+      })
+    ).toBe(STATIC_SCHEDULE_PING_ANCHOR_ISO);
+
+    // 4. JourneyTimeline status badge reflects CORRIDOR FLEET simulation delay/source cleanly
+    expect(
+      resolveTimelineStatusBadge({
+        liveMatchesTrain: false,
+        liveStatus: null,
+        delayMins: 8,
+        signalSource: 'GPS',
+      })
+    ).toMatchObject({ kind: 'sim_delayed', label: 'Sim · +8m' });
+    expect(
+      resolveTimelineStatusBadge({
+        liveMatchesTrain: false,
+        liveStatus: null,
+        delayMins: 0,
+        signalSource: 'CELL_TOWER',
+      })
+    ).toMatchObject({ kind: 'sim_ontime', label: 'Sim · On Time' });
+    expect(
+      resolveTimelineStatusBadge({
+        liveMatchesTrain: false,
+        liveStatus: null,
+        delayMins: 0,
+        signalSource: 'SCHEDULE_INTERPOLATED',
+      })
+    ).toMatchObject({ kind: 'schedule_fallback', label: 'Schedule Est (no live delay)' });
+  });
+
+  it('bridges synced /api/rail-feed (LIVE CACHE) overrides into Search-mode activeTelemetry and JourneyTimeline instead of forcing fallbackDelay = 0', () => {
+    const train12759: Train = {
+      trainNumber: '12759',
+      name: 'Charminar Express',
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      stops: [
+        { stationCode: 'TBM', arr: null, dep: '17:30', haltMins: 0, distanceKm: 0 },
+        { stationCode: 'SPE', arr: '19:19', dep: '19:20', haltMins: 1, distanceKm: 85.2 },
+        { stationCode: 'GDR', arr: '20:40', dep: '20:45', haltMins: 5, distanceKm: 139.2 },
+        { stationCode: 'NLR', arr: '21:10', dep: '21:11', haltMins: 1, distanceKm: 178.2 },
+        { stationCode: 'KVZ', arr: '21:48', dep: '21:49', haltMins: 1, distanceKm: 235.7 },
+        { stationCode: 'HYB', arr: '08:00', dep: null, haltMins: 0, distanceKm: 717.2 },
+      ],
+    };
+
+    const syncedCorridorFeed = {
+      source: 'LIVE CACHE' as const,
+      provider: 'RAILRADAR' as const,
+      syncedAtIso: '2026-12-27T16:15:00.000Z',
+      trainOverrides: {
+        '12759': {
+          trainNumber: '12759',
+          delayMins: 29,
+          currentStationCode: 'NLR',
+          nextStationCode: 'KVZ',
+          platform: '3',
+          reportedAtIso: '2026-12-27T16:14:30.000Z',
+        },
+      },
+    };
+
+    // Search mode with un-synced SIMULATION feed keeps 0 fallback delay
+    expect(
+      resolveSearchFallbackDelayMins({
+        isRealTrainActive: true,
+        fleetBaseDelayMins: 8,
+        liveFeedSource: 'SIMULATION',
+      })
+    ).toBe(0);
+
+    // Search mode with LIVE CACHE preserves synced delay instead of wiping to 0
+    expect(
+      resolveSearchFallbackDelayMins({
+        isRealTrainActive: true,
+        fleetBaseDelayMins: 29,
+        liveFeedSource: 'LIVE CACHE',
+      })
+    ).toBe(29);
+
+    const bridgedLive = resolveLiveFeedStatusForTrain({
+      trainNumber: '12759',
+      directLiveStatus: null,
+      liveFeedStatus: syncedCorridorFeed,
+      fleetTrainDelayMins: 29,
+    });
+    expect(bridgedLive).not.toBeNull();
+    expect(bridgedLive?.source).toBe('live');
+    expect(bridgedLive?.delayMinutes).toBe(29);
+    expect(bridgedLive?.currentStationCode).toBe('NLR');
+    expect(bridgedLive?.nextStationCode).toBe('KVZ');
+    expect(bridgedLive?.fetchedAtIso).toBe('2026-12-27T16:14:30.000Z');
+
+    // Progress at 21:49 IST (+29m delayed, nextStationCode: KVZ): KVZ Est becomes 22:17, status remains UPCOMING
+    const progress = resolveDelayAdjustedTrainProgress(
+      train12759,
+      21 * 60 + 49,
+      29,
+      717.2,
+      bridgedLive
+    );
+    expect(progress.hasLiveDelay).toBe(true);
+    expect(progress.delayMins).toBe(29);
+    expect(progress.nextStationCode).toBe('KVZ');
+
+    const rawTimeline = computeCorridorJourneyTimeline(
+      train12759,
+      train12759.stops.map((s) => ({
+        code: s.stationCode,
+        name: s.stationCode,
+        distanceKm: s.distanceKm,
+        isJunction: false,
+        platforms: 4,
+      })),
+      progress.currentKm,
+      progress.delayMins,
+      21 * 60 + 49
+    );
+    const reconciled = reconcileTimelineStopsWithDelay(
+      rawTimeline,
+      train12759,
+      progress.currentKm,
+      progress.delayMins,
+      21 * 60 + 49,
+      bridgedLive
+    );
+    const kvz = reconciled.find((s) => s.stationCode === 'KVZ')!;
+    expect(kvz.status).toBe('UPCOMING');
+    expect(kvz.estimatedArr).toBe('22:17');
+    expect(
+      resolveTimelineStatusBadge({
+        liveMatchesTrain: true,
+        liveStatus: bridgedLive,
+        delayMins: progress.delayMins,
+        signalSource: 'GPS',
+      })
+    ).toMatchObject({ kind: 'live', label: 'At NLR · Delayed 29m · PF 3' });
+
+    // Corridor 404 fallback preserves existing per-train LIVE CACHE override instead of wiping back to SIMULATION
+    const cachedTrainFeed = {
+      source: 'LIVE CACHE' as const,
+      provider: 'RAILRADAR' as const,
+      syncedAtIso: '2026-12-27T17:38:19.000Z',
+      cacheExpiresAtMs: null,
+      fromCache: false,
+      trainOverrides: {
+        '12759': {
+          trainNumber: '12759',
+          delayMins: 33,
+          currentKm: 311.8,
+          currentStationCode: 'SDM',
+          nextStationCode: 'OGL',
+          reportedAtIso: '2026-12-27T23:08:19+05:30',
+        },
+      },
+    };
+    const failedCorridorFeed = {
+      source: 'SIMULATION' as const,
+      provider: null,
+      syncedAtIso: null,
+      cacheExpiresAtMs: null,
+      fromCache: false,
+      reason: 'HTTP_ERROR' as const,
+      httpStatus: 404,
+      trainOverrides: {},
+    };
+    const preserved = mergeLiveFeedResults(cachedTrainFeed, failedCorridorFeed);
+    expect(preserved.source).toBe('LIVE CACHE');
+    expect(preserved.trainOverrides['12759']?.delayMins).toBe(33);
+    expect(preserved.trainOverrides['12759']?.nextStationCode).toBe('OGL');
   });
 });

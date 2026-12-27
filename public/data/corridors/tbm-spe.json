@@ -1,0 +1,221 @@
+{
+  "corridor": {
+    "id": "TBM-SPE",
+    "name": "Tambaram – Chennai Egmore – Chennai Beach – Sullurpeta Connector",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 85.2,
+    "waypoints": [
+      {
+        "lat": 12.9249,
+        "lng": 80.118,
+        "worldX": 479.31,
+        "worldY": 0.24,
+        "worldZ": 33.04
+      },
+      {
+        "lat": 12.956,
+        "lng": 80.18,
+        "worldX": 505.89,
+        "worldY": 0.16,
+        "worldZ": 19.36
+      },
+      {
+        "lat": 12.996,
+        "lng": 80.232,
+        "worldX": 528.19,
+        "worldY": 0.12,
+        "worldZ": 1.76
+      },
+      {
+        "lat": 13.039,
+        "lng": 80.262,
+        "worldX": 541.05,
+        "worldY": 0.1,
+        "worldZ": -17.16
+      },
+      {
+        "lat": 13.0819,
+        "lng": 80.2753,
+        "worldX": 546.75,
+        "worldY": 0.09,
+        "worldZ": -36.04
+      },
+      {
+        "lat": 13.124,
+        "lng": 80.281,
+        "worldX": 549.19,
+        "worldY": 0.07,
+        "worldZ": -54.56
+      },
+      {
+        "lat": 13.168,
+        "lng": 80.277,
+        "worldX": 547.48,
+        "worldY": 0.06,
+        "worldZ": -73.92
+      },
+      {
+        "lat": 13.218,
+        "lng": 80.264,
+        "worldX": 541.91,
+        "worldY": 0.06,
+        "worldZ": -95.92
+      },
+      {
+        "lat": 13.278,
+        "lng": 80.24,
+        "worldX": 531.62,
+        "worldY": 0.06,
+        "worldZ": -122.32
+      },
+      {
+        "lat": 13.35,
+        "lng": 80.202,
+        "worldX": 515.32,
+        "worldY": 0.07,
+        "worldZ": -154.0
+      },
+      {
+        "lat": 13.435,
+        "lng": 80.15,
+        "worldX": 493.03,
+        "worldY": 0.09,
+        "worldZ": -191.4
+      },
+      {
+        "lat": 13.565,
+        "lng": 80.078,
+        "worldX": 462.16,
+        "worldY": 0.09,
+        "worldZ": -248.6
+      },
+      {
+        "lat": 13.7024,
+        "lng": 80.0205,
+        "worldX": 437.51,
+        "worldY": 0.09,
+        "worldZ": -309.06
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TBM",
+      "name": "Tambaram",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 12.9249,
+      "lng": 80.118,
+      "elevationM": 32
+    },
+    {
+      "code": "MS",
+      "name": "Chennai Egmore",
+      "distanceKm": 25,
+      "isJunction": true,
+      "platforms": 11,
+      "lat": 13.0819,
+      "lng": 80.2753,
+      "elevationM": 12
+    },
+    {
+      "code": "MSB",
+      "name": "Chennai Beach",
+      "distanceKm": 50,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 13.09034,
+      "lng": 80.2916,
+      "elevationM": 8
+    },
+    {
+      "code": "SPE",
+      "name": "Sullurpeta",
+      "distanceKm": 85.2,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.7024,
+      "lng": 80.0205,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20605",
+      "name": "Tambaram–Sullurpeta Vande Bharat Shuttle",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "TBM", "arr": null, "dep": "16:40", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "MS", "arr": "17:00", "dep": "17:02", "haltMins": 2, "distanceKm": 25, "platform": 1 },
+        { "stationCode": "MSB", "arr": "17:20", "dep": "17:22", "haltMins": 2, "distanceKm": 50, "platform": 1 },
+        { "stationCode": "SPE", "arr": "17:48", "dep": null, "haltMins": 0, "distanceKm": 85.2, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20606",
+      "name": "Sullurpeta–Tambaram Vande Bharat Shuttle",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SPE", "arr": null, "dep": "18:05", "haltMins": 0, "distanceKm": 85.2, "platform": 2 },
+        { "stationCode": "MSB", "arr": "18:30", "dep": "18:32", "haltMins": 2, "distanceKm": 50, "platform": 2 },
+        { "stationCode": "MS", "arr": "18:50", "dep": "18:52", "haltMins": 2, "distanceKm": 25, "platform": 2 },
+        { "stationCode": "TBM", "arr": "19:12", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "16111",
+      "name": "Tambaram–Sullurpeta Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "TBM", "arr": null, "dep": "00:05", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "MS", "arr": "00:26", "dep": "00:28", "haltMins": 2, "distanceKm": 25, "platform": 3 },
+        { "stationCode": "MSB", "arr": "00:50", "dep": "00:52", "haltMins": 2, "distanceKm": 50, "platform": 3 },
+        { "stationCode": "SPE", "arr": "01:22", "dep": null, "haltMins": 0, "distanceKm": 85.2, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "16112",
+      "name": "Sullurpeta–Tambaram Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "SPE", "arr": null, "dep": "00:08", "haltMins": 0, "distanceKm": 85.2, "platform": 4 },
+        { "stationCode": "MSB", "arr": "00:38", "dep": "00:40", "haltMins": 2, "distanceKm": 50, "platform": 4 },
+        { "stationCode": "MS", "arr": "01:02", "dep": "01:04", "haltMins": 2, "distanceKm": 25, "platform": 4 },
+        { "stationCode": "TBM", "arr": "01:26", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "42801",
+      "name": "Tambaram–Sullurpeta Coastal EMU Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 90,
+      "stops": [
+        { "stationCode": "TBM", "arr": null, "dep": "00:30", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "SPE", "arr": "01:55", "dep": null, "haltMins": 0, "distanceKm": 85.2, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "42802",
+      "name": "Sullurpeta–Tambaram Coastal EMU Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 90,
+      "stops": [
+        { "stationCode": "SPE", "arr": null, "dep": "00:32", "haltMins": 0, "distanceKm": 85.2, "platform": 3 },
+        { "stationCode": "TBM", "arr": "01:58", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

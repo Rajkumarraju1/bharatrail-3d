@@ -20,6 +20,11 @@ export interface LiveTrainOverride {
   speedKmph?: number;
   status?: TelemetryStatus;
   reportedAtIso?: string;
+  currentStationCode?: string;
+  currentStationName?: string;
+  nextStationCode?: string;
+  platform?: string;
+  statusText?: string;
 }
 
 export interface ProviderChainEntry {
@@ -138,6 +143,8 @@ export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTra
   if (!payload || typeof payload !== 'object') return null;
 
   const obj = payload as Record<string, unknown>;
+  if (obj.success === false || obj.status === false) return null;
+
   let rawList: unknown[] | null = null;
 
   if (Array.isArray(obj.trains)) {
@@ -146,6 +153,28 @@ export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTra
     rawList = obj.data;
   } else if (Array.isArray(payload)) {
     rawList = payload;
+  } else if (obj.data && typeof obj.data === 'object') {
+    const dataObj = obj.data as Record<string, unknown>;
+    if (Array.isArray(dataObj.trains)) {
+      rawList = dataObj.trains;
+    } else if (
+      dataObj.trainNumber !== undefined ||
+      dataObj.train_no !== undefined ||
+      dataObj.number !== undefined ||
+      (dataObj.train && typeof dataObj.train === 'object')
+    ) {
+      rawList = [dataObj];
+    } else {
+      const mapEntries = Object.entries(dataObj).filter(
+        ([, val]) => val && typeof val === 'object' && !Array.isArray(val)
+      );
+      if (mapEntries.length > 0) {
+        rawList = mapEntries.map(([k, val]) => ({
+          trainNumber: k,
+          ...(val as Record<string, unknown>),
+        }));
+      }
+    }
   } else if (
     obj.trainNumber !== undefined ||
     obj.train_no !== undefined ||
@@ -162,32 +191,128 @@ export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTra
   for (const item of rawList) {
     if (!item || typeof item !== 'object') continue;
     const entry = item as Record<string, unknown>;
-    const trainNumberRaw = entry.trainNumber ?? entry.train_no ?? entry.number;
+    const nestedTrain =
+      entry.train && typeof entry.train === 'object'
+        ? (entry.train as Record<string, unknown>)
+        : null;
+    const currentLoc =
+      entry.currentLocation && typeof entry.currentLocation === 'object'
+        ? (entry.currentLocation as Record<string, unknown>)
+        : null;
+    const prevHalt =
+      entry.previousHalt && typeof entry.previousHalt === 'object'
+        ? (entry.previousHalt as Record<string, unknown>)
+        : null;
+    const nextHalt =
+      entry.nextHalt && typeof entry.nextHalt === 'object'
+        ? (entry.nextHalt as Record<string, unknown>)
+        : null;
+
+    const trainNumberRaw =
+      entry.trainNumber ?? entry.train_no ?? entry.number ?? nestedTrain?.number;
     if (typeof trainNumberRaw !== 'string' && typeof trainNumberRaw !== 'number') continue;
     const trainNumber = String(trainNumberRaw).trim();
     if (!trainNumber) continue;
 
-    const delayRaw = entry.delayMins ?? entry.delay_minutes ?? entry.delay;
+    const delayRaw =
+      entry.delayMinutes ??
+      entry.delayMins ??
+      entry.delay_minutes ??
+      entry.delay ??
+      currentLoc?.delayMinutes;
     const delayMins =
       typeof delayRaw === 'number' && Number.isFinite(delayRaw)
         ? Math.max(0, Math.round(delayRaw))
         : undefined;
 
-    const kmRaw = entry.currentKm ?? entry.distanceKm;
+    const kmRaw =
+      entry.currentKm ??
+      entry.distanceKm ??
+      entry.distanceFromOriginKm ??
+      currentLoc?.distanceFromOriginKm;
     const currentKm =
       typeof kmRaw === 'number' && Number.isFinite(kmRaw) ? Math.max(0, kmRaw) : undefined;
 
-    const speedRaw = entry.speedKmph ?? entry.speed;
+    const speedRaw = entry.speedKmph ?? entry.speed ?? currentLoc?.speedKmh;
     const speedKmph =
       typeof speedRaw === 'number' && Number.isFinite(speedRaw)
         ? Math.max(0, speedRaw)
         : undefined;
 
+    const rawLocStatus = typeof currentLoc?.status === 'string' ? currentLoc.status.toLowerCase() : '';
+    const rawEntryStatus = typeof entry.status === 'string' ? entry.status.toUpperCase() : '';
     const status =
-      entry.status === 'RUNNING' ||
-      entry.status === 'HALTED' ||
-      entry.status === 'SIGNAL_ESTIMATED'
-        ? entry.status
+      rawLocStatus === 'at-station' || rawEntryStatus === 'HALTED'
+        ? 'HALTED'
+        : rawEntryStatus === 'RUNNING'
+          ? 'RUNNING'
+          : rawEntryStatus === 'SIGNAL_ESTIMATED'
+            ? 'SIGNAL_ESTIMATED'
+            : undefined;
+
+    const currentStationCodeRaw =
+      entry.currentStationCode ??
+      entry.current_station_code ??
+      entry.curStnCode ??
+      currentLoc?.stationCode ??
+      prevHalt?.stationCode;
+    const currentStationCode =
+      typeof currentStationCodeRaw === 'string' && currentStationCodeRaw.trim()
+        ? currentStationCodeRaw.trim().toUpperCase()
+        : undefined;
+
+    const currentStationNameRaw =
+      entry.currentStationName ??
+      entry.current_station_name ??
+      entry.current_station ??
+      currentLoc?.stationName ??
+      prevHalt?.stationName;
+    const currentStationName =
+      typeof currentStationNameRaw === 'string' && currentStationNameRaw.trim()
+        ? currentStationNameRaw.trim()
+        : undefined;
+
+    const nextStationCodeRaw =
+      entry.nextStationCode ??
+      entry.next_station_code ??
+      entry.upcomingStationCode ??
+      nextHalt?.stationCode;
+    const nextStationCode =
+      typeof nextStationCodeRaw === 'string' && nextStationCodeRaw.trim()
+        ? nextStationCodeRaw.trim().toUpperCase()
+        : undefined;
+
+    let routePlatform: unknown;
+    if (Array.isArray(entry.route) && currentStationCode) {
+      const matchedRouteStop = entry.route.find(
+        (rs) =>
+          rs &&
+          typeof rs === 'object' &&
+          String((rs as Record<string, unknown>).stationCode ?? '')
+            .trim()
+            .toUpperCase() === currentStationCode
+      ) as Record<string, unknown> | undefined;
+      routePlatform = matchedRouteStop?.platform;
+    }
+    const platformRaw =
+      entry.platform ?? entry.platform_number ?? entry.expected_platform ?? routePlatform;
+    const platform =
+      platformRaw !== undefined && platformRaw !== null && String(platformRaw).trim()
+        ? String(platformRaw).trim()
+        : undefined;
+
+    const statusTextRaw = entry.statusText ?? entry.status_message ?? entry.message;
+    const statusText =
+      typeof statusTextRaw === 'string' && statusTextRaw.trim()
+        ? statusTextRaw.trim()
+        : currentStationCode && currentLoc?.status
+          ? `${currentStationCode} (${String(currentLoc.status)})`
+          : undefined;
+
+    const reportedAtRaw = entry.reportedAtIso ?? entry.lastUpdatedAt ?? entry.fetchedAtIso;
+    const reportedAtIso =
+      typeof reportedAtRaw === 'string' && reportedAtRaw.trim()
+        ? reportedAtRaw.trim()
         : undefined;
 
     overrides[trainNumber] = {
@@ -196,7 +321,12 @@ export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTra
       ...(currentKm !== undefined ? { currentKm } : {}),
       ...(speedKmph !== undefined ? { speedKmph } : {}),
       ...(status !== undefined ? { status } : {}),
-      ...(typeof entry.reportedAtIso === 'string' ? { reportedAtIso: entry.reportedAtIso } : {}),
+      ...(reportedAtIso ? { reportedAtIso } : {}),
+      ...(currentStationCode ? { currentStationCode } : {}),
+      ...(currentStationName ? { currentStationName } : {}),
+      ...(nextStationCode ? { nextStationCode } : {}),
+      ...(platform ? { platform } : {}),
+      ...(statusText ? { statusText } : {}),
     };
   }
 
@@ -210,7 +340,10 @@ function matchesQueryScope(
   const keys = Object.keys(overrides);
   if (keys.length === 0) return false;
   if (query.scope === 'train' && query.trainNumber) {
-    return Boolean(overrides[query.trainNumber.trim()]);
+    const clean = query.trainNumber.trim();
+    if (overrides[clean]) return true;
+    const stripped = clean.replace(/^0+/, '');
+    return keys.some((k) => k.trim().replace(/^0+/, '') === stripped);
   }
   return true;
 }
