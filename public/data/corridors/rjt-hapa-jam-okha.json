@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "RJT-HAPA-JAM-OKHA",
+    "name": "Rajkot Jn – Hapa – Jamnagar – Okha Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 252,
+    "waypoints": [
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      },
+      {
+        "lat": 22.436,
+        "lng": 70.605,
+        "worldX": -3599.13,
+        "worldY": 0.58,
+        "worldZ": -4151.84
+      },
+      {
+        "lat": 22.441,
+        "lng": 70.391,
+        "worldX": -3690.87,
+        "worldY": 0.39,
+        "worldZ": -4154.04
+      },
+      {
+        "lat": 22.478,
+        "lng": 70.165,
+        "worldX": -3787.77,
+        "worldY": 0.16,
+        "worldZ": -4170.32
+      },
+      {
+        "lat": 22.472,
+        "lng": 70.055,
+        "worldX": -3834.93,
+        "worldY": 0.15,
+        "worldZ": -4167.68
+      },
+      {
+        "lat": 22.305,
+        "lng": 69.858,
+        "worldX": -3919.38,
+        "worldY": 0.26,
+        "worldZ": -4094.2
+      },
+      {
+        "lat": 22.208,
+        "lng": 69.654,
+        "worldX": -4006.84,
+        "worldY": 0.24,
+        "worldZ": -4051.52
+      },
+      {
+        "lat": 22.2,
+        "lng": 69.4,
+        "worldX": -4115.74,
+        "worldY": 0.2,
+        "worldZ": -4048
+      },
+      {
+        "lat": 22.35,
+        "lng": 69.15,
+        "worldX": -4222.92,
+        "worldY": 0.1,
+        "worldZ": -4114
+      },
+      {
+        "lat": 22.467,
+        "lng": 69.072,
+        "worldX": -4256.36,
+        "worldY": 0.06,
+        "worldZ": -4165.48
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    },
+    {
+      "code": "PDH",
+      "name": "Padadhari",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.436,
+      "lng": 70.605,
+      "elevationM": 78
+    },
+    {
+      "code": "JDVR",
+      "name": "Jam Wanthali",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.441,
+      "lng": 70.391,
+      "elevationM": 52
+    },
+    {
+      "code": "HAPA",
+      "name": "Hapa",
+      "distanceKm": 71,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.478,
+      "lng": 70.165,
+      "elevationM": 22
+    },
+    {
+      "code": "JAM",
+      "name": "Jamnagar",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.472,
+      "lng": 70.055,
+      "elevationM": 20
+    },
+    {
+      "code": "KNLS",
+      "name": "Kanalus Junction",
+      "distanceKm": 111,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.305,
+      "lng": 69.858,
+      "elevationM": 34
+    },
+    {
+      "code": "KMBL",
+      "name": "Khambhalia",
+      "distanceKm": 140,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.208,
+      "lng": 69.654,
+      "elevationM": 32
+    },
+    {
+      "code": "BHTL",
+      "name": "Bhatiya",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.2,
+      "lng": 69.4,
+      "elevationM": 26
+    },
+    {
+      "code": "DWK",
+      "name": "Dwarka",
+      "distanceKm": 223,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.35,
+      "lng": 69.15,
+      "elevationM": 14
+    },
+    {
+      "code": "OKHA",
+      "name": "Okha",
+      "distanceKm": 252,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.467,
+      "lng": 69.072,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19567",
+      "name": "Tuticorin–Okha Vivek Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "OKHA",
+          "arr": "19:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 252,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19568",
+      "name": "Okha–Tuticorin Vivek Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OKHA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 252,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "20:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15635",
+      "name": "Okha–Guwahati Dwarka Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "OKHA",
+          "arr": "03:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 252,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15636",
+      "name": "Guwahati–Okha Dwarka Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OKHA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 252,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "03:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19575",
+      "name": "Okha–Nathdwara Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "OKHA",
+          "arr": "04:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 252,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19576",
+      "name": "Nathdwara–Okha Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OKHA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 252,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "04:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

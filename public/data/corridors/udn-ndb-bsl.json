@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "UDN-NDB-BSL",
+    "name": "Udhna – Vyara – Nandurbar – Jalgaon – Bhusaval Corridor",
+    "zones": [
+      "WR",
+      "CR"
+    ],
+    "totalDistanceKm": 311,
+    "waypoints": [
+      {
+        "lat": 21.1705,
+        "lng": 72.845,
+        "worldX": -2638.79,
+        "worldY": 0.1,
+        "worldZ": -3595.02
+      },
+      {
+        "lat": 21.125,
+        "lng": 73.115,
+        "worldX": -2523.03,
+        "worldY": 0.21,
+        "worldZ": -3575
+      },
+      {
+        "lat": 21.135,
+        "lng": 73.265,
+        "worldX": -2458.73,
+        "worldY": 0.32,
+        "worldZ": -3579.4
+      },
+      {
+        "lat": 21.11,
+        "lng": 73.395,
+        "worldX": -2402.99,
+        "worldY": 0.48,
+        "worldZ": -3568.4
+      },
+      {
+        "lat": 21.16,
+        "lng": 73.79,
+        "worldX": -2233.65,
+        "worldY": 0.91,
+        "worldZ": -3590.4
+      },
+      {
+        "lat": 21.375,
+        "lng": 74.245,
+        "worldX": -2038.58,
+        "worldY": 1.57,
+        "worldZ": -3685
+      },
+      {
+        "lat": 21.325,
+        "lng": 74.565,
+        "worldX": -1901.39,
+        "worldY": 1.46,
+        "worldZ": -3663
+      },
+      {
+        "lat": 21.28,
+        "lng": 74.745,
+        "worldX": -1824.22,
+        "worldY": 1.39,
+        "worldZ": -3643.2
+      },
+      {
+        "lat": 21.045,
+        "lng": 75.065,
+        "worldX": -1687.02,
+        "worldY": 1.43,
+        "worldZ": -3539.8
+      },
+      {
+        "lat": 21.007,
+        "lng": 75.568,
+        "worldX": -1471.38,
+        "worldY": 1.6,
+        "worldZ": -3523.08
+      },
+      {
+        "lat": 21.0456,
+        "lng": 75.7882,
+        "worldX": -1376.97,
+        "worldY": 1.57,
+        "worldZ": -3540.06
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UDN",
+      "name": "Udhna Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.1705,
+      "lng": 72.845,
+      "elevationM": 14
+    },
+    {
+      "code": "BIY",
+      "name": "Bardoli",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.125,
+      "lng": 73.115,
+      "elevationM": 28
+    },
+    {
+      "code": "MADH",
+      "name": "Madhi",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.135,
+      "lng": 73.265,
+      "elevationM": 42
+    },
+    {
+      "code": "VYA",
+      "name": "Vyara",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.11,
+      "lng": 73.395,
+      "elevationM": 64
+    },
+    {
+      "code": "NWU",
+      "name": "Navapur",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.16,
+      "lng": 73.79,
+      "elevationM": 122
+    },
+    {
+      "code": "NDB",
+      "name": "Nandurbar",
+      "distanceKm": 156,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.375,
+      "lng": 74.245,
+      "elevationM": 210
+    },
+    {
+      "code": "DDE",
+      "name": "Dondaicha",
+      "distanceKm": 191,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.325,
+      "lng": 74.565,
+      "elevationM": 195
+    },
+    {
+      "code": "SNK",
+      "name": "Sindkheda",
+      "distanceKm": 223,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.28,
+      "lng": 74.745,
+      "elevationM": 185
+    },
+    {
+      "code": "AN",
+      "name": "Amalner",
+      "distanceKm": 254,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.045,
+      "lng": 75.065,
+      "elevationM": 190
+    },
+    {
+      "code": "JL",
+      "name": "Jalgaon Junction",
+      "distanceKm": 287,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.007,
+      "lng": 75.568,
+      "elevationM": 214
+    },
+    {
+      "code": "BSL",
+      "name": "Bhusaval Junction",
+      "distanceKm": 311,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.0456,
+      "lng": 75.7882,
+      "elevationM": 209
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19045",
+      "name": "Surat–Chhapra Tapti Ganga Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UDN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "20:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 311,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19046",
+      "name": "Chhapra–Surat Tapti Ganga Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 311,
+          "platform": 2
+        },
+        {
+          "stationCode": "UDN",
+          "arr": "21:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19003",
+      "name": "Bandra Terminus–Bhusaval Khandesh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UDN",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "04:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 311,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19004",
+      "name": "Bhusaval–Bandra Terminus Khandesh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 311,
+          "platform": 2
+        },
+        {
+          "stationCode": "UDN",
+          "arr": "04:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19007",
+      "name": "Surat–Bhusaval Fast Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UDN",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "05:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 311,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19008",
+      "name": "Bhusaval–Surat Fast Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 311,
+          "platform": 4
+        },
+        {
+          "stationCode": "UDN",
+          "arr": "05:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

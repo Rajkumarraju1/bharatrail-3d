@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "UMB-CDG-KLK",
+    "name": "Ambala Cantt Jn – Chandigarh Jn – Kalka Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 67,
+    "waypoints": [
+      {
+        "lat": 30.3398,
+        "lng": 76.8271,
+        "worldX": -931.57,
+        "worldY": 2.05,
+        "worldZ": -7629.51
+      },
+      {
+        "lat": 30.3915,
+        "lng": 76.8197,
+        "worldX": -934.74,
+        "worldY": 2.11,
+        "worldZ": -7652.26
+      },
+      {
+        "lat": 30.4433,
+        "lng": 76.8124,
+        "worldX": -937.87,
+        "worldY": 2.16,
+        "worldZ": -7675.05
+      },
+      {
+        "lat": 30.495,
+        "lng": 76.805,
+        "worldX": -941.05,
+        "worldY": 2.21,
+        "worldZ": -7697.8
+      },
+      {
+        "lat": 30.5639,
+        "lng": 76.8107,
+        "worldX": -938.6,
+        "worldY": 2.3,
+        "worldZ": -7728.12
+      },
+      {
+        "lat": 30.6327,
+        "lng": 76.8164,
+        "worldX": -936.16,
+        "worldY": 2.4,
+        "worldZ": -7758.39
+      },
+      {
+        "lat": 30.7016,
+        "lng": 76.8221,
+        "worldX": -933.72,
+        "worldY": 2.49,
+        "worldZ": -7788.7
+      },
+      {
+        "lat": 30.7468,
+        "lng": 76.8599,
+        "worldX": -917.51,
+        "worldY": 3.31,
+        "worldZ": -7808.59
+      },
+      {
+        "lat": 30.7919,
+        "lng": 76.8977,
+        "worldX": -901.3,
+        "worldY": 4.12,
+        "worldZ": -7828.44
+      },
+      {
+        "lat": 30.8371,
+        "lng": 76.9355,
+        "worldX": -885.1,
+        "worldY": 4.93,
+        "worldZ": -7848.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UMB",
+      "name": "Ambala Cantt Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.3398,
+      "lng": 76.8271,
+      "elevationM": 274
+    },
+    {
+      "code": "LAL",
+      "name": "Lalru",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.495,
+      "lng": 76.805,
+      "elevationM": 295
+    },
+    {
+      "code": "CDG",
+      "name": "Chandigarh Junction",
+      "distanceKm": 45,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.7016,
+      "lng": 76.8221,
+      "elevationM": 332
+    },
+    {
+      "code": "KLK",
+      "name": "Kalka",
+      "distanceKm": 67,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.8371,
+      "lng": 76.9355,
+      "elevationM": 658
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14331",
+      "name": "Delhi–Kalka Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "17:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 67,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14332",
+      "name": "Kalka–Delhi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 67,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "17:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14553",
+      "name": "Daulatpur Chowk–Delhi Himachal Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "00:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 67,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14554",
+      "name": "Delhi–Daulatpur Chowk Himachal Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 67,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "00:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12231",
+      "name": "Lucknow–Chandigarh SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "01:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 67,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12232",
+      "name": "Chandigarh–Lucknow SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 67,
+          "platform": 4
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "01:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "VGLJ-DBA-GWL",
+    "name": "Virangana Lakshmibai Jhansi Jn – Dabra – Gwalior Jn Corridor",
+    "zones": [
+      "NCR"
+    ],
+    "totalDistanceKm": 97,
+    "waypoints": [
+      {
+        "lat": 25.4484,
+        "lng": 78.5567,
+        "worldX": -190.05,
+        "worldY": 2.13,
+        "worldZ": -5477.3
+      },
+      {
+        "lat": 25.5216,
+        "lng": 78.5205,
+        "worldX": -205.57,
+        "worldY": 2.01,
+        "worldZ": -5509.5
+      },
+      {
+        "lat": 25.5948,
+        "lng": 78.4842,
+        "worldX": -221.14,
+        "worldY": 1.89,
+        "worldZ": -5541.71
+      },
+      {
+        "lat": 25.668,
+        "lng": 78.448,
+        "worldX": -236.66,
+        "worldY": 1.77,
+        "worldZ": -5573.92
+      },
+      {
+        "lat": 25.7403,
+        "lng": 78.408,
+        "worldX": -253.8,
+        "worldY": 1.69,
+        "worldZ": -5605.73
+      },
+      {
+        "lat": 25.8127,
+        "lng": 78.368,
+        "worldX": -270.95,
+        "worldY": 1.61,
+        "worldZ": -5637.59
+      },
+      {
+        "lat": 25.885,
+        "lng": 78.328,
+        "worldX": -288.1,
+        "worldY": 1.53,
+        "worldZ": -5669.4
+      },
+      {
+        "lat": 25.9467,
+        "lng": 78.297,
+        "worldX": -301.39,
+        "worldY": 1.54,
+        "worldZ": -5696.55
+      },
+      {
+        "lat": 26.0083,
+        "lng": 78.266,
+        "worldX": -314.68,
+        "worldY": 1.55,
+        "worldZ": -5723.65
+      },
+      {
+        "lat": 26.07,
+        "lng": 78.235,
+        "worldX": -327.97,
+        "worldY": 1.56,
+        "worldZ": -5750.8
+      },
+      {
+        "lat": 26.1194,
+        "lng": 78.2176,
+        "worldX": -335.43,
+        "worldY": 1.57,
+        "worldZ": -5772.54
+      },
+      {
+        "lat": 26.1689,
+        "lng": 78.2002,
+        "worldX": -342.89,
+        "worldY": 1.58,
+        "worldZ": -5794.32
+      },
+      {
+        "lat": 26.2183,
+        "lng": 78.1828,
+        "worldX": -350.35,
+        "worldY": 1.59,
+        "worldZ": -5816.05
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VGLJ",
+      "name": "Virangana Lakshmibai Jhansi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4484,
+      "lng": 78.5567,
+      "elevationM": 284
+    },
+    {
+      "code": "DAA",
+      "name": "Datia",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.668,
+      "lng": 78.448,
+      "elevationM": 236
+    },
+    {
+      "code": "DBA",
+      "name": "Dabra",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.885,
+      "lng": 78.328,
+      "elevationM": 204
+    },
+    {
+      "code": "ATRI",
+      "name": "Antri",
+      "distanceKm": 76,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.07,
+      "lng": 78.235,
+      "elevationM": 208
+    },
+    {
+      "code": "GWL",
+      "name": "Gwalior Junction",
+      "distanceKm": 97,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.2183,
+      "lng": 78.1828,
+      "elevationM": 212
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12137",
+      "name": "CSMT Mumbai–Firozpur Punjab Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GWL",
+          "arr": "17:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 97,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12138",
+      "name": "Firozpur–CSMT Mumbai Punjab Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GWL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 97,
+          "platform": 2
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "17:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12405",
+      "name": "Bhusaval–Hazrat Nizamuddin Gondwana SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GWL",
+          "arr": "01:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 97,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12406",
+      "name": "Hazrat Nizamuddin–Bhusaval Gondwana SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GWL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 97,
+          "platform": 2
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12189",
+      "name": "Jabalpur–Hazrat Nizamuddin Mahakoshal SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GWL",
+          "arr": "01:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 97,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12190",
+      "name": "Hazrat Nizamuddin–Jabalpur Mahakoshal SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GWL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 97,
+          "platform": 4
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "01:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

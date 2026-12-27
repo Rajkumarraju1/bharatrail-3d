@@ -1,0 +1,454 @@
+{
+  "corridor": {
+    "id": "CLT-SRR",
+    "name": "Kozhikode – Shoranur Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 86,
+    "waypoints": [
+      {
+        "lat": 11.2478,
+        "lng": 75.812,
+        "worldX": -1366.77,
+        "worldY": 0.09,
+        "worldZ": 770.97
+      },
+      {
+        "lat": 11.176,
+        "lng": 75.854,
+        "worldX": -1348.76,
+        "worldY": 0.1,
+        "worldZ": 802.56
+      },
+      {
+        "lat": 11.045,
+        "lng": 75.896,
+        "worldX": -1330.76,
+        "worldY": 0.09,
+        "worldZ": 860.2
+      },
+      {
+        "lat": 10.976,
+        "lng": 75.918,
+        "worldX": -1321.32,
+        "worldY": 0.1,
+        "worldZ": 890.56
+      },
+      {
+        "lat": 10.9165,
+        "lng": 75.935,
+        "worldX": -1314.04,
+        "worldY": 0.12,
+        "worldZ": 916.74
+      },
+      {
+        "lat": 10.871,
+        "lng": 75.984,
+        "worldX": -1293.03,
+        "worldY": 0.15,
+        "worldZ": 936.76
+      },
+      {
+        "lat": 10.838,
+        "lng": 76.038,
+        "worldX": -1269.88,
+        "worldY": 0.2,
+        "worldZ": 951.28
+      },
+      {
+        "lat": 10.805,
+        "lng": 76.192,
+        "worldX": -1203.85,
+        "worldY": 0.24,
+        "worldZ": 965.8
+      },
+      {
+        "lat": 10.785,
+        "lng": 76.235,
+        "worldX": -1185.42,
+        "worldY": 0.27,
+        "worldZ": 974.6
+      },
+      {
+        "lat": 10.7616,
+        "lng": 76.2711,
+        "worldX": -1169.94,
+        "worldY": 0.32,
+        "worldZ": 984.9
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CLT",
+      "name": "Kozhikode",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.2478,
+      "lng": 75.812,
+      "elevationM": 12
+    },
+    {
+      "code": "FK",
+      "name": "Ferok",
+      "distanceKm": 12,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.176,
+      "lng": 75.854,
+      "elevationM": 14
+    },
+    {
+      "code": "PGI",
+      "name": "Parappanangadi",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.045,
+      "lng": 75.896,
+      "elevationM": 12
+    },
+    {
+      "code": "TA",
+      "name": "Tanur",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.976,
+      "lng": 75.918,
+      "elevationM": 14
+    },
+    {
+      "code": "TIR",
+      "name": "Tirur",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.9165,
+      "lng": 75.935,
+      "elevationM": 16
+    },
+    {
+      "code": "TUA",
+      "name": "Tirunavaya",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.871,
+      "lng": 75.984,
+      "elevationM": 20
+    },
+    {
+      "code": "KTU",
+      "name": "Kuttippuram",
+      "distanceKm": 63,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.838,
+      "lng": 76.038,
+      "elevationM": 26
+    },
+    {
+      "code": "PTB",
+      "name": "Pattambi",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.805,
+      "lng": 76.192,
+      "elevationM": 32
+    },
+    {
+      "code": "SRR",
+      "name": "Shoranur Junction",
+      "distanceKm": 86,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7616,
+      "lng": 76.2711,
+      "elevationM": 42
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20715",
+      "name": "Kozhikode–Shoranur Malabar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "07:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20716",
+      "name": "Shoranur–Kozhikode Malabar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 2
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "17:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12081",
+      "name": "Kozhikode–Shoranur Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TIR",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12082",
+      "name": "Shoranur–Kozhikode Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "00:08",
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 4
+        },
+        {
+          "stationCode": "TIR",
+          "arr": "00:36",
+          "dep": "00:38",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 2
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "16305",
+      "name": "Kozhikode–Shoranur Ernakulam Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "23:37",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "FK",
+          "arr": "23:47",
+          "dep": "23:49",
+          "haltMins": 2,
+          "distanceKm": 12,
+          "platform": 1
+        },
+        {
+          "stationCode": "PGI",
+          "arr": "23:59",
+          "dep": "00:01",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 1
+        },
+        {
+          "stationCode": "TA",
+          "arr": "00:10",
+          "dep": "00:12",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 1
+        },
+        {
+          "stationCode": "TIR",
+          "arr": "00:20",
+          "dep": "00:22",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 1
+        },
+        {
+          "stationCode": "TUA",
+          "arr": "00:31",
+          "dep": "00:33",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTU",
+          "arr": "00:49",
+          "dep": "00:51",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTB",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 74,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "16306",
+      "name": "Shoranur–Kozhikode Nilambur Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "23:26",
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 6
+        },
+        {
+          "stationCode": "PTB",
+          "arr": "23:37",
+          "dep": "23:39",
+          "haltMins": 2,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "KTU",
+          "arr": "23:49",
+          "dep": "23:51",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 2
+        },
+        {
+          "stationCode": "TUA",
+          "arr": "00:00",
+          "dep": "00:02",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIR",
+          "arr": "00:11",
+          "dep": "00:13",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 2
+        },
+        {
+          "stationCode": "TA",
+          "arr": "00:21",
+          "dep": "00:23",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 2
+        },
+        {
+          "stationCode": "PGI",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 2
+        },
+        {
+          "stationCode": "FK",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 12,
+          "platform": 2
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "01:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

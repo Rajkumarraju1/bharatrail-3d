@@ -1,0 +1,308 @@
+{
+  "corridor": {
+    "id": "KAWR-MAO-VSG",
+    "name": "Karwar – Madgaon Jn – Vasco-da-Gama Corridor",
+    "zones": [
+      "KR",
+      "SWR"
+    ],
+    "totalDistanceKm": 96,
+    "waypoints": [
+      {
+        "lat": 14.8124,
+        "lng": 74.1605,
+        "worldX": -2074.8,
+        "worldY": 0.12,
+        "worldZ": -797.46
+      },
+      {
+        "lat": 14.8602,
+        "lng": 74.1377,
+        "worldX": -2084.58,
+        "worldY": 0.14,
+        "worldZ": -818.49
+      },
+      {
+        "lat": 14.908,
+        "lng": 74.115,
+        "worldX": -2094.31,
+        "worldY": 0.15,
+        "worldZ": -839.52
+      },
+      {
+        "lat": 14.9602,
+        "lng": 74.0733,
+        "worldX": -2112.19,
+        "worldY": 0.16,
+        "worldZ": -862.49
+      },
+      {
+        "lat": 15.0124,
+        "lng": 74.0315,
+        "worldX": -2130.11,
+        "worldY": 0.16,
+        "worldZ": -885.46
+      },
+      {
+        "lat": 15.0792,
+        "lng": 74.0147,
+        "worldX": -2137.31,
+        "worldY": 0.19,
+        "worldZ": -914.85
+      },
+      {
+        "lat": 15.146,
+        "lng": 73.998,
+        "worldX": -2144.47,
+        "worldY": 0.21,
+        "worldZ": -944.24
+      },
+      {
+        "lat": 15.2072,
+        "lng": 73.9837,
+        "worldX": -2150.6,
+        "worldY": 0.19,
+        "worldZ": -971.17
+      },
+      {
+        "lat": 15.2683,
+        "lng": 73.9693,
+        "worldX": -2156.78,
+        "worldY": 0.16,
+        "worldZ": -998.05
+      },
+      {
+        "lat": 15.2947,
+        "lng": 73.9537,
+        "worldX": -2163.46,
+        "worldY": 0.15,
+        "worldZ": -1009.67
+      },
+      {
+        "lat": 15.321,
+        "lng": 73.938,
+        "worldX": -2170.19,
+        "worldY": 0.14,
+        "worldZ": -1021.24
+      },
+      {
+        "lat": 15.3596,
+        "lng": 73.904,
+        "worldX": -2184.77,
+        "worldY": 0.11,
+        "worldZ": -1038.22
+      },
+      {
+        "lat": 15.3982,
+        "lng": 73.87,
+        "worldX": -2199.35,
+        "worldY": 0.09,
+        "worldZ": -1055.21
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KAWR",
+      "name": "Karwar",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 14.8124,
+      "lng": 74.1605,
+      "elevationM": 16
+    },
+    {
+      "code": "CNO",
+      "name": "Canacona",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.0124,
+      "lng": 74.0315,
+      "elevationM": 22
+    },
+    {
+      "code": "BALL",
+      "name": "Balli",
+      "distanceKm": 52,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.146,
+      "lng": 73.998,
+      "elevationM": 28
+    },
+    {
+      "code": "MAO",
+      "name": "Madgaon Junction",
+      "distanceKm": 69,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 15.2683,
+      "lng": 73.9693,
+      "elevationM": 21
+    },
+    {
+      "code": "VSG",
+      "name": "Vasco-da-Gama",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.3982,
+      "lng": 73.87,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12779",
+      "name": "Vasco-da-Gama–Hazrat Nizamuddin Goa Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KAWR",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "07:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12780",
+      "name": "Hazrat Nizamuddin–Vasco-da-Gama Goa Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "KAWR",
+          "arr": "18:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17315",
+      "name": "Vasco-da-Gama–Velankanni Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KAWR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "01:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17316",
+      "name": "Velankanni–Vasco-da-Gama Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "KAWR",
+          "arr": "01:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "50101",
+      "name": "Ratnagiri–Madgaon Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KAWR",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "01:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "50102",
+      "name": "Madgaon–Ratnagiri Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 4
+        },
+        {
+          "stationCode": "KAWR",
+          "arr": "01:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

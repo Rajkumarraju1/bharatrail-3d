@@ -1,0 +1,384 @@
+{
+  "corridor": {
+    "id": "ADI-RJT-JAM-OKHA",
+    "name": "Ahmedabad – Rajkot – Jamnagar – Okha Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 499,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 23.1229,
+        "lng": 72.0545,
+        "worldX": -2977.69,
+        "worldY": 0.21,
+        "worldZ": -4454.08
+      },
+      {
+        "lat": 22.845,
+        "lng": 71.785,
+        "worldX": -3093.24,
+        "worldY": 0.39,
+        "worldZ": -4331.8
+      },
+      {
+        "lat": 22.7285,
+        "lng": 71.6378,
+        "worldX": -3156.34,
+        "worldY": 0.55,
+        "worldZ": -4280.54
+      },
+      {
+        "lat": 22.58,
+        "lng": 71.205,
+        "worldX": -3341.89,
+        "worldY": 0.61,
+        "worldZ": -4215.2
+      },
+      {
+        "lat": 22.6164,
+        "lng": 70.9502,
+        "worldX": -3451.13,
+        "worldY": 0.65,
+        "worldZ": -4231.22
+      },
+      {
+        "lat": 22.48,
+        "lng": 70.88,
+        "worldX": -3481.23,
+        "worldY": 0.84,
+        "worldZ": -4171.2
+      },
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      },
+      {
+        "lat": 22.33,
+        "lng": 70.72,
+        "worldX": -3549.83,
+        "worldY": 0.86,
+        "worldZ": -4105.2
+      },
+      {
+        "lat": 22.436,
+        "lng": 70.605,
+        "worldX": -3599.13,
+        "worldY": 0.58,
+        "worldZ": -4151.84
+      },
+      {
+        "lat": 22.472,
+        "lng": 70.055,
+        "worldX": -3834.93,
+        "worldY": 0.15,
+        "worldZ": -4167.68
+      },
+      {
+        "lat": 22.208,
+        "lng": 69.654,
+        "worldX": -4006.84,
+        "worldY": 0.24,
+        "worldZ": -4051.52
+      },
+      {
+        "lat": 22.35,
+        "lng": 69.15,
+        "worldX": -4222.92,
+        "worldY": 0.1,
+        "worldZ": -4114
+      },
+      {
+        "lat": 22.467,
+        "lng": 69.072,
+        "worldX": -4256.36,
+        "worldY": 0.06,
+        "worldZ": -4165.48
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "VG",
+      "name": "Viramgam Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1229,
+      "lng": 72.0545,
+      "elevationM": 28
+    },
+    {
+      "code": "LKW",
+      "name": "Lakhtar",
+      "distanceKm": 103,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.845,
+      "lng": 71.785,
+      "elevationM": 52
+    },
+    {
+      "code": "SUNR",
+      "name": "Surendranagar Junction",
+      "distanceKm": 131,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7285,
+      "lng": 71.6378,
+      "elevationM": 73
+    },
+    {
+      "code": "THDR",
+      "name": "Than Junction",
+      "distanceKm": 166,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.58,
+      "lng": 71.205,
+      "elevationM": 82
+    },
+    {
+      "code": "WKR",
+      "name": "Wankaner Junction",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.6164,
+      "lng": 70.9502,
+      "elevationM": 86
+    },
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 246,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    },
+    {
+      "code": "PDH",
+      "name": "Padadhari",
+      "distanceKm": 274,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.436,
+      "lng": 70.605,
+      "elevationM": 78
+    },
+    {
+      "code": "JAM",
+      "name": "Jamnagar",
+      "distanceKm": 333,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.472,
+      "lng": 70.055,
+      "elevationM": 20
+    },
+    {
+      "code": "KMBL",
+      "name": "Khambhalia",
+      "distanceKm": 387,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.208,
+      "lng": 69.654,
+      "elevationM": 32
+    },
+    {
+      "code": "DWK",
+      "name": "Dwarka",
+      "distanceKm": 469,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.35,
+      "lng": 69.15,
+      "elevationM": 14
+    },
+    {
+      "code": "OKHA",
+      "name": "Okha",
+      "distanceKm": 499,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.467,
+      "lng": 69.072,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22945",
+      "name": "Mumbai Central–Okha Saurashtra Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "OKHA",
+          "arr": "23:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 499,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22946",
+      "name": "Okha–Mumbai Central Saurashtra Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OKHA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 499,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "23:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19573",
+      "name": "Okha–Jaipur Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "OKHA",
+          "arr": "07:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 499,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19574",
+      "name": "Jaipur–Okha Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OKHA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 499,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "07:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22905",
+      "name": "Okha–Shalimar SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "OKHA",
+          "arr": "08:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 499,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22906",
+      "name": "Shalimar–Okha SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "OKHA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 499,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "08:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

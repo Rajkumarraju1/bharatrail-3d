@@ -347,6 +347,10 @@ export function HorizontalRakeScene({
       _lookAt,
       interiorOpenRef.current
     );
+    if (camera instanceof THREE.PerspectiveCamera && Math.abs(camera.near - 0.025) > 1e-4) {
+      camera.near = 0.025;
+      camera.updateProjectionMatrix();
+    }
     camera.lookAt(_lookAt);
   }, [camera, layout.slots.length, train.trainNumber, unitsMeta]);
 

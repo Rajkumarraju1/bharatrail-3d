@@ -1,0 +1,529 @@
+{
+  "corridor": {
+    "id": "SA-KPD",
+    "name": "Salem – Katpadi Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 204,
+    "waypoints": [
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      },
+      {
+        "lat": 11.9885,
+        "lng": 78.2485,
+        "worldX": -322.19,
+        "worldY": 2.86,
+        "worldZ": 445.06
+      },
+      {
+        "lat": 12.1172,
+        "lng": 78.3958,
+        "worldX": -259.03,
+        "worldY": 2.98,
+        "worldZ": 388.43
+      },
+      {
+        "lat": 12.2385,
+        "lng": 78.4265,
+        "worldX": -245.87,
+        "worldY": 3.04,
+        "worldZ": 335.06
+      },
+      {
+        "lat": 12.3168,
+        "lng": 78.4635,
+        "worldX": -230.01,
+        "worldY": 3.01,
+        "worldZ": 300.61
+      },
+      {
+        "lat": 12.4965,
+        "lng": 78.5625,
+        "worldX": -187.57,
+        "worldY": 2.94,
+        "worldZ": 221.54
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.6815,
+        "lng": 78.6188,
+        "worldX": -163.43,
+        "worldY": 2.74,
+        "worldZ": 140.14
+      },
+      {
+        "lat": 12.7918,
+        "lng": 78.7164,
+        "worldX": -121.59,
+        "worldY": 2.36,
+        "worldZ": 91.61
+      },
+      {
+        "lat": 12.9278,
+        "lng": 78.8925,
+        "worldX": -46.09,
+        "worldY": 2.01,
+        "worldZ": 31.77
+      },
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SA",
+      "name": "Salem Jn",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    },
+    {
+      "code": "BQI",
+      "name": "Bommidi",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.9885,
+      "lng": 78.2485,
+      "elevationM": 382
+    },
+    {
+      "code": "MAP",
+      "name": "Morappur",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.1172,
+      "lng": 78.3958,
+      "elevationM": 398
+    },
+    {
+      "code": "DST",
+      "name": "Dasampatti",
+      "distanceKm": 82,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.2385,
+      "lng": 78.4265,
+      "elevationM": 405
+    },
+    {
+      "code": "SLY",
+      "name": "Samalpatti",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.3168,
+      "lng": 78.4635,
+      "elevationM": 402
+    },
+    {
+      "code": "TPT",
+      "name": "Tirupattur",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.4965,
+      "lng": 78.5625,
+      "elevationM": 392
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Junction",
+      "distanceKm": 122,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "VN",
+      "name": "Vaniyambadi",
+      "distanceKm": 138,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.6815,
+      "lng": 78.6188,
+      "elevationM": 365
+    },
+    {
+      "code": "AB",
+      "name": "Ambur",
+      "distanceKm": 154,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.7918,
+      "lng": 78.7164,
+      "elevationM": 315
+    },
+    {
+      "code": "GYM",
+      "name": "Gudiyattam",
+      "distanceKm": 175,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.9278,
+      "lng": 78.8925,
+      "elevationM": 268
+    },
+    {
+      "code": "KPD",
+      "name": "Katpadi Junction",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20725",
+      "name": "Salem–Katpadi Shevaroy Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "07:13",
+          "dep": "07:15",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 1
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "08:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20726",
+      "name": "Katpadi–Salem Shevaroy Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "17:25",
+          "dep": "17:27",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "18:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12063",
+      "name": "Salem–Katpadi Yercaud Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 3
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12064",
+      "name": "Katpadi–Salem Yercaud Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 4
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 4
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12671",
+      "name": "Salem–Katpadi Javadi Hills Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BQI",
+          "arr": "23:52",
+          "dep": "23:54",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "MAP",
+          "arr": "00:11",
+          "dep": "00:13",
+          "haltMins": 2,
+          "distanceKm": 66,
+          "platform": 1
+        },
+        {
+          "stationCode": "DST",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 1
+        },
+        {
+          "stationCode": "SLY",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPT",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 108,
+          "platform": 1
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 5
+        },
+        {
+          "stationCode": "VN",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 138,
+          "platform": 1
+        },
+        {
+          "stationCode": "AB",
+          "arr": "01:26",
+          "dep": "01:28",
+          "haltMins": 2,
+          "distanceKm": 154,
+          "platform": 1
+        },
+        {
+          "stationCode": "GYM",
+          "arr": "01:41",
+          "dep": "01:43",
+          "haltMins": 2,
+          "distanceKm": 175,
+          "platform": 1
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "02:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "16859",
+      "name": "Katpadi–Salem Palar Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "23:05",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        },
+        {
+          "stationCode": "GYM",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 175,
+          "platform": 2
+        },
+        {
+          "stationCode": "AB",
+          "arr": "23:41",
+          "dep": "23:43",
+          "haltMins": 2,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "VN",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 138,
+          "platform": 2
+        },
+        {
+          "stationCode": "JTJ",
+          "arr": "00:07",
+          "dep": "00:09",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 6
+        },
+        {
+          "stationCode": "TPT",
+          "arr": "00:19",
+          "dep": "00:21",
+          "haltMins": 2,
+          "distanceKm": 108,
+          "platform": 2
+        },
+        {
+          "stationCode": "SLY",
+          "arr": "00:31",
+          "dep": "00:33",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "DST",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAP",
+          "arr": "01:20",
+          "dep": "01:22",
+          "haltMins": 2,
+          "distanceKm": 66,
+          "platform": 2
+        },
+        {
+          "stationCode": "BQI",
+          "arr": "01:41",
+          "dep": "01:43",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "02:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "NLDM-UHL-DLPC",
+    "name": "Nangal Dam – Una Himachal – Amb Andaura – Daulatpur Chowk Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 60,
+    "waypoints": [
+      {
+        "lat": 31.385,
+        "lng": 76.375,
+        "worldX": -1125.4,
+        "worldY": 2.46,
+        "worldZ": -8089.4
+      },
+      {
+        "lat": 31.4127,
+        "lng": 76.3383,
+        "worldX": -1141.13,
+        "worldY": 2.56,
+        "worldZ": -8101.59
+      },
+      {
+        "lat": 31.4403,
+        "lng": 76.3017,
+        "worldX": -1156.82,
+        "worldY": 2.66,
+        "worldZ": -8113.73
+      },
+      {
+        "lat": 31.468,
+        "lng": 76.265,
+        "worldX": -1172.56,
+        "worldY": 2.77,
+        "worldZ": -8125.92
+      },
+      {
+        "lat": 31.537,
+        "lng": 76.205,
+        "worldX": -1198.28,
+        "worldY": 2.88,
+        "worldZ": -8156.28
+      },
+      {
+        "lat": 31.606,
+        "lng": 76.145,
+        "worldX": -1224,
+        "worldY": 3,
+        "worldZ": -8186.64
+      },
+      {
+        "lat": 31.675,
+        "lng": 76.085,
+        "worldX": -1249.73,
+        "worldY": 3.11,
+        "worldZ": -8217
+      },
+      {
+        "lat": 31.715,
+        "lng": 76.055,
+        "worldX": -1262.59,
+        "worldY": 3.19,
+        "worldZ": -8234.6
+      },
+      {
+        "lat": 31.755,
+        "lng": 76.025,
+        "worldX": -1275.45,
+        "worldY": 3.26,
+        "worldZ": -8252.2
+      },
+      {
+        "lat": 31.795,
+        "lng": 75.995,
+        "worldX": -1288.31,
+        "worldY": 3.34,
+        "worldZ": -8269.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NLDM",
+      "name": "Nangal Dam",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.385,
+      "lng": 76.375,
+      "elevationM": 328
+    },
+    {
+      "code": "UHL",
+      "name": "Una Himachal",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.468,
+      "lng": 76.265,
+      "elevationM": 369
+    },
+    {
+      "code": "AADR",
+      "name": "Amb Andaura",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.675,
+      "lng": 76.085,
+      "elevationM": 415
+    },
+    {
+      "code": "DLPC",
+      "name": "Daulatpur Chowk",
+      "distanceKm": 60,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.795,
+      "lng": 75.995,
+      "elevationM": 445
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14503",
+      "name": "Kalka–Shri Mata Vaishno Devi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NLDM",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DLPC",
+          "arr": "17:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 60,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14504",
+      "name": "Shri Mata Vaishno Devi–Kalka Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DLPC",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 60,
+          "platform": 2
+        },
+        {
+          "stationCode": "NLDM",
+          "arr": "17:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22709",
+      "name": "Hazur Sahib Nanded–Amb Andaura SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NLDM",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DLPC",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 60,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22710",
+      "name": "Amb Andaura–Hazur Sahib Nanded SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DLPC",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 60,
+          "platform": 2
+        },
+        {
+          "stationCode": "NLDM",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14541",
+      "name": "Chandigarh–Amritsar Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NLDM",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DLPC",
+          "arr": "01:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 60,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14542",
+      "name": "Amritsar–Chandigarh Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DLPC",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 60,
+          "platform": 3
+        },
+        {
+          "stationCode": "NLDM",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "BE-LKU-KGM",
+    "name": "Bareilly Jn – Bhojipura Jn – Lalkuan Jn – Kathgodam Corridor",
+    "zones": [
+      "NER"
+    ],
+    "totalDistanceKm": 112,
+    "waypoints": [
+      {
+        "lat": 28.347,
+        "lng": 79.415,
+        "worldX": 177.92,
+        "worldY": 1.29,
+        "worldZ": -6752.68
+      },
+      {
+        "lat": 28.431,
+        "lng": 79.435,
+        "worldX": 186.49,
+        "worldY": 1.33,
+        "worldZ": -6789.64
+      },
+      {
+        "lat": 28.515,
+        "lng": 79.455,
+        "worldX": 195.07,
+        "worldY": 1.36,
+        "worldZ": -6826.6
+      },
+      {
+        "lat": 28.645,
+        "lng": 79.475,
+        "worldX": 203.64,
+        "worldY": 1.43,
+        "worldZ": -6883.8
+      },
+      {
+        "lat": 28.775,
+        "lng": 79.495,
+        "worldX": 212.22,
+        "worldY": 1.48,
+        "worldZ": -6941
+      },
+      {
+        "lat": 28.845,
+        "lng": 79.5025,
+        "worldX": 215.43,
+        "worldY": 1.54,
+        "worldZ": -6971.8
+      },
+      {
+        "lat": 28.915,
+        "lng": 79.51,
+        "worldX": 218.65,
+        "worldY": 1.6,
+        "worldZ": -7002.6
+      },
+      {
+        "lat": 28.995,
+        "lng": 79.5125,
+        "worldX": 219.72,
+        "worldY": 1.76,
+        "worldZ": -7037.8
+      },
+      {
+        "lat": 29.075,
+        "lng": 79.515,
+        "worldX": 220.79,
+        "worldY": 1.92,
+        "worldZ": -7073
+      },
+      {
+        "lat": 29.1465,
+        "lng": 79.5175,
+        "worldX": 221.86,
+        "worldY": 2.55,
+        "worldZ": -7104.46
+      },
+      {
+        "lat": 29.218,
+        "lng": 79.52,
+        "worldX": 222.94,
+        "worldY": 3.18,
+        "worldZ": -7135.92
+      },
+      {
+        "lat": 29.24,
+        "lng": 79.5325,
+        "worldX": 228.29,
+        "worldY": 3.53,
+        "worldZ": -7145.6
+      },
+      {
+        "lat": 29.262,
+        "lng": 79.545,
+        "worldX": 233.65,
+        "worldY": 3.88,
+        "worldZ": -7155.28
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BE",
+      "name": "Bareilly Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.347,
+      "lng": 79.415,
+      "elevationM": 172
+    },
+    {
+      "code": "BPR",
+      "name": "Bhojipura Junction",
+      "distanceKm": 21,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 28.515,
+      "lng": 79.455,
+      "elevationM": 182
+    },
+    {
+      "code": "BHI",
+      "name": "Baheri",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.775,
+      "lng": 79.495,
+      "elevationM": 198
+    },
+    {
+      "code": "KHH",
+      "name": "Kichha",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.915,
+      "lng": 79.51,
+      "elevationM": 214
+    },
+    {
+      "code": "LKU",
+      "name": "Lalkuan Junction",
+      "distanceKm": 82,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.075,
+      "lng": 79.515,
+      "elevationM": 256
+    },
+    {
+      "code": "HDW",
+      "name": "Haldwani",
+      "distanceKm": 97,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.218,
+      "lng": 79.52,
+      "elevationM": 424
+    },
+    {
+      "code": "KGM",
+      "name": "Kathgodam",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.262,
+      "lng": 79.545,
+      "elevationM": 518
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15043",
+      "name": "Lucknow Jn–Kathgodam Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KGM",
+          "arr": "17:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15044",
+      "name": "Kathgodam–Lucknow Jn Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "BE",
+          "arr": "18:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12205",
+      "name": "New Delhi–Dehradun Nanda Devi AC SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BE",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KGM",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12206",
+      "name": "Dehradun–New Delhi Nanda Devi AC SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "BE",
+          "arr": "01:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15119",
+      "name": "Banaras–Dehradun Janata Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BE",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KGM",
+          "arr": "01:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15120",
+      "name": "Dehradun–Banaras Janata Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGM",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 3
+        },
+        {
+          "stationCode": "BE",
+          "arr": "02:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

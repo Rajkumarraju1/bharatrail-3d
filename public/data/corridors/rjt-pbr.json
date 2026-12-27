@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "RJT-PBR",
+    "name": "Rajkot – Jetalsar – Wansjaliya – Porbandar Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 216,
+    "waypoints": [
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      },
+      {
+        "lat": 21.964,
+        "lng": 70.799,
+        "worldX": -3515.96,
+        "worldY": 1.02,
+        "worldZ": -3944.16
+      },
+      {
+        "lat": 21.745,
+        "lng": 70.618,
+        "worldX": -3593.55,
+        "worldY": 0.66,
+        "worldZ": -3847.8
+      },
+      {
+        "lat": 21.72,
+        "lng": 70.54,
+        "worldX": -3627,
+        "worldY": 0.6,
+        "worldZ": -3836.8
+      },
+      {
+        "lat": 21.73,
+        "lng": 70.45,
+        "worldX": -3665.58,
+        "worldY": 0.55,
+        "worldZ": -3841.2
+      },
+      {
+        "lat": 21.74,
+        "lng": 70.28,
+        "worldX": -3738.46,
+        "worldY": 0.36,
+        "worldZ": -3845.6
+      },
+      {
+        "lat": 21.85,
+        "lng": 70.245,
+        "worldX": -3753.47,
+        "worldY": 0.39,
+        "worldZ": -3894
+      },
+      {
+        "lat": 21.905,
+        "lng": 70.03,
+        "worldX": -3845.64,
+        "worldY": 0.34,
+        "worldZ": -3918.2
+      },
+      {
+        "lat": 21.825,
+        "lng": 69.85,
+        "worldX": -3922.81,
+        "worldY": 0.21,
+        "worldZ": -3883
+      },
+      {
+        "lat": 21.6417,
+        "lng": 69.6293,
+        "worldX": -4017.43,
+        "worldY": 0.06,
+        "worldZ": -3802.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    },
+    {
+      "code": "GDL",
+      "name": "Gondal",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.964,
+      "lng": 70.799,
+      "elevationM": 136
+    },
+    {
+      "code": "JLR",
+      "name": "Jetalsar Junction",
+      "distanceKm": 75,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.745,
+      "lng": 70.618,
+      "elevationM": 88
+    },
+    {
+      "code": "DOJ",
+      "name": "Dhoraji",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.73,
+      "lng": 70.45,
+      "elevationM": 73
+    },
+    {
+      "code": "UPL",
+      "name": "Upleta",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.74,
+      "lng": 70.28,
+      "elevationM": 48
+    },
+    {
+      "code": "BHY",
+      "name": "Bhayavadar",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.85,
+      "lng": 70.245,
+      "elevationM": 52
+    },
+    {
+      "code": "JMR",
+      "name": "Jam Jodhpur",
+      "distanceKm": 155,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.905,
+      "lng": 70.03,
+      "elevationM": 45
+    },
+    {
+      "code": "WSJ",
+      "name": "Wansjaliya Junction",
+      "distanceKm": 178,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 21.825,
+      "lng": 69.85,
+      "elevationM": 28
+    },
+    {
+      "code": "PBR",
+      "name": "Porbandar",
+      "distanceKm": 216,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.6417,
+      "lng": 69.6293,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19571",
+      "name": "Rajkot–Porbandar Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PBR",
+          "arr": "19:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 216,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19572",
+      "name": "Porbandar–Rajkot Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PBR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 216,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "19:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19205",
+      "name": "Porbandar–Mahuva Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PBR",
+          "arr": "02:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 216,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19206",
+      "name": "Mahuva–Porbandar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PBR",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 216,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "02:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22969",
+      "name": "Okha–Banaras SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PBR",
+          "arr": "03:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 216,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22970",
+      "name": "Banaras–Okha SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PBR",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 216,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

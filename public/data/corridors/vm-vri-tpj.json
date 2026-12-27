@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "VM-VRI-TPJ",
+    "name": "Villupuram Jn – Vriddhachalam Jn – Tiruchchirappalli Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 177,
+    "waypoints": [
+      {
+        "lat": 11.9367,
+        "lng": 79.4979,
+        "worldX": 213.46,
+        "worldY": 0.32,
+        "worldZ": 467.85
+      },
+      {
+        "lat": 11.798,
+        "lng": 79.412,
+        "worldX": 176.63,
+        "worldY": 0.39,
+        "worldZ": 528.88
+      },
+      {
+        "lat": 11.69,
+        "lng": 79.29,
+        "worldX": 124.33,
+        "worldY": 0.45,
+        "worldZ": 576.4
+      },
+      {
+        "lat": 11.5162,
+        "lng": 79.3183,
+        "worldX": 136.46,
+        "worldY": 0.34,
+        "worldZ": 652.87
+      },
+      {
+        "lat": 11.404,
+        "lng": 79.222,
+        "worldX": 95.18,
+        "worldY": 0.42,
+        "worldZ": 702.24
+      },
+      {
+        "lat": 11.258,
+        "lng": 79.168,
+        "worldX": 72.03,
+        "worldY": 0.51,
+        "worldZ": 766.48
+      },
+      {
+        "lat": 11.1401,
+        "lng": 79.0786,
+        "worldX": 33.7,
+        "worldY": 0.63,
+        "worldZ": 818.36
+      },
+      {
+        "lat": 11.012,
+        "lng": 78.938,
+        "worldX": -26.58,
+        "worldY": 0.61,
+        "worldZ": 874.72
+      },
+      {
+        "lat": 10.873,
+        "lng": 78.818,
+        "worldX": -78.03,
+        "worldY": 0.55,
+        "worldZ": 935.88
+      },
+      {
+        "lat": 10.858,
+        "lng": 78.686,
+        "worldX": -134.62,
+        "worldY": 0.58,
+        "worldZ": 942.48
+      },
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VM",
+      "name": "Villupuram Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.9367,
+      "lng": 79.4979,
+      "elevationM": 42
+    },
+    {
+      "code": "PRKL",
+      "name": "Parikkal",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.798,
+      "lng": 79.412,
+      "elevationM": 52
+    },
+    {
+      "code": "ULU",
+      "name": "Ulundurpet",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.69,
+      "lng": 79.29,
+      "elevationM": 60
+    },
+    {
+      "code": "VRI",
+      "name": "Vriddhachalam Junction",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 11.5162,
+      "lng": 79.3183,
+      "elevationM": 46
+    },
+    {
+      "code": "PNV",
+      "name": "Pennadam",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.404,
+      "lng": 79.222,
+      "elevationM": 56
+    },
+    {
+      "code": "SND",
+      "name": "Sendurai",
+      "distanceKm": 91,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.258,
+      "lng": 79.168,
+      "elevationM": 68
+    },
+    {
+      "code": "ALU",
+      "name": "Ariyalur",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 11.1401,
+      "lng": 79.0786,
+      "elevationM": 84
+    },
+    {
+      "code": "KPMM",
+      "name": "Kallagam",
+      "distanceKm": 129,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.012,
+      "lng": 78.938,
+      "elevationM": 82
+    },
+    {
+      "code": "LGL",
+      "name": "Lalgudi",
+      "distanceKm": 152,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.873,
+      "lng": 78.818,
+      "elevationM": 74
+    },
+    {
+      "code": "TPJ",
+      "name": "Tiruchchirappalli Junction",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16127",
+      "name": "Chennai Egmore–Guruvayur Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "09:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16128",
+      "name": "Guruvayur–Chennai Egmore Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "VM",
+          "arr": "19:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12633",
+      "name": "Chennai Egmore–Kanniyakumari SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "02:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12634",
+      "name": "Kanniyakumari–Chennai Egmore SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "VM",
+          "arr": "02:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12693",
+      "name": "Chennai Egmore–Tuticorin Pearl City SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "03:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12694",
+      "name": "Tuticorin–Chennai Egmore Pearl City SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 4
+        },
+        {
+          "stationCode": "VM",
+          "arr": "03:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "corridor": {
+    "id": "BRKA-RNC-HTE",
+    "name": "Barkakana Jn – Sanki – Ranchi Jn – Hatia Corridor",
+    "zones": [
+      "ECR",
+      "SER"
+    ],
+    "totalDistanceKm": 104,
+    "waypoints": [
+      {
+        "lat": 23.6228,
+        "lng": 85.4688,
+        "worldX": 2773.32,
+        "worldY": 2.56,
+        "worldZ": -4674.03
+      },
+      {
+        "lat": 23.5805,
+        "lng": 85.4797,
+        "worldX": 2778,
+        "worldY": 3.01,
+        "worldZ": -4655.42
+      },
+      {
+        "lat": 23.5381,
+        "lng": 85.4906,
+        "worldX": 2782.67,
+        "worldY": 3.46,
+        "worldZ": -4636.76
+      },
+      {
+        "lat": 23.4958,
+        "lng": 85.5015,
+        "worldX": 2787.34,
+        "worldY": 3.9,
+        "worldZ": -4618.15
+      },
+      {
+        "lat": 23.4532,
+        "lng": 85.4793,
+        "worldX": 2777.82,
+        "worldY": 4.14,
+        "worldZ": -4599.41
+      },
+      {
+        "lat": 23.4106,
+        "lng": 85.4572,
+        "worldX": 2768.35,
+        "worldY": 4.37,
+        "worldZ": -4580.66
+      },
+      {
+        "lat": 23.368,
+        "lng": 85.435,
+        "worldX": 2758.83,
+        "worldY": 4.61,
+        "worldZ": -4561.92
+      },
+      {
+        "lat": 23.3629,
+        "lng": 85.3969,
+        "worldX": 2742.5,
+        "worldY": 4.7,
+        "worldZ": -4559.68
+      },
+      {
+        "lat": 23.3577,
+        "lng": 85.3587,
+        "worldX": 2726.12,
+        "worldY": 4.79,
+        "worldZ": -4557.39
+      },
+      {
+        "lat": 23.3526,
+        "lng": 85.3206,
+        "worldX": 2709.79,
+        "worldY": 4.88,
+        "worldZ": -4555.14
+      },
+      {
+        "lat": 23.3301,
+        "lng": 85.3171,
+        "worldX": 2708.28,
+        "worldY": 4.89,
+        "worldZ": -4545.24
+      },
+      {
+        "lat": 23.3075,
+        "lng": 85.3135,
+        "worldX": 2706.74,
+        "worldY": 4.91,
+        "worldZ": -4535.3
+      },
+      {
+        "lat": 23.285,
+        "lng": 85.31,
+        "worldX": 2705.24,
+        "worldY": 4.91,
+        "worldZ": -4525.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BRKA",
+      "name": "Barkakana Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.6228,
+      "lng": 85.4688,
+      "elevationM": 342
+    },
+    {
+      "code": "SHKI",
+      "name": "Sanki",
+      "distanceKm": 27,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.4958,
+      "lng": 85.5015,
+      "elevationM": 520
+    },
+    {
+      "code": "TIS",
+      "name": "Tatisilwai Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.368,
+      "lng": 85.435,
+      "elevationM": 615
+    },
+    {
+      "code": "RNC",
+      "name": "Ranchi Junction",
+      "distanceKm": 84,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3526,
+      "lng": 85.3206,
+      "elevationM": 651
+    },
+    {
+      "code": "HTE",
+      "name": "Hatia",
+      "distanceKm": 104,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.285,
+      "lng": 85.31,
+      "elevationM": 655
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18611",
+      "name": "Ranchi–Banaras Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRKA",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HTE",
+          "arr": "17:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 104,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18612",
+      "name": "Banaras–Ranchi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HTE",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 104,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "17:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18613",
+      "name": "Ranchi–Chopan Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRKA",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HTE",
+          "arr": "01:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 104,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18614",
+      "name": "Chopan–Ranchi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HTE",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 104,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "01:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20839",
+      "name": "Ranchi–New Delhi Rajdhani Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRKA",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HTE",
+          "arr": "01:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 104,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20840",
+      "name": "New Delhi–Ranchi Rajdhani Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HTE",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 104,
+          "platform": 4
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "01:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "corridor": {
+    "id": "JSM-JU",
+    "name": "Jaisalmer – Jodhpur Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 307,
+    "waypoints": [
+      {
+        "lat": 26.9157,
+        "lng": 70.9083,
+        "worldX": -3469.1,
+        "worldY": 1.72,
+        "worldZ": -6122.91
+      },
+      {
+        "lat": 26.9425,
+        "lng": 71.365,
+        "worldX": -3273.3,
+        "worldY": 1.76,
+        "worldZ": -6134.7
+      },
+      {
+        "lat": 26.9125,
+        "lng": 71.615,
+        "worldX": -3166.12,
+        "worldY": 1.84,
+        "worldZ": -6121.5
+      },
+      {
+        "lat": 26.92,
+        "lng": 71.9185,
+        "worldX": -3036,
+        "worldY": 1.81,
+        "worldZ": -6124.8
+      },
+      {
+        "lat": 27.0085,
+        "lng": 71.915,
+        "worldX": -3037.5,
+        "worldY": 1.78,
+        "worldZ": -6163.74
+      },
+      {
+        "lat": 27.131,
+        "lng": 72.368,
+        "worldX": -2843.29,
+        "worldY": 1.73,
+        "worldZ": -6217.64
+      },
+      {
+        "lat": 26.9825,
+        "lng": 72.5885,
+        "worldX": -2748.76,
+        "worldY": 1.91,
+        "worldZ": -6152.3
+      },
+      {
+        "lat": 26.7265,
+        "lng": 72.9125,
+        "worldX": -2609.85,
+        "worldY": 2.34,
+        "worldZ": -6039.66
+      },
+      {
+        "lat": 26.551,
+        "lng": 72.9365,
+        "worldX": -2599.56,
+        "worldY": 2.16,
+        "worldZ": -5962.44
+      },
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JSM",
+      "name": "Jaisalmer",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.9157,
+      "lng": 70.9083,
+      "elevationM": 229
+    },
+    {
+      "code": "SHRD",
+      "name": "Shribhadriya Lathi",
+      "distanceKm": 40,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9425,
+      "lng": 71.365,
+      "elevationM": 235
+    },
+    {
+      "code": "ODN",
+      "name": "Odhaniya Chacha",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9125,
+      "lng": 71.615,
+      "elevationM": 246
+    },
+    {
+      "code": "POK",
+      "name": "Pokhran",
+      "distanceKm": 96,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.92,
+      "lng": 71.9185,
+      "elevationM": 242
+    },
+    {
+      "code": "RDRA",
+      "name": "Ramdevra",
+      "distanceKm": 126,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.0085,
+      "lng": 71.915,
+      "elevationM": 238
+    },
+    {
+      "code": "PLCJ",
+      "name": "Phalodi Junction",
+      "distanceKm": 170,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.131,
+      "lng": 72.368,
+      "elevationM": 231
+    },
+    {
+      "code": "LOHA",
+      "name": "Lohawat",
+      "distanceKm": 199,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9825,
+      "lng": 72.5885,
+      "elevationM": 254
+    },
+    {
+      "code": "OSN",
+      "name": "Osiyan",
+      "distanceKm": 244,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.7265,
+      "lng": 72.9125,
+      "elevationM": 312
+    },
+    {
+      "code": "TIWR",
+      "name": "Tiwari",
+      "distanceKm": 271,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.551,
+      "lng": 72.9365,
+      "elevationM": 288
+    },
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 307,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20493",
+      "name": "Jaisalmer–Jodhpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "POK",
+          "arr": "07:18",
+          "dep": "07:20",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "08:10",
+          "dep": "08:12",
+          "haltMins": 2,
+          "distanceKm": 170,
+          "platform": 1
+        },
+        {
+          "stationCode": "JU",
+          "arr": "09:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 307,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20494",
+      "name": "Jodhpur–Jaisalmer Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "16:10",
+          "haltMins": 0,
+          "distanceKm": 307,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "17:36",
+          "dep": "17:38",
+          "haltMins": 2,
+          "distanceKm": 170,
+          "platform": 2
+        },
+        {
+          "stationCode": "POK",
+          "arr": "18:28",
+          "dep": "18:30",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "19:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14659",
+      "name": "Jaisalmer–Jodhpur Thar Express Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "22:25",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 126,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 170,
+          "platform": 3
+        },
+        {
+          "stationCode": "OSN",
+          "arr": "01:22",
+          "dep": "01:24",
+          "haltMins": 2,
+          "distanceKm": 244,
+          "platform": 1
+        },
+        {
+          "stationCode": "JU",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 307,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14660",
+      "name": "Jodhpur–Jaisalmer Thar Express Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 307,
+          "platform": 4
+        },
+        {
+          "stationCode": "OSN",
+          "arr": "22:48",
+          "dep": "22:50",
+          "haltMins": 2,
+          "distanceKm": 244,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 170,
+          "platform": 4
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "00:14",
+          "dep": "00:16",
+          "haltMins": 2,
+          "distanceKm": 126,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14811",
+      "name": "Jaisalmer–Jodhpur Marudhar Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "SHRD",
+          "arr": "22:14",
+          "dep": "22:16",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 1
+        },
+        {
+          "stationCode": "ODN",
+          "arr": "22:38",
+          "dep": "22:40",
+          "haltMins": 2,
+          "distanceKm": 67,
+          "platform": 1
+        },
+        {
+          "stationCode": "POK",
+          "arr": "23:04",
+          "dep": "23:06",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 1
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "23:30",
+          "dep": "23:32",
+          "haltMins": 2,
+          "distanceKm": 126,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "00:08",
+          "dep": "00:10",
+          "haltMins": 2,
+          "distanceKm": 170,
+          "platform": 1
+        },
+        {
+          "stationCode": "LOHA",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 199,
+          "platform": 1
+        },
+        {
+          "stationCode": "OSN",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 244,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIWR",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 271,
+          "platform": 1
+        },
+        {
+          "stationCode": "JU",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 307,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "15014",
+      "name": "Jodhpur–Jaisalmer Ranikhet Thar Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "21:35",
+          "haltMins": 0,
+          "distanceKm": 307,
+          "platform": 6
+        },
+        {
+          "stationCode": "TIWR",
+          "arr": "22:08",
+          "dep": "22:10",
+          "haltMins": 2,
+          "distanceKm": 271,
+          "platform": 2
+        },
+        {
+          "stationCode": "OSN",
+          "arr": "22:34",
+          "dep": "22:36",
+          "haltMins": 2,
+          "distanceKm": 244,
+          "platform": 1
+        },
+        {
+          "stationCode": "LOHA",
+          "arr": "23:14",
+          "dep": "23:16",
+          "haltMins": 2,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 170,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 126,
+          "platform": 1
+        },
+        {
+          "stationCode": "POK",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 3
+        },
+        {
+          "stationCode": "ODN",
+          "arr": "01:22",
+          "dep": "01:24",
+          "haltMins": 2,
+          "distanceKm": 67,
+          "platform": 2
+        },
+        {
+          "stationCode": "SHRD",
+          "arr": "01:48",
+          "dep": "01:50",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "02:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        }
+      ]
+    }
+  ]
+}

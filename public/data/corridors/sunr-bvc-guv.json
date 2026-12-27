@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "SUNR-BVC-GUV",
+    "name": "Surendranagar Jn – Bhavnagar Terminus – Ghogha Port Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 181,
+    "waypoints": [
+      {
+        "lat": 22.7285,
+        "lng": 71.6378,
+        "worldX": -3156.34,
+        "worldY": 0.55,
+        "worldZ": -4280.54
+      },
+      {
+        "lat": 22.648,
+        "lng": 71.7242,
+        "worldX": -3119.3,
+        "worldY": 0.47,
+        "worldZ": -4245.12
+      },
+      {
+        "lat": 22.5675,
+        "lng": 71.8105,
+        "worldX": -3082.3,
+        "worldY": 0.39,
+        "worldZ": -4209.7
+      },
+      {
+        "lat": 22.4647,
+        "lng": 71.7583,
+        "worldX": -3104.68,
+        "worldY": 0.43,
+        "worldZ": -4164.47
+      },
+      {
+        "lat": 22.362,
+        "lng": 71.706,
+        "worldX": -3127.1,
+        "worldY": 0.48,
+        "worldZ": -4119.28
+      },
+      {
+        "lat": 22.2668,
+        "lng": 71.6843,
+        "worldX": -3136.41,
+        "worldY": 0.52,
+        "worldZ": -4077.39
+      },
+      {
+        "lat": 22.1716,
+        "lng": 71.6626,
+        "worldX": -3145.71,
+        "worldY": 0.55,
+        "worldZ": -4035.5
+      },
+      {
+        "lat": 22.0983,
+        "lng": 71.6903,
+        "worldX": -3133.84,
+        "worldY": 0.51,
+        "worldZ": -4003.25
+      },
+      {
+        "lat": 22.025,
+        "lng": 71.718,
+        "worldX": -3121.96,
+        "worldY": 0.46,
+        "worldZ": -3971
+      },
+      {
+        "lat": 21.9541,
+        "lng": 71.7446,
+        "worldX": -3110.56,
+        "worldY": 0.44,
+        "worldZ": -3939.8
+      },
+      {
+        "lat": 21.8832,
+        "lng": 71.7712,
+        "worldX": -3099.15,
+        "worldY": 0.42,
+        "worldZ": -3908.61
+      },
+      {
+        "lat": 21.8018,
+        "lng": 71.8648,
+        "worldX": -3059.02,
+        "worldY": 0.4,
+        "worldZ": -3872.79
+      },
+      {
+        "lat": 21.7204,
+        "lng": 71.9585,
+        "worldX": -3018.85,
+        "worldY": 0.39,
+        "worldZ": -3836.98
+      },
+      {
+        "lat": 21.7445,
+        "lng": 72.0425,
+        "worldX": -2982.84,
+        "worldY": 0.25,
+        "worldZ": -3847.58
+      },
+      {
+        "lat": 21.7685,
+        "lng": 72.1265,
+        "worldX": -2946.83,
+        "worldY": 0.1,
+        "worldZ": -3858.14
+      },
+      {
+        "lat": 21.7818,
+        "lng": 72.1532,
+        "worldX": -2935.38,
+        "worldY": 0.1,
+        "worldZ": -3863.99
+      },
+      {
+        "lat": 21.795,
+        "lng": 72.18,
+        "worldX": -2923.89,
+        "worldY": 0.08,
+        "worldZ": -3869.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SUNR",
+      "name": "Surendranagar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7285,
+      "lng": 71.6378,
+      "elevationM": 73
+    },
+    {
+      "code": "LM",
+      "name": "Limbdi",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.5675,
+      "lng": 71.8105,
+      "elevationM": 52
+    },
+    {
+      "code": "RAN",
+      "name": "Ranpur",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.362,
+      "lng": 71.706,
+      "elevationM": 64
+    },
+    {
+      "code": "BTD",
+      "name": "Botad Junction",
+      "distanceKm": 74,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.1716,
+      "lng": 71.6626,
+      "elevationM": 74
+    },
+    {
+      "code": "NGD",
+      "name": "Ningala Junction",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 22.025,
+      "lng": 71.718,
+      "elevationM": 62
+    },
+    {
+      "code": "DLJ",
+      "name": "Dhola Junction",
+      "distanceKm": 108,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.8832,
+      "lng": 71.7712,
+      "elevationM": 56
+    },
+    {
+      "code": "SOJN",
+      "name": "Sihor Gujarat Junction",
+      "distanceKm": 137,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 21.7204,
+      "lng": 71.9585,
+      "elevationM": 52
+    },
+    {
+      "code": "BVC",
+      "name": "Bhavnagar Terminus",
+      "distanceKm": 163,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 21.7685,
+      "lng": 72.1265,
+      "elevationM": 14
+    },
+    {
+      "code": "GUV",
+      "name": "Ghogha Port Terminal",
+      "distanceKm": 181,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.795,
+      "lng": 72.18,
+      "elevationM": 11
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19201",
+      "name": "Secunderabad–Porbandar Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUNR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUV",
+          "arr": "18:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19202",
+      "name": "Porbandar–Secunderabad Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GUV",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12941",
+      "name": "Bhavnagar Terminus–Asansol Parasnath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUNR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUV",
+          "arr": "02:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12942",
+      "name": "Asansol–Bhavnagar Terminus Parasnath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GUV",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "02:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22935",
+      "name": "Bandra Terminus–Palitana SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUNR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GUV",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22936",
+      "name": "Palitana–Bandra Terminus SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GUV",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 3
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "corridor": {
+    "id": "SBC-HWH",
+    "name": "Bengaluru – Howrah Corridor",
+    "zones": [
+      "SWR",
+      "SR",
+      "SCR",
+      "ECoR",
+      "SER"
+    ],
+    "totalDistanceKm": 1954,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9906,
+        "lng": 78.1806,
+        "worldX": -351.3,
+        "worldY": 6.34,
+        "worldZ": 4.14
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      },
+      {
+        "lat": 13.6354,
+        "lng": 79.5063,
+        "worldX": 217.06,
+        "worldY": 0.82,
+        "worldZ": -279.58
+      },
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 14.4426,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 0.14,
+        "worldZ": -634.74
+      },
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      },
+      {
+        "lat": 18.1124,
+        "lng": 83.3956,
+        "worldX": 1884.49,
+        "worldY": 0.47,
+        "worldZ": -2249.46
+      },
+      {
+        "lat": 19.315,
+        "lng": 84.7941,
+        "worldX": 2484.06,
+        "worldY": 0.18,
+        "worldZ": -2778.6
+      },
+      {
+        "lat": 20.2665,
+        "lng": 85.8436,
+        "worldX": 2934.01,
+        "worldY": 0.34,
+        "worldZ": -3197.26
+      },
+      {
+        "lat": 20.4644,
+        "lng": 85.8998,
+        "worldX": 2958.1,
+        "worldY": 0.27,
+        "worldZ": -3284.34
+      },
+      {
+        "lat": 21.0558,
+        "lng": 86.4941,
+        "worldX": 3212.89,
+        "worldY": 0.17,
+        "worldZ": -3544.55
+      },
+      {
+        "lat": 21.4944,
+        "lng": 86.9154,
+        "worldX": 3393.51,
+        "worldY": 0.12,
+        "worldZ": -3737.54
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Junction",
+      "distanceKm": 148,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "KPD",
+      "name": "Katpadi Junction",
+      "distanceKm": 232,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    },
+    {
+      "code": "RU",
+      "name": "Renigunta Junction",
+      "distanceKm": 348,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.6354,
+      "lng": 79.5063,
+      "elevationM": 109
+    },
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "NLR",
+      "name": "Nellore",
+      "distanceKm": 470,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4426,
+      "lng": 79.9865,
+      "elevationM": 19
+    },
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 587,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 725,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 874,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 1075,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    },
+    {
+      "code": "VZM",
+      "name": "Vizianagaram Junction",
+      "distanceKm": 1136,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.1124,
+      "lng": 83.3956,
+      "elevationM": 63
+    },
+    {
+      "code": "BAM",
+      "name": "Brahmapur",
+      "distanceKm": 1371,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.315,
+      "lng": 84.7941,
+      "elevationM": 24
+    },
+    {
+      "code": "BBS",
+      "name": "Bhubaneswar",
+      "distanceKm": 1517,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2665,
+      "lng": 85.8436,
+      "elevationM": 45
+    },
+    {
+      "code": "CTC",
+      "name": "Cuttack Junction",
+      "distanceKm": 1545,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.4644,
+      "lng": 85.8998,
+      "elevationM": 36
+    },
+    {
+      "code": "BHC",
+      "name": "Bhadrak",
+      "distanceKm": 1660,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.0558,
+      "lng": 86.4941,
+      "elevationM": 23
+    },
+    {
+      "code": "BLS",
+      "name": "Balasore",
+      "distanceKm": 1722,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.4944,
+      "lng": 86.9154,
+      "elevationM": 16
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 1838,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 1954,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20857",
+      "name": "Bengaluru–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "JTJ", "arr": "07:02", "dep": "07:04", "haltMins": 2, "distanceKm": 148, "platform": 1 },
+        { "stationCode": "KPD", "arr": "07:52", "dep": "07:54", "haltMins": 2, "distanceKm": 232, "platform": 1 },
+        { "stationCode": "RU", "arr": "09:05", "dep": "09:07", "haltMins": 2, "distanceKm": 348, "platform": 1 },
+        { "stationCode": "GDR", "arr": "09:58", "dep": "10:00", "haltMins": 2, "distanceKm": 431, "platform": 1 },
+        { "stationCode": "BZA", "arr": "12:55", "dep": "13:00", "haltMins": 5, "distanceKm": 725, "platform": 1 },
+        { "stationCode": "RJY", "arr": "14:28", "dep": "14:30", "haltMins": 2, "distanceKm": 874, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "16:40", "dep": "16:45", "haltMins": 5, "distanceKm": 1075, "platform": 1 },
+        { "stationCode": "BBS", "arr": "21:15", "dep": "21:20", "haltMins": 5, "distanceKm": 1517, "platform": 1 },
+        { "stationCode": "KGP", "arr": "00:50", "dep": "00:53", "haltMins": 3, "distanceKm": 1838, "platform": 1 },
+        { "stationCode": "HWH", "arr": "02:15", "dep": null, "haltMins": 0, "distanceKm": 1954, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20858",
+      "name": "Howrah–Bengaluru Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 1954, "platform": 2 },
+        { "stationCode": "KGP", "arr": "07:05", "dep": "07:08", "haltMins": 3, "distanceKm": 1838, "platform": 2 },
+        { "stationCode": "BBS", "arr": "10:35", "dep": "10:40", "haltMins": 5, "distanceKm": 1517, "platform": 2 },
+        { "stationCode": "VSKP", "arr": "15:10", "dep": "15:15", "haltMins": 5, "distanceKm": 1075, "platform": 2 },
+        { "stationCode": "RJY", "arr": "17:22", "dep": "17:24", "haltMins": 2, "distanceKm": 874, "platform": 2 },
+        { "stationCode": "BZA", "arr": "18:55", "dep": "19:00", "haltMins": 5, "distanceKm": 725, "platform": 2 },
+        { "stationCode": "GDR", "arr": "21:55", "dep": "21:57", "haltMins": 2, "distanceKm": 431, "platform": 2 },
+        { "stationCode": "RU", "arr": "22:48", "dep": "22:50", "haltMins": 2, "distanceKm": 348, "platform": 2 },
+        { "stationCode": "KPD", "arr": "00:02", "dep": "00:04", "haltMins": 2, "distanceKm": 232, "platform": 2 },
+        { "stationCode": "JTJ", "arr": "00:52", "dep": "00:54", "haltMins": 2, "distanceKm": 148, "platform": 2 },
+        { "stationCode": "SBC", "arr": "02:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12246",
+      "name": "Bengaluru–Howrah Duronto Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "11:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "BZA", "arr": "20:40", "dep": "20:50", "haltMins": 10, "distanceKm": 725, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "01:30", "dep": "01:40", "haltMins": 10, "distanceKm": 1075, "platform": 3 },
+        { "stationCode": "BBS", "arr": "07:25", "dep": "07:35", "haltMins": 10, "distanceKm": 1517, "platform": 3 },
+        { "stationCode": "KGP", "arr": "12:15", "dep": "12:20", "haltMins": 5, "distanceKm": 1838, "platform": 3 },
+        { "stationCode": "HWH", "arr": "14:10", "dep": null, "haltMins": 0, "distanceKm": 1954, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "22887",
+      "name": "Howrah–Bengaluru Humsafar Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "12:40", "haltMins": 0, "distanceKm": 1954, "platform": 4 },
+        { "stationCode": "KGP", "arr": "14:25", "dep": "14:30", "haltMins": 5, "distanceKm": 1838, "platform": 4 },
+        { "stationCode": "BLS", "arr": "16:02", "dep": "16:04", "haltMins": 2, "distanceKm": 1722, "platform": 1 },
+        { "stationCode": "CTC", "arr": "18:35", "dep": "18:40", "haltMins": 5, "distanceKm": 1545, "platform": 1 },
+        { "stationCode": "BBS", "arr": "19:15", "dep": "19:20", "haltMins": 5, "distanceKm": 1517, "platform": 4 },
+        { "stationCode": "BAM", "arr": "21:20", "dep": "21:22", "haltMins": 2, "distanceKm": 1371, "platform": 1 },
+        { "stationCode": "VZM", "arr": "00:35", "dep": "00:40", "haltMins": 5, "distanceKm": 1136, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "01:40", "dep": "01:55", "haltMins": 15, "distanceKm": 1075, "platform": 4 },
+        { "stationCode": "RJY", "arr": "04:40", "dep": "04:42", "haltMins": 2, "distanceKm": 874, "platform": 3 },
+        { "stationCode": "BZA", "arr": "07:10", "dep": "07:20", "haltMins": 10, "distanceKm": 725, "platform": 4 },
+        { "stationCode": "OGL", "arr": "09:15", "dep": "09:17", "haltMins": 2, "distanceKm": 587, "platform": 1 },
+        { "stationCode": "NLR", "arr": "10:55", "dep": "10:57", "haltMins": 2, "distanceKm": 470, "platform": 1 },
+        { "stationCode": "JTJ", "arr": "15:15", "dep": "15:18", "haltMins": 3, "distanceKm": 148, "platform": 3 },
+        { "stationCode": "SBC", "arr": "17:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "22864",
+      "name": "Bengaluru–Howrah AC Superfast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "19:30", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "JTJ", "arr": "21:35", "dep": "21:38", "haltMins": 3, "distanceKm": 148, "platform": 4 },
+        { "stationCode": "KPD", "arr": "22:45", "dep": "22:48", "haltMins": 3, "distanceKm": 232, "platform": 3 },
+        { "stationCode": "RU", "arr": "00:35", "dep": "00:40", "haltMins": 5, "distanceKm": 348, "platform": 3 },
+        { "stationCode": "GDR", "arr": "02:02", "dep": "02:05", "haltMins": 3, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "NLR", "arr": "02:40", "dep": "02:42", "haltMins": 2, "distanceKm": 470, "platform": 2 },
+        { "stationCode": "OGL", "arr": "04:20", "dep": "04:22", "haltMins": 2, "distanceKm": 587, "platform": 2 },
+        { "stationCode": "BZA", "arr": "06:30", "dep": "06:40", "haltMins": 10, "distanceKm": 725, "platform": 5 },
+        { "stationCode": "RJY", "arr": "08:50", "dep": "08:52", "haltMins": 2, "distanceKm": 874, "platform": 4 },
+        { "stationCode": "VSKP", "arr": "11:55", "dep": "12:10", "haltMins": 15, "distanceKm": 1075, "platform": 5 },
+        { "stationCode": "VZM", "arr": "13:02", "dep": "13:07", "haltMins": 5, "distanceKm": 1136, "platform": 2 },
+        { "stationCode": "BAM", "arr": "16:25", "dep": "16:27", "haltMins": 2, "distanceKm": 1371, "platform": 2 },
+        { "stationCode": "BBS", "arr": "18:35", "dep": "18:45", "haltMins": 10, "distanceKm": 1517, "platform": 5 },
+        { "stationCode": "CTC", "arr": "19:15", "dep": "19:20", "haltMins": 5, "distanceKm": 1545, "platform": 2 },
+        { "stationCode": "BHC", "arr": "20:55", "dep": "20:57", "haltMins": 2, "distanceKm": 1660, "platform": 1 },
+        { "stationCode": "BLS", "arr": "21:52", "dep": "21:54", "haltMins": 2, "distanceKm": 1722, "platform": 2 },
+        { "stationCode": "KGP", "arr": "23:45", "dep": "23:50", "haltMins": 5, "distanceKm": 1838, "platform": 5 },
+        { "stationCode": "HWH", "arr": "01:50", "dep": null, "haltMins": 0, "distanceKm": 1954, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "22863",
+      "name": "Howrah–Bengaluru AC Superfast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "18:50", "haltMins": 0, "distanceKm": 1954, "platform": 6 },
+        { "stationCode": "KGP", "arr": "20:35", "dep": "20:40", "haltMins": 5, "distanceKm": 1838, "platform": 6 },
+        { "stationCode": "BLS", "arr": "22:18", "dep": "22:20", "haltMins": 2, "distanceKm": 1722, "platform": 3 },
+        { "stationCode": "BHC", "arr": "23:12", "dep": "23:14", "haltMins": 2, "distanceKm": 1660, "platform": 2 },
+        { "stationCode": "CTC", "arr": "00:50", "dep": "00:55", "haltMins": 5, "distanceKm": 1545, "platform": 3 },
+        { "stationCode": "BBS", "arr": "01:28", "dep": "01:35", "haltMins": 7, "distanceKm": 1517, "platform": 6 },
+        { "stationCode": "BAM", "arr": "03:35", "dep": "03:37", "haltMins": 2, "distanceKm": 1371, "platform": 3 },
+        { "stationCode": "VZM", "arr": "06:50", "dep": "06:55", "haltMins": 5, "distanceKm": 1136, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "07:55", "dep": "08:10", "haltMins": 15, "distanceKm": 1075, "platform": 6 },
+        { "stationCode": "RJY", "arr": "11:02", "dep": "11:04", "haltMins": 2, "distanceKm": 874, "platform": 5 },
+        { "stationCode": "BZA", "arr": "13:20", "dep": "13:30", "haltMins": 10, "distanceKm": 725, "platform": 6 },
+        { "stationCode": "OGL", "arr": "15:28", "dep": "15:30", "haltMins": 2, "distanceKm": 587, "platform": 3 },
+        { "stationCode": "NLR", "arr": "17:08", "dep": "17:10", "haltMins": 2, "distanceKm": 470, "platform": 3 },
+        { "stationCode": "GDR", "arr": "17:48", "dep": "17:50", "haltMins": 2, "distanceKm": 431, "platform": 4 },
+        { "stationCode": "RU", "arr": "19:10", "dep": "19:15", "haltMins": 5, "distanceKm": 348, "platform": 4 },
+        { "stationCode": "KPD", "arr": "21:00", "dep": "21:03", "haltMins": 3, "distanceKm": 232, "platform": 4 },
+        { "stationCode": "JTJ", "arr": "22:15", "dep": "22:18", "haltMins": 3, "distanceKm": 148, "platform": 5 },
+        { "stationCode": "SBC", "arr": "00:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

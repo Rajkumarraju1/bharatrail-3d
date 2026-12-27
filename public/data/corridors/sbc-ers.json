@@ -1,0 +1,345 @@
+{
+  "corridor": {
+    "id": "SBC-ERS",
+    "name": "Bengaluru – Ernakulam Corridor",
+    "zones": [
+      "SWR",
+      "SR"
+    ],
+    "totalDistanceKm": 636,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9906,
+        "lng": 78.1806,
+        "worldX": -351.3,
+        "worldY": 6.34,
+        "worldZ": 4.14
+      },
+      {
+        "lat": 12.7485,
+        "lng": 78.3422,
+        "worldX": -282.01,
+        "worldY": 4.95,
+        "worldZ": 110.66
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.1172,
+        "lng": 78.3958,
+        "worldX": -259.03,
+        "worldY": 2.98,
+        "worldZ": 388.43
+      },
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      },
+      {
+        "lat": 11.3282,
+        "lng": 77.7267,
+        "worldX": -545.89,
+        "worldY": 1.28,
+        "worldZ": 735.59
+      },
+      {
+        "lat": 11.1085,
+        "lng": 77.3411,
+        "worldX": -711.21,
+        "worldY": 2.21,
+        "worldZ": 832.26
+      },
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      },
+      {
+        "lat": 10.8056,
+        "lng": 76.6431,
+        "worldX": -1010.46,
+        "worldY": 0.7,
+        "worldZ": 965.54
+      },
+      {
+        "lat": 10.7616,
+        "lng": 76.2711,
+        "worldX": -1169.94,
+        "worldY": 0.32,
+        "worldZ": 984.9
+      },
+      {
+        "lat": 10.5142,
+        "lng": 76.2082,
+        "worldX": -1196.91,
+        "worldY": 0.14,
+        "worldZ": 1093.75
+      },
+      {
+        "lat": 10.3005,
+        "lng": 76.3338,
+        "worldX": -1143.06,
+        "worldY": 0.09,
+        "worldZ": 1187.78
+      },
+      {
+        "lat": 9.9693,
+        "lng": 76.2907,
+        "worldX": -1161.54,
+        "worldY": 0.04,
+        "worldZ": 1333.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "BWT",
+      "name": "Bangarapet",
+      "distanceKm": 70,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.9906,
+      "lng": 78.1806,
+      "elevationM": 845
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Junction",
+      "distanceKm": 148,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "MAP",
+      "name": "Morappur",
+      "distanceKm": 202,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.1172,
+      "lng": 78.3958,
+      "elevationM": 398
+    },
+    {
+      "code": "SA",
+      "name": "Salem Jn",
+      "distanceKm": 268,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    },
+    {
+      "code": "ED",
+      "name": "Erode Jn",
+      "distanceKm": 330,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 11.3282,
+      "lng": 77.7267,
+      "elevationM": 171
+    },
+    {
+      "code": "TUP",
+      "name": "Tiruppur",
+      "distanceKm": 380,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 11.1085,
+      "lng": 77.3411,
+      "elevationM": 295
+    },
+    {
+      "code": "CBE",
+      "name": "Coimbatore Jn",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    },
+    {
+      "code": "PGT",
+      "name": "Palakkad Junction",
+      "distanceKm": 485,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.8056,
+      "lng": 76.6431,
+      "elevationM": 94
+    },
+    {
+      "code": "SRR",
+      "name": "Shoranur Junction",
+      "distanceKm": 529,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7616,
+      "lng": 76.2711,
+      "elevationM": 42
+    },
+    {
+      "code": "TCR",
+      "name": "Thrissur",
+      "distanceKm": 562,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 10.5142,
+      "lng": 76.2082,
+      "elevationM": 18
+    },
+    {
+      "code": "ERS",
+      "name": "Ernakulam Junction",
+      "distanceKm": 636,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9693,
+      "lng": 76.2907,
+      "elevationM": 5
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20641",
+      "name": "Bengaluru–Ernakulam Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "JTJ", "arr": "07:10", "dep": "07:12", "haltMins": 2, "distanceKm": 148, "platform": 1 },
+        { "stationCode": "SA", "arr": "08:25", "dep": "08:27", "haltMins": 2, "distanceKm": 268, "platform": 1 },
+        { "stationCode": "ED", "arr": "09:12", "dep": "09:14", "haltMins": 2, "distanceKm": 330, "platform": 1 },
+        { "stationCode": "CBE", "arr": "10:30", "dep": "10:35", "haltMins": 5, "distanceKm": 431, "platform": 1 },
+        { "stationCode": "PGT", "arr": "11:22", "dep": "11:24", "haltMins": 2, "distanceKm": 485, "platform": 1 },
+        { "stationCode": "SRR", "arr": "12:02", "dep": "12:04", "haltMins": 2, "distanceKm": 529, "platform": 1 },
+        { "stationCode": "ERS", "arr": "13:15", "dep": null, "haltMins": 0, "distanceKm": 636, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20642",
+      "name": "Ernakulam–Bengaluru Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "ERS", "arr": null, "dep": "14:00", "haltMins": 0, "distanceKm": 636, "platform": 2 },
+        { "stationCode": "SRR", "arr": "15:08", "dep": "15:10", "haltMins": 2, "distanceKm": 529, "platform": 2 },
+        { "stationCode": "PGT", "arr": "15:48", "dep": "15:50", "haltMins": 2, "distanceKm": 485, "platform": 2 },
+        { "stationCode": "CBE", "arr": "16:40", "dep": "16:45", "haltMins": 5, "distanceKm": 431, "platform": 2 },
+        { "stationCode": "ED", "arr": "18:02", "dep": "18:04", "haltMins": 2, "distanceKm": 330, "platform": 2 },
+        { "stationCode": "SA", "arr": "18:50", "dep": "18:52", "haltMins": 2, "distanceKm": 268, "platform": 2 },
+        { "stationCode": "JTJ", "arr": "20:08", "dep": "20:10", "haltMins": 2, "distanceKm": 148, "platform": 2 },
+        { "stationCode": "SBC", "arr": "21:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12087",
+      "name": "Bengaluru–Ernakulam Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "JTJ", "arr": "08:05", "dep": "08:07", "haltMins": 2, "distanceKm": 148, "platform": 3 },
+        { "stationCode": "SA", "arr": "09:30", "dep": "09:32", "haltMins": 2, "distanceKm": 268, "platform": 3 },
+        { "stationCode": "CBE", "arr": "11:45", "dep": "11:50", "haltMins": 5, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "ERS", "arr": "14:40", "dep": null, "haltMins": 0, "distanceKm": 636, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12677",
+      "name": "Ernakulam–Bengaluru Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "ERS", "arr": null, "dep": "09:10", "haltMins": 0, "distanceKm": 636, "platform": 4 },
+        { "stationCode": "TCR", "arr": "10:15", "dep": "10:17", "haltMins": 2, "distanceKm": 562, "platform": 1 },
+        { "stationCode": "SRR", "arr": "10:48", "dep": "10:50", "haltMins": 2, "distanceKm": 529, "platform": 3 },
+        { "stationCode": "PGT", "arr": "11:32", "dep": "11:34", "haltMins": 2, "distanceKm": 485, "platform": 3 },
+        { "stationCode": "CBE", "arr": "12:30", "dep": "12:35", "haltMins": 5, "distanceKm": 431, "platform": 4 },
+        { "stationCode": "TUP", "arr": "13:20", "dep": "13:22", "haltMins": 2, "distanceKm": 380, "platform": 1 },
+        { "stationCode": "ED", "arr": "14:08", "dep": "14:12", "haltMins": 4, "distanceKm": 330, "platform": 3 },
+        { "stationCode": "SA", "arr": "15:08", "dep": "15:10", "haltMins": 2, "distanceKm": 268, "platform": 4 },
+        { "stationCode": "JTJ", "arr": "16:50", "dep": "16:52", "haltMins": 2, "distanceKm": 148, "platform": 4 },
+        { "stationCode": "BWT", "arr": "18:10", "dep": "18:12", "haltMins": 2, "distanceKm": 70, "platform": 1 },
+        { "stationCode": "SBC", "arr": "19:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12684",
+      "name": "Bengaluru–Ernakulam Superfast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "19:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BWT", "arr": "20:05", "dep": "20:07", "haltMins": 2, "distanceKm": 70, "platform": 2 },
+        { "stationCode": "JTJ", "arr": "21:20", "dep": "21:25", "haltMins": 5, "distanceKm": 148, "platform": 5 },
+        { "stationCode": "MAP", "arr": "22:18", "dep": "22:20", "haltMins": 2, "distanceKm": 202, "platform": 1 },
+        { "stationCode": "SA", "arr": "23:25", "dep": "23:30", "haltMins": 5, "distanceKm": 268, "platform": 5 },
+        { "stationCode": "ED", "arr": "00:25", "dep": "00:30", "haltMins": 5, "distanceKm": 330, "platform": 4 },
+        { "stationCode": "TUP", "arr": "01:18", "dep": "01:20", "haltMins": 2, "distanceKm": 380, "platform": 2 },
+        { "stationCode": "CBE", "arr": "02:15", "dep": "02:20", "haltMins": 5, "distanceKm": 431, "platform": 5 },
+        { "stationCode": "PGT", "arr": "03:18", "dep": "03:20", "haltMins": 2, "distanceKm": 485, "platform": 4 },
+        { "stationCode": "SRR", "arr": "04:05", "dep": "04:08", "haltMins": 3, "distanceKm": 529, "platform": 4 },
+        { "stationCode": "TCR", "arr": "04:42", "dep": "04:45", "haltMins": 3, "distanceKm": 562, "platform": 2 },
+        { "stationCode": "ERS", "arr": "06:10", "dep": null, "haltMins": 0, "distanceKm": 636, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "16525",
+      "name": "Ernakulam–Bengaluru Island Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "ERS", "arr": null, "dep": "18:40", "haltMins": 0, "distanceKm": 636, "platform": 6 },
+        { "stationCode": "TCR", "arr": "19:52", "dep": "19:55", "haltMins": 3, "distanceKm": 562, "platform": 3 },
+        { "stationCode": "SRR", "arr": "20:30", "dep": "20:35", "haltMins": 5, "distanceKm": 529, "platform": 5 },
+        { "stationCode": "PGT", "arr": "21:22", "dep": "21:25", "haltMins": 3, "distanceKm": 485, "platform": 5 },
+        { "stationCode": "CBE", "arr": "22:25", "dep": "22:30", "haltMins": 5, "distanceKm": 431, "platform": 6 },
+        { "stationCode": "TUP", "arr": "23:20", "dep": "23:22", "haltMins": 2, "distanceKm": 380, "platform": 3 },
+        { "stationCode": "ED", "arr": "00:12", "dep": "00:15", "haltMins": 3, "distanceKm": 330, "platform": 5 },
+        { "stationCode": "SA", "arr": "01:15", "dep": "01:20", "haltMins": 5, "distanceKm": 268, "platform": 6 },
+        { "stationCode": "MAP", "arr": "02:25", "dep": "02:27", "haltMins": 2, "distanceKm": 202, "platform": 2 },
+        { "stationCode": "JTJ", "arr": "03:25", "dep": "03:30", "haltMins": 5, "distanceKm": 148, "platform": 6 },
+        { "stationCode": "BWT", "arr": "04:48", "dep": "04:50", "haltMins": 2, "distanceKm": 70, "platform": 3 },
+        { "stationCode": "SBC", "arr": "06:25", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "BRC-ANND-ADI",
+    "name": "Vadodara Jn – Anand Jn – Ahmedabad Jn Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 99,
+    "waypoints": [
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 22.3924,
+        "lng": 73.1087,
+        "worldX": -2525.73,
+        "worldY": 0.29,
+        "worldZ": -4132.66
+      },
+      {
+        "lat": 22.4742,
+        "lng": 73.0361,
+        "worldX": -2556.86,
+        "worldY": 0.29,
+        "worldZ": -4168.65
+      },
+      {
+        "lat": 22.556,
+        "lng": 72.9636,
+        "worldX": -2587.94,
+        "worldY": 0.29,
+        "worldZ": -4204.64
+      },
+      {
+        "lat": 22.6025,
+        "lng": 72.9296,
+        "worldX": -2602.52,
+        "worldY": 0.28,
+        "worldZ": -4225.1
+      },
+      {
+        "lat": 22.649,
+        "lng": 72.8955,
+        "worldX": -2617.14,
+        "worldY": 0.28,
+        "worldZ": -4245.56
+      },
+      {
+        "lat": 22.6955,
+        "lng": 72.8615,
+        "worldX": -2631.72,
+        "worldY": 0.27,
+        "worldZ": -4266.02
+      },
+      {
+        "lat": 22.7388,
+        "lng": 72.8282,
+        "worldX": -2645.99,
+        "worldY": 0.28,
+        "worldZ": -4285.07
+      },
+      {
+        "lat": 22.7822,
+        "lng": 72.7948,
+        "worldX": -2660.31,
+        "worldY": 0.28,
+        "worldZ": -4304.17
+      },
+      {
+        "lat": 22.8255,
+        "lng": 72.7615,
+        "worldX": -2674.59,
+        "worldY": 0.29,
+        "worldZ": -4323.22
+      },
+      {
+        "lat": 22.8923,
+        "lng": 72.7078,
+        "worldX": -2697.61,
+        "worldY": 0.33,
+        "worldZ": -4352.61
+      },
+      {
+        "lat": 22.959,
+        "lng": 72.6541,
+        "worldX": -2720.63,
+        "worldY": 0.36,
+        "worldZ": -4381.96
+      },
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "ANND",
+      "name": "Anand Junction",
+      "distanceKm": 36,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.556,
+      "lng": 72.9636,
+      "elevationM": 39
+    },
+    {
+      "code": "ND",
+      "name": "Nadiad Junction",
+      "distanceKm": 52,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.6955,
+      "lng": 72.8615,
+      "elevationM": 36
+    },
+    {
+      "code": "MHD",
+      "name": "Mahemdavad Kheda Road",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.8255,
+      "lng": 72.7615,
+      "elevationM": 39
+    },
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 99,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12933",
+      "name": "Mumbai Central–Ahmedabad Karnavati Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "17:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12934",
+      "name": "Ahmedabad–Mumbai Central Karnavati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "17:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22927",
+      "name": "Bandra Terminus–Ahmedabad Lok Shakti SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22928",
+      "name": "Ahmedabad–Bandra Terminus Lok Shakti SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19165",
+      "name": "Ahmedabad–Darbhanga Sabarmati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19166",
+      "name": "Darbhanga–Ahmedabad Sabarmati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 4
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "01:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

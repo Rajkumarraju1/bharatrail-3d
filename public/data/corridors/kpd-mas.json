@@ -1,0 +1,496 @@
+{
+  "corridor": {
+    "id": "KPD-MAS",
+    "name": "Katpadi – MGR Chennai Central Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 130,
+    "waypoints": [
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      },
+      {
+        "lat": 12.9685,
+        "lng": 79.2595,
+        "worldX": 111.25,
+        "worldY": 1.4,
+        "worldZ": 13.86
+      },
+      {
+        "lat": 12.9532,
+        "lng": 79.3545,
+        "worldX": 151.98,
+        "worldY": 1.31,
+        "worldZ": 20.59
+      },
+      {
+        "lat": 13.0215,
+        "lng": 79.4812,
+        "worldX": 206.3,
+        "worldY": 1.02,
+        "worldZ": -9.46
+      },
+      {
+        "lat": 13.0585,
+        "lng": 79.5695,
+        "worldX": 244.16,
+        "worldY": 0.84,
+        "worldZ": -25.74
+      },
+      {
+        "lat": 13.0816,
+        "lng": 79.671,
+        "worldX": 287.67,
+        "worldY": 0.66,
+        "worldZ": -35.9
+      },
+      {
+        "lat": 13.0992,
+        "lng": 79.8585,
+        "worldX": 368.06,
+        "worldY": 0.39,
+        "worldZ": -43.65
+      },
+      {
+        "lat": 13.1332,
+        "lng": 79.9102,
+        "worldX": 390.22,
+        "worldY": 0.34,
+        "worldZ": -58.61
+      },
+      {
+        "lat": 13.118,
+        "lng": 80.1014,
+        "worldX": 472.2,
+        "worldY": 0.19,
+        "worldZ": -51.92
+      },
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KPD",
+      "name": "Katpadi Jn",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    },
+    {
+      "code": "MCN",
+      "name": "Mukundarayapuram",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.9685,
+      "lng": 79.2595,
+      "elevationM": 186
+    },
+    {
+      "code": "WJR",
+      "name": "Walajah Road",
+      "distanceKm": 28,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 12.9532,
+      "lng": 79.3545,
+      "elevationM": 175
+    },
+    {
+      "code": "SHU",
+      "name": "Sholinghur",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.0215,
+      "lng": 79.4812,
+      "elevationM": 136
+    },
+    {
+      "code": "CTRE",
+      "name": "Chitteri",
+      "distanceKm": 51,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.0585,
+      "lng": 79.5695,
+      "elevationM": 112
+    },
+    {
+      "code": "AJJ",
+      "name": "Arakkonam Jn",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.0816,
+      "lng": 79.671,
+      "elevationM": 88
+    },
+    {
+      "code": "KBT",
+      "name": "Kadambattur",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.0992,
+      "lng": 79.8585,
+      "elevationM": 52
+    },
+    {
+      "code": "TRL",
+      "name": "Tiruvallur",
+      "distanceKm": 90,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.1332,
+      "lng": 79.9102,
+      "elevationM": 45
+    },
+    {
+      "code": "AVD",
+      "name": "Avadi",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.118,
+      "lng": 80.1014,
+      "elevationM": 25
+    },
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 130,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20727",
+      "name": "Katpadi–Chennai Central Tondaimandalam Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "06:54",
+          "dep": "06:56",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "07:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 130,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20728",
+      "name": "Chennai Central–Katpadi Tondaimandalam Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "17:00",
+          "haltMins": 0,
+          "distanceKm": 130,
+          "platform": 2
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "17:38",
+          "dep": "17:40",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "18:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12067",
+      "name": "Katpadi–Chennai Central Brindavan Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 3
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 130,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12068",
+      "name": "Chennai Central–Katpadi Brindavan Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "00:02",
+          "haltMins": 0,
+          "distanceKm": 130,
+          "platform": 4
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "00:39",
+          "dep": "00:41",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 4
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12679",
+      "name": "Katpadi–Chennai Central Lalbagh Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "MCN",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 16,
+          "platform": 1
+        },
+        {
+          "stationCode": "WJR",
+          "arr": "00:13",
+          "dep": "00:15",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 1
+        },
+        {
+          "stationCode": "SHU",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 41,
+          "platform": 1
+        },
+        {
+          "stationCode": "CTRE",
+          "arr": "00:33",
+          "dep": "00:35",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 1
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 5
+        },
+        {
+          "stationCode": "KBT",
+          "arr": "01:07",
+          "dep": "01:09",
+          "haltMins": 2,
+          "distanceKm": 79,
+          "platform": 1
+        },
+        {
+          "stationCode": "TRL",
+          "arr": "01:17",
+          "dep": "01:19",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 1
+        },
+        {
+          "stationCode": "AVD",
+          "arr": "01:32",
+          "dep": "01:34",
+          "haltMins": 2,
+          "distanceKm": 109,
+          "platform": 1
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "01:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 130,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "12680",
+      "name": "Chennai Central–Katpadi Coromandel Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "23:25",
+          "haltMins": 0,
+          "distanceKm": 130,
+          "platform": 6
+        },
+        {
+          "stationCode": "AVD",
+          "arr": "23:41",
+          "dep": "23:43",
+          "haltMins": 2,
+          "distanceKm": 109,
+          "platform": 2
+        },
+        {
+          "stationCode": "TRL",
+          "arr": "23:56",
+          "dep": "23:58",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 2
+        },
+        {
+          "stationCode": "KBT",
+          "arr": "00:06",
+          "dep": "00:08",
+          "haltMins": 2,
+          "distanceKm": 79,
+          "platform": 2
+        },
+        {
+          "stationCode": "AJJ",
+          "arr": "00:18",
+          "dep": "00:20",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 6
+        },
+        {
+          "stationCode": "CTRE",
+          "arr": "00:29",
+          "dep": "00:31",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 2
+        },
+        {
+          "stationCode": "SHU",
+          "arr": "00:48",
+          "dep": "00:50",
+          "haltMins": 2,
+          "distanceKm": 41,
+          "platform": 2
+        },
+        {
+          "stationCode": "WJR",
+          "arr": "00:59",
+          "dep": "01:01",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 2
+        },
+        {
+          "stationCode": "MCN",
+          "arr": "01:11",
+          "dep": "01:13",
+          "haltMins": 2,
+          "distanceKm": 16,
+          "platform": 2
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

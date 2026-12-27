@@ -1,0 +1,391 @@
+{
+  "corridor": {
+    "id": "SBC-VSKP",
+    "name": "Bengaluru – Visakhapatnam Corridor",
+    "zones": [
+      "SWR",
+      "SCR",
+      "ECoR"
+    ],
+    "totalDistanceKm": 1075,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9906,
+        "lng": 78.1806,
+        "worldX": -351.3,
+        "worldY": 6.34,
+        "worldZ": 4.14
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      },
+      {
+        "lat": 13.6354,
+        "lng": 79.5063,
+        "worldX": 217.06,
+        "worldY": 0.82,
+        "worldZ": -279.58
+      },
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 14.4426,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 0.14,
+        "worldZ": -634.74
+      },
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      },
+      {
+        "lat": 15.8255,
+        "lng": 80.3522,
+        "worldX": 579.72,
+        "worldY": 0.07,
+        "worldZ": -1243.22
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.7107,
+        "lng": 81.1031,
+        "worldX": 901.65,
+        "worldY": 0.16,
+        "worldZ": -1632.71
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 17.0537,
+        "lng": 82.1691,
+        "worldX": 1358.67,
+        "worldY": 0.12,
+        "worldZ": -1783.63
+      },
+      {
+        "lat": 17.3596,
+        "lng": 82.5484,
+        "worldX": 1521.28,
+        "worldY": 0.14,
+        "worldZ": -1918.22
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "BWT",
+      "name": "Bangarapet",
+      "distanceKm": 70,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.9906,
+      "lng": 78.1806,
+      "elevationM": 845
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Junction",
+      "distanceKm": 148,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "KPD",
+      "name": "Katpadi Jn",
+      "distanceKm": 232,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    },
+    {
+      "code": "RU",
+      "name": "Renigunta Junction",
+      "distanceKm": 348,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.6354,
+      "lng": 79.5063,
+      "elevationM": 109
+    },
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "NLR",
+      "name": "Nellore",
+      "distanceKm": 470,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4426,
+      "lng": 79.9865,
+      "elevationM": 19
+    },
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 587,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    },
+    {
+      "code": "CLX",
+      "name": "Chirala",
+      "distanceKm": 637,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8255,
+      "lng": 80.3522,
+      "elevationM": 10
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 725,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "EE",
+      "name": "Eluru",
+      "distanceKm": 784,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7107,
+      "lng": 81.1031,
+      "elevationM": 22
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 874,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "SLO",
+      "name": "Samalkot Junction",
+      "distanceKm": 924,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.0537,
+      "lng": 82.1691,
+      "elevationM": 16
+    },
+    {
+      "code": "TUNI",
+      "name": "Tuni",
+      "distanceKm": 976,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.3596,
+      "lng": 82.5484,
+      "elevationM": 19
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 1075,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20855",
+      "name": "Bengaluru–Visakhapatnam Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "JTJ", "arr": "07:10", "dep": "07:12", "haltMins": 2, "distanceKm": 148, "platform": 1 },
+        { "stationCode": "RU", "arr": "09:12", "dep": "09:15", "haltMins": 3, "distanceKm": 348, "platform": 1 },
+        { "stationCode": "GDR", "arr": "10:15", "dep": "10:17", "haltMins": 2, "distanceKm": 431, "platform": 1 },
+        { "stationCode": "BZA", "arr": "13:15", "dep": "13:20", "haltMins": 5, "distanceKm": 725, "platform": 1 },
+        { "stationCode": "RJY", "arr": "14:58", "dep": "15:00", "haltMins": 2, "distanceKm": 874, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "17:20", "dep": null, "haltMins": 0, "distanceKm": 1075, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20856",
+      "name": "Visakhapatnam–Bengaluru Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 1075, "platform": 2 },
+        { "stationCode": "RJY", "arr": "07:55", "dep": "07:57", "haltMins": 2, "distanceKm": 874, "platform": 2 },
+        { "stationCode": "BZA", "arr": "09:40", "dep": "09:45", "haltMins": 5, "distanceKm": 725, "platform": 2 },
+        { "stationCode": "GDR", "arr": "12:45", "dep": "12:47", "haltMins": 2, "distanceKm": 431, "platform": 2 },
+        { "stationCode": "RU", "arr": "13:50", "dep": "13:53", "haltMins": 3, "distanceKm": 348, "platform": 2 },
+        { "stationCode": "KPD", "arr": "15:05", "dep": "15:07", "haltMins": 2, "distanceKm": 232, "platform": 1 },
+        { "stationCode": "SBC", "arr": "17:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12085",
+      "name": "Bengaluru–Visakhapatnam Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "JTJ", "arr": "08:05", "dep": "08:07", "haltMins": 2, "distanceKm": 148, "platform": 2 },
+        { "stationCode": "KPD", "arr": "09:10", "dep": "09:12", "haltMins": 2, "distanceKm": 232, "platform": 2 },
+        { "stationCode": "BZA", "arr": "14:40", "dep": "14:45", "haltMins": 5, "distanceKm": 725, "platform": 3 },
+        { "stationCode": "RJY", "arr": "16:30", "dep": "16:32", "haltMins": 2, "distanceKm": 874, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "19:05", "dep": null, "haltMins": 0, "distanceKm": 1075, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12864",
+      "name": "Visakhapatnam–Bengaluru Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "06:30", "haltMins": 0, "distanceKm": 1075, "platform": 4 },
+        { "stationCode": "TUNI", "arr": "07:45", "dep": "07:47", "haltMins": 2, "distanceKm": 976, "platform": 1 },
+        { "stationCode": "SLO", "arr": "08:28", "dep": "08:30", "haltMins": 2, "distanceKm": 924, "platform": 1 },
+        { "stationCode": "EE", "arr": "10:15", "dep": "10:17", "haltMins": 2, "distanceKm": 784, "platform": 1 },
+        { "stationCode": "BZA", "arr": "11:12", "dep": "11:17", "haltMins": 5, "distanceKm": 725, "platform": 4 },
+        { "stationCode": "CLX", "arr": "12:22", "dep": "12:24", "haltMins": 2, "distanceKm": 637, "platform": 1 },
+        { "stationCode": "OGL", "arr": "13:02", "dep": "13:04", "haltMins": 2, "distanceKm": 587, "platform": 1 },
+        { "stationCode": "NLR", "arr": "14:22", "dep": "14:24", "haltMins": 2, "distanceKm": 470, "platform": 1 },
+        { "stationCode": "GDR", "arr": "15:00", "dep": "15:02", "haltMins": 2, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "RU", "arr": "16:12", "dep": "16:15", "haltMins": 3, "distanceKm": 348, "platform": 3 },
+        { "stationCode": "KPD", "arr": "17:42", "dep": "17:45", "haltMins": 3, "distanceKm": 232, "platform": 3 },
+        { "stationCode": "JTJ", "arr": "18:55", "dep": "18:58", "haltMins": 3, "distanceKm": 148, "platform": 3 },
+        { "stationCode": "BWT", "arr": "20:05", "dep": "20:07", "haltMins": 2, "distanceKm": 70, "platform": 1 },
+        { "stationCode": "SBC", "arr": "21:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12863",
+      "name": "Bengaluru–Visakhapatnam Prashanthi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "18:10", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BWT", "arr": "19:15", "dep": "19:17", "haltMins": 2, "distanceKm": 70, "platform": 2 },
+        { "stationCode": "JTJ", "arr": "20:28", "dep": "20:32", "haltMins": 4, "distanceKm": 148, "platform": 4 },
+        { "stationCode": "KPD", "arr": "21:42", "dep": "21:45", "haltMins": 3, "distanceKm": 232, "platform": 4 },
+        { "stationCode": "RU", "arr": "23:18", "dep": "23:22", "haltMins": 4, "distanceKm": 348, "platform": 4 },
+        { "stationCode": "GDR", "arr": "00:35", "dep": "00:38", "haltMins": 3, "distanceKm": 431, "platform": 4 },
+        { "stationCode": "NLR", "arr": "01:12", "dep": "01:14", "haltMins": 2, "distanceKm": 470, "platform": 2 },
+        { "stationCode": "OGL", "arr": "02:45", "dep": "02:47", "haltMins": 2, "distanceKm": 587, "platform": 2 },
+        { "stationCode": "CLX", "arr": "03:28", "dep": "03:30", "haltMins": 2, "distanceKm": 637, "platform": 2 },
+        { "stationCode": "BZA", "arr": "04:45", "dep": "04:55", "haltMins": 10, "distanceKm": 725, "platform": 5 },
+        { "stationCode": "EE", "arr": "05:45", "dep": "05:47", "haltMins": 2, "distanceKm": 784, "platform": 2 },
+        { "stationCode": "RJY", "arr": "07:02", "dep": "07:05", "haltMins": 3, "distanceKm": 874, "platform": 4 },
+        { "stationCode": "SLO", "arr": "07:45", "dep": "07:47", "haltMins": 2, "distanceKm": 924, "platform": 2 },
+        { "stationCode": "TUNI", "arr": "08:30", "dep": "08:32", "haltMins": 2, "distanceKm": 976, "platform": 2 },
+        { "stationCode": "VSKP", "arr": "10:15", "dep": null, "haltMins": 0, "distanceKm": 1075, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "18464",
+      "name": "Visakhapatnam–Bengaluru Prashanthi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "18:30", "haltMins": 0, "distanceKm": 1075, "platform": 6 },
+        { "stationCode": "TUNI", "arr": "19:55", "dep": "19:57", "haltMins": 2, "distanceKm": 976, "platform": 3 },
+        { "stationCode": "SLO", "arr": "20:40", "dep": "20:42", "haltMins": 2, "distanceKm": 924, "platform": 3 },
+        { "stationCode": "RJY", "arr": "21:25", "dep": "21:28", "haltMins": 3, "distanceKm": 874, "platform": 5 },
+        { "stationCode": "EE", "arr": "22:45", "dep": "22:47", "haltMins": 2, "distanceKm": 784, "platform": 3 },
+        { "stationCode": "BZA", "arr": "23:45", "dep": "23:55", "haltMins": 10, "distanceKm": 725, "platform": 6 },
+        { "stationCode": "CLX", "arr": "01:08", "dep": "01:10", "haltMins": 2, "distanceKm": 637, "platform": 3 },
+        { "stationCode": "OGL", "arr": "01:50", "dep": "01:52", "haltMins": 2, "distanceKm": 587, "platform": 3 },
+        { "stationCode": "NLR", "arr": "03:20", "dep": "03:22", "haltMins": 2, "distanceKm": 470, "platform": 3 },
+        { "stationCode": "GDR", "arr": "03:58", "dep": "04:00", "haltMins": 2, "distanceKm": 431, "platform": 5 },
+        { "stationCode": "RU", "arr": "05:15", "dep": "05:20", "haltMins": 5, "distanceKm": 348, "platform": 5 },
+        { "stationCode": "KPD", "arr": "06:50", "dep": "06:53", "haltMins": 3, "distanceKm": 232, "platform": 5 },
+        { "stationCode": "JTJ", "arr": "08:05", "dep": "08:08", "haltMins": 3, "distanceKm": 148, "platform": 5 },
+        { "stationCode": "BWT", "arr": "09:18", "dep": "09:20", "haltMins": 2, "distanceKm": 70, "platform": 3 },
+        { "stationCode": "SBC", "arr": "11:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

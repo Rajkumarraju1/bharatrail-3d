@@ -1,0 +1,651 @@
+{
+  "corridor": {
+    "id": "BBS-VSKP",
+    "name": "Bhubaneswar – Visakhapatnam Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 442,
+    "waypoints": [
+      {
+        "lat": 20.2665,
+        "lng": 85.8436,
+        "worldX": 2934.01,
+        "worldY": 0.34,
+        "worldZ": -3197.26
+      },
+      {
+        "lat": 19.9032,
+        "lng": 85.4176,
+        "worldX": 2751.37,
+        "worldY": 0.11,
+        "worldZ": -3037.41
+      },
+      {
+        "lat": 19.7491,
+        "lng": 85.1995,
+        "worldX": 2657.87,
+        "worldY": 0.11,
+        "worldZ": -2969.6
+      },
+      {
+        "lat": 19.6094,
+        "lng": 85.0772,
+        "worldX": 2605.43,
+        "worldY": 0.14,
+        "worldZ": -2908.14
+      },
+      {
+        "lat": 19.315,
+        "lng": 84.7941,
+        "worldX": 2484.06,
+        "worldY": 0.18,
+        "worldZ": -2778.6
+      },
+      {
+        "lat": 19.1152,
+        "lng": 84.6885,
+        "worldX": 2438.79,
+        "worldY": 0.16,
+        "worldZ": -2690.69
+      },
+      {
+        "lat": 18.7718,
+        "lng": 84.4136,
+        "worldX": 2320.93,
+        "worldY": 0.24,
+        "worldZ": -2539.59
+      },
+      {
+        "lat": 18.4981,
+        "lng": 84.0412,
+        "worldX": 2161.28,
+        "worldY": 0.22,
+        "worldZ": -2419.16
+      },
+      {
+        "lat": 18.4148,
+        "lng": 83.9022,
+        "worldX": 2101.69,
+        "worldY": 0.21,
+        "worldZ": -2382.51
+      },
+      {
+        "lat": 18.2995,
+        "lng": 83.5709,
+        "worldX": 1959.65,
+        "worldY": 0.59,
+        "worldZ": -2331.78
+      },
+      {
+        "lat": 18.1124,
+        "lng": 83.3956,
+        "worldX": 1884.49,
+        "worldY": 0.47,
+        "worldZ": -2249.46
+      },
+      {
+        "lat": 17.8906,
+        "lng": 83.1897,
+        "worldX": 1796.22,
+        "worldY": 0.32,
+        "worldZ": -2151.86
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BBS",
+      "name": "Bhubaneswar",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2665,
+      "lng": 85.8436,
+      "elevationM": 45
+    },
+    {
+      "code": "KALU",
+      "name": "Kalupara Ghat",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.9032,
+      "lng": 85.4176,
+      "elevationM": 14
+    },
+    {
+      "code": "BALU",
+      "name": "Balugaon",
+      "distanceKm": 90,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.7491,
+      "lng": 85.1995,
+      "elevationM": 15
+    },
+    {
+      "code": "KHLL",
+      "name": "Khallikot",
+      "distanceKm": 116,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.6094,
+      "lng": 85.0772,
+      "elevationM": 18
+    },
+    {
+      "code": "BAM",
+      "name": "Brahmapur",
+      "distanceKm": 146,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.315,
+      "lng": 84.7941,
+      "elevationM": 24
+    },
+    {
+      "code": "IPM",
+      "name": "Ichchapuram",
+      "distanceKm": 174,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.1152,
+      "lng": 84.6885,
+      "elevationM": 22
+    },
+    {
+      "code": "PSA",
+      "name": "Palasa",
+      "distanceKm": 221,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.7718,
+      "lng": 84.4136,
+      "elevationM": 32
+    },
+    {
+      "code": "TIU",
+      "name": "Tilaru",
+      "distanceKm": 261,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.4981,
+      "lng": 84.0412,
+      "elevationM": 29
+    },
+    {
+      "code": "CHE",
+      "name": "Srikakulam Road",
+      "distanceKm": 291,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 18.4148,
+      "lng": 83.9022,
+      "elevationM": 28
+    },
+    {
+      "code": "CPP",
+      "name": "Chipurupalle",
+      "distanceKm": 335,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.2995,
+      "lng": 83.5709,
+      "elevationM": 79
+    },
+    {
+      "code": "VZM",
+      "name": "Vizianagaram Junction",
+      "distanceKm": 381,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.1124,
+      "lng": 83.3956,
+      "elevationM": 63
+    },
+    {
+      "code": "KTV",
+      "name": "Kottavalasa Junction",
+      "distanceKm": 414,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.8906,
+      "lng": 83.1897,
+      "elevationM": 42
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 442,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20841",
+      "name": "Bhubaneswar–Visakhapatnam Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BBS",
+          "arr": null,
+          "dep": "05:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BALU",
+          "arr": "06:22",
+          "dep": "06:24",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 1
+        },
+        {
+          "stationCode": "BAM",
+          "arr": "07:08",
+          "dep": "07:10",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 1
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "08:06",
+          "dep": "08:08",
+          "haltMins": 2,
+          "distanceKm": 221,
+          "platform": 1
+        },
+        {
+          "stationCode": "CHE",
+          "arr": "08:58",
+          "dep": "09:00",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 1
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "10:04",
+          "dep": "10:06",
+          "haltMins": 2,
+          "distanceKm": 381,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "10:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 442,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20842",
+      "name": "Visakhapatnam–Bhubaneswar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "15:30",
+          "haltMins": 0,
+          "distanceKm": 442,
+          "platform": 2
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "16:18",
+          "dep": "16:20",
+          "haltMins": 2,
+          "distanceKm": 381,
+          "platform": 2
+        },
+        {
+          "stationCode": "CHE",
+          "arr": "17:22",
+          "dep": "17:24",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 2
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "18:16",
+          "dep": "18:18",
+          "haltMins": 2,
+          "distanceKm": 221,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAM",
+          "arr": "19:14",
+          "dep": "19:16",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 2
+        },
+        {
+          "stationCode": "BALU",
+          "arr": "19:58",
+          "dep": "20:00",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 2
+        },
+        {
+          "stationCode": "BBS",
+          "arr": "21:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12086",
+      "name": "Bhubaneswar–Visakhapatnam Kalinga Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BBS",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BAM",
+          "arr": "00:55",
+          "dep": "00:57",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 3
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "02:05",
+          "dep": "02:07",
+          "haltMins": 2,
+          "distanceKm": 221,
+          "platform": 3
+        },
+        {
+          "stationCode": "CHE",
+          "arr": "03:05",
+          "dep": "03:07",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 3
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "04:15",
+          "dep": "04:17",
+          "haltMins": 2,
+          "distanceKm": 381,
+          "platform": 3
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "05:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 442,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22874",
+      "name": "Visakhapatnam–Bhubaneswar Kalinga Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 442,
+          "platform": 4
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 381,
+          "platform": 4
+        },
+        {
+          "stationCode": "CHE",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 4
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "01:58",
+          "dep": "02:00",
+          "haltMins": 2,
+          "distanceKm": 221,
+          "platform": 4
+        },
+        {
+          "stationCode": "BAM",
+          "arr": "03:00",
+          "dep": "03:02",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 4
+        },
+        {
+          "stationCode": "BBS",
+          "arr": "05:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "22819",
+      "name": "Bhubaneswar–Visakhapatnam Chilika Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BBS",
+          "arr": null,
+          "dep": "21:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KALU",
+          "arr": "22:42",
+          "dep": "22:44",
+          "haltMins": 2,
+          "distanceKm": 56,
+          "platform": 1
+        },
+        {
+          "stationCode": "BALU",
+          "arr": "23:16",
+          "dep": "23:18",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 3
+        },
+        {
+          "stationCode": "KHLL",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 116,
+          "platform": 1
+        },
+        {
+          "stationCode": "IPM",
+          "arr": "01:05",
+          "dep": "01:07",
+          "haltMins": 2,
+          "distanceKm": 174,
+          "platform": 1
+        },
+        {
+          "stationCode": "TIU",
+          "arr": "02:18",
+          "dep": "02:20",
+          "haltMins": 2,
+          "distanceKm": 261,
+          "platform": 1
+        },
+        {
+          "stationCode": "CPP",
+          "arr": "03:24",
+          "dep": "03:26",
+          "haltMins": 2,
+          "distanceKm": 335,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTV",
+          "arr": "04:34",
+          "dep": "04:36",
+          "haltMins": 2,
+          "distanceKm": 414,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "05:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 442,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "18518",
+      "name": "Visakhapatnam–Bhubaneswar Koraput Link Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "21:30",
+          "haltMins": 0,
+          "distanceKm": 442,
+          "platform": 6
+        },
+        {
+          "stationCode": "KTV",
+          "arr": "21:58",
+          "dep": "22:00",
+          "haltMins": 2,
+          "distanceKm": 414,
+          "platform": 2
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "22:34",
+          "dep": "22:38",
+          "haltMins": 4,
+          "distanceKm": 381,
+          "platform": 5
+        },
+        {
+          "stationCode": "CPP",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 335,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIU",
+          "arr": "01:05",
+          "dep": "01:07",
+          "haltMins": 2,
+          "distanceKm": 261,
+          "platform": 2
+        },
+        {
+          "stationCode": "IPM",
+          "arr": "02:18",
+          "dep": "02:20",
+          "haltMins": 2,
+          "distanceKm": 174,
+          "platform": 2
+        },
+        {
+          "stationCode": "KHLL",
+          "arr": "03:16",
+          "dep": "03:18",
+          "haltMins": 2,
+          "distanceKm": 116,
+          "platform": 2
+        },
+        {
+          "stationCode": "BALU",
+          "arr": "03:44",
+          "dep": "03:46",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 4
+        },
+        {
+          "stationCode": "KALU",
+          "arr": "04:18",
+          "dep": "04:20",
+          "haltMins": 2,
+          "distanceKm": 56,
+          "platform": 2
+        },
+        {
+          "stationCode": "BBS",
+          "arr": "05:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

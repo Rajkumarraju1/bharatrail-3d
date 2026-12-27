@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "VSKP-VZM-CHE",
+    "name": "Visakhapatnam – Vizianagaram – Srikakulam Road – Palasa – Ichchapuram Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 229,
+    "waypoints": [
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      },
+      {
+        "lat": 17.7685,
+        "lng": 83.2265,
+        "worldX": 1812,
+        "worldY": 0.24,
+        "worldZ": -2098.14
+      },
+      {
+        "lat": 17.8906,
+        "lng": 83.1897,
+        "worldX": 1796.22,
+        "worldY": 0.32,
+        "worldZ": -2151.86
+      },
+      {
+        "lat": 18.1124,
+        "lng": 83.3956,
+        "worldX": 1884.49,
+        "worldY": 0.47,
+        "worldZ": -2249.46
+      },
+      {
+        "lat": 18.2995,
+        "lng": 83.5709,
+        "worldX": 1959.65,
+        "worldY": 0.59,
+        "worldZ": -2331.78
+      },
+      {
+        "lat": 18.3485,
+        "lng": 83.7815,
+        "worldX": 2049.94,
+        "worldY": 0.27,
+        "worldZ": -2353.34
+      },
+      {
+        "lat": 18.4148,
+        "lng": 83.9022,
+        "worldX": 2101.69,
+        "worldY": 0.21,
+        "worldZ": -2382.51
+      },
+      {
+        "lat": 18.4981,
+        "lng": 84.0412,
+        "worldX": 2161.28,
+        "worldY": 0.22,
+        "worldZ": -2419.16
+      },
+      {
+        "lat": 18.7718,
+        "lng": 84.4136,
+        "worldX": 2320.93,
+        "worldY": 0.24,
+        "worldZ": -2539.59
+      },
+      {
+        "lat": 19.1152,
+        "lng": 84.6885,
+        "worldX": 2438.79,
+        "worldY": 0.16,
+        "worldZ": -2690.69
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    },
+    {
+      "code": "KTV",
+      "name": "Kottavalasa Junction",
+      "distanceKm": 31,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.8906,
+      "lng": 83.1897,
+      "elevationM": 42
+    },
+    {
+      "code": "VZM",
+      "name": "Vizianagaram Junction",
+      "distanceKm": 61,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.1124,
+      "lng": 83.3956,
+      "elevationM": 63
+    },
+    {
+      "code": "CPP",
+      "name": "Chipurupalle",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.2995,
+      "lng": 83.5709,
+      "elevationM": 79
+    },
+    {
+      "code": "PDU",
+      "name": "Ponduru",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.3485,
+      "lng": 83.7815,
+      "elevationM": 36
+    },
+    {
+      "code": "CHE",
+      "name": "Srikakulam Road",
+      "distanceKm": 131,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 18.4148,
+      "lng": 83.9022,
+      "elevationM": 28
+    },
+    {
+      "code": "TIU",
+      "name": "Tilaru",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.4981,
+      "lng": 84.0412,
+      "elevationM": 29
+    },
+    {
+      "code": "PSA",
+      "name": "Palasa",
+      "distanceKm": 204,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 18.7718,
+      "lng": 84.4136,
+      "elevationM": 32
+    },
+    {
+      "code": "IPM",
+      "name": "Ichchapuram",
+      "distanceKm": 229,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.1152,
+      "lng": 84.6885,
+      "elevationM": 22
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18507",
+      "name": "Visakhapatnam–Amritsar Hirakud Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "IPM",
+          "arr": "08:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18508",
+      "name": "Amritsar–Visakhapatnam Hirakud Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "IPM",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 2
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "19:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12846",
+      "name": "SMVB Bengaluru–Bhubaneswar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "IPM",
+          "arr": "02:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12845",
+      "name": "Bhubaneswar–SMVB Bengaluru SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "IPM",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 4
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "18526",
+      "name": "Visakhapatnam–Brahmapur Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "IPM",
+          "arr": "02:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "18525",
+      "name": "Brahmapur–Visakhapatnam Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "IPM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 6
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "02:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

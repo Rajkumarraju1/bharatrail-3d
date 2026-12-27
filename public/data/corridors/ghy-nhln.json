@@ -1,0 +1,576 @@
+{
+  "corridor": {
+    "id": "GHY-NHLN",
+    "name": "Guwahati – Naharlagun Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 348,
+    "waypoints": [
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      },
+      {
+        "lat": 26.4398,
+        "lng": 91.6177,
+        "worldX": 5409.5,
+        "worldY": 0.4,
+        "worldZ": -5913.51
+      },
+      {
+        "lat": 26.6552,
+        "lng": 91.9114,
+        "worldX": 5535.41,
+        "worldY": 0.55,
+        "worldZ": -6008.29
+      },
+      {
+        "lat": 26.7486,
+        "lng": 92.0942,
+        "worldX": 5613.78,
+        "worldY": 0.81,
+        "worldZ": -6049.38
+      },
+      {
+        "lat": 26.7161,
+        "lng": 92.4119,
+        "worldX": 5749.99,
+        "worldY": 0.72,
+        "worldZ": -6035.08
+      },
+      {
+        "lat": 26.8225,
+        "lng": 92.6589,
+        "worldX": 5855.88,
+        "worldY": 0.55,
+        "worldZ": -6081.9
+      },
+      {
+        "lat": 26.7278,
+        "lng": 93.1497,
+        "worldX": 6066.3,
+        "worldY": 0.58,
+        "worldZ": -6040.23
+      },
+      {
+        "lat": 26.8271,
+        "lng": 93.4578,
+        "worldX": 6198.39,
+        "worldY": 0.63,
+        "worldZ": -6083.92
+      },
+      {
+        "lat": 26.8789,
+        "lng": 93.6061,
+        "worldX": 6261.97,
+        "worldY": 0.67,
+        "worldZ": -6106.72
+      },
+      {
+        "lat": 27.1045,
+        "lng": 93.6948,
+        "worldX": 6300,
+        "worldY": 1.48,
+        "worldZ": -6205.98
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    },
+    {
+      "code": "RNY",
+      "name": "Rangiya Junction",
+      "distanceKm": 47,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4398,
+      "lng": 91.6177,
+      "elevationM": 54
+    },
+    {
+      "code": "TGL",
+      "name": "Tangla",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.6552,
+      "lng": 91.9114,
+      "elevationM": 74
+    },
+    {
+      "code": "ULG",
+      "name": "Udalguri",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.7486,
+      "lng": 92.0942,
+      "elevationM": 108
+    },
+    {
+      "code": "RWTB",
+      "name": "Rowta Bagan",
+      "distanceKm": 144,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.7161,
+      "lng": 92.4119,
+      "elevationM": 96
+    },
+    {
+      "code": "RPAN",
+      "name": "Rangapara North Junction",
+      "distanceKm": 184,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.8225,
+      "lng": 92.6589,
+      "elevationM": 74
+    },
+    {
+      "code": "VNE",
+      "name": "Viswanath Charali",
+      "distanceKm": 246,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.7278,
+      "lng": 93.1497,
+      "elevationM": 78
+    },
+    {
+      "code": "HLM",
+      "name": "Helem",
+      "distanceKm": 279,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.8271,
+      "lng": 93.4578,
+      "elevationM": 84
+    },
+    {
+      "code": "GPZ",
+      "name": "Gohpur",
+      "distanceKm": 305,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.8789,
+      "lng": 93.6061,
+      "elevationM": 89
+    },
+    {
+      "code": "NHLN",
+      "name": "Naharlagun",
+      "distanceKm": 348,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1045,
+      "lng": 93.6948,
+      "elevationM": 198
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20505",
+      "name": "Guwahati–Naharlagun Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "06:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "06:44",
+          "dep": "06:48",
+          "haltMins": 4,
+          "distanceKm": 47,
+          "platform": 1
+        },
+        {
+          "stationCode": "RPAN",
+          "arr": "08:38",
+          "dep": "08:43",
+          "haltMins": 5,
+          "distanceKm": 184,
+          "platform": 1
+        },
+        {
+          "stationCode": "NHLN",
+          "arr": "10:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 348,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20506",
+      "name": "Naharlagun–Guwahati Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "NHLN",
+          "arr": null,
+          "dep": "14:00",
+          "haltMins": 0,
+          "distanceKm": 348,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPAN",
+          "arr": "16:12",
+          "dep": "16:17",
+          "haltMins": 5,
+          "distanceKm": 184,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "18:08",
+          "dep": "18:12",
+          "haltMins": 4,
+          "distanceKm": 47,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "18:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12088",
+      "name": "Guwahati–Naharlagun Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "20:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "21:18",
+          "dep": "21:23",
+          "haltMins": 5,
+          "distanceKm": 47,
+          "platform": 3
+        },
+        {
+          "stationCode": "TGL",
+          "arr": "21:58",
+          "dep": "22:00",
+          "haltMins": 2,
+          "distanceKm": 83,
+          "platform": 1
+        },
+        {
+          "stationCode": "RWTB",
+          "arr": "22:50",
+          "dep": "22:52",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 1
+        },
+        {
+          "stationCode": "RPAN",
+          "arr": "23:28",
+          "dep": "23:34",
+          "haltMins": 6,
+          "distanceKm": 184,
+          "platform": 3
+        },
+        {
+          "stationCode": "VNE",
+          "arr": "00:15",
+          "dep": "00:18",
+          "haltMins": 3,
+          "distanceKm": 246,
+          "platform": 1
+        },
+        {
+          "stationCode": "GPZ",
+          "arr": "01:18",
+          "dep": "01:21",
+          "haltMins": 3,
+          "distanceKm": 305,
+          "platform": 1
+        },
+        {
+          "stationCode": "NHLN",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 348,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22412",
+      "name": "Naharlagun–Guwahati Arunachal AC Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "NHLN",
+          "arr": null,
+          "dep": "20:15",
+          "haltMins": 0,
+          "distanceKm": 348,
+          "platform": 4
+        },
+        {
+          "stationCode": "HLM",
+          "arr": "21:22",
+          "dep": "21:24",
+          "haltMins": 2,
+          "distanceKm": 279,
+          "platform": 1
+        },
+        {
+          "stationCode": "VNE",
+          "arr": "22:04",
+          "dep": "22:07",
+          "haltMins": 3,
+          "distanceKm": 246,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPAN",
+          "arr": "23:22",
+          "dep": "23:28",
+          "haltMins": 6,
+          "distanceKm": 184,
+          "platform": 4
+        },
+        {
+          "stationCode": "ULG",
+          "arr": "01:18",
+          "dep": "01:21",
+          "haltMins": 3,
+          "distanceKm": 110,
+          "platform": 1
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "15617",
+      "name": "Guwahati–Naharlagun Donyi Polo Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "20:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "20:54",
+          "dep": "20:59",
+          "haltMins": 5,
+          "distanceKm": 47,
+          "platform": 4
+        },
+        {
+          "stationCode": "TGL",
+          "arr": "21:38",
+          "dep": "21:40",
+          "haltMins": 2,
+          "distanceKm": 83,
+          "platform": 2
+        },
+        {
+          "stationCode": "ULG",
+          "arr": "22:10",
+          "dep": "22:12",
+          "haltMins": 2,
+          "distanceKm": 110,
+          "platform": 2
+        },
+        {
+          "stationCode": "RWTB",
+          "arr": "22:50",
+          "dep": "22:52",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPAN",
+          "arr": "23:58",
+          "dep": "00:06",
+          "haltMins": 8,
+          "distanceKm": 184,
+          "platform": 5
+        },
+        {
+          "stationCode": "VNE",
+          "arr": "01:08",
+          "dep": "01:11",
+          "haltMins": 3,
+          "distanceKm": 246,
+          "platform": 3
+        },
+        {
+          "stationCode": "HLM",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "GPZ",
+          "arr": "02:14",
+          "dep": "02:16",
+          "haltMins": 2,
+          "distanceKm": 305,
+          "platform": 2
+        },
+        {
+          "stationCode": "NHLN",
+          "arr": "03:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 348,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "15618",
+      "name": "Naharlagun–Guwahati Donyi Polo Overnight",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "NHLN",
+          "arr": null,
+          "dep": "20:20",
+          "haltMins": 0,
+          "distanceKm": 348,
+          "platform": 6
+        },
+        {
+          "stationCode": "GPZ",
+          "arr": "21:12",
+          "dep": "21:14",
+          "haltMins": 2,
+          "distanceKm": 305,
+          "platform": 3
+        },
+        {
+          "stationCode": "HLM",
+          "arr": "21:44",
+          "dep": "21:46",
+          "haltMins": 2,
+          "distanceKm": 279,
+          "platform": 3
+        },
+        {
+          "stationCode": "VNE",
+          "arr": "22:22",
+          "dep": "22:25",
+          "haltMins": 3,
+          "distanceKm": 246,
+          "platform": 4
+        },
+        {
+          "stationCode": "RPAN",
+          "arr": "00:04",
+          "dep": "00:12",
+          "haltMins": 8,
+          "distanceKm": 184,
+          "platform": 6
+        },
+        {
+          "stationCode": "RWTB",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 3
+        },
+        {
+          "stationCode": "ULG",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 110,
+          "platform": 3
+        },
+        {
+          "stationCode": "TGL",
+          "arr": "02:08",
+          "dep": "02:10",
+          "haltMins": 2,
+          "distanceKm": 83,
+          "platform": 3
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "02:48",
+          "dep": "02:53",
+          "haltMins": 5,
+          "distanceKm": 47,
+          "platform": 5
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "03:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

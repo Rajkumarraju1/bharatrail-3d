@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "KUR-BAM-PSA",
+    "name": "Khurda Road Jn – Brahmapur – Palasa Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 201,
+    "waypoints": [
+      {
+        "lat": 20.155,
+        "lng": 85.706,
+        "worldX": 2875.02,
+        "worldY": 0.21,
+        "worldZ": -3148.2
+      },
+      {
+        "lat": 20.035,
+        "lng": 85.565,
+        "worldX": 2814.57,
+        "worldY": 0.18,
+        "worldZ": -3095.4
+      },
+      {
+        "lat": 19.9032,
+        "lng": 85.4176,
+        "worldX": 2751.37,
+        "worldY": 0.1,
+        "worldZ": -3037.41
+      },
+      {
+        "lat": 19.7491,
+        "lng": 85.1995,
+        "worldX": 2657.87,
+        "worldY": 0.11,
+        "worldZ": -2969.6
+      },
+      {
+        "lat": 19.6094,
+        "lng": 85.0772,
+        "worldX": 2605.43,
+        "worldY": 0.14,
+        "worldZ": -2908.14
+      },
+      {
+        "lat": 19.515,
+        "lng": 85.095,
+        "worldX": 2613.07,
+        "worldY": 0.12,
+        "worldZ": -2866.6
+      },
+      {
+        "lat": 19.315,
+        "lng": 84.7941,
+        "worldX": 2484.06,
+        "worldY": 0.18,
+        "worldZ": -2778.6
+      },
+      {
+        "lat": 19.1152,
+        "lng": 84.6885,
+        "worldX": 2438.79,
+        "worldY": 0.16,
+        "worldZ": -2690.69
+      },
+      {
+        "lat": 18.942,
+        "lng": 84.568,
+        "worldX": 2387.13,
+        "worldY": 0.2,
+        "worldZ": -2614.48
+      },
+      {
+        "lat": 18.7718,
+        "lng": 84.4136,
+        "worldX": 2320.93,
+        "worldY": 0.24,
+        "worldZ": -2539.59
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KUR",
+      "name": "Khurda Road Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.155,
+      "lng": 85.706,
+      "elevationM": 28
+    },
+    {
+      "code": "NRKP",
+      "name": "Nirakarpur",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.035,
+      "lng": 85.565,
+      "elevationM": 24
+    },
+    {
+      "code": "KALU",
+      "name": "Kalupara Ghat",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.9032,
+      "lng": 85.4176,
+      "elevationM": 14
+    },
+    {
+      "code": "BALU",
+      "name": "Balugaon",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.7491,
+      "lng": 85.1995,
+      "elevationM": 15
+    },
+    {
+      "code": "KHLL",
+      "name": "Khallikote",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.6094,
+      "lng": 85.0772,
+      "elevationM": 18
+    },
+    {
+      "code": "RBA",
+      "name": "Rambha",
+      "distanceKm": 111,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.515,
+      "lng": 85.095,
+      "elevationM": 16
+    },
+    {
+      "code": "BAM",
+      "name": "Brahmapur",
+      "distanceKm": 126,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.315,
+      "lng": 84.7941,
+      "elevationM": 24
+    },
+    {
+      "code": "IPM",
+      "name": "Ichchapuram",
+      "distanceKm": 154,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.1152,
+      "lng": 84.6885,
+      "elevationM": 22
+    },
+    {
+      "code": "SOMP",
+      "name": "Sompeta",
+      "distanceKm": 173,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.942,
+      "lng": 84.568,
+      "elevationM": 26
+    },
+    {
+      "code": "PSA",
+      "name": "Palasa",
+      "distanceKm": 201,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.7718,
+      "lng": 84.4136,
+      "elevationM": 32
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18447",
+      "name": "Bhubaneswar–Jagdalpur Hirakhand Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "19:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18448",
+      "name": "Jagdalpur–Bhubaneswar Hirakhand Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PSA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "19:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22859",
+      "name": "Puri–MGR Chennai Central SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "02:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22860",
+      "name": "MGR Chennai Central–Puri SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PSA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "02:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18417",
+      "name": "Puri–Gunupur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PSA",
+          "arr": "03:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18418",
+      "name": "Gunupur–Puri Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PSA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 4
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "03:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

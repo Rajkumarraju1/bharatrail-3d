@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "GTL-DMM-ATP",
+    "name": "Guntakal – Anantapur – Dharmavaram – Hindupur Corridor",
+    "zones": [
+      "SCR",
+      "SWR"
+    ],
+    "totalDistanceKm": 204,
+    "waypoints": [
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      },
+      {
+        "lat": 15.1186,
+        "lng": 77.6382,
+        "worldX": -583.83,
+        "worldY": 2.74,
+        "worldZ": -932.18
+      },
+      {
+        "lat": 14.9385,
+        "lng": 77.6245,
+        "worldX": -589.71,
+        "worldY": 2.63,
+        "worldZ": -852.94
+      },
+      {
+        "lat": 14.6824,
+        "lng": 77.6006,
+        "worldX": -599.95,
+        "worldY": 2.52,
+        "worldZ": -740.26
+      },
+      {
+        "lat": 14.5385,
+        "lng": 77.6615,
+        "worldX": -573.85,
+        "worldY": 2.69,
+        "worldZ": -676.94
+      },
+      {
+        "lat": 14.4135,
+        "lng": 77.7212,
+        "worldX": -548.25,
+        "worldY": 2.83,
+        "worldZ": -621.94
+      },
+      {
+        "lat": 14.2125,
+        "lng": 77.7215,
+        "worldX": -548.12,
+        "worldY": 3.49,
+        "worldZ": -533.5
+      },
+      {
+        "lat": 14.0845,
+        "lng": 77.5945,
+        "worldX": -602.57,
+        "worldY": 4.09,
+        "worldZ": -477.18
+      },
+      {
+        "lat": 13.955,
+        "lng": 77.542,
+        "worldX": -625.08,
+        "worldY": 4.42,
+        "worldZ": -420.2
+      },
+      {
+        "lat": 13.8295,
+        "lng": 77.4932,
+        "worldX": -646,
+        "worldY": 4.76,
+        "worldZ": -364.98
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    },
+    {
+      "code": "GY",
+      "name": "Gooty Junction",
+      "distanceKm": 29,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.1186,
+      "lng": 77.6382,
+      "elevationM": 365
+    },
+    {
+      "code": "KHJ",
+      "name": "Kalluru",
+      "distanceKm": 48,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 14.9385,
+      "lng": 77.6245,
+      "elevationM": 350
+    },
+    {
+      "code": "ATP",
+      "name": "Anantapur",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.6824,
+      "lng": 77.6006,
+      "elevationM": 336
+    },
+    {
+      "code": "NLA",
+      "name": "Nagireddipalle",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.5385,
+      "lng": 77.6615,
+      "elevationM": 358
+    },
+    {
+      "code": "DMM",
+      "name": "Dharmavaram Junction",
+      "distanceKm": 112,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.4135,
+      "lng": 77.7212,
+      "elevationM": 378
+    },
+    {
+      "code": "SSPN",
+      "name": "Sri Sathya Sai P Nilayam",
+      "distanceKm": 142,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.2125,
+      "lng": 77.7215,
+      "elevationM": 465
+    },
+    {
+      "code": "PKD",
+      "name": "Penukonda",
+      "distanceKm": 162,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 14.0845,
+      "lng": 77.5945,
+      "elevationM": 545
+    },
+    {
+      "code": "HUP",
+      "name": "Hindupur",
+      "distanceKm": 204,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8295,
+      "lng": 77.4932,
+      "elevationM": 635
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16591",
+      "name": "Hubballi–Mysuru Hampi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HUP",
+          "arr": "08:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16592",
+      "name": "Mysuru–Hubballi Hampi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HUP",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "18:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17603",
+      "name": "Kacheguda–Yelahanka Prashanti Nilayam Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HUP",
+          "arr": "02:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17604",
+      "name": "Yelahanka–Kacheguda Prashanti Nilayam Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HUP",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "57405",
+      "name": "Guntakal–Hindupur Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "HUP",
+          "arr": "02:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57406",
+      "name": "Hindupur–Guntakal Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "HUP",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 3
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

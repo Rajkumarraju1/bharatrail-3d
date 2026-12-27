@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "BINA-SGO-KTE",
+    "name": "Bina Jn – Sagar – Damoh – Katni Jn Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 262,
+    "waypoints": [
+      {
+        "lat": 24.1844,
+        "lng": 78.2031,
+        "worldX": -341.65,
+        "worldY": 3.09,
+        "worldZ": -4921.14
+      },
+      {
+        "lat": 24.045,
+        "lng": 78.332,
+        "worldX": -286.39,
+        "worldY": 3.36,
+        "worldZ": -4859.8
+      },
+      {
+        "lat": 23.915,
+        "lng": 78.558,
+        "worldX": -189.5,
+        "worldY": 3.69,
+        "worldZ": -4802.6
+      },
+      {
+        "lat": 23.8482,
+        "lng": 78.738,
+        "worldX": -112.33,
+        "worldY": 3.93,
+        "worldZ": -4773.21
+      },
+      {
+        "lat": 23.844,
+        "lng": 78.975,
+        "worldX": -10.72,
+        "worldY": 3.51,
+        "worldZ": -4771.36
+      },
+      {
+        "lat": 23.84,
+        "lng": 79.205,
+        "worldX": 87.89,
+        "worldY": 3.03,
+        "worldZ": -4769.6
+      },
+      {
+        "lat": 23.8342,
+        "lng": 79.4422,
+        "worldX": 189.58,
+        "worldY": 2.77,
+        "worldZ": -4767.05
+      },
+      {
+        "lat": 23.835,
+        "lng": 79.642,
+        "worldX": 275.24,
+        "worldY": 2.8,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.836,
+        "lng": 80.025,
+        "worldX": 439.44,
+        "worldY": 2.89,
+        "worldZ": -4767.84
+      },
+      {
+        "lat": 23.835,
+        "lng": 80.405,
+        "worldX": 602.36,
+        "worldY": 2.94,
+        "worldZ": -4767.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BINA",
+      "name": "Bina Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.1844,
+      "lng": 78.2031,
+      "elevationM": 412
+    },
+    {
+      "code": "KYE",
+      "name": "Khurai",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.045,
+      "lng": 78.332,
+      "elevationM": 448
+    },
+    {
+      "code": "JRO",
+      "name": "Jeruwa Khera",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.915,
+      "lng": 78.558,
+      "elevationM": 492
+    },
+    {
+      "code": "SGO",
+      "name": "Sagar",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.8482,
+      "lng": 78.738,
+      "elevationM": 524
+    },
+    {
+      "code": "LDA",
+      "name": "Lidhora Khurd",
+      "distanceKm": 101,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.844,
+      "lng": 78.975,
+      "elevationM": 468
+    },
+    {
+      "code": "GAJB",
+      "name": "Patharia",
+      "distanceKm": 125,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.84,
+      "lng": 79.205,
+      "elevationM": 404
+    },
+    {
+      "code": "DMO",
+      "name": "Damoh",
+      "distanceKm": 153,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.8342,
+      "lng": 79.4422,
+      "elevationM": 369
+    },
+    {
+      "code": "BNE",
+      "name": "Bandakpur",
+      "distanceKm": 174,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.835,
+      "lng": 79.642,
+      "elevationM": 374
+    },
+    {
+      "code": "RWI",
+      "name": "Rithi",
+      "distanceKm": 219,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.836,
+      "lng": 80.025,
+      "elevationM": 385
+    },
+    {
+      "code": "KTE",
+      "name": "Katni Junction",
+      "distanceKm": 262,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.835,
+      "lng": 80.405,
+      "elevationM": 392
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "11449",
+      "name": "Jabalpur–SMVD Katra Durgavati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BINA",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "19:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 262,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11450",
+      "name": "SMVD Katra–Jabalpur Durgavati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 262,
+          "platform": 2
+        },
+        {
+          "stationCode": "BINA",
+          "arr": "20:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12181",
+      "name": "Jabalpur–Ajmer Dayodaya SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BINA",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "03:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 262,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12182",
+      "name": "Ajmer–Jabalpur Dayodaya SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 262,
+          "platform": 2
+        },
+        {
+          "stationCode": "BINA",
+          "arr": "03:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18477",
+      "name": "Puri–Yog Nagari Rishikesh Kalinga Utkal Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BINA",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "04:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 262,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18478",
+      "name": "Yog Nagari Rishikesh–Puri Kalinga Utkal Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 262,
+          "platform": 4
+        },
+        {
+          "stationCode": "BINA",
+          "arr": "04:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

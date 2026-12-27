@@ -1,0 +1,360 @@
+{
+  "corridor": {
+    "id": "ADI-MSH-GIMB",
+    "name": "Ahmedabad – Mahesana – Patan – Radhanpur – Gandhidham Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 338,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 23.245,
+        "lng": 72.5,
+        "worldX": -2786.7,
+        "worldY": 0.48,
+        "worldZ": -4507.8
+      },
+      {
+        "lat": 23.5988,
+        "lng": 72.3712,
+        "worldX": -2841.92,
+        "worldY": 0.61,
+        "worldZ": -4663.47
+      },
+      {
+        "lat": 23.85,
+        "lng": 72.12,
+        "worldX": -2949.61,
+        "worldY": 0.57,
+        "worldZ": -4774
+      },
+      {
+        "lat": 23.86,
+        "lng": 71.98,
+        "worldX": -3009.63,
+        "worldY": 0.45,
+        "worldZ": -4778.4
+      },
+      {
+        "lat": 23.845,
+        "lng": 71.86,
+        "worldX": -3061.08,
+        "worldY": 0.36,
+        "worldZ": -4771.8
+      },
+      {
+        "lat": 23.8315,
+        "lng": 71.6085,
+        "worldX": -3168.9,
+        "worldY": 0.21,
+        "worldZ": -4765.86
+      },
+      {
+        "lat": 23.65,
+        "lng": 71.18,
+        "worldX": -3352.61,
+        "worldY": 0.16,
+        "worldZ": -4686
+      },
+      {
+        "lat": 23.545,
+        "lng": 70.975,
+        "worldX": -3440.5,
+        "worldY": 0.26,
+        "worldZ": -4639.8
+      },
+      {
+        "lat": 23.3016,
+        "lng": 70.506,
+        "worldX": -3641.57,
+        "worldY": 0.16,
+        "worldZ": -4532.7
+      },
+      {
+        "lat": 23.2952,
+        "lng": 70.3418,
+        "worldX": -3711.97,
+        "worldY": 0.32,
+        "worldZ": -4529.89
+      },
+      {
+        "lat": 23.0753,
+        "lng": 70.1337,
+        "worldX": -3801.19,
+        "worldY": 0.2,
+        "worldZ": -4433.13
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "KLN",
+      "name": "Kalol Junction",
+      "distanceKm": 27,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 23.245,
+      "lng": 72.5,
+      "elevationM": 64
+    },
+    {
+      "code": "MSH",
+      "name": "Mahesana Junction",
+      "distanceKm": 68,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.5988,
+      "lng": 72.3712,
+      "elevationM": 81
+    },
+    {
+      "code": "PTN",
+      "name": "Patan",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.85,
+      "lng": 72.12,
+      "elevationM": 76
+    },
+    {
+      "code": "VGP",
+      "name": "Vaghel",
+      "distanceKm": 140,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.845,
+      "lng": 71.86,
+      "elevationM": 48
+    },
+    {
+      "code": "RDHP",
+      "name": "Radhanpur",
+      "distanceKm": 172,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.8315,
+      "lng": 71.6085,
+      "elevationM": 28
+    },
+    {
+      "code": "STLR",
+      "name": "Santalpur",
+      "distanceKm": 208,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.65,
+      "lng": 71.18,
+      "elevationM": 22
+    },
+    {
+      "code": "ADRI",
+      "name": "Adesar",
+      "distanceKm": 244,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.545,
+      "lng": 70.975,
+      "elevationM": 34
+    },
+    {
+      "code": "SIOB",
+      "name": "Samakhiali Junction",
+      "distanceKm": 282,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.3016,
+      "lng": 70.506,
+      "elevationM": 22
+    },
+    {
+      "code": "BCOB",
+      "name": "Bhachau",
+      "distanceKm": 300,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.2952,
+      "lng": 70.3418,
+      "elevationM": 42
+    },
+    {
+      "code": "GIMB",
+      "name": "Gandhidham Junction",
+      "distanceKm": 338,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.0753,
+      "lng": 70.1337,
+      "elevationM": 27
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19483",
+      "name": "Ahmedabad–Barauni Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "21:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 338,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19484",
+      "name": "Barauni–Ahmedabad Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 338,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "21:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19489",
+      "name": "Ahmedabad–Gorakhpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "05:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 338,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19490",
+      "name": "Gorakhpur–Ahmedabad Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 338,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "05:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19421",
+      "name": "Ahmedabad–Patna Azimabad Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "05:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 338,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19422",
+      "name": "Patna–Ahmedabad Azimabad Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 338,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "05:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

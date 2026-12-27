@@ -1,0 +1,594 @@
+{
+  "corridor": {
+    "id": "VSKP-BZA",
+    "name": "Visakhapatnam – Vijayawada Corridor",
+    "zones": [
+      "ECoR",
+      "SCR"
+    ],
+    "totalDistanceKm": 350,
+    "waypoints": [
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      },
+      {
+        "lat": 17.6852,
+        "lng": 83.0086,
+        "worldX": 1718.58,
+        "worldY": 0.2,
+        "worldZ": -2061.49
+      },
+      {
+        "lat": 17.5476,
+        "lng": 82.8594,
+        "worldX": 1654.61,
+        "worldY": 0.18,
+        "worldZ": -2000.94
+      },
+      {
+        "lat": 17.3596,
+        "lng": 82.5484,
+        "worldX": 1521.28,
+        "worldY": 0.14,
+        "worldZ": -1918.22
+      },
+      {
+        "lat": 17.2748,
+        "lng": 82.4042,
+        "worldX": 1459.46,
+        "worldY": 0.12,
+        "worldZ": -1880.91
+      },
+      {
+        "lat": 17.0537,
+        "lng": 82.1691,
+        "worldX": 1358.67,
+        "worldY": 0.12,
+        "worldZ": -1783.63
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 16.9052,
+        "lng": 81.6688,
+        "worldX": 1144.18,
+        "worldY": 0.11,
+        "worldZ": -1718.29
+      },
+      {
+        "lat": 16.8145,
+        "lng": 81.5271,
+        "worldX": 1083.43,
+        "worldY": 0.12,
+        "worldZ": -1678.38
+      },
+      {
+        "lat": 16.7107,
+        "lng": 81.1031,
+        "worldX": 901.65,
+        "worldY": 0.16,
+        "worldZ": -1632.71
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    },
+    {
+      "code": "AKP",
+      "name": "Anakapalle",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.6852,
+      "lng": 83.0086,
+      "elevationM": 26
+    },
+    {
+      "code": "YLM",
+      "name": "Yelamanchili",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.5476,
+      "lng": 82.8594,
+      "elevationM": 24
+    },
+    {
+      "code": "TUNI",
+      "name": "Tuni",
+      "distanceKm": 99,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.3596,
+      "lng": 82.5484,
+      "elevationM": 19
+    },
+    {
+      "code": "ANV",
+      "name": "Annavaram",
+      "distanceKm": 125,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.2748,
+      "lng": 82.4042,
+      "elevationM": 16
+    },
+    {
+      "code": "SLO",
+      "name": "Samalkot Junction",
+      "distanceKm": 151,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.0537,
+      "lng": 82.1691,
+      "elevationM": 16
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 201,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "NDD",
+      "name": "Nidadavolu Junction",
+      "distanceKm": 231,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 16.9052,
+      "lng": 81.6688,
+      "elevationM": 14
+    },
+    {
+      "code": "TDD",
+      "name": "Tadepalligudem",
+      "distanceKm": 261,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.8145,
+      "lng": 81.5271,
+      "elevationM": 16
+    },
+    {
+      "code": "EE",
+      "name": "Eluru",
+      "distanceKm": 291,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7107,
+      "lng": 81.1031,
+      "elevationM": 22
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 350,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22701",
+      "name": "Visakhapatnam–Vijayawada Uday Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "05:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AKP",
+          "arr": "06:12",
+          "dep": "06:14",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 1
+        },
+        {
+          "stationCode": "TUNI",
+          "arr": "07:04",
+          "dep": "07:06",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 1
+        },
+        {
+          "stationCode": "SLO",
+          "arr": "07:44",
+          "dep": "07:46",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 1
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "08:22",
+          "dep": "08:25",
+          "haltMins": 3,
+          "distanceKm": 201,
+          "platform": 1
+        },
+        {
+          "stationCode": "TDD",
+          "arr": "09:08",
+          "dep": "09:10",
+          "haltMins": 2,
+          "distanceKm": 261,
+          "platform": 1
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "10:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22702",
+      "name": "Vijayawada–Visakhapatnam Uday Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 2
+        },
+        {
+          "stationCode": "TDD",
+          "arr": "17:22",
+          "dep": "17:24",
+          "haltMins": 2,
+          "distanceKm": 261,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "18:08",
+          "dep": "18:11",
+          "haltMins": 3,
+          "distanceKm": 201,
+          "platform": 2
+        },
+        {
+          "stationCode": "SLO",
+          "arr": "18:48",
+          "dep": "18:50",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 2
+        },
+        {
+          "stationCode": "TUNI",
+          "arr": "19:28",
+          "dep": "19:30",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "AKP",
+          "arr": "20:18",
+          "dep": "20:20",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 2
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "20:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12717",
+      "name": "Visakhapatnam–Vijayawada Ratnachal Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SLO",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "01:54",
+          "dep": "01:57",
+          "haltMins": 3,
+          "distanceKm": 201,
+          "platform": 3
+        },
+        {
+          "stationCode": "TDD",
+          "arr": "02:46",
+          "dep": "02:48",
+          "haltMins": 2,
+          "distanceKm": 261,
+          "platform": 3
+        },
+        {
+          "stationCode": "EE",
+          "arr": "03:16",
+          "dep": "03:18",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 1
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "04:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12718",
+      "name": "Vijayawada–Visakhapatnam Ratnachal Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 4
+        },
+        {
+          "stationCode": "EE",
+          "arr": "23:18",
+          "dep": "23:20",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 2
+        },
+        {
+          "stationCode": "TDD",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 261,
+          "platform": 4
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "01:08",
+          "dep": "01:11",
+          "haltMins": 3,
+          "distanceKm": 201,
+          "platform": 4
+        },
+        {
+          "stationCode": "SLO",
+          "arr": "01:54",
+          "dep": "01:56",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 4
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "04:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12805",
+      "name": "Visakhapatnam–Vijayawada Janmabhoomi Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "AKP",
+          "arr": "22:32",
+          "dep": "22:34",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 3
+        },
+        {
+          "stationCode": "YLM",
+          "arr": "23:04",
+          "dep": "23:06",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 1
+        },
+        {
+          "stationCode": "ANV",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 125,
+          "platform": 1
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "01:08",
+          "dep": "01:11",
+          "haltMins": 3,
+          "distanceKm": 201,
+          "platform": 5
+        },
+        {
+          "stationCode": "NDD",
+          "arr": "01:40",
+          "dep": "01:42",
+          "haltMins": 2,
+          "distanceKm": 231,
+          "platform": 1
+        },
+        {
+          "stationCode": "EE",
+          "arr": "02:34",
+          "dep": "02:36",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 3
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17240",
+      "name": "Vijayawada–Visakhapatnam Simhadri Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 6
+        },
+        {
+          "stationCode": "EE",
+          "arr": "22:34",
+          "dep": "22:36",
+          "haltMins": 2,
+          "distanceKm": 291,
+          "platform": 4
+        },
+        {
+          "stationCode": "NDD",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 231,
+          "platform": 2
+        },
+        {
+          "stationCode": "ANV",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 125,
+          "platform": 2
+        },
+        {
+          "stationCode": "TUNI",
+          "arr": "01:40",
+          "dep": "01:42",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 3
+        },
+        {
+          "stationCode": "YLM",
+          "arr": "02:18",
+          "dep": "02:20",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 2
+        },
+        {
+          "stationCode": "AKP",
+          "arr": "02:56",
+          "dep": "02:58",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 4
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

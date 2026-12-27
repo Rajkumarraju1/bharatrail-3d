@@ -1,0 +1,334 @@
+{
+  "corridor": {
+    "id": "RJY-VSKP",
+    "name": "Rajahmundry – Samalkot – Tuni – Visakhapatnam Corridor",
+    "zones": [
+      "SCR",
+      "ECoR"
+    ],
+    "totalDistanceKm": 201,
+    "waypoints": [
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 16.9525,
+        "lng": 81.9465,
+        "worldX": 1263.23,
+        "worldY": 0.13,
+        "worldZ": -1739.1
+      },
+      {
+        "lat": 16.9425,
+        "lng": 81.9995,
+        "worldX": 1285.95,
+        "worldY": 0.13,
+        "worldZ": -1734.7
+      },
+      {
+        "lat": 17.0537,
+        "lng": 82.1691,
+        "worldX": 1358.67,
+        "worldY": 0.12,
+        "worldZ": -1783.63
+      },
+      {
+        "lat": 17.1165,
+        "lng": 82.2535,
+        "worldX": 1394.85,
+        "worldY": 0.12,
+        "worldZ": -1811.26
+      },
+      {
+        "lat": 17.2748,
+        "lng": 82.4042,
+        "worldX": 1459.46,
+        "worldY": 0.12,
+        "worldZ": -1880.91
+      },
+      {
+        "lat": 17.3596,
+        "lng": 82.5484,
+        "worldX": 1521.28,
+        "worldY": 0.14,
+        "worldZ": -1918.22
+      },
+      {
+        "lat": 17.5015,
+        "lng": 82.7345,
+        "worldX": 1601.07,
+        "worldY": 0.16,
+        "worldZ": -1980.66
+      },
+      {
+        "lat": 17.6852,
+        "lng": 83.0086,
+        "worldX": 1718.58,
+        "worldY": 0.2,
+        "worldZ": -2061.49
+      },
+      {
+        "lat": 17.7015,
+        "lng": 83.1495,
+        "worldX": 1778.99,
+        "worldY": 0.15,
+        "worldZ": -2068.66
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "DWP",
+      "name": "Dwarapudi",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.9525,
+      "lng": 81.9465,
+      "elevationM": 17
+    },
+    {
+      "code": "SLO",
+      "name": "Samalkot Junction",
+      "distanceKm": 50,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.0537,
+      "lng": 82.1691,
+      "elevationM": 16
+    },
+    {
+      "code": "ANV",
+      "name": "Annavaram",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.2748,
+      "lng": 82.4042,
+      "elevationM": 16
+    },
+    {
+      "code": "TUNI",
+      "name": "Tuni",
+      "distanceKm": 103,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.3596,
+      "lng": 82.5484,
+      "elevationM": 19
+    },
+    {
+      "code": "NRYP",
+      "name": "Narsipatnam Road",
+      "distanceKm": 129,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.5015,
+      "lng": 82.7345,
+      "elevationM": 22
+    },
+    {
+      "code": "AKP",
+      "name": "Anakapalle",
+      "distanceKm": 168,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.6852,
+      "lng": 83.0086,
+      "elevationM": 26
+    },
+    {
+      "code": "DVD",
+      "name": "Duvvada",
+      "distanceKm": 183,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.7015,
+      "lng": 83.1495,
+      "elevationM": 20
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 201,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12740",
+      "name": "Secunderabad–Visakhapatnam Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJY",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "08:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20708",
+      "name": "Visakhapatnam–Secunderabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "18:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17239",
+      "name": "Guntur–Visakhapatnam Simhadri Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RJY",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "02:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12739",
+      "name": "Visakhapatnam–Secunderabad Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 4
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "02:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17487",
+      "name": "Kadapa–Visakhapatnam Tirumala Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJY",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "VSKP",
+          "arr": "02:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17488",
+      "name": "Visakhapatnam–Kadapa Tirumala Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSKP",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 201,
+          "platform": 6
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "02:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

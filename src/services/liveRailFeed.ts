@@ -1,4 +1,25 @@
-import type { TelemetryStatus } from '../types/railway';
+import {
+  type FeedQueryScope,
+  type LiveTrainOverride,
+  type ProviderAttempt,
+  type ProviderChainEntry,
+  type ProviderFailureReason,
+  type RailFeedQuery,
+  type RailProviderId,
+  buildProviderChainFromEnv,
+  parseLiveFeedOverrides,
+  queryProvidersInOrder,
+} from './railProviderChain';
+
+export type {
+  FeedQueryScope,
+  LiveTrainOverride,
+  ProviderAttempt,
+  ProviderChainEntry,
+  ProviderFailureReason,
+  RailFeedQuery,
+  RailProviderId,
+};
 
 export const DEFAULT_LIVE_FEED_TTL_MS = 15 * 60 * 1000;
 const STORAGE_KEY_PREFIX = 'bharatrail:liveFeed:';
@@ -6,35 +27,25 @@ const STORAGE_KEY_PREFIX = 'bharatrail:liveFeed:';
 export type CorridorFeedSource = 'SIMULATION' | 'LIVE CACHE';
 
 export type LiveFeedFallbackReason =
+  | ProviderFailureReason
   | 'NO_API_KEY'
-  | 'OFFLINE'
-  | 'RATE_LIMITED'
-  | 'NETWORK_ERROR'
-  | 'HTTP_ERROR'
-  | 'INVALID_PAYLOAD'
   | 'UNCACHED';
-
-export interface LiveTrainOverride {
-  trainNumber: string;
-  delayMins?: number;
-  currentKm?: number;
-  speedKmph?: number;
-  status?: TelemetryStatus;
-  reportedAtIso?: string;
-}
 
 export interface LiveCorridorFeedResult {
   source: CorridorFeedSource;
+  provider: RailProviderId | null;
   syncedAtIso: string | null;
   cacheExpiresAtMs: number | null;
   fromCache: boolean;
   reason?: LiveFeedFallbackReason;
   httpStatus?: number;
+  attempts?: ProviderAttempt[];
   trainOverrides: Record<string, LiveTrainOverride>;
 }
 
 interface CachedFeedRecord {
-  corridorId: string;
+  cacheKey: string;
+  provider: RailProviderId | null;
   syncedAtIso: string;
   expiresAtMs: number;
   trainOverrides: Record<string, LiveTrainOverride>;
@@ -46,12 +57,15 @@ export interface StorageLike {
   removeItem?: (key: string) => void;
 }
 
-export interface SyncLiveCorridorOptions {
+export interface SyncLiveQueryBaseOptions {
   corridorId: string;
+  /** Explicit provider key or custom env override (primarily for unit tests). */
   apiKey?: string;
   envOverride?: Record<string, string | undefined>;
-  endpointUrl?: string;
+  providers?: ProviderChainEntry[];
+  proxyEndpoint?: string;
   ttlMs?: number;
+  timeoutMs?: number;
   nowMs?: number;
   forceRefresh?: boolean;
   fetchImpl?: typeof fetch;
@@ -59,59 +73,53 @@ export interface SyncLiveCorridorOptions {
   isOnline?: boolean;
 }
 
-const memoryFeedCache = new Map<string, CachedFeedRecord>();
+export interface SyncLiveCorridorOptions extends SyncLiveQueryBaseOptions {}
 
-function readImportMetaEnv(): Record<string, string | undefined> | undefined {
-  try {
-    const meta = import.meta as unknown as { env?: Record<string, string | undefined> };
-    return meta?.env;
-  } catch {
-    return undefined;
-  }
+export interface SyncLiveTrainOptions extends SyncLiveQueryBaseOptions {
+  trainNumber: string;
 }
 
-export function getConfiguredRailApiConfig(
+export interface SyncLiveStationOptions extends SyncLiveQueryBaseOptions {
+  stationCode: string;
+}
+
+export interface SyncLiveRouteOptions extends SyncLiveQueryBaseOptions {
+  fromCode: string;
+  toCode: string;
+}
+
+const memoryFeedCache = new Map<string, CachedFeedRecord>();
+
+/**
+ * Checks whether at least one provider API key is configured server-side via `.env` / `.env.local`,
+ * or inside a test `envOverride`, without reading raw secret strings into client bundles.
+ */
+export function hasConfiguredLiveFeedProviders(
   explicitKey?: string,
   envOverride?: Record<string, string | undefined>
-): { provider: 'RAILRADAR' | 'RAILCORE'; apiKey: string; endpointOverride?: string } | null {
-  const env = envOverride ?? readImportMetaEnv();
-
+): boolean {
   if (explicitKey !== undefined) {
-    const trimmed = explicitKey.trim();
-    if (!trimmed) return null;
-    return {
-      provider: env?.VITE_RAILCORE_API_KEY ? 'RAILCORE' : 'RAILRADAR',
-      apiKey: trimmed,
-      endpointOverride: env?.VITE_RAIL_LIVE_ENDPOINT?.trim() || undefined,
-    };
+    return explicitKey.trim().length > 0;
   }
-
-  const radarKey = env?.VITE_RAILRADAR_API_KEY?.trim();
-  if (radarKey) {
-    return {
-      provider: 'RAILRADAR',
-      apiKey: radarKey,
-      endpointOverride: env?.VITE_RAIL_LIVE_ENDPOINT?.trim() || undefined,
-    };
+  if (envOverride !== undefined) {
+    return buildProviderChainFromEnv(envOverride).length > 0;
   }
-
-  const coreKey = env?.VITE_RAILCORE_API_KEY?.trim();
-  if (coreKey) {
-    return {
-      provider: 'RAILCORE',
-      apiKey: coreKey,
-      endpointOverride: env?.VITE_RAIL_LIVE_ENDPOINT?.trim() || undefined,
-    };
-  }
-
-  return null;
+  return typeof __RAIL_LIVE_CONFIGURED__ === 'boolean' ? __RAIL_LIVE_CONFIGURED__ : false;
 }
 
 export function getConfiguredRailApiKey(
   explicitKey?: string,
   envOverride?: Record<string, string | undefined>
 ): string | null {
-  return getConfiguredRailApiConfig(explicitKey, envOverride)?.apiKey ?? null;
+  if (explicitKey !== undefined) {
+    const trimmed = explicitKey.trim();
+    return trimmed.length > 0 ? trimmed : null;
+  }
+  if (envOverride !== undefined) {
+    const first = buildProviderChainFromEnv(envOverride)[0];
+    return first?.apiKey ?? null;
+  }
+  return null;
 }
 
 function getDefaultStorage(): StorageLike | null {
@@ -125,20 +133,34 @@ function getDefaultStorage(): StorageLike | null {
   return null;
 }
 
+export function buildFeedCacheKey(query: RailFeedQuery): string {
+  switch (query.scope) {
+    case 'train':
+      return `train:${query.corridorId}:${(query.trainNumber ?? '').trim()}`;
+    case 'station':
+      return `station:${query.corridorId}:${(query.stationCode ?? '').trim().toUpperCase()}`;
+    case 'route':
+      return `route:${query.corridorId}:${(query.fromCode ?? '').trim().toUpperCase()}:${(query.toCode ?? '').trim().toUpperCase()}`;
+    case 'corridor':
+    default:
+      return `corridor:${query.corridorId}`;
+  }
+}
+
 function readStoredCache(
-  corridorId: string,
+  cacheKey: string,
   storage: StorageLike | null
 ): CachedFeedRecord | null {
-  const mem = memoryFeedCache.get(corridorId);
+  const mem = memoryFeedCache.get(cacheKey);
   if (mem) return mem;
   if (!storage) return null;
 
   try {
-    const raw = storage.getItem(`${STORAGE_KEY_PREFIX}${corridorId}`);
+    const raw = storage.getItem(`${STORAGE_KEY_PREFIX}${cacheKey}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CachedFeedRecord>;
     if (
-      typeof parsed?.corridorId !== 'string' ||
+      typeof parsed?.cacheKey !== 'string' ||
       typeof parsed?.syncedAtIso !== 'string' ||
       typeof parsed?.expiresAtMs !== 'number' ||
       typeof parsed?.trainOverrides !== 'object' ||
@@ -147,12 +169,13 @@ function readStoredCache(
       return null;
     }
     const record: CachedFeedRecord = {
-      corridorId: parsed.corridorId,
+      cacheKey: parsed.cacheKey,
+      provider: parsed.provider ?? null,
       syncedAtIso: parsed.syncedAtIso,
       expiresAtMs: parsed.expiresAtMs,
       trainOverrides: parsed.trainOverrides,
     };
-    memoryFeedCache.set(corridorId, record);
+    memoryFeedCache.set(cacheKey, record);
     return record;
   } catch {
     return null;
@@ -160,25 +183,25 @@ function readStoredCache(
 }
 
 function writeStoredCache(record: CachedFeedRecord, storage: StorageLike | null): void {
-  memoryFeedCache.set(record.corridorId, record);
+  memoryFeedCache.set(record.cacheKey, record);
   if (!storage) return;
   try {
-    storage.setItem(`${STORAGE_KEY_PREFIX}${record.corridorId}`, JSON.stringify(record));
+    storage.setItem(`${STORAGE_KEY_PREFIX}${record.cacheKey}`, JSON.stringify(record));
   } catch {
-    // Quota or private-browsing storage failures fall back quietly to memory cache
+    // Ignore storage quota / private mode failures gracefully
   }
 }
 
 export function clearLiveFeedCache(
-  corridorId?: string,
+  cacheKey?: string,
   storage: StorageLike | null = getDefaultStorage()
 ): void {
-  if (corridorId) {
-    memoryFeedCache.delete(corridorId);
+  if (cacheKey) {
+    memoryFeedCache.delete(cacheKey);
     try {
-      storage?.removeItem?.(`${STORAGE_KEY_PREFIX}${corridorId}`);
+      storage?.removeItem?.(`${STORAGE_KEY_PREFIX}${cacheKey}`);
     } catch {
-      // Ignore storage cleanup error
+      // Ignore cleanup errors
     }
     return;
   }
@@ -187,7 +210,7 @@ export function clearLiveFeedCache(
     try {
       storage?.removeItem?.(`${STORAGE_KEY_PREFIX}${key}`);
     } catch {
-      // Ignore storage cleanup error
+      // Ignore cleanup errors
     }
   }
   memoryFeedCache.clear();
@@ -195,33 +218,39 @@ export function clearLiveFeedCache(
 
 export function createSimulationFallbackResult(
   reason: LiveFeedFallbackReason,
-  httpStatus?: number
+  httpStatus?: number,
+  attempts?: ProviderAttempt[]
 ): LiveCorridorFeedResult {
   return {
     source: 'SIMULATION',
+    provider: null,
     syncedAtIso: null,
     cacheExpiresAtMs: null,
     fromCache: false,
     reason,
     ...(httpStatus !== undefined ? { httpStatus } : {}),
+    ...(attempts ? { attempts } : {}),
     trainOverrides: {},
   };
 }
 
 /**
- * Reads cached corridor feed status without triggering any network request.
+ * Reads cached feed data for any query scope (`corridor`, `train`, `station`, `route`)
+ * with zero network calls.
  */
-export function getCachedCorridorStatus(
-  corridorId: string,
+export function getCachedFeedForQuery(
+  query: RailFeedQuery,
   nowMs: number = Date.now(),
   storage: StorageLike | null = getDefaultStorage()
 ): LiveCorridorFeedResult {
-  const cached = readStoredCache(corridorId, storage);
+  const cacheKey = buildFeedCacheKey(query);
+  const cached = readStoredCache(cacheKey, storage);
   if (!cached || nowMs >= cached.expiresAtMs) {
     return createSimulationFallbackResult('UNCACHED');
   }
   return {
     source: 'LIVE CACHE',
+    provider: cached.provider,
     syncedAtIso: cached.syncedAtIso,
     cacheExpiresAtMs: cached.expiresAtMs,
     fromCache: true,
@@ -229,108 +258,75 @@ export function getCachedCorridorStatus(
   };
 }
 
-function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTrainOverride> | null {
-  if (!payload || typeof payload !== 'object') return null;
-
-  const obj = payload as Record<string, unknown>;
-  const rawList = Array.isArray(obj.trains)
-    ? obj.trains
-    : Array.isArray(obj.data)
-      ? obj.data
-      : Array.isArray(payload)
-        ? payload
-        : null;
-
-  if (!rawList) return null;
-
-  const overrides: Record<string, LiveTrainOverride> = {};
-  for (const item of rawList) {
-    if (!item || typeof item !== 'object') continue;
-    const entry = item as Record<string, unknown>;
-    const trainNumberRaw = entry.trainNumber ?? entry.train_no ?? entry.number;
-    if (typeof trainNumberRaw !== 'string' && typeof trainNumberRaw !== 'number') continue;
-    const trainNumber = String(trainNumberRaw).trim();
-    if (!trainNumber) continue;
-
-    const delayRaw = entry.delayMins ?? entry.delay_minutes ?? entry.delay;
-    const delayMins =
-      typeof delayRaw === 'number' && Number.isFinite(delayRaw)
-        ? Math.max(0, Math.round(delayRaw))
-        : undefined;
-
-    const kmRaw = entry.currentKm ?? entry.distanceKm;
-    const currentKm =
-      typeof kmRaw === 'number' && Number.isFinite(kmRaw) ? Math.max(0, kmRaw) : undefined;
-
-    const speedRaw = entry.speedKmph ?? entry.speed;
-    const speedKmph =
-      typeof speedRaw === 'number' && Number.isFinite(speedRaw)
-        ? Math.max(0, speedRaw)
-        : undefined;
-
-    const status =
-      entry.status === 'RUNNING' || entry.status === 'HALTED' || entry.status === 'SIGNAL_ESTIMATED'
-        ? entry.status
-        : undefined;
-
-    overrides[trainNumber] = {
-      trainNumber,
-      ...(delayMins !== undefined ? { delayMins } : {}),
-      ...(currentKm !== undefined ? { currentKm } : {}),
-      ...(speedKmph !== undefined ? { speedKmph } : {}),
-      ...(status !== undefined ? { status } : {}),
-      ...(typeof entry.reportedAtIso === 'string' ? { reportedAtIso: entry.reportedAtIso } : {}),
-    };
-  }
-
-  return overrides;
+export function getCachedCorridorStatus(
+  corridorId: string,
+  nowMs: number = Date.now(),
+  storage: StorageLike | null = getDefaultStorage()
+): LiveCorridorFeedResult {
+  return getCachedFeedForQuery({ scope: 'corridor', corridorId }, nowMs, storage);
 }
 
-function resolveDefaultFeedEndpoint(
-  provider: 'RAILRADAR' | 'RAILCORE',
-  corridorId: string,
-  overrideUrl?: string
-): string {
-  if (overrideUrl) {
-    return `${overrideUrl}${overrideUrl.includes('?') ? '&' : '?'}corridor=${encodeURIComponent(corridorId)}`;
-  }
-  const base =
-    provider === 'RAILCORE'
-      ? 'https://api.railcore.in/v1/corridors'
-      : 'https://api.railradar.in/v1/corridors';
-  return `${base}/${encodeURIComponent(corridorId)}/live`;
+function buildProxyRequestUrl(proxyEndpoint: string, query: RailFeedQuery): string {
+  const params = new URLSearchParams();
+  params.set('scope', query.scope);
+  params.set('corridor', query.corridorId);
+  if (query.trainNumber) params.set('train', query.trainNumber);
+  if (query.stationCode) params.set('station', query.stationCode);
+  if (query.fromCode) params.set('from', query.fromCode);
+  if (query.toCode) params.set('to', query.toCode);
+  return `${proxyEndpoint}?${params.toString()}`;
 }
 
 /**
- * Quota-safe on-demand corridor live feed sync:
- * - Returns cached LIVE CACHE within TTL (default 15 minutes) without consuming API quota.
- * - Performs at most one manual fetch on explicit invocation (no polling intervals or retries).
- * - Falls back cleanly to SIMULATION without throwing if unconfigured, offline, rate-limited (429),
- *   or experiencing HTTP/network errors.
+ * Core cache-first + on-demand query pipeline:
+ * 1. Returns valid 15-minute cached data immediately with zero network traffic.
+ * 2. In browser proxy mode, calls `/api/rail-feed` so API keys remain strictly server-side.
+ * 3. In direct chain / test mode (`providers` / `envOverride` / `apiKey`), walks Primary -> Secondary -> Tertiary.
+ * 4. Always falls back cleanly to `'SIMULATION'` without throwing.
  */
-export async function syncLiveCorridorStatus(
-  options: SyncLiveCorridorOptions
+async function syncFeedQuery(
+  query: RailFeedQuery,
+  options: SyncLiveQueryBaseOptions
 ): Promise<LiveCorridorFeedResult> {
   const {
-    corridorId,
     apiKey,
     envOverride,
-    endpointUrl,
+    providers,
+    proxyEndpoint = '/api/rail-feed',
     ttlMs = DEFAULT_LIVE_FEED_TTL_MS,
+    timeoutMs,
     nowMs = Date.now(),
     forceRefresh = false,
     fetchImpl = typeof fetch === 'function' ? fetch : undefined,
     storage = getDefaultStorage(),
-    isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true,
+    isOnline =
+      typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'
+        ? navigator.onLine
+        : true,
   } = options;
 
-  const config = getConfiguredRailApiConfig(apiKey, envOverride);
-  if (!config) {
+  const hasExplicitChain = Boolean(
+    providers !== undefined || envOverride !== undefined || apiKey !== undefined
+  );
+  const resolvedProviders =
+    providers ??
+    (envOverride !== undefined
+      ? buildProviderChainFromEnv(envOverride)
+      : apiKey !== undefined && apiKey.trim().length > 0
+        ? [{ id: 'RAILRADAR' as const, priority: 1 as const, apiKey: apiKey.trim(), baseUrl: 'https://api.railradar.in/v1' }]
+        : []);
+
+  const configured = hasExplicitChain
+    ? resolvedProviders.length > 0
+    : hasConfiguredLiveFeedProviders();
+
+  if (!configured) {
     return createSimulationFallbackResult('NO_API_KEY');
   }
 
+  const cacheKey = buildFeedCacheKey(query);
   if (!forceRefresh) {
-    const cached = getCachedCorridorStatus(corridorId, nowMs, storage);
+    const cached = getCachedFeedForQuery(query, nowMs, storage);
     if (cached.source === 'LIVE CACHE') {
       return cached;
     }
@@ -340,42 +336,94 @@ export async function syncLiveCorridorStatus(
     return createSimulationFallbackResult('OFFLINE');
   }
 
-  const targetUrl = resolveDefaultFeedEndpoint(
-    config.provider,
-    corridorId,
-    endpointUrl ?? config.endpointOverride
-  );
+  const safeTtlMs = Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : DEFAULT_LIVE_FEED_TTL_MS;
+  const expiresAtMs = nowMs + safeTtlMs;
+  const syncedAtIso = new Date(nowMs).toISOString();
 
-  try {
-    const response = await fetchImpl(targetUrl, {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'x-api-key': config.apiKey,
+  if (hasExplicitChain) {
+    const resolution = await queryProvidersInOrder({
+      providers: resolvedProviders,
+      query,
+      fetchImpl,
+      timeoutMs,
+    });
+    if (!resolution.ok) {
+      return createSimulationFallbackResult(
+        resolution.reason ?? 'NETWORK_ERROR',
+        resolution.httpStatus,
+        resolution.attempts
+      );
+    }
+
+    writeStoredCache(
+      {
+        cacheKey,
+        provider: resolution.provider,
+        syncedAtIso,
+        expiresAtMs,
+        trainOverrides: resolution.trainOverrides,
       },
+      storage
+    );
+
+    return {
+      source: 'LIVE CACHE',
+      provider: resolution.provider,
+      syncedAtIso,
+      cacheExpiresAtMs: expiresAtMs,
+      fromCache: false,
+      attempts: resolution.attempts,
+      trainOverrides: resolution.trainOverrides,
+    };
+  }
+
+  // Server-side Vite proxy path (keeps all API keys strictly out of browser bundles)
+  try {
+    const response = await fetchImpl(buildProxyRequestUrl(proxyEndpoint, query), {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
     });
 
     if (response.status === 429) {
       return createSimulationFallbackResult('RATE_LIMITED', 429);
     }
-
     if (!response.ok) {
       return createSimulationFallbackResult('HTTP_ERROR', response.status);
     }
 
-    const json = (await response.json()) as unknown;
-    const overrides = parseLiveFeedOverrides(json);
-    if (!overrides) {
-      return createSimulationFallbackResult('INVALID_PAYLOAD', response.status);
+    const body = (await response.json()) as {
+      source?: string;
+      provider?: RailProviderId | null;
+      reason?: LiveFeedFallbackReason;
+      httpStatus?: number;
+      attempts?: ProviderAttempt[];
+      trainOverrides?: Record<string, LiveTrainOverride>;
+      trains?: unknown;
+      data?: unknown;
+    };
+
+    if (body?.source === 'SIMULATION') {
+      return createSimulationFallbackResult(
+        body.reason ?? 'NETWORK_ERROR',
+        body.httpStatus,
+        body.attempts
+      );
     }
 
-    const syncedAtIso = new Date(nowMs).toISOString();
-    const safeTtlMs = Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : DEFAULT_LIVE_FEED_TTL_MS;
-    const expiresAtMs = nowMs + safeTtlMs;
+    const overrides =
+      body?.trainOverrides && Object.keys(body.trainOverrides).length > 0
+        ? body.trainOverrides
+        : parseLiveFeedOverrides(body);
 
+    if (!overrides || Object.keys(overrides).length === 0) {
+      return createSimulationFallbackResult('NO_MATCHING_DATA', response.status, body?.attempts);
+    }
+
+    const activeProvider = body?.provider ?? null;
     writeStoredCache(
       {
-        corridorId,
+        cacheKey,
+        provider: activeProvider,
         syncedAtIso,
         expiresAtMs,
         trainOverrides: overrides,
@@ -385,12 +433,52 @@ export async function syncLiveCorridorStatus(
 
     return {
       source: 'LIVE CACHE',
+      provider: activeProvider,
       syncedAtIso,
       cacheExpiresAtMs: expiresAtMs,
       fromCache: false,
+      attempts: body?.attempts,
       trainOverrides: overrides,
     };
   } catch {
     return createSimulationFallbackResult('NETWORK_ERROR');
   }
+}
+
+export function syncLiveCorridorStatus(
+  options: SyncLiveCorridorOptions
+): Promise<LiveCorridorFeedResult> {
+  return syncFeedQuery({ scope: 'corridor', corridorId: options.corridorId }, options);
+}
+
+export function syncLiveSingleTrain(
+  options: SyncLiveTrainOptions
+): Promise<LiveCorridorFeedResult> {
+  return syncFeedQuery(
+    { scope: 'train', corridorId: options.corridorId, trainNumber: options.trainNumber },
+    options
+  );
+}
+
+export function syncLiveStationBoard(
+  options: SyncLiveStationOptions
+): Promise<LiveCorridorFeedResult> {
+  return syncFeedQuery(
+    { scope: 'station', corridorId: options.corridorId, stationCode: options.stationCode },
+    options
+  );
+}
+
+export function syncLiveRouteSearch(
+  options: SyncLiveRouteOptions
+): Promise<LiveCorridorFeedResult> {
+  return syncFeedQuery(
+    {
+      scope: 'route',
+      corridorId: options.corridorId,
+      fromCode: options.fromCode,
+      toCode: options.toCode,
+    },
+    options
+  );
 }

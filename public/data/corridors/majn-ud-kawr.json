@@ -1,0 +1,351 @@
+{
+  "corridor": {
+    "id": "MAJN-UD-KAWR",
+    "name": "Mangaluru Jn – Udupi – Karwar Corridor",
+    "zones": [
+      "SR",
+      "KR"
+    ],
+    "totalDistanceKm": 268,
+    "waypoints": [
+      {
+        "lat": 12.866,
+        "lng": 74.885,
+        "worldX": -1764.19,
+        "worldY": 0.18,
+        "worldZ": 58.96
+      },
+      {
+        "lat": 13.001,
+        "lng": 74.798,
+        "worldX": -1801.49,
+        "worldY": 0.14,
+        "worldZ": -0.44
+      },
+      {
+        "lat": 13.0912,
+        "lng": 74.7912,
+        "worldX": -1804.41,
+        "worldY": 0.14,
+        "worldZ": -40.13
+      },
+      {
+        "lat": 13.3409,
+        "lng": 74.7695,
+        "worldX": -1813.71,
+        "worldY": 0.2,
+        "worldZ": -150
+      },
+      {
+        "lat": 13.6317,
+        "lng": 74.6924,
+        "worldX": -1846.77,
+        "worldY": 0.18,
+        "worldZ": -277.95
+      },
+      {
+        "lat": 13.8672,
+        "lng": 74.6425,
+        "worldX": -1868.16,
+        "worldY": 0.14,
+        "worldZ": -381.57
+      },
+      {
+        "lat": 13.9875,
+        "lng": 74.5608,
+        "worldX": -1903.19,
+        "worldY": 0.16,
+        "worldZ": -434.5
+      },
+      {
+        "lat": 14.095,
+        "lng": 74.502,
+        "worldX": -1928.4,
+        "worldY": 0.14,
+        "worldZ": -481.8
+      },
+      {
+        "lat": 14.2797,
+        "lng": 74.4439,
+        "worldX": -1953.3,
+        "worldY": 0.14,
+        "worldZ": -563.07
+      },
+      {
+        "lat": 14.4265,
+        "lng": 74.4168,
+        "worldX": -1964.92,
+        "worldY": 0.16,
+        "worldZ": -627.66
+      },
+      {
+        "lat": 14.551,
+        "lng": 74.336,
+        "worldX": -1999.56,
+        "worldY": 0.12,
+        "worldZ": -682.44
+      },
+      {
+        "lat": 14.8124,
+        "lng": 74.1605,
+        "worldX": -2074.8,
+        "worldY": 0.12,
+        "worldZ": -797.46
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAJN",
+      "name": "Mangaluru Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.866,
+      "lng": 74.885,
+      "elevationM": 24
+    },
+    {
+      "code": "SL",
+      "name": "Surathkal",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.001,
+      "lng": 74.798,
+      "elevationM": 18
+    },
+    {
+      "code": "MULK",
+      "name": "Mulki",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.0912,
+      "lng": 74.7912,
+      "elevationM": 18
+    },
+    {
+      "code": "UD",
+      "name": "Udupi",
+      "distanceKm": 60,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 13.3409,
+      "lng": 74.7695,
+      "elevationM": 27
+    },
+    {
+      "code": "KUDA",
+      "name": "Kundapura",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.6317,
+      "lng": 74.6924,
+      "elevationM": 24
+    },
+    {
+      "code": "BYNR",
+      "name": "Mookambika Road Byndoor",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8672,
+      "lng": 74.6425,
+      "elevationM": 19
+    },
+    {
+      "code": "BTJL",
+      "name": "Bhatkal",
+      "distanceKm": 154,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.9875,
+      "lng": 74.5608,
+      "elevationM": 22
+    },
+    {
+      "code": "HNA",
+      "name": "Honnavar",
+      "distanceKm": 190,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.2797,
+      "lng": 74.4439,
+      "elevationM": 19
+    },
+    {
+      "code": "KT",
+      "name": "Kumta",
+      "distanceKm": 210,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4265,
+      "lng": 74.4168,
+      "elevationM": 22
+    },
+    {
+      "code": "KAWR",
+      "name": "Karwar",
+      "distanceKm": 268,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 14.8124,
+      "lng": 74.1605,
+      "elevationM": 16
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16515",
+      "name": "Yesvantpur–Karwar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAJN",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KAWR",
+          "arr": "10:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16516",
+      "name": "Karwar–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KAWR",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAJN",
+          "arr": "20:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16523",
+      "name": "KSR Bengaluru–Karwar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAJN",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KAWR",
+          "arr": "04:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16524",
+      "name": "Karwar–KSR Bengaluru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KAWR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAJN",
+          "arr": "04:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "10107",
+      "name": "Madgaon–Mangaluru Central MEMU Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MAJN",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KAWR",
+          "arr": "05:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "10108",
+      "name": "Mangaluru Central–Madgaon MEMU Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KAWR",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 4
+        },
+        {
+          "stationCode": "MAJN",
+          "arr": "05:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

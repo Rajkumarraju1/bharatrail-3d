@@ -1,0 +1,419 @@
+{
+  "corridor": {
+    "id": "GHY-NDLS",
+    "name": "Guwahati – New Delhi Corridor",
+    "zones": [
+      "NFR",
+      "ECR",
+      "NCR",
+      "NR"
+    ],
+    "totalDistanceKm": 1858,
+    "waypoints": [
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      },
+      {
+        "lat": 26.4398,
+        "lng": 91.6177,
+        "worldX": 5409.5,
+        "worldY": 0.4,
+        "worldZ": -5913.51
+      },
+      {
+        "lat": 26.4697,
+        "lng": 90.5435,
+        "worldX": 4948.96,
+        "worldY": 0.43,
+        "worldZ": -5926.67
+      },
+      {
+        "lat": 26.4041,
+        "lng": 90.2683,
+        "worldX": 4830.98,
+        "worldY": 0.35,
+        "worldZ": -5897.8
+      },
+      {
+        "lat": 26.4926,
+        "lng": 89.5123,
+        "worldX": 4506.86,
+        "worldY": 0.39,
+        "worldZ": -5936.74
+      },
+      {
+        "lat": 26.6836,
+        "lng": 88.4437,
+        "worldX": 4048.73,
+        "worldY": 0.89,
+        "worldZ": -6020.78
+      },
+      {
+        "lat": 26.098,
+        "lng": 87.9465,
+        "worldX": 3835.57,
+        "worldY": 0.41,
+        "worldZ": -5763.12
+      },
+      {
+        "lat": 25.5425,
+        "lng": 87.5712,
+        "worldX": 3674.67,
+        "worldY": 0.26,
+        "worldZ": -5518.7
+      },
+      {
+        "lat": 25.5015,
+        "lng": 86.473,
+        "worldX": 3203.85,
+        "worldY": 0.3,
+        "worldZ": -5500.66
+      },
+      {
+        "lat": 25.4712,
+        "lng": 85.9781,
+        "worldX": 2991.67,
+        "worldY": 0.37,
+        "worldZ": -5487.33
+      },
+      {
+        "lat": 25.6303,
+        "lng": 85.087,
+        "worldX": 2609.64,
+        "worldY": 0.42,
+        "worldZ": -5557.33
+      },
+      {
+        "lat": 25.2804,
+        "lng": 83.1195,
+        "worldX": 1766.12,
+        "worldY": 0.61,
+        "worldZ": -5403.38
+      },
+      {
+        "lat": 25.4455,
+        "lng": 81.8342,
+        "worldX": 1215.09,
+        "worldY": 0.73,
+        "worldZ": -5476.02
+      },
+      {
+        "lat": 26.4539,
+        "lng": 80.3511,
+        "worldX": 579.25,
+        "worldY": 0.94,
+        "worldZ": -5919.72
+      },
+      {
+        "lat": 27.8902,
+        "lng": 78.0748,
+        "worldX": -396.65,
+        "worldY": 1.33,
+        "worldZ": -6551.69
+      },
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    },
+    {
+      "code": "RNY",
+      "name": "Rangiya Junction",
+      "distanceKm": 48,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4398,
+      "lng": 91.6177,
+      "elevationM": 54
+    },
+    {
+      "code": "NBQ",
+      "name": "New Bongaigaon Jn",
+      "distanceKm": 157,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4697,
+      "lng": 90.5435,
+      "elevationM": 58
+    },
+    {
+      "code": "KOJ",
+      "name": "Kokrajhar",
+      "distanceKm": 185,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.4041,
+      "lng": 90.2683,
+      "elevationM": 47
+    },
+    {
+      "code": "NOQ",
+      "name": "New Alipurduar",
+      "distanceKm": 292,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.4926,
+      "lng": 89.5123,
+      "elevationM": 52
+    },
+    {
+      "code": "NJP",
+      "name": "New Jalpaiguri Jn",
+      "distanceKm": 423,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.6836,
+      "lng": 88.4437,
+      "elevationM": 118
+    },
+    {
+      "code": "KNE",
+      "name": "Kishanganj",
+      "distanceKm": 510,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.098,
+      "lng": 87.9465,
+      "elevationM": 55
+    },
+    {
+      "code": "KIR",
+      "name": "Katihar Junction",
+      "distanceKm": 606,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.5425,
+      "lng": 87.5712,
+      "elevationM": 34
+    },
+    {
+      "code": "KGG",
+      "name": "Khagaria Junction",
+      "distanceKm": 729,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.5015,
+      "lng": 86.473,
+      "elevationM": 40
+    },
+    {
+      "code": "BJU",
+      "name": "Barauni Junction",
+      "distanceKm": 785,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4712,
+      "lng": 85.9781,
+      "elevationM": 49
+    },
+    {
+      "code": "PPTA",
+      "name": "Patliputra Junction",
+      "distanceKm": 896,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.6303,
+      "lng": 85.087,
+      "elevationM": 56
+    },
+    {
+      "code": "DDU",
+      "name": "Pt DD Upadhyaya Jn",
+      "distanceKm": 1118,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.2804,
+      "lng": 83.1195,
+      "elevationM": 81
+    },
+    {
+      "code": "PRYJ",
+      "name": "Prayagraj Junction",
+      "distanceKm": 1270,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.4455,
+      "lng": 81.8342,
+      "elevationM": 98
+    },
+    {
+      "code": "CNB",
+      "name": "Kanpur Central",
+      "distanceKm": 1462,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.4539,
+      "lng": 80.3511,
+      "elevationM": 126
+    },
+    {
+      "code": "ALJN",
+      "name": "Aligarh Junction",
+      "distanceKm": 1732,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 27.8902,
+      "lng": 78.0748,
+      "elevationM": 178
+    },
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 1858,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20501",
+      "name": "Guwahati–New Delhi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "GHY", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "RNY", "arr": "06:12", "dep": "06:14", "haltMins": 2, "distanceKm": 48, "platform": 1 },
+        { "stationCode": "NOQ", "arr": "08:55", "dep": "08:58", "haltMins": 3, "distanceKm": 292, "platform": 1 },
+        { "stationCode": "NJP", "arr": "10:25", "dep": "10:30", "haltMins": 5, "distanceKm": 423, "platform": 1 },
+        { "stationCode": "KIR", "arr": "12:35", "dep": "12:40", "haltMins": 5, "distanceKm": 606, "platform": 1 },
+        { "stationCode": "BJU", "arr": "14:40", "dep": "14:45", "haltMins": 5, "distanceKm": 785, "platform": 1 },
+        { "stationCode": "PPTA", "arr": "16:05", "dep": "16:10", "haltMins": 5, "distanceKm": 896, "platform": 1 },
+        { "stationCode": "DDU", "arr": "18:45", "dep": "18:50", "haltMins": 5, "distanceKm": 1118, "platform": 1 },
+        { "stationCode": "PRYJ", "arr": "20:25", "dep": "20:30", "haltMins": 5, "distanceKm": 1270, "platform": 1 },
+        { "stationCode": "CNB", "arr": "22:25", "dep": "22:30", "haltMins": 5, "distanceKm": 1462, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "01:45", "dep": null, "haltMins": 0, "distanceKm": 1858, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20502",
+      "name": "New Delhi–Guwahati Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "05:55", "haltMins": 0, "distanceKm": 1858, "platform": 2 },
+        { "stationCode": "CNB", "arr": "09:10", "dep": "09:15", "haltMins": 5, "distanceKm": 1462, "platform": 2 },
+        { "stationCode": "PRYJ", "arr": "11:05", "dep": "11:10", "haltMins": 5, "distanceKm": 1270, "platform": 2 },
+        { "stationCode": "DDU", "arr": "12:45", "dep": "12:50", "haltMins": 5, "distanceKm": 1118, "platform": 2 },
+        { "stationCode": "PPTA", "arr": "15:25", "dep": "15:30", "haltMins": 5, "distanceKm": 896, "platform": 2 },
+        { "stationCode": "BJU", "arr": "16:50", "dep": "16:55", "haltMins": 5, "distanceKm": 785, "platform": 2 },
+        { "stationCode": "KIR", "arr": "18:55", "dep": "19:00", "haltMins": 5, "distanceKm": 606, "platform": 2 },
+        { "stationCode": "NJP", "arr": "21:05", "dep": "21:10", "haltMins": 5, "distanceKm": 423, "platform": 2 },
+        { "stationCode": "NOQ", "arr": "22:35", "dep": "22:38", "haltMins": 3, "distanceKm": 292, "platform": 2 },
+        { "stationCode": "RNY", "arr": "01:22", "dep": "01:24", "haltMins": 2, "distanceKm": 48, "platform": 2 },
+        { "stationCode": "GHY", "arr": "02:10", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12423",
+      "name": "Guwahati–New Delhi Rajdhani Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "GHY", "arr": null, "dep": "06:45", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "NBQ", "arr": "09:10", "dep": "09:15", "haltMins": 5, "distanceKm": 157, "platform": 1 },
+        { "stationCode": "NJP", "arr": "13:15", "dep": "13:25", "haltMins": 10, "distanceKm": 423, "platform": 3 },
+        { "stationCode": "KIR", "arr": "16:15", "dep": "16:25", "haltMins": 10, "distanceKm": 606, "platform": 3 },
+        { "stationCode": "BJU", "arr": "19:05", "dep": "19:15", "haltMins": 10, "distanceKm": 785, "platform": 3 },
+        { "stationCode": "PPTA", "arr": "20:55", "dep": "21:05", "haltMins": 10, "distanceKm": 896, "platform": 3 },
+        { "stationCode": "DDU", "arr": "00:35", "dep": "00:45", "haltMins": 10, "distanceKm": 1118, "platform": 3 },
+        { "stationCode": "PRYJ", "arr": "02:50", "dep": "02:55", "haltMins": 5, "distanceKm": 1270, "platform": 3 },
+        { "stationCode": "CNB", "arr": "05:15", "dep": "05:20", "haltMins": 5, "distanceKm": 1462, "platform": 3 },
+        { "stationCode": "NDLS", "arr": "10:30", "dep": null, "haltMins": 0, "distanceKm": 1858, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12424",
+      "name": "New Delhi–Guwahati Rajdhani Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "16:20", "haltMins": 0, "distanceKm": 1858, "platform": 4 },
+        { "stationCode": "CNB", "arr": "21:05", "dep": "21:10", "haltMins": 5, "distanceKm": 1462, "platform": 4 },
+        { "stationCode": "PRYJ", "arr": "23:25", "dep": "23:30", "haltMins": 5, "distanceKm": 1270, "platform": 4 },
+        { "stationCode": "DDU", "arr": "01:30", "dep": "01:40", "haltMins": 10, "distanceKm": 1118, "platform": 4 },
+        { "stationCode": "PPTA", "arr": "04:55", "dep": "05:05", "haltMins": 10, "distanceKm": 896, "platform": 4 },
+        { "stationCode": "BJU", "arr": "06:40", "dep": "06:50", "haltMins": 10, "distanceKm": 785, "platform": 4 },
+        { "stationCode": "KIR", "arr": "09:30", "dep": "09:40", "haltMins": 10, "distanceKm": 606, "platform": 4 },
+        { "stationCode": "NJP", "arr": "12:30", "dep": "12:40", "haltMins": 10, "distanceKm": 423, "platform": 4 },
+        { "stationCode": "NBQ", "arr": "16:50", "dep": "16:55", "haltMins": 5, "distanceKm": 157, "platform": 2 },
+        { "stationCode": "GHY", "arr": "20:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12505",
+      "name": "Guwahati–New Delhi North East Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "GHY", "arr": null, "dep": "12:40", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "RNY", "arr": "13:35", "dep": "13:38", "haltMins": 3, "distanceKm": 48, "platform": 3 },
+        { "stationCode": "NBQ", "arr": "15:35", "dep": "15:40", "haltMins": 5, "distanceKm": 157, "platform": 3 },
+        { "stationCode": "KOJ", "arr": "16:10", "dep": "16:12", "haltMins": 2, "distanceKm": 185, "platform": 1 },
+        { "stationCode": "NOQ", "arr": "17:58", "dep": "18:03", "haltMins": 5, "distanceKm": 292, "platform": 3 },
+        { "stationCode": "NJP", "arr": "20:20", "dep": "20:30", "haltMins": 10, "distanceKm": 423, "platform": 5 },
+        { "stationCode": "KNE", "arr": "21:55", "dep": "21:57", "haltMins": 2, "distanceKm": 510, "platform": 1 },
+        { "stationCode": "KIR", "arr": "23:45", "dep": "23:55", "haltMins": 10, "distanceKm": 606, "platform": 5 },
+        { "stationCode": "KGG", "arr": "02:02", "dep": "02:05", "haltMins": 3, "distanceKm": 729, "platform": 1 },
+        { "stationCode": "BJU", "arr": "03:08", "dep": "03:18", "haltMins": 10, "distanceKm": 785, "platform": 5 },
+        { "stationCode": "PPTA", "arr": "05:15", "dep": "05:25", "haltMins": 10, "distanceKm": 896, "platform": 5 },
+        { "stationCode": "DDU", "arr": "09:20", "dep": "09:30", "haltMins": 10, "distanceKm": 1118, "platform": 5 },
+        { "stationCode": "PRYJ", "arr": "12:00", "dep": "12:05", "haltMins": 5, "distanceKm": 1270, "platform": 5 },
+        { "stationCode": "CNB", "arr": "15:10", "dep": "15:15", "haltMins": 5, "distanceKm": 1462, "platform": 5 },
+        { "stationCode": "ALJN", "arr": "19:25", "dep": "19:28", "haltMins": 3, "distanceKm": 1732, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "21:50", "dep": null, "haltMins": 0, "distanceKm": 1858, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "22450",
+      "name": "New Delhi–Guwahati Poorvottar Sampark Kranti",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "23:45", "haltMins": 0, "distanceKm": 1858, "platform": 6 },
+        { "stationCode": "ALJN", "arr": "01:35", "dep": "01:38", "haltMins": 3, "distanceKm": 1732, "platform": 2 },
+        { "stationCode": "CNB", "arr": "05:20", "dep": "05:25", "haltMins": 5, "distanceKm": 1462, "platform": 6 },
+        { "stationCode": "PRYJ", "arr": "08:05", "dep": "08:10", "haltMins": 5, "distanceKm": 1270, "platform": 6 },
+        { "stationCode": "DDU", "arr": "10:25", "dep": "10:35", "haltMins": 10, "distanceKm": 1118, "platform": 6 },
+        { "stationCode": "PPTA", "arr": "14:05", "dep": "14:15", "haltMins": 10, "distanceKm": 896, "platform": 6 },
+        { "stationCode": "BJU", "arr": "16:00", "dep": "16:10", "haltMins": 10, "distanceKm": 785, "platform": 6 },
+        { "stationCode": "KGG", "arr": "17:10", "dep": "17:12", "haltMins": 2, "distanceKm": 729, "platform": 2 },
+        { "stationCode": "KIR", "arr": "19:10", "dep": "19:20", "haltMins": 10, "distanceKm": 606, "platform": 6 },
+        { "stationCode": "KNE", "arr": "20:52", "dep": "20:54", "haltMins": 2, "distanceKm": 510, "platform": 2 },
+        { "stationCode": "NJP", "arr": "22:25", "dep": "22:35", "haltMins": 10, "distanceKm": 423, "platform": 6 },
+        { "stationCode": "NOQ", "arr": "00:35", "dep": "00:40", "haltMins": 5, "distanceKm": 292, "platform": 4 },
+        { "stationCode": "KOJ", "arr": "02:25", "dep": "02:27", "haltMins": 2, "distanceKm": 185, "platform": 2 },
+        { "stationCode": "NBQ", "arr": "03:00", "dep": "03:05", "haltMins": 5, "distanceKm": 157, "platform": 4 },
+        { "stationCode": "RNY", "arr": "04:55", "dep": "04:58", "haltMins": 3, "distanceKm": 48, "platform": 4 },
+        { "stationCode": "GHY", "arr": "06:20", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

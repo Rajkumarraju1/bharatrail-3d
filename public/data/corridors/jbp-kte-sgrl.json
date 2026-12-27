@@ -1,0 +1,344 @@
+{
+  "corridor": {
+    "id": "JBP-KTE-SGRL",
+    "name": "Jabalpur – Katni – Beohari – Bargawan – Singrauli Corridor",
+    "zones": [
+      "WCR",
+      "ECR"
+    ],
+    "totalDistanceKm": 352,
+    "waypoints": [
+      {
+        "lat": 23.1656,
+        "lng": 79.951,
+        "worldX": 407.72,
+        "worldY": 3.09,
+        "worldZ": -4472.86
+      },
+      {
+        "lat": 23.485,
+        "lng": 80.11,
+        "worldX": 475.88,
+        "worldY": 2.92,
+        "worldZ": -4613.4
+      },
+      {
+        "lat": 23.635,
+        "lng": 80.24,
+        "worldX": 531.62,
+        "worldY": 2.96,
+        "worldZ": -4679.4
+      },
+      {
+        "lat": 23.835,
+        "lng": 80.405,
+        "worldX": 602.36,
+        "worldY": 2.94,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.82,
+        "lng": 80.62,
+        "worldX": 694.53,
+        "worldY": 2.91,
+        "worldZ": -4760.8
+      },
+      {
+        "lat": 23.72,
+        "lng": 80.86,
+        "worldX": 797.42,
+        "worldY": 3.09,
+        "worldZ": -4716.8
+      },
+      {
+        "lat": 24.02,
+        "lng": 81.37,
+        "worldX": 1016.07,
+        "worldY": 2.67,
+        "worldZ": -4848.8
+      },
+      {
+        "lat": 24.11,
+        "lng": 81.78,
+        "worldX": 1191.85,
+        "worldY": 2.5,
+        "worldZ": -4888.4
+      },
+      {
+        "lat": 24.15,
+        "lng": 81.98,
+        "worldX": 1277.59,
+        "worldY": 2.44,
+        "worldZ": -4906
+      },
+      {
+        "lat": 24.19,
+        "lng": 82.22,
+        "worldX": 1380.49,
+        "worldY": 2.38,
+        "worldZ": -4923.6
+      },
+      {
+        "lat": 24.202,
+        "lng": 82.642,
+        "worldX": 1561.41,
+        "worldY": 2.31,
+        "worldZ": -4928.88
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JBP",
+      "name": "Jabalpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1656,
+      "lng": 79.951,
+      "elevationM": 412
+    },
+    {
+      "code": "SLE",
+      "name": "Sihora Road",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.485,
+      "lng": 80.11,
+      "elevationM": 390
+    },
+    {
+      "code": "SLB",
+      "name": "Sleemanabad Road",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.635,
+      "lng": 80.24,
+      "elevationM": 395
+    },
+    {
+      "code": "KTE",
+      "name": "Katni Junction",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.835,
+      "lng": 80.405,
+      "elevationM": 392
+    },
+    {
+      "code": "KHBJ",
+      "name": "Khanna Banjari",
+      "distanceKm": 136,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.72,
+      "lng": 80.86,
+      "elevationM": 412
+    },
+    {
+      "code": "BEHR",
+      "name": "Beohari",
+      "distanceKm": 202,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.02,
+      "lng": 81.37,
+      "elevationM": 356
+    },
+    {
+      "code": "MWJ",
+      "name": "Marwasgram",
+      "distanceKm": 244,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.11,
+      "lng": 81.78,
+      "elevationM": 334
+    },
+    {
+      "code": "SGAM",
+      "name": "Saraigram",
+      "distanceKm": 280,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.15,
+      "lng": 81.98,
+      "elevationM": 325
+    },
+    {
+      "code": "BRGW",
+      "name": "Bargawan",
+      "distanceKm": 312,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.19,
+      "lng": 82.22,
+      "elevationM": 318
+    },
+    {
+      "code": "SGRL",
+      "name": "Singrauli",
+      "distanceKm": 352,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.202,
+      "lng": 82.642,
+      "elevationM": 308
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22165",
+      "name": "Bhopal–Singrauli SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGRL",
+          "arr": "21:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 352,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22166",
+      "name": "Singrauli–Bhopal SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGRL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 352,
+          "platform": 2
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "21:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22167",
+      "name": "Singrauli–Hazrat Nizamuddin SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGRL",
+          "arr": "05:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 352,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22168",
+      "name": "Hazrat Nizamuddin–Singrauli SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGRL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 352,
+          "platform": 2
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "05:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12183",
+      "name": "Bhopal–Pratapgarh SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SGRL",
+          "arr": "06:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 352,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12184",
+      "name": "Pratapgarh–Bhopal SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SGRL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 352,
+          "platform": 4
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "06:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

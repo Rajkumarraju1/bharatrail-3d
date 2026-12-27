@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "PDPL-KRMR-NZB",
+    "name": "Peddapalli Jn – Karimnagar – Nizamabad Jn Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 178,
+    "waypoints": [
+      {
+        "lat": 18.6177,
+        "lng": 79.3736,
+        "worldX": 160.17,
+        "worldY": 1.52,
+        "worldZ": -2471.79
+      },
+      {
+        "lat": 18.528,
+        "lng": 79.251,
+        "worldX": 107.61,
+        "worldY": 1.92,
+        "worldZ": -2432.32
+      },
+      {
+        "lat": 18.4386,
+        "lng": 79.1288,
+        "worldX": 55.22,
+        "worldY": 2.16,
+        "worldZ": -2392.98
+      },
+      {
+        "lat": 18.575,
+        "lng": 79.008,
+        "worldX": 3.43,
+        "worldY": 2.34,
+        "worldZ": -2453
+      },
+      {
+        "lat": 18.789,
+        "lng": 78.912,
+        "worldX": -37.73,
+        "worldY": 2.21,
+        "worldZ": -2547.16
+      },
+      {
+        "lat": 18.821,
+        "lng": 78.712,
+        "worldX": -123.47,
+        "worldY": 2.36,
+        "worldZ": -2561.24
+      },
+      {
+        "lat": 18.831,
+        "lng": 78.587,
+        "worldX": -177.06,
+        "worldY": 2.49,
+        "worldZ": -2565.64
+      },
+      {
+        "lat": 18.821,
+        "lng": 78.442,
+        "worldX": -239.23,
+        "worldY": 2.67,
+        "worldZ": -2561.24
+      },
+      {
+        "lat": 18.789,
+        "lng": 78.288,
+        "worldX": -305.25,
+        "worldY": 2.8,
+        "worldZ": -2547.16
+      },
+      {
+        "lat": 18.6715,
+        "lng": 78.1024,
+        "worldX": -384.82,
+        "worldY": 2.94,
+        "worldZ": -2495.46
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PDPL",
+      "name": "Peddapalli Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.6177,
+      "lng": 79.3736,
+      "elevationM": 203
+    },
+    {
+      "code": "KNKL",
+      "name": "Kanukula",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.528,
+      "lng": 79.251,
+      "elevationM": 256
+    },
+    {
+      "code": "KRMR",
+      "name": "Karimnagar",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 18.4386,
+      "lng": 79.1288,
+      "elevationM": 288
+    },
+    {
+      "code": "GDRA",
+      "name": "Gangadhara",
+      "distanceKm": 57,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.575,
+      "lng": 79.008,
+      "elevationM": 312
+    },
+    {
+      "code": "JGTL",
+      "name": "Jagtial Lingampet",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.789,
+      "lng": 78.912,
+      "elevationM": 295
+    },
+    {
+      "code": "KORT",
+      "name": "Korutla",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.821,
+      "lng": 78.712,
+      "elevationM": 315
+    },
+    {
+      "code": "MTPI",
+      "name": "Metpally",
+      "distanceKm": 120,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.831,
+      "lng": 78.587,
+      "elevationM": 332
+    },
+    {
+      "code": "MRTD",
+      "name": "Mortad",
+      "distanceKm": 136,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.821,
+      "lng": 78.442,
+      "elevationM": 356
+    },
+    {
+      "code": "ARMR",
+      "name": "Armoor",
+      "distanceKm": 152,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.789,
+      "lng": 78.288,
+      "elevationM": 374
+    },
+    {
+      "code": "NZB",
+      "name": "Nizamabad Junction",
+      "distanceKm": 178,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.6715,
+      "lng": 78.1024,
+      "elevationM": 392
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12761",
+      "name": "Tirupati–Karimnagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PDPL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NZB",
+          "arr": "09:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 178,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12762",
+      "name": "Karimnagar–Tirupati SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NZB",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 178,
+          "platform": 2
+        },
+        {
+          "stationCode": "PDPL",
+          "arr": "19:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11205",
+      "name": "LTT Mumbai–Karimnagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PDPL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NZB",
+          "arr": "02:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 178,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11206",
+      "name": "Karimnagar–LTT Mumbai Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NZB",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 178,
+          "platform": 2
+        },
+        {
+          "stationCode": "PDPL",
+          "arr": "02:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57601",
+      "name": "Peddapalli–Nizamabad Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PDPL",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NZB",
+          "arr": "03:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 178,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "57602",
+      "name": "Nizamabad–Peddapalli Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NZB",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 178,
+          "platform": 4
+        },
+        {
+          "stationCode": "PDPL",
+          "arr": "03:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

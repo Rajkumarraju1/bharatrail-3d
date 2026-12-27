@@ -1,0 +1,286 @@
+{
+  "corridor": {
+    "id": "BZA-SC",
+    "name": "Vijayawada – Secunderabad Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 323,
+    "waypoints": [
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.3008,
+        "lng": 80.4428,
+        "worldX": 618.56,
+        "worldY": 0.24,
+        "worldZ": -1452.35
+      },
+      {
+        "lat": 16.3958,
+        "lng": 80.1494,
+        "worldX": 492.77,
+        "worldY": 0.49,
+        "worldZ": -1494.15
+      },
+      {
+        "lat": 16.4774,
+        "lng": 79.8857,
+        "worldX": 379.72,
+        "worldY": 0.81,
+        "worldZ": -1530.06
+      },
+      {
+        "lat": 16.5978,
+        "lng": 79.7232,
+        "worldX": 310.05,
+        "worldY": 0.84,
+        "worldZ": -1583.03
+      },
+      {
+        "lat": 16.8726,
+        "lng": 79.5665,
+        "worldX": 242.87,
+        "worldY": 1.03,
+        "worldZ": -1703.94
+      },
+      {
+        "lat": 17.0544,
+        "lng": 79.2671,
+        "worldX": 114.51,
+        "worldY": 2,
+        "worldZ": -1783.94
+      },
+      {
+        "lat": 17.2836,
+        "lng": 79.1157,
+        "worldX": 49.6,
+        "worldY": 2.56,
+        "worldZ": -1884.78
+      },
+      {
+        "lat": 17.515,
+        "lng": 78.8919,
+        "worldX": -46.34,
+        "worldY": 3.17,
+        "worldZ": -1986.6
+      },
+      {
+        "lat": 17.4344,
+        "lng": 78.5013,
+        "worldX": -213.8,
+        "worldY": 4.02,
+        "worldZ": -1951.14
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "GNT",
+      "name": "Guntur Junction",
+      "distanceKm": 32,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 16.3008,
+      "lng": 80.4428,
+      "elevationM": 32
+    },
+    {
+      "code": "SAP",
+      "name": "Sattenapalle",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.3958,
+      "lng": 80.1494,
+      "elevationM": 65
+    },
+    {
+      "code": "PGRL",
+      "name": "Piduguralla",
+      "distanceKm": 106,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.4774,
+      "lng": 79.8857,
+      "elevationM": 108
+    },
+    {
+      "code": "NDKD",
+      "name": "Nadikude Junction",
+      "distanceKm": 132,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 16.5978,
+      "lng": 79.7232,
+      "elevationM": 112
+    },
+    {
+      "code": "MRGA",
+      "name": "Miryalaguda",
+      "distanceKm": 170,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 16.8726,
+      "lng": 79.5665,
+      "elevationM": 138
+    },
+    {
+      "code": "NLDA",
+      "name": "Nalgonda",
+      "distanceKm": 208,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 17.0544,
+      "lng": 79.2671,
+      "elevationM": 267
+    },
+    {
+      "code": "RMNP",
+      "name": "Ramannapet",
+      "distanceKm": 245,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.2836,
+      "lng": 79.1157,
+      "elevationM": 342
+    },
+    {
+      "code": "BG",
+      "name": "Bhongir",
+      "distanceKm": 277,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.515,
+      "lng": 78.8919,
+      "elevationM": 423
+    },
+    {
+      "code": "SC",
+      "name": "Secunderabad Junction",
+      "distanceKm": 323,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 17.4344,
+      "lng": 78.5013,
+      "elevationM": 536
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20705",
+      "name": "Vijayawada–Secunderabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "BZA", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "GNT", "arr": "06:30", "dep": "06:32", "haltMins": 2, "distanceKm": 32, "platform": 1 },
+        { "stationCode": "MRGA", "arr": "08:15", "dep": "08:17", "haltMins": 2, "distanceKm": 170, "platform": 1 },
+        { "stationCode": "NLDA", "arr": "08:48", "dep": "08:50", "haltMins": 2, "distanceKm": 208, "platform": 1 },
+        { "stationCode": "SC", "arr": "10:25", "dep": null, "haltMins": 0, "distanceKm": 323, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20706",
+      "name": "Secunderabad–Vijayawada Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SC", "arr": null, "dep": "15:30", "haltMins": 0, "distanceKm": 323, "platform": 2 },
+        { "stationCode": "NLDA", "arr": "17:02", "dep": "17:04", "haltMins": 2, "distanceKm": 208, "platform": 2 },
+        { "stationCode": "MRGA", "arr": "17:35", "dep": "17:37", "haltMins": 2, "distanceKm": 170, "platform": 2 },
+        { "stationCode": "GNT", "arr": "19:20", "dep": "19:22", "haltMins": 2, "distanceKm": 32, "platform": 2 },
+        { "stationCode": "BZA", "arr": "19:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12713",
+      "name": "Vijayawada–Secunderabad Satavahana Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "BZA", "arr": null, "dep": "17:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "GNT", "arr": "17:34", "dep": "17:37", "haltMins": 3, "distanceKm": 32, "platform": 3 },
+        { "stationCode": "PGRL", "arr": "18:40", "dep": "18:42", "haltMins": 2, "distanceKm": 106, "platform": 1 },
+        { "stationCode": "MRGA", "arr": "19:38", "dep": "19:40", "haltMins": 2, "distanceKm": 170, "platform": 3 },
+        { "stationCode": "NLDA", "arr": "20:14", "dep": "20:16", "haltMins": 2, "distanceKm": 208, "platform": 3 },
+        { "stationCode": "SC", "arr": "21:50", "dep": null, "haltMins": 0, "distanceKm": 323, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12795",
+      "name": "Vijayawada–Secunderabad Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "BZA", "arr": null, "dep": "22:35", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "GNT", "arr": "23:10", "dep": "23:14", "haltMins": 4, "distanceKm": 32, "platform": 4 },
+        { "stationCode": "SAP", "arr": "23:55", "dep": "23:57", "haltMins": 2, "distanceKm": 75, "platform": 1 },
+        { "stationCode": "PGRL", "arr": "00:28", "dep": "00:30", "haltMins": 2, "distanceKm": 106, "platform": 2 },
+        { "stationCode": "NDKD", "arr": "00:58", "dep": "01:00", "haltMins": 2, "distanceKm": 132, "platform": 1 },
+        { "stationCode": "MRGA", "arr": "01:36", "dep": "01:39", "haltMins": 3, "distanceKm": 170, "platform": 4 },
+        { "stationCode": "NLDA", "arr": "02:15", "dep": "02:18", "haltMins": 3, "distanceKm": 208, "platform": 4 },
+        { "stationCode": "RMNP", "arr": "02:55", "dep": "02:57", "haltMins": 2, "distanceKm": 245, "platform": 1 },
+        { "stationCode": "BG", "arr": "03:28", "dep": "03:30", "haltMins": 2, "distanceKm": 277, "platform": 1 },
+        { "stationCode": "SC", "arr": "04:20", "dep": null, "haltMins": 0, "distanceKm": 323, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12703",
+      "name": "Vijayawada–Secunderabad Falaknuma SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "BZA", "arr": null, "dep": "22:20", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "GNT", "arr": "22:56", "dep": "23:00", "haltMins": 4, "distanceKm": 32, "platform": 5 },
+        { "stationCode": "SAP", "arr": "23:45", "dep": "23:47", "haltMins": 2, "distanceKm": 75, "platform": 2 },
+        { "stationCode": "PGRL", "arr": "00:20", "dep": "00:22", "haltMins": 2, "distanceKm": 106, "platform": 3 },
+        { "stationCode": "NDKD", "arr": "00:52", "dep": "00:55", "haltMins": 3, "distanceKm": 132, "platform": 2 },
+        { "stationCode": "MRGA", "arr": "01:32", "dep": "01:35", "haltMins": 3, "distanceKm": 170, "platform": 5 },
+        { "stationCode": "NLDA", "arr": "02:12", "dep": "02:15", "haltMins": 3, "distanceKm": 208, "platform": 5 },
+        { "stationCode": "RMNP", "arr": "02:52", "dep": "02:54", "haltMins": 2, "distanceKm": 245, "platform": 2 },
+        { "stationCode": "BG", "arr": "03:25", "dep": "03:27", "haltMins": 2, "distanceKm": 277, "platform": 2 },
+        { "stationCode": "SC", "arr": "04:15", "dep": null, "haltMins": 0, "distanceKm": 323, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12704",
+      "name": "Secunderabad–Vijayawada Falaknuma SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SC", "arr": null, "dep": "22:30", "haltMins": 0, "distanceKm": 323, "platform": 6 },
+        { "stationCode": "BG", "arr": "23:18", "dep": "23:20", "haltMins": 2, "distanceKm": 277, "platform": 3 },
+        { "stationCode": "RMNP", "arr": "23:54", "dep": "23:56", "haltMins": 2, "distanceKm": 245, "platform": 3 },
+        { "stationCode": "NLDA", "arr": "00:32", "dep": "00:35", "haltMins": 3, "distanceKm": 208, "platform": 6 },
+        { "stationCode": "MRGA", "arr": "01:12", "dep": "01:15", "haltMins": 3, "distanceKm": 170, "platform": 6 },
+        { "stationCode": "NDKD", "arr": "01:55", "dep": "01:58", "haltMins": 3, "distanceKm": 132, "platform": 3 },
+        { "stationCode": "PGRL", "arr": "02:28", "dep": "02:30", "haltMins": 2, "distanceKm": 106, "platform": 4 },
+        { "stationCode": "SAP", "arr": "03:04", "dep": "03:06", "haltMins": 2, "distanceKm": 75, "platform": 3 },
+        { "stationCode": "GNT", "arr": "03:52", "dep": "03:56", "haltMins": 4, "distanceKm": 32, "platform": 6 },
+        { "stationCode": "BZA", "arr": "04:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

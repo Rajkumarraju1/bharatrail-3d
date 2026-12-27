@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "ASR-PTK",
+    "name": "Amritsar Jn – Batala Jn – Gurdaspur – Pathankot Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 107,
+    "waypoints": [
+      {
+        "lat": 31.634,
+        "lng": 74.8648,
+        "worldX": -1772.85,
+        "worldY": 1.75,
+        "worldZ": -8198.96
+      },
+      {
+        "lat": 31.6943,
+        "lng": 74.9782,
+        "worldX": -1724.24,
+        "worldY": 1.79,
+        "worldZ": -8225.49
+      },
+      {
+        "lat": 31.7547,
+        "lng": 75.0916,
+        "worldX": -1675.62,
+        "worldY": 1.83,
+        "worldZ": -8252.07
+      },
+      {
+        "lat": 31.815,
+        "lng": 75.205,
+        "worldX": -1627,
+        "worldY": 1.87,
+        "worldZ": -8278.6
+      },
+      {
+        "lat": 31.8917,
+        "lng": 75.2717,
+        "worldX": -1598.41,
+        "worldY": 1.91,
+        "worldZ": -8312.35
+      },
+      {
+        "lat": 31.9683,
+        "lng": 75.3383,
+        "worldX": -1569.85,
+        "worldY": 1.95,
+        "worldZ": -8346.05
+      },
+      {
+        "lat": 32.045,
+        "lng": 75.405,
+        "worldX": -1541.26,
+        "worldY": 1.99,
+        "worldZ": -8379.8
+      },
+      {
+        "lat": 32.121,
+        "lng": 75.4873,
+        "worldX": -1505.97,
+        "worldY": 2.15,
+        "worldZ": -8413.24
+      },
+      {
+        "lat": 32.197,
+        "lng": 75.5697,
+        "worldX": -1470.65,
+        "worldY": 2.32,
+        "worldZ": -8446.68
+      },
+      {
+        "lat": 32.273,
+        "lng": 75.652,
+        "worldX": -1435.36,
+        "worldY": 2.49,
+        "worldZ": -8480.12
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ASR",
+      "name": "Amritsar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.634,
+      "lng": 74.8648,
+      "elevationM": 234
+    },
+    {
+      "code": "BTLA",
+      "name": "Batala Junction",
+      "distanceKm": 38,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 31.815,
+      "lng": 75.205,
+      "elevationM": 249
+    },
+    {
+      "code": "GSP",
+      "name": "Gurdaspur",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 32.045,
+      "lng": 75.405,
+      "elevationM": 265
+    },
+    {
+      "code": "PTK",
+      "name": "Pathankot Junction",
+      "distanceKm": 107,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 32.273,
+      "lng": 75.652,
+      "elevationM": 332
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22429",
+      "name": "Delhi–Pathankot Dhauladhar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTK",
+          "arr": "17:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 107,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22430",
+      "name": "Pathankot–Delhi Dhauladhar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTK",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 107,
+          "platform": 2
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "17:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14633",
+      "name": "Amritsar–Pathankot Ravi Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTK",
+          "arr": "01:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 107,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14634",
+      "name": "Pathankot–Amritsar Ravi Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PTK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 107,
+          "platform": 2
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14605",
+      "name": "Yog Nagari Rishikesh–Jammu Tawi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PTK",
+          "arr": "01:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 107,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14606",
+      "name": "Jammu Tawi–Yog Nagari Rishikesh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTK",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 107,
+          "platform": 4
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "01:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

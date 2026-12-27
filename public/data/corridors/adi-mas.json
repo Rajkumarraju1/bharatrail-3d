@@ -1,0 +1,458 @@
+{
+  "corridor": {
+    "id": "ADI-MAS",
+    "name": "Ahmedabad – Chennai Corridor",
+    "zones": [
+      "WR",
+      "CR",
+      "SCR",
+      "SR"
+    ],
+    "totalDistanceKm": 1711,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      },
+      {
+        "lat": 20.3717,
+        "lng": 72.9056,
+        "worldX": -2612.81,
+        "worldY": 0.2,
+        "worldZ": -3243.55
+      },
+      {
+        "lat": 19.3812,
+        "lng": 72.8321,
+        "worldX": -2644.32,
+        "worldY": 0.08,
+        "worldZ": -2807.73
+      },
+      {
+        "lat": 19.2352,
+        "lng": 73.1302,
+        "worldX": -2516.52,
+        "worldY": 0.08,
+        "worldZ": -2743.49
+      },
+      {
+        "lat": 18.7557,
+        "lng": 73.4091,
+        "worldX": -2396.95,
+        "worldY": 4.69,
+        "worldZ": -2532.51
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      },
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      },
+      {
+        "lat": 17.0501,
+        "lng": 76.9938,
+        "worldX": -860.1,
+        "worldY": 3.12,
+        "worldZ": -1782.04
+      },
+      {
+        "lat": 16.2008,
+        "lng": 77.3457,
+        "worldX": -709.24,
+        "worldY": 3.05,
+        "worldZ": -1408.35
+      },
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      },
+      {
+        "lat": 14.4673,
+        "lng": 78.8242,
+        "worldX": -75.37,
+        "worldY": 1.03,
+        "worldZ": -645.61
+      },
+      {
+        "lat": 13.6354,
+        "lng": 79.5063,
+        "worldX": 217.06,
+        "worldY": 0.82,
+        "worldZ": -279.58
+      },
+      {
+        "lat": 13.0816,
+        "lng": 79.671,
+        "worldX": 287.67,
+        "worldY": 0.66,
+        "worldZ": -35.9
+      },
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 99,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 228,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    },
+    {
+      "code": "VAPI",
+      "name": "Vapi",
+      "distanceKm": 323,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.3717,
+      "lng": 72.9056,
+      "elevationM": 27
+    },
+    {
+      "code": "BSR",
+      "name": "Vasai Road",
+      "distanceKm": 441,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 19.3812,
+      "lng": 72.8321,
+      "elevationM": 11
+    },
+    {
+      "code": "KYN",
+      "name": "Kalyan Junction",
+      "distanceKm": 479,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 19.2352,
+      "lng": 73.1302,
+      "elevationM": 11
+    },
+    {
+      "code": "LNL",
+      "name": "Lonavala",
+      "distanceKm": 562,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.7557,
+      "lng": 73.4091,
+      "elevationM": 625
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 626,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 702,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 890,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 457
+    },
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi",
+      "distanceKm": 1003,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    },
+    {
+      "code": "WADI",
+      "name": "Wadi Junction",
+      "distanceKm": 1040,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.0501,
+      "lng": 76.9938,
+      "elevationM": 416
+    },
+    {
+      "code": "RC",
+      "name": "Raichur",
+      "distanceKm": 1147,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.2008,
+      "lng": 77.3457,
+      "elevationM": 407
+    },
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 1268,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    },
+    {
+      "code": "HX",
+      "name": "Kadapa",
+      "distanceKm": 1451,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4673,
+      "lng": 78.8242,
+      "elevationM": 138
+    },
+    {
+      "code": "RU",
+      "name": "Renigunta Junction",
+      "distanceKm": 1576,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.6354,
+      "lng": 79.5063,
+      "elevationM": 109
+    },
+    {
+      "code": "AJJ",
+      "name": "Arakkonam Jn",
+      "distanceKm": 1642,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.0816,
+      "lng": 79.671,
+      "elevationM": 88
+    },
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 1711,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20919",
+      "name": "Ahmedabad–Chennai Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "BRC", "arr": "06:48", "dep": "06:51", "haltMins": 3, "distanceKm": 99, "platform": 1 },
+        { "stationCode": "ST", "arr": "08:06", "dep": "08:09", "haltMins": 3, "distanceKm": 228, "platform": 1 },
+        { "stationCode": "BSR", "arr": "10:15", "dep": "10:18", "haltMins": 3, "distanceKm": 441, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "12:25", "dep": "12:30", "haltMins": 5, "distanceKm": 626, "platform": 1 },
+        { "stationCode": "SUR", "arr": "15:10", "dep": "15:15", "haltMins": 5, "distanceKm": 890, "platform": 1 },
+        { "stationCode": "WADI", "arr": "16:55", "dep": "16:57", "haltMins": 2, "distanceKm": 1040, "platform": 1 },
+        { "stationCode": "GTL", "arr": "19:22", "dep": "19:25", "haltMins": 3, "distanceKm": 1268, "platform": 1 },
+        { "stationCode": "RU", "arr": "22:15", "dep": "22:18", "haltMins": 3, "distanceKm": 1576, "platform": 1 },
+        { "stationCode": "MAS", "arr": "23:45", "dep": null, "haltMins": 0, "distanceKm": 1711, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20920",
+      "name": "Chennai–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 1711, "platform": 2 },
+        { "stationCode": "RU", "arr": "07:22", "dep": "07:25", "haltMins": 3, "distanceKm": 1576, "platform": 2 },
+        { "stationCode": "GTL", "arr": "10:15", "dep": "10:18", "haltMins": 3, "distanceKm": 1268, "platform": 2 },
+        { "stationCode": "WADI", "arr": "12:42", "dep": "12:44", "haltMins": 2, "distanceKm": 1040, "platform": 2 },
+        { "stationCode": "SUR", "arr": "14:25", "dep": "14:30", "haltMins": 5, "distanceKm": 890, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "17:10", "dep": "17:15", "haltMins": 5, "distanceKm": 626, "platform": 2 },
+        { "stationCode": "BSR", "arr": "19:22", "dep": "19:25", "haltMins": 3, "distanceKm": 441, "platform": 2 },
+        { "stationCode": "ST", "arr": "21:30", "dep": "21:33", "haltMins": 3, "distanceKm": 228, "platform": 2 },
+        { "stationCode": "BRC", "arr": "22:48", "dep": "22:51", "haltMins": 3, "distanceKm": 99, "platform": 2 },
+        { "stationCode": "ADI", "arr": "23:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12095",
+      "name": "Ahmedabad–Chennai Express Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "14:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "BRC", "arr": "15:10", "dep": "15:14", "haltMins": 4, "distanceKm": 99, "platform": 3 },
+        { "stationCode": "KYN", "arr": "19:45", "dep": "19:50", "haltMins": 5, "distanceKm": 479, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "22:05", "dep": "22:10", "haltMins": 5, "distanceKm": 626, "platform": 3 },
+        { "stationCode": "DD", "arr": "23:12", "dep": "23:15", "haltMins": 3, "distanceKm": 702, "platform": 1 },
+        { "stationCode": "SUR", "arr": "01:40", "dep": "01:45", "haltMins": 5, "distanceKm": 890, "platform": 3 },
+        { "stationCode": "GTL", "arr": "06:30", "dep": "06:35", "haltMins": 5, "distanceKm": 1268, "platform": 3 },
+        { "stationCode": "AJJ", "arr": "11:25", "dep": "11:27", "haltMins": 2, "distanceKm": 1642, "platform": 1 },
+        { "stationCode": "MAS", "arr": "12:40", "dep": null, "haltMins": 0, "distanceKm": 1711, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "22920",
+      "name": "Chennai–Ahmedabad Humsafar Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "15:20", "haltMins": 0, "distanceKm": 1711, "platform": 4 },
+        { "stationCode": "AJJ", "arr": "16:22", "dep": "16:24", "haltMins": 2, "distanceKm": 1642, "platform": 2 },
+        { "stationCode": "RU", "arr": "17:25", "dep": "17:28", "haltMins": 3, "distanceKm": 1576, "platform": 3 },
+        { "stationCode": "HX", "arr": "19:12", "dep": "19:14", "haltMins": 2, "distanceKm": 1451, "platform": 1 },
+        { "stationCode": "GTL", "arr": "21:45", "dep": "21:50", "haltMins": 5, "distanceKm": 1268, "platform": 4 },
+        { "stationCode": "WADI", "arr": "01:05", "dep": "01:10", "haltMins": 5, "distanceKm": 1040, "platform": 3 },
+        { "stationCode": "KLBG", "arr": "01:45", "dep": "01:48", "haltMins": 3, "distanceKm": 1003, "platform": 1 },
+        { "stationCode": "SUR", "arr": "03:20", "dep": "03:25", "haltMins": 5, "distanceKm": 890, "platform": 4 },
+        { "stationCode": "DD", "arr": "05:55", "dep": "05:58", "haltMins": 3, "distanceKm": 702, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "07:10", "dep": "07:15", "haltMins": 5, "distanceKm": 626, "platform": 4 },
+        { "stationCode": "KYN", "arr": "09:40", "dep": "09:45", "haltMins": 5, "distanceKm": 479, "platform": 2 },
+        { "stationCode": "BSR", "arr": "10:40", "dep": "10:43", "haltMins": 3, "distanceKm": 441, "platform": 3 },
+        { "stationCode": "BRC", "arr": "13:55", "dep": "14:00", "haltMins": 5, "distanceKm": 99, "platform": 4 },
+        { "stationCode": "ADI", "arr": "15:10", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12655",
+      "name": "Ahmedabad–Chennai Navjeevan SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "21:25", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BRC", "arr": "23:05", "dep": "23:10", "haltMins": 5, "distanceKm": 99, "platform": 5 },
+        { "stationCode": "ST", "arr": "01:10", "dep": "01:15", "haltMins": 5, "distanceKm": 228, "platform": 3 },
+        { "stationCode": "VAPI", "arr": "02:35", "dep": "02:37", "haltMins": 2, "distanceKm": 323, "platform": 1 },
+        { "stationCode": "BSR", "arr": "04:20", "dep": "04:25", "haltMins": 5, "distanceKm": 441, "platform": 4 },
+        { "stationCode": "KYN", "arr": "05:18", "dep": "05:23", "haltMins": 5, "distanceKm": 479, "platform": 3 },
+        { "stationCode": "LNL", "arr": "06:50", "dep": "06:52", "haltMins": 2, "distanceKm": 562, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "07:55", "dep": "08:05", "haltMins": 10, "distanceKm": 626, "platform": 5 },
+        { "stationCode": "DD", "arr": "09:15", "dep": "09:20", "haltMins": 5, "distanceKm": 702, "platform": 3 },
+        { "stationCode": "SUR", "arr": "12:15", "dep": "12:20", "haltMins": 5, "distanceKm": 890, "platform": 5 },
+        { "stationCode": "KLBG", "arr": "13:55", "dep": "13:58", "haltMins": 3, "distanceKm": 1003, "platform": 2 },
+        { "stationCode": "WADI", "arr": "14:40", "dep": "14:45", "haltMins": 5, "distanceKm": 1040, "platform": 4 },
+        { "stationCode": "RC", "arr": "16:25", "dep": "16:27", "haltMins": 2, "distanceKm": 1147, "platform": 1 },
+        { "stationCode": "GTL", "arr": "18:20", "dep": "18:30", "haltMins": 10, "distanceKm": 1268, "platform": 5 },
+        { "stationCode": "HX", "arr": "21:05", "dep": "21:07", "haltMins": 2, "distanceKm": 1451, "platform": 2 },
+        { "stationCode": "RU", "arr": "23:05", "dep": "23:10", "haltMins": 5, "distanceKm": 1576, "platform": 4 },
+        { "stationCode": "AJJ", "arr": "00:15", "dep": "00:17", "haltMins": 2, "distanceKm": 1642, "platform": 3 },
+        { "stationCode": "MAS", "arr": "01:40", "dep": null, "haltMins": 0, "distanceKm": 1711, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12656",
+      "name": "Chennai–Ahmedabad Navjeevan SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "10:10", "haltMins": 0, "distanceKm": 1711, "platform": 6 },
+        { "stationCode": "AJJ", "arr": "11:12", "dep": "11:14", "haltMins": 2, "distanceKm": 1642, "platform": 4 },
+        { "stationCode": "RU", "arr": "12:18", "dep": "12:23", "haltMins": 5, "distanceKm": 1576, "platform": 5 },
+        { "stationCode": "HX", "arr": "14:15", "dep": "14:17", "haltMins": 2, "distanceKm": 1451, "platform": 3 },
+        { "stationCode": "GTL", "arr": "17:00", "dep": "17:10", "haltMins": 10, "distanceKm": 1268, "platform": 6 },
+        { "stationCode": "RC", "arr": "18:55", "dep": "18:57", "haltMins": 2, "distanceKm": 1147, "platform": 2 },
+        { "stationCode": "WADI", "arr": "20:40", "dep": "20:45", "haltMins": 5, "distanceKm": 1040, "platform": 5 },
+        { "stationCode": "KLBG", "arr": "21:25", "dep": "21:28", "haltMins": 3, "distanceKm": 1003, "platform": 3 },
+        { "stationCode": "SUR", "arr": "23:10", "dep": "23:15", "haltMins": 5, "distanceKm": 890, "platform": 6 },
+        { "stationCode": "DD", "arr": "02:05", "dep": "02:10", "haltMins": 5, "distanceKm": 702, "platform": 4 },
+        { "stationCode": "PUNE", "arr": "03:20", "dep": "03:30", "haltMins": 10, "distanceKm": 626, "platform": 6 },
+        { "stationCode": "LNL", "arr": "04:25", "dep": "04:27", "haltMins": 2, "distanceKm": 562, "platform": 2 },
+        { "stationCode": "KYN", "arr": "05:55", "dep": "06:00", "haltMins": 5, "distanceKm": 479, "platform": 4 },
+        { "stationCode": "BSR", "arr": "06:55", "dep": "07:00", "haltMins": 5, "distanceKm": 441, "platform": 5 },
+        { "stationCode": "VAPI", "arr": "08:40", "dep": "08:42", "haltMins": 2, "distanceKm": 323, "platform": 2 },
+        { "stationCode": "ST", "arr": "10:05", "dep": "10:10", "haltMins": 5, "distanceKm": 228, "platform": 4 },
+        { "stationCode": "BRC", "arr": "12:10", "dep": "12:15", "haltMins": 5, "distanceKm": 99, "platform": 6 },
+        { "stationCode": "ADI", "arr": "14:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

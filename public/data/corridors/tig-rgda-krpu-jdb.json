@@ -1,0 +1,370 @@
+{
+  "corridor": {
+    "id": "TIG-RGDA-KRPU-JDB",
+    "name": "Titlagarh Jn – Rayagada – Koraput Jn – Jagdalpur Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 414,
+    "waypoints": [
+      {
+        "lat": 20.285,
+        "lng": 83.148,
+        "worldX": 1778.34,
+        "worldY": 1.6,
+        "worldZ": -3205.4
+      },
+      {
+        "lat": 20.195,
+        "lng": 83.228,
+        "worldX": 1812.64,
+        "worldY": 1.47,
+        "worldZ": -3165.8
+      },
+      {
+        "lat": 20.1,
+        "lng": 83.38,
+        "worldX": 1877.81,
+        "worldY": 1.75,
+        "worldZ": -3124
+      },
+      {
+        "lat": 19.635,
+        "lng": 83.495,
+        "worldX": 1927.11,
+        "worldY": 2.49,
+        "worldZ": -2919.4
+      },
+      {
+        "lat": 19.345,
+        "lng": 83.44,
+        "worldX": 1903.53,
+        "worldY": 1.86,
+        "worldZ": -2791.8
+      },
+      {
+        "lat": 19.172,
+        "lng": 83.418,
+        "worldX": 1894.1,
+        "worldY": 1.56,
+        "worldZ": -2715.68
+      },
+      {
+        "lat": 19.01,
+        "lng": 83.15,
+        "worldX": 1779.2,
+        "worldY": 4.63,
+        "worldZ": -2644.4
+      },
+      {
+        "lat": 18.785,
+        "lng": 82.875,
+        "worldX": 1661.3,
+        "worldY": 6.69,
+        "worldZ": -2545.4
+      },
+      {
+        "lat": 18.812,
+        "lng": 82.708,
+        "worldX": 1589.7,
+        "worldY": 6.55,
+        "worldZ": -2557.28
+      },
+      {
+        "lat": 18.856,
+        "lng": 82.572,
+        "worldX": 1531.4,
+        "worldY": 4.48,
+        "worldZ": -2576.64
+      },
+      {
+        "lat": 19.01,
+        "lng": 82.34,
+        "worldX": 1431.93,
+        "worldY": 4.26,
+        "worldZ": -2644.4
+      },
+      {
+        "lat": 19.078,
+        "lng": 82.028,
+        "worldX": 1298.17,
+        "worldY": 4.16,
+        "worldZ": -2674.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TIG",
+      "name": "Titlagarh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.285,
+      "lng": 83.148,
+      "elevationM": 214
+    },
+    {
+      "code": "KSNG",
+      "name": "Kesinga",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.195,
+      "lng": 83.228,
+      "elevationM": 196
+    },
+    {
+      "code": "RPUR",
+      "name": "Rupara Road",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.1,
+      "lng": 83.38,
+      "elevationM": 234
+    },
+    {
+      "code": "MNGD",
+      "name": "Muniguda",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.635,
+      "lng": 83.495,
+      "elevationM": 332
+    },
+    {
+      "code": "THV",
+      "name": "Therubali",
+      "distanceKm": 127,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.345,
+      "lng": 83.44,
+      "elevationM": 248
+    },
+    {
+      "code": "RGDA",
+      "name": "Rayagada",
+      "distanceKm": 146,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.172,
+      "lng": 83.418,
+      "elevationM": 208
+    },
+    {
+      "code": "LXD",
+      "name": "Lakshmipur Road",
+      "distanceKm": 192,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.01,
+      "lng": 83.15,
+      "elevationM": 618
+    },
+    {
+      "code": "DMJ",
+      "name": "Damanjodi",
+      "distanceKm": 258,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.785,
+      "lng": 82.875,
+      "elevationM": 892
+    },
+    {
+      "code": "KRPU",
+      "name": "Koraput Junction",
+      "distanceKm": 282,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.812,
+      "lng": 82.708,
+      "elevationM": 874
+    },
+    {
+      "code": "JYP",
+      "name": "Jeypore",
+      "distanceKm": 325,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.856,
+      "lng": 82.572,
+      "elevationM": 598
+    },
+    {
+      "code": "KTRH",
+      "name": "Kotpar Road",
+      "distanceKm": 368,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.01,
+      "lng": 82.34,
+      "elevationM": 568
+    },
+    {
+      "code": "JDB",
+      "name": "Jagdalpur",
+      "distanceKm": 414,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.078,
+      "lng": 82.028,
+      "elevationM": 554
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18107",
+      "name": "Rourkela–Jagdalpur Intercity Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JDB",
+          "arr": "22:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 414,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18108",
+      "name": "Jagdalpur–Rourkela Intercity Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JDB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 414,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "22:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18005",
+      "name": "Howrah–Jagdalpur Samaleswari Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JDB",
+          "arr": "06:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 414,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18006",
+      "name": "Jagdalpur–Howrah Samaleswari Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JDB",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 414,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "06:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "08527",
+      "name": "Raipur–Visakhapatnam Express Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JDB",
+          "arr": "07:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 414,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "08528",
+      "name": "Visakhapatnam–Raipur Express Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JDB",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 414,
+          "platform": 4
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "07:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

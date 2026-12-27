@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "GKP-MAU-BSB",
+    "name": "Gorakhpur Jn – Deoria Sadar – Mau Jn – Varanasi Jn Corridor",
+    "zones": [
+      "NER"
+    ],
+    "totalDistanceKm": 231,
+    "waypoints": [
+      {
+        "lat": 26.7591,
+        "lng": 83.3812,
+        "worldX": 1878.32,
+        "worldY": 0.61,
+        "worldZ": -6054
+      },
+      {
+        "lat": 26.645,
+        "lng": 83.575,
+        "worldX": 1961.41,
+        "worldY": 0.59,
+        "worldZ": -6003.8
+      },
+      {
+        "lat": 26.5015,
+        "lng": 83.7789,
+        "worldX": 2048.82,
+        "worldY": 0.57,
+        "worldZ": -5940.66
+      },
+      {
+        "lat": 26.365,
+        "lng": 83.935,
+        "worldX": 2115.75,
+        "worldY": 0.55,
+        "worldZ": -5880.6
+      },
+      {
+        "lat": 26.295,
+        "lng": 83.925,
+        "worldX": 2111.46,
+        "worldY": 0.55,
+        "worldZ": -5849.8
+      },
+      {
+        "lat": 26.125,
+        "lng": 83.85,
+        "worldX": 2079.31,
+        "worldY": 0.54,
+        "worldZ": -5775
+      },
+      {
+        "lat": 25.945,
+        "lng": 83.565,
+        "worldX": 1957.12,
+        "worldY": 0.55,
+        "worldZ": -5695.8
+      },
+      {
+        "lat": 25.735,
+        "lng": 83.345,
+        "worldX": 1862.8,
+        "worldY": 0.57,
+        "worldZ": -5603.4
+      },
+      {
+        "lat": 25.525,
+        "lng": 83.185,
+        "worldX": 1794.21,
+        "worldY": 0.59,
+        "worldZ": -5511
+      },
+      {
+        "lat": 25.325,
+        "lng": 82.988,
+        "worldX": 1709.75,
+        "worldY": 0.61,
+        "worldZ": -5423
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GKP",
+      "name": "Gorakhpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.7591,
+      "lng": 83.3812,
+      "elevationM": 81
+    },
+    {
+      "code": "CC",
+      "name": "Chauri Chaura",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.645,
+      "lng": 83.575,
+      "elevationM": 79
+    },
+    {
+      "code": "DEOS",
+      "name": "Deoria Sadar",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.5015,
+      "lng": 83.7789,
+      "elevationM": 76
+    },
+    {
+      "code": "BTT",
+      "name": "Bhatni Junction",
+      "distanceKm": 71,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.365,
+      "lng": 83.935,
+      "elevationM": 74
+    },
+    {
+      "code": "SRU",
+      "name": "Salempur Junction",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.295,
+      "lng": 83.925,
+      "elevationM": 73
+    },
+    {
+      "code": "BLTR",
+      "name": "Belthara Road",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.125,
+      "lng": 83.85,
+      "elevationM": 72
+    },
+    {
+      "code": "MAU",
+      "name": "Mau Junction",
+      "distanceKm": 145,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 25.945,
+      "lng": 83.565,
+      "elevationM": 73
+    },
+    {
+      "code": "JKH",
+      "name": "Jakhanian",
+      "distanceKm": 171,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.735,
+      "lng": 83.345,
+      "elevationM": 76
+    },
+    {
+      "code": "ARJ",
+      "name": "Aunrihar Junction",
+      "distanceKm": 196,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.525,
+      "lng": 83.185,
+      "elevationM": 79
+    },
+    {
+      "code": "BSB",
+      "name": "Varanasi Junction",
+      "distanceKm": 231,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 25.325,
+      "lng": 82.988,
+      "elevationM": 81
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15111",
+      "name": "Chhapra–Varanasi City Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GKP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSB",
+          "arr": "19:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 231,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15112",
+      "name": "Varanasi City–Chhapra Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BSB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 231,
+          "platform": 2
+        },
+        {
+          "stationCode": "GKP",
+          "arr": "19:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15027",
+      "name": "Hatia–Gorakhpur Maurya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GKP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSB",
+          "arr": "03:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 231,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15028",
+      "name": "Gorakhpur–Hatia Maurya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSB",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 231,
+          "platform": 2
+        },
+        {
+          "stationCode": "GKP",
+          "arr": "03:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15053",
+      "name": "Chhapra–Lucknow Jn Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GKP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSB",
+          "arr": "03:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 231,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15054",
+      "name": "Lucknow Jn–Chhapra Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSB",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 231,
+          "platform": 4
+        },
+        {
+          "stationCode": "GKP",
+          "arr": "03:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

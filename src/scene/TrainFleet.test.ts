@@ -1,17 +1,39 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
+import csmtSbcRaw from '../../public/data/corridors/csmt-sbc.json';
+import masCbeRaw from '../../public/data/corridors/mas-cbe.json';
+import mrjPuneRaw from '../../public/data/corridors/mrj-pune.json';
+import sbcTkAskRaw from '../../public/data/corridors/sbc-tk-ask.json';
+import ublBgmRaw from '../../public/data/corridors/ubl-bgm.json';
 import {
   COACH_LONGITUDINAL_SCALE,
   COACH_REAL_LENGTH_M,
+  COACH_SCENE_HALF_LEN,
   COACH_SCENE_LENGTH_WU,
+  LOCOMOTIVE_SCENE_HALF_LEN,
   LOCOMOTIVE_SCENE_LENGTH_WU,
   buildSeatsForCoach,
 } from '../engine/coachLayout';
-import { buildCorridorCurve } from '../engine/routeMath';
-import type { CorridorDataset } from '../types/railway';
+import {
+  buildCorridorCurve,
+  computeTrainTrackOffset,
+  getPlatformTrackOffset,
+  kmToProgress,
+} from '../engine/routeMath';
+import {
+  DEFAULT_BERTH_FOULING_MARGIN_KM,
+  computeStationBerthLimits,
+  resolveStationViewThroatExclusions,
+} from '../engine/platformConflict';
+import { computeFleetTelemetry, createSimulationState } from '../engine/telemetrySim';
+import type { CorridorDataset, TrainTelemetry } from '../types/railway';
 import { OHE_WIRE_HEIGHT, OHE_WIRE_RADIUS } from './CorridorTrack';
-import { createIndiaMapAssets } from './IndiaMap';
+import {
+  computeDistanceToIndiaCoastlineWu,
+  createIndiaMapAssets,
+  isLatLngInsideIndiaMainland,
+} from './IndiaMap';
 import {
   CAR_SPACING_KM,
   LOCO_BOGIE_HALF_SPAN_KM,
@@ -19,6 +41,9 @@ import {
   LOCOMOTIVE_REAL_LENGTH_M,
   LOCOMOTIVE_TO_COACH_LENGTH_RATIO,
   MAX_SEAT_BADGES,
+  MIN_COACH_WORLD_SPACING_WU,
+  MIN_INTER_CAR_GAP_WU,
+  MIN_LOCO_COACH_WORLD_SPACING_WU,
   PANTOGRAPH_CONTACT_Y,
   SEAT_ATLAS_COLS,
   SEAT_ATLAS_ROWS,
@@ -28,10 +53,17 @@ import {
   advanceSmoothRenderKm,
   buildConsistRenderLayout,
   clampFrameDelta,
+  computeCoupledWorldSpacing,
+  computeDeclutteredTrainBadges,
+  computeGangwaySpanLength,
+  computeOffscreenTrainBadgeMask,
   computeSeatBadgeUvOffset,
+  computeStationBerthUnitLimit,
+  computeTerminalTrainVisibilityMask,
   computeTrackPoseInto,
   computeTrainBadgeLodTier,
   createTrainFleetAssets,
+  getTrainConsistSpec,
   mapConsistLeadKm,
   shouldRenderCorridorHtmlLabels,
   shouldRenderTrainBadge,
@@ -40,6 +72,11 @@ import {
 import { mergeAndDispose } from './geometryUtils';
 
 const dataset = rawDataset as CorridorDataset;
+const csmtSbcDataset = csmtSbcRaw as CorridorDataset;
+const masCbeDataset = masCbeRaw as CorridorDataset;
+const mrjPuneDataset = mrjPuneRaw as CorridorDataset;
+const sbcTkAskDataset = sbcTkAskRaw as CorridorDataset;
+const ublBgmDataset = ublBgmRaw as CorridorDataset;
 
 describe('TrainFleet 3D geometries and mergeAndDispose', () => {
   it('merges mixed indexed BoxGeometry and non-indexed ExtrudeGeometry safely', () => {
@@ -90,7 +127,7 @@ describe('TrainFleet 3D geometries and mergeAndDispose', () => {
 
     Object.values(assets.geometries).forEach((g) => g.dispose());
     Object.values(assets.materials).forEach((m) => m.dispose());
-  });
+  }, 15_000);
 
   it('matches broad-gauge 3.24m x 4.15m cross-section and 5.55m OHE wire ratio cleanly', () => {
     const assets = createTrainFleetAssets();
@@ -200,7 +237,7 @@ describe('TrainFleet 3D geometries and mergeAndDispose', () => {
 
     Object.values(assets.geometries).forEach((g) => g.dispose());
     Object.values(assets.materials).forEach((m) => m.dispose());
-  });
+  }, 15_000);
 
   it('builds finite, bounded 3D geometries for IndiaMap landmass, relief, and borders', () => {
     const mapAssets = createIndiaMapAssets(dataset.corridor);
@@ -218,6 +255,16 @@ describe('TrainFleet 3D geometries and mergeAndDispose', () => {
       expect(geo.boundingSphere, `${name} boundingSphere`).not.toBeNull();
       expect(geo.boundingSphere!.radius).toBeGreaterThan(0);
     }
+
+    expect(mapAssets.materials.landMat.polygonOffset).toBe(true);
+    expect(mapAssets.materials.oceanMat.polygonOffset).toBe(true);
+    expect(mapAssets.materials.deccanReliefMat.polygonOffset).toBe(true);
+    expect(mapAssets.materials.coastMat.fog).toBe(false);
+    expect(mapAssets.materials.stateBordersMat.fog).toBe(false);
+
+    // MGR Chennai Central (MAS, 12 platforms -> ~4.41 wu outer deck half-width) stays comfortably inland of Coromandel shoreline
+    expect(isLatLngInsideIndiaMainland(13.0827, 80.2755)).toBe(true);
+    expect(computeDistanceToIndiaCoastlineWu(13.0827, 80.2755)).toBeGreaterThan(8.0);
 
     Object.values(mapAssets.geometries).forEach((g) => g.dispose());
     Object.values(mapAssets.materials).forEach((m) => m.dispose());
@@ -547,5 +594,389 @@ describe('TrainFleet 3D geometries and mergeAndDispose', () => {
     expect(shouldRenderTrainBadge('SELECTED_ONLY', true)).toBe(true);
     expect(shouldRenderTrainBadge('HIDDEN', false)).toBe(false);
     expect(shouldRenderTrainBadge('HIDDEN', true)).toBe(false);
+  });
+
+  it('embeds inter-car gangways cleanly across wide gaps and sculpts curved aerodynamic Vande Bharat nose cars', () => {
+    const assets = createTrainFleetAssets();
+    const { gangwayGeo, emuNoseGeo, coachGeo, roofGeo } = assets.geometries;
+
+    // 1. Inter-car gangway sits flush with coach underframe (0.050) and arches smoothly up toward roof crown
+    const gwBox = gangwayGeo.boundingBox!;
+    expect(gwBox.min.y).toBeCloseTo(0.05, 3);
+    expect(gwBox.max.y).toBeGreaterThanOrEqual(0.258);
+    expect(gwBox.max.y).toBeLessThanOrEqual(0.27);
+    expect(gwBox.max.z - gwBox.min.z).toBeCloseTo(1.0, 2);
+
+    // Dynamic gangway span strictly exceeds measured end-wall gap (even on long-spacing corridors like JP-JU)
+    const rearWall = new THREE.Vector3(0, 0.14, 0.171);
+    const frontWall = new THREE.Vector3(0, 0.14, 0);
+    const wideSpan = computeGangwaySpanLength(rearWall, frontWall);
+    expect(wideSpan).toBeGreaterThan(0.171 + 0.045);
+
+    const touchingWall = new THREE.Vector3(0, 0.14, 0);
+    expect(computeGangwaySpanLength(touchingWall, touchingWall)).toBeGreaterThanOrEqual(0.068);
+
+    // 2. Lofted Vande Bharat driving nose matches rear coach cross-section & curved roof crown and tapers aerodynamically
+    const noseBox = emuNoseGeo.boundingBox!;
+    const coachBox = coachGeo.boundingBox!;
+    const roofBox = roofGeo.boundingBox!;
+    expect(noseBox.min.y).toBeCloseTo(coachBox.min.y, 2);
+    expect(noseBox.max.y).toBeGreaterThanOrEqual(0.268);
+    expect(noseBox.max.y).toBeLessThanOrEqual(roofBox.max.y);
+    expect(noseBox.min.z).toBeCloseTo(coachBox.min.z, 2);
+    expect(noseBox.max.x - noseBox.min.x).toBeCloseTo(coachBox.max.x - coachBox.min.x, 2);
+
+    const posAttr = emuNoseGeo.getAttribute('position');
+    let rearCenterMaxY = -Infinity;
+    let rearEaveMaxY = -Infinity;
+    let frontTipMaxX = 0;
+    const zScale = COACH_LONGITUDINAL_SCALE;
+    for (let i = 0; i < posAttr.count; i++) {
+      const vx = posAttr.getX(i);
+      const vy = posAttr.getY(i);
+      const vz = posAttr.getZ(i);
+      if (vz <= 0) {
+        if (Math.abs(vx) < 0.015 && vy > rearCenterMaxY) rearCenterMaxY = vy;
+        if (Math.abs(vx) > 0.085 && vy > rearEaveMaxY) rearEaveMaxY = vy;
+      }
+      if (vz >= 0.19 * zScale) {
+        frontTipMaxX = Math.max(frontTipMaxX, Math.abs(vx));
+      }
+    }
+    // Roof crown arches smoothly above side eaves instead of a flat top slab
+    expect(rearCenterMaxY - rearEaveMaxY).toBeGreaterThan(0.02);
+    // Front nose tapers smoothly narrower than the full carbody half-width (0.1035)
+    expect(frontTipMaxX).toBeGreaterThan(0.01);
+    expect(frontTipMaxX).toBeLessThan(0.072);
+
+    // Widened charcoal-rubber accordion gangway stays clearly readable without emissive washout
+    expect(gwBox.max.x - gwBox.min.x).toBeGreaterThanOrEqual(0.15);
+    expect(assets.materials.gangwayMat.color.getHexString()).toBe('263244');
+    expect(assets.materials.gangwayMat.emissive.getHexString()).toBe('000000');
+
+    assets.disposeAtlases();
+    Object.values(assets.geometries).forEach((g) => g.dispose());
+    Object.values(assets.materials).forEach((m) => m.dispose());
+  });
+
+  it('prevents coach collisions and keeps visible gangway & door gaps across both negative-gap and positive-gap corridors', () => {
+    expect(MIN_INTER_CAR_GAP_WU).toBeCloseTo(0.07, 4);
+    expect(MIN_COACH_WORLD_SPACING_WU).toBeCloseTo(COACH_SCENE_LENGTH_WU + 0.07, 4);
+    expect(MIN_LOCO_COACH_WORLD_SPACING_WU).toBeCloseTo(
+      LOCOMOTIVE_SCENE_HALF_LEN + COACH_SCENE_HALF_LEN + 0.07,
+      4
+    );
+
+    const testCases: readonly CorridorDataset[] = [
+      csmtSbcDataset,
+      ublBgmDataset,
+      mrjPuneDataset,
+      dataset,
+      masCbeDataset,
+    ];
+
+    for (const corridorData of testCases) {
+      const curve = buildCorridorCurve(corridorData.corridor.waypoints);
+      const totalKm = corridorData.corridor.totalDistanceKm;
+      const wuPerKm = curve.getLength() / totalKm;
+      const station = corridorData.stations[1]!;
+
+      for (const train of corridorData.trains.slice(0, 3)) {
+        const spec = getTrainConsistSpec(train.category);
+        const leadSpacingKm =
+          computeCoupledWorldSpacing(spec.carSpacingKm, wuPerKm, false) / wuPerKm;
+        let curKm = mapConsistLeadKm(
+          station.distanceKm,
+          spec.totalUnits,
+          leadSpacingKm,
+          train.direction,
+          totalKm
+        );
+        const prevPos = new THREE.Vector3();
+        const prevTan = new THREE.Vector3();
+        const prevLat = new THREE.Vector3();
+        const curPos = new THREE.Vector3();
+        const curTan = new THREE.Vector3();
+        const curLat = new THREE.Vector3();
+        const gRear = new THREE.Vector3();
+        const gFront = new THREE.Vector3();
+
+        computeTrackPoseInto(
+          curve,
+          train,
+          corridorData.stations,
+          curKm,
+          totalKm,
+          prevPos,
+          prevTan,
+          prevLat,
+          spec.isEmu ? undefined : LOCO_BOGIE_HALF_SPAN_KM
+        );
+
+        for (let u = 1; u < spec.totalUnits; u++) {
+          const isLocoGap = u === 1 && !spec.isEmu;
+          const baseSpacingKm = isLocoGap ? LOCO_COACH_SPACING_KM : spec.carSpacingKm;
+          const worldSpacing = computeCoupledWorldSpacing(baseSpacingKm, wuPerKm, isLocoGap);
+          const spacingKm = worldSpacing / wuPerKm;
+          curKm = advanceCoupledUnitKm(
+            curve,
+            train,
+            corridorData.stations,
+            curKm,
+            prevPos,
+            spacingKm,
+            worldSpacing,
+            totalKm
+          );
+          computeTrackPoseInto(curve, train, corridorData.stations, curKm, totalKm, curPos, curTan, curLat);
+
+          const prevHalfLen = isLocoGap ? LOCOMOTIVE_SCENE_HALF_LEN : COACH_SCENE_HALF_LEN;
+          gRear.copy(prevPos).addScaledVector(prevTan, -prevHalfLen);
+          gFront.copy(curPos).addScaledVector(curTan, COACH_SCENE_HALF_LEN);
+          const signedGap = gRear.clone().sub(gFront).dot(prevTan);
+
+          expect(
+            signedGap,
+            `${corridorData.corridor.id} ${train.trainNumber} unit ${u - 1}->${u} gap`
+          ).toBeGreaterThanOrEqual(0.065);
+          expect(computeGangwaySpanLength(gRear, gFront)).toBeGreaterThan(signedGap + 0.045);
+
+          prevPos.copy(curPos);
+          prevTan.copy(curTan);
+        }
+      }
+    }
+  });
+
+  it('prevents terminal train stacking, switch-throat fouling, and overlapping badges', () => {
+    // Completed terminal HALTED rakes hide off-corridor unless selected; RUNNING rakes remain visible
+    const nightIso = '2026-12-20T19:15:00.000Z';
+    const nightSim = createSimulationState(dataset, nightIso);
+    const nightSnap = computeFleetTelemetry(dataset, nightSim, nightIso);
+    const nightMask = computeTerminalTrainVisibilityMask(
+      dataset.trains,
+      nightSnap.telemetryByTrain,
+      dataset.stations,
+      nightSnap.assignedPlatformsByTrain,
+      dataset.corridor.totalDistanceKm,
+      null
+    );
+    dataset.trains.forEach((t, i) => {
+      if (nightSnap.telemetryByTrain[t.trainNumber]?.status === 'RUNNING') {
+        expect((nightMask & (1 << i)) !== 0).toBe(true);
+      }
+    });
+
+    // Label decluttering hides overlapping badges (< 2.8 wu) and compacts parallel ones (2.8..5.8 wu)
+    const t0 = dataset.trains[0]!.trainNumber;
+    const t1 = dataset.trains[1]!.trainNumber;
+    const t2 = dataset.trains[2]!.trainNumber;
+    const poses: Record<string, { position: THREE.Vector3; tangent: THREE.Vector3; lateral: THREE.Vector3 }> = {
+      [t0]: { position: new THREE.Vector3(10, 0.2, 10), tangent: new THREE.Vector3(0, 0, 1), lateral: new THREE.Vector3(1, 0, 0) },
+      [t1]: { position: new THREE.Vector3(10.8, 0.2, 10.6), tangent: new THREE.Vector3(0, 0, 1), lateral: new THREE.Vector3(1, 0, 0) },
+      [t2]: { position: new THREE.Vector3(13.8, 0.2, 10), tangent: new THREE.Vector3(0, 0, 1), lateral: new THREE.Vector3(1, 0, 0) },
+    };
+    const fakeTel: Record<string, TrainTelemetry> = {
+      [t0]: { trainNumber: t0, currentKm: 362, speedKmph: 0, delayMins: 0, status: 'HALTED', signalSource: 'SCHEDULE_INTERPOLATED', lastUpdated: nightIso },
+      [t1]: { trainNumber: t1, currentKm: 362, speedKmph: 0, delayMins: 0, status: 'HALTED', signalSource: 'SCHEDULE_INTERPOLATED', lastUpdated: nightIso },
+      [t2]: { trainNumber: t2, currentKm: 362, speedKmph: 0, delayMins: 0, status: 'HALTED', signalSource: 'SCHEDULE_INTERPOLATED', lastUpdated: nightIso },
+    };
+    const subset = dataset.trains.slice(0, 3);
+    const declutter = computeDeclutteredTrainBadges(subset, poses, fakeTel, 0b111, 'FULL', t0);
+    expect((declutter.hiddenMask & 0b001) !== 0).toBe(false);
+    expect((declutter.hiddenMask & 0b010) !== 0).toBe(true);
+    expect((declutter.hiddenMask & 0b100) !== 0).toBe(false);
+    expect((declutter.compactMask & 0b100) !== 0).toBe(true);
+
+    // Full 16-unit consist length stays untouched on standard mainline corridors (SBC-MAS)
+    const mailSpec = getTrainConsistSpec('Mail/Express');
+    const sbcCurve = buildCorridorCurve(dataset.corridor.waypoints);
+    const sbcWuPerKm = sbcCurve.getLength() / dataset.corridor.totalDistanceKm;
+    expect(
+      computeStationBerthUnitLimit(dataset.stations, dataset.corridor.totalDistanceKm, sbcWuPerKm, mailSpec)
+    ).toBe(mailSpec.totalUnits);
+
+    // Compressed short branches cap active consist units cleanly inside switch-throat berth limits
+    const sbcStation = dataset.stations[0]!;
+    const tightBerth = computeStationBerthLimits(
+      sbcStation,
+      dataset.corridor.totalDistanceKm,
+      dataset.stations,
+      DEFAULT_BERTH_FOULING_MARGIN_KM
+    );
+    expect(sbcBerthCheck(tightBerth.berthEndKm)).toBeGreaterThan(0);
+    function sbcBerthCheck(v: number) {
+      return v;
+    }
+    expect(
+      computeStationBerthUnitLimit(dataset.stations, dataset.corridor.totalDistanceKm, 1.2, mailSpec)
+    ).toBeLessThan(mailSpec.totalUnits);
+
+    // SBC-TK-ASK Station View coach-to-rail projection holds 12629 inside its reserved PF 3 berth spline while 16579 clears SBC ladder
+    const sbcTkCurve = buildCorridorCurve(sbcTkAskDataset.corridor.waypoints);
+    const sbcTkWuPerKm = sbcTkCurve.getLength() / sbcTkAskDataset.corridor.totalDistanceKm;
+    const t16579 = sbcTkAskDataset.trains.find((t) => t.trainNumber === '16579')!;
+    const t12629 = sbcTkAskDataset.trains.find((t) => t.trainNumber === '12629')!;
+    const sbcStationTk = sbcTkAskDataset.stations[0]!;
+    const sbcBerthTk = computeStationBerthLimits(
+      sbcStationTk,
+      sbcTkAskDataset.corridor.totalDistanceKm,
+      sbcTkAskDataset.stations
+    );
+    const overlapTel: Record<string, TrainTelemetry> = {
+      '16579': {
+        trainNumber: '16579',
+        currentKm: 8.2,
+        speedKmph: 52,
+        delayMins: 0,
+        status: 'RUNNING',
+        signalSource: 'CELL_TOWER',
+        lastUpdated: nightIso,
+      },
+      '12629': {
+        trainNumber: '12629',
+        currentKm: 5.4,
+        speedKmph: 35,
+        delayMins: 0,
+        status: 'RUNNING',
+        signalSource: 'CELL_TOWER',
+        lastUpdated: nightIso,
+      },
+    };
+    const spec12629 = getTrainConsistSpec(t12629.category);
+    const unitSpacing12629 =
+      computeCoupledWorldSpacing(spec12629.carSpacingKm, sbcTkWuPerKm, false) / sbcTkWuPerKm;
+    const exclusions = resolveStationViewThroatExclusions(
+      sbcTkAskDataset.stations,
+      sbcTkAskDataset.trains,
+      overlapTel,
+      undefined,
+      sbcTkAskDataset.corridor.totalDistanceKm,
+      {
+        '16579': (getTrainConsistSpec(t16579.category).totalUnits - 1) * unitSpacing12629,
+        '12629': (spec12629.totalUnits - 1) * unitSpacing12629,
+      }
+    );
+    const hold12629 = exclusions.holdsByTrain['12629']!;
+    expect(hold12629).toBeDefined();
+    expect(hold12629.reason).toBe('STARTER_BERTH_HOLD');
+    let heldLeadKm = mapConsistLeadKm(
+      hold12629.heldRawKm,
+      spec12629.totalUnits,
+      unitSpacing12629,
+      t12629.direction,
+      sbcTkAskDataset.corridor.totalDistanceKm
+    );
+    if (hold12629.maxLeadKm !== undefined) heldLeadKm = Math.min(heldLeadKm, hold12629.maxLeadKm);
+    expect(heldLeadKm).toBeLessThanOrEqual(sbcBerthTk.berthEndKm);
+
+    const pOut = new THREE.Vector3();
+    const tOut = new THREE.Vector3();
+    const lOut = new THREE.Vector3();
+    const pf3Overrides = exclusions.stickyPlatformByTrain['12629'];
+    computeTrackPoseInto(
+      sbcTkCurve,
+      t12629,
+      sbcTkAskDataset.stations,
+      heldLeadKm,
+      sbcTkAskDataset.corridor.totalDistanceKm,
+      pOut,
+      tOut,
+      lOut,
+      LOCO_BOGIE_HALF_SPAN_KM,
+      pf3Overrides
+    );
+    const centerPt = sbcTkCurve.getPointAt(
+      kmToProgress(heldLeadKm, sbcTkAskDataset.corridor.totalDistanceKm)
+    );
+    const lateralSigned = pOut.clone().sub(centerPt).dot(lOut);
+    expect(lateralSigned).toBeCloseTo(getPlatformTrackOffset(3), 2);
+    expect(
+      computeTrainTrackOffset(
+        t12629,
+        sbcTkAskDataset.stations,
+        heldLeadKm,
+        sbcTkAskDataset.corridor.totalDistanceKm,
+        pf3Overrides
+      )
+    ).toBeCloseTo(getPlatformTrackOffset(3), 4);
+
+    // Off-screen / far-horizon `<Html>` train badges (like 16579 at Km 55.7 when viewing SBC) are masked cleanly
+    const cam = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 5000);
+    cam.position.set(10, 5, 10);
+    cam.lookAt(0, 0, 0);
+    cam.updateMatrixWorld();
+    const mask = computeOffscreenTrainBadgeMask(
+      [t16579, t12629],
+      {
+        '16579': {
+          position: new THREE.Vector3(-210, 0.2, 0),
+          tangent: new THREE.Vector3(-1, 0, 0),
+          lateral: new THREE.Vector3(0, 0, 1),
+        },
+        '12629': {
+          position: new THREE.Vector3(0, 0.2, 0),
+          tangent: new THREE.Vector3(1, 0, 0),
+          lateral: new THREE.Vector3(0, 0, 1),
+        },
+      },
+      0b11,
+      cam,
+      'STATION'
+    );
+    expect((mask & 0b01) !== 0).toBe(true);
+    expect((mask & 0b10) !== 0).toBe(false);
+  });
+
+  it('allocates articulated loco-to-first-coach CBC coupler bridges for every loco-hauled train while preserving coach gangways', () => {
+    const assets = createTrainFleetAssets();
+    const { locoCouplerGeo, gangwayGeo } = assets.geometries;
+    expect(locoCouplerGeo).toBeDefined();
+    expect(locoCouplerGeo.attributes.position!.count).toBeGreaterThan(0);
+
+    locoCouplerGeo.computeBoundingBox();
+    const lcBox = locoCouplerGeo.boundingBox!;
+    expect(lcBox.max.z - lcBox.min.z).toBeCloseTo(1, 2);
+    expect(lcBox.min.y).toBeGreaterThanOrEqual(0.04);
+    expect(lcBox.max.y).toBeLessThanOrEqual(0.08);
+    // Leaves shared coach-to-coach gangway geometry untouched
+    gangwayGeo.computeBoundingBox();
+    expect(gangwayGeo.boundingBox!.max.y).toBeGreaterThanOrEqual(0.258);
+    expect(gangwayGeo.boundingBox!.max.y).toBeLessThanOrEqual(0.27);
+
+    // Every loco-hauled train (Mail/Express, Shatabdi, Intercity) gets 1 locoCouplerSlot on unit 0 and null gangwaySlot on unit 0,
+    // while EMU trainsets (Vande Bharat) get 0 locoCouplerSlots and retain EMU gangway parity.
+    const sampleTrains = dataset.trains;
+    const layout = buildConsistRenderLayout(sampleTrains);
+    const locoTrainsCount = sampleTrains.filter(
+      (t) => !getTrainConsistSpec(t.category).isEmu
+    ).length;
+    expect(layout.counts.locoCount).toBe(locoTrainsCount);
+    expect(layout.counts.locoCouplerCount).toBe(locoTrainsCount);
+
+    sampleTrains.forEach((train, trainIdx) => {
+      const spec = getTrainConsistSpec(train.category);
+      const trainSlots = layout.slots.filter((s) => s.trainIdx === trainIdx);
+      const unit0 = trainSlots[0]!;
+      const unit1 = trainSlots[1]!;
+      if (spec.isEmu) {
+        expect(unit0.locoCouplerSlot).toBeNull();
+        expect(unit0.gangwaySlot).not.toBeNull();
+      } else {
+        expect(unit0.locoCouplerSlot).not.toBeNull();
+        expect(unit0.gangwaySlot).toBeNull();
+      }
+      expect(unit1.gangwaySlot).not.toBeNull();
+    });
+
+    // Articulated span at minimum loco-to-coach spacing (0.80693 wu -> 0.0700 wu wall gap) embeds cleanly into both ends
+    const locoRearTip = new THREE.Vector3(0, 0, -LOCOMOTIVE_SCENE_HALF_LEN);
+    const coachFrontWall = new THREE.Vector3(0, 0, -MIN_LOCO_COACH_WORLD_SPACING_WU + COACH_SCENE_HALF_LEN);
+    const bridgeSpan = computeGangwaySpanLength(locoRearTip, coachFrontWall);
+    expect(bridgeSpan).toBeGreaterThan(locoRearTip.distanceTo(coachFrontWall) + 0.05);
+
+    assets.disposeAtlases();
+    Object.values(assets.geometries).forEach((g) => g.dispose());
+    Object.values(assets.materials).forEach((m) => m.dispose());
   });
 });

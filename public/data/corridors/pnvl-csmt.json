@@ -1,0 +1,496 @@
+{
+  "corridor": {
+    "id": "PNVL-CSMT",
+    "name": "Panvel – Mumbai CSMT Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 49,
+    "waypoints": [
+      {
+        "lat": 18.9894,
+        "lng": 73.1175,
+        "worldX": -2521.96,
+        "worldY": 0.1,
+        "worldZ": -2635.34
+      },
+      {
+        "lat": 19.0135,
+        "lng": 73.0955,
+        "worldX": -2531.39,
+        "worldY": 0.1,
+        "worldZ": -2645.94
+      },
+      {
+        "lat": 19.0265,
+        "lng": 73.0598,
+        "worldX": -2546.7,
+        "worldY": 0.09,
+        "worldZ": -2651.66
+      },
+      {
+        "lat": 19.0191,
+        "lng": 73.0394,
+        "worldX": -2555.45,
+        "worldY": 0.08,
+        "worldZ": -2648.4
+      },
+      {
+        "lat": 19.0338,
+        "lng": 73.0185,
+        "worldX": -2564.41,
+        "worldY": 0.07,
+        "worldZ": -2654.87
+      },
+      {
+        "lat": 19.0637,
+        "lng": 72.999,
+        "worldX": -2572.77,
+        "worldY": 0.07,
+        "worldZ": -2668.03
+      },
+      {
+        "lat": 19.0485,
+        "lng": 72.9317,
+        "worldX": -2601.62,
+        "worldY": 0.08,
+        "worldZ": -2661.34
+      },
+      {
+        "lat": 19.0658,
+        "lng": 72.8794,
+        "worldX": -2624.04,
+        "worldY": 0.09,
+        "worldZ": -2668.95
+      },
+      {
+        "lat": 19.0178,
+        "lng": 72.8432,
+        "worldX": -2639.56,
+        "worldY": 0.1,
+        "worldZ": -2647.83
+      },
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PNVL",
+      "name": "Panvel",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.9894,
+      "lng": 73.1175,
+      "elevationM": 14
+    },
+    {
+      "code": "KLMG",
+      "name": "Kalamboli",
+      "distanceKm": 10.6,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.0135,
+      "lng": 73.0955,
+      "elevationM": 13
+    },
+    {
+      "code": "KHAG",
+      "name": "Kharghar",
+      "distanceKm": 13.7,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.0265,
+      "lng": 73.0598,
+      "elevationM": 12
+    },
+    {
+      "code": "BEPR",
+      "name": "CBD Belapur",
+      "distanceKm": 16.8,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.0191,
+      "lng": 73.0394,
+      "elevationM": 11
+    },
+    {
+      "code": "NEU",
+      "name": "Nerul",
+      "distanceKm": 19.9,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.0338,
+      "lng": 73.0185,
+      "elevationM": 10
+    },
+    {
+      "code": "VSH",
+      "name": "Vashi",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.0637,
+      "lng": 72.999,
+      "elevationM": 10
+    },
+    {
+      "code": "MNKD",
+      "name": "Mankhurd",
+      "distanceKm": 26.1,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.0485,
+      "lng": 72.9317,
+      "elevationM": 11
+    },
+    {
+      "code": "CLA",
+      "name": "Kurla Junction",
+      "distanceKm": 29.2,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 19.0658,
+      "lng": 72.8794,
+      "elevationM": 12
+    },
+    {
+      "code": "DR",
+      "name": "Dadar",
+      "distanceKm": 32.3,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 19.0178,
+      "lng": 72.8432,
+      "elevationM": 13
+    },
+    {
+      "code": "CSMT",
+      "name": "Mumbai CSMT",
+      "distanceKm": 49,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20717",
+      "name": "Panvel–Mumbai CSMT Konkan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CSMT",
+          "arr": "07:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 49,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20718",
+      "name": "Mumbai CSMT–Panvel Konkan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CSMT",
+          "arr": null,
+          "dep": "17:15",
+          "haltMins": 0,
+          "distanceKm": 49,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "18:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12049",
+      "name": "Panvel–Mumbai CSMT Harbour Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "00:12",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NEU",
+          "arr": "00:31",
+          "dep": "00:33",
+          "haltMins": 2,
+          "distanceKm": 19.9,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLA",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 29.2,
+          "platform": 1
+        },
+        {
+          "stationCode": "CSMT",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 49,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12050",
+      "name": "Mumbai CSMT–Panvel Harbour Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "CSMT",
+          "arr": null,
+          "dep": "00:15",
+          "haltMins": 0,
+          "distanceKm": 49,
+          "platform": 4
+        },
+        {
+          "stationCode": "CLA",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 29.2,
+          "platform": 2
+        },
+        {
+          "stationCode": "NEU",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 19.9,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "11009",
+      "name": "Panvel–Mumbai CSMT Sahyadri Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KLMG",
+          "arr": "00:10",
+          "dep": "00:12",
+          "haltMins": 2,
+          "distanceKm": 10.6,
+          "platform": 1
+        },
+        {
+          "stationCode": "KHAG",
+          "arr": "00:16",
+          "dep": "00:18",
+          "haltMins": 2,
+          "distanceKm": 13.7,
+          "platform": 1
+        },
+        {
+          "stationCode": "BEPR",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 16.8,
+          "platform": 1
+        },
+        {
+          "stationCode": "NEU",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 19.9,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSH",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 1
+        },
+        {
+          "stationCode": "MNKD",
+          "arr": "00:50",
+          "dep": "00:52",
+          "haltMins": 2,
+          "distanceKm": 26.1,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLA",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 29.2,
+          "platform": 1
+        },
+        {
+          "stationCode": "DR",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 32.3,
+          "platform": 1
+        },
+        {
+          "stationCode": "CSMT",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 49,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "11010",
+      "name": "Mumbai CSMT–Panvel Konkan Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 100,
+      "stops": [
+        {
+          "stationCode": "CSMT",
+          "arr": null,
+          "dep": "00:02",
+          "haltMins": 0,
+          "distanceKm": 49,
+          "platform": 6
+        },
+        {
+          "stationCode": "DR",
+          "arr": "00:16",
+          "dep": "00:18",
+          "haltMins": 2,
+          "distanceKm": 32.3,
+          "platform": 2
+        },
+        {
+          "stationCode": "CLA",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 29.2,
+          "platform": 2
+        },
+        {
+          "stationCode": "MNKD",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 26.1,
+          "platform": 2
+        },
+        {
+          "stationCode": "VSH",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 2
+        },
+        {
+          "stationCode": "NEU",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 19.9,
+          "platform": 2
+        },
+        {
+          "stationCode": "BEPR",
+          "arr": "00:57",
+          "dep": "00:59",
+          "haltMins": 2,
+          "distanceKm": 16.8,
+          "platform": 2
+        },
+        {
+          "stationCode": "KHAG",
+          "arr": "01:03",
+          "dep": "01:05",
+          "haltMins": 2,
+          "distanceKm": 13.7,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLMG",
+          "arr": "01:09",
+          "dep": "01:11",
+          "haltMins": 2,
+          "distanceKm": 10.6,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "MCTM-SVDK",
+    "name": "Martyr Capt. Tushar Mahajan – Chak Rakhwal – SMVD Katra Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 30,
+    "waypoints": [
+      {
+        "lat": 32.915,
+        "lng": 75.115,
+        "worldX": -1665.59,
+        "worldY": 4.95,
+        "worldZ": -8762.6
+      },
+      {
+        "lat": 32.922,
+        "lng": 75.098,
+        "worldX": -1672.88,
+        "worldY": 5.09,
+        "worldZ": -8765.68
+      },
+      {
+        "lat": 32.929,
+        "lng": 75.081,
+        "worldX": -1680.16,
+        "worldY": 5.23,
+        "worldZ": -8768.76
+      },
+      {
+        "lat": 32.936,
+        "lng": 75.064,
+        "worldX": -1687.45,
+        "worldY": 5.38,
+        "worldZ": -8771.84
+      },
+      {
+        "lat": 32.943,
+        "lng": 75.047,
+        "worldX": -1694.74,
+        "worldY": 5.52,
+        "worldZ": -8774.92
+      },
+      {
+        "lat": 32.95,
+        "lng": 75.03,
+        "worldX": -1702.03,
+        "worldY": 5.66,
+        "worldZ": -8778
+      },
+      {
+        "lat": 32.957,
+        "lng": 75.013,
+        "worldX": -1709.32,
+        "worldY": 5.8,
+        "worldZ": -8781.08
+      },
+      {
+        "lat": 32.964,
+        "lng": 74.996,
+        "worldX": -1716.61,
+        "worldY": 5.93,
+        "worldZ": -8784.16
+      },
+      {
+        "lat": 32.971,
+        "lng": 74.979,
+        "worldX": -1723.89,
+        "worldY": 6.07,
+        "worldZ": -8787.24
+      },
+      {
+        "lat": 32.978,
+        "lng": 74.962,
+        "worldX": -1731.18,
+        "worldY": 6.2,
+        "worldZ": -8790.32
+      },
+      {
+        "lat": 32.985,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 6.34,
+        "worldZ": -8793.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MCTM",
+      "name": "Martyr Capt. Tushar Mahajan (Udhampur)",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.915,
+      "lng": 75.115,
+      "elevationM": 660
+    },
+    {
+      "code": "CKWL",
+      "name": "Chak Rakhwal",
+      "distanceKm": 15,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.95,
+      "lng": 75.03,
+      "elevationM": 755
+    },
+    {
+      "code": "SVDK",
+      "name": "Shri Mata Vaishno Devi Katra",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 32.985,
+      "lng": 74.945,
+      "elevationM": 845
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22461",
+      "name": "New Delhi–SMVD Katra Shri Shakti AC SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MCTM",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SVDK",
+          "arr": "16:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 30,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22462",
+      "name": "SMVD Katra–New Delhi Shri Shakti AC SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SVDK",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 30,
+          "platform": 2
+        },
+        {
+          "stationCode": "MCTM",
+          "arr": "17:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15655",
+      "name": "Kamakhya–SMVD Katra Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MCTM",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SVDK",
+          "arr": "00:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 30,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15656",
+      "name": "SMVD Katra–Kamakhya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SVDK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 30,
+          "platform": 2
+        },
+        {
+          "stationCode": "MCTM",
+          "arr": "00:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22941",
+      "name": "Indore–MCTM Udhampur Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MCTM",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SVDK",
+          "arr": "00:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 30,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22942",
+      "name": "MCTM Udhampur–Indore Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SVDK",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 30,
+          "platform": 4
+        },
+        {
+          "stationCode": "MCTM",
+          "arr": "00:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

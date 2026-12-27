@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "BKN-LGH-SGNR",
+    "name": "Bikaner Jn – Lalgarh Jn – Hanumangarh Jn – Sri Ganganagar Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 299,
+    "waypoints": [
+      {
+        "lat": 28.0159,
+        "lng": 73.3185,
+        "worldX": -2435.79,
+        "worldY": 1.78,
+        "worldZ": -6607
+      },
+      {
+        "lat": 28.078,
+        "lng": 73.3392,
+        "worldX": -2426.91,
+        "worldY": 1.76,
+        "worldZ": -6634.32
+      },
+      {
+        "lat": 28.14,
+        "lng": 73.36,
+        "worldX": -2418,
+        "worldY": 1.74,
+        "worldZ": -6661.6
+      },
+      {
+        "lat": 28.225,
+        "lng": 73.42,
+        "worldX": -2392.27,
+        "worldY": 1.7,
+        "worldZ": -6699
+      },
+      {
+        "lat": 28.31,
+        "lng": 73.48,
+        "worldX": -2366.55,
+        "worldY": 1.67,
+        "worldZ": -6736.4
+      },
+      {
+        "lat": 28.405,
+        "lng": 73.615,
+        "worldX": -2308.67,
+        "worldY": 1.6,
+        "worldZ": -6778.2
+      },
+      {
+        "lat": 28.5,
+        "lng": 73.75,
+        "worldX": -2250.79,
+        "worldY": 1.53,
+        "worldZ": -6820
+      },
+      {
+        "lat": 28.635,
+        "lng": 73.815,
+        "worldX": -2222.93,
+        "worldY": 1.49,
+        "worldZ": -6879.4
+      },
+      {
+        "lat": 28.77,
+        "lng": 73.88,
+        "worldX": -2195.06,
+        "worldY": 1.45,
+        "worldZ": -6938.8
+      },
+      {
+        "lat": 29.045,
+        "lng": 73.89,
+        "worldX": -2190.77,
+        "worldY": 1.39,
+        "worldZ": -7059.8
+      },
+      {
+        "lat": 29.32,
+        "lng": 73.9,
+        "worldX": -2186.49,
+        "worldY": 1.32,
+        "worldZ": -7180.8
+      },
+      {
+        "lat": 29.465,
+        "lng": 74.09,
+        "worldX": -2105.03,
+        "worldY": 1.33,
+        "worldZ": -7244.6
+      },
+      {
+        "lat": 29.61,
+        "lng": 74.28,
+        "worldX": -2023.57,
+        "worldY": 1.33,
+        "worldZ": -7308.4
+      },
+      {
+        "lat": 29.7,
+        "lng": 74.215,
+        "worldX": -2051.44,
+        "worldY": 1.33,
+        "worldZ": -7348
+      },
+      {
+        "lat": 29.79,
+        "lng": 74.15,
+        "worldX": -2079.31,
+        "worldY": 1.32,
+        "worldZ": -7387.6
+      },
+      {
+        "lat": 29.8469,
+        "lng": 74.0136,
+        "worldX": -2137.78,
+        "worldY": 1.33,
+        "worldZ": -7412.64
+      },
+      {
+        "lat": 29.9038,
+        "lng": 73.8772,
+        "worldX": -2196.26,
+        "worldY": 1.33,
+        "worldZ": -7437.67
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BKN",
+      "name": "Bikaner Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.0159,
+      "lng": 73.3185,
+      "elevationM": 237
+    },
+    {
+      "code": "LGH",
+      "name": "Lalgarh Junction",
+      "distanceKm": 18,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 28.14,
+      "lng": 73.36,
+      "elevationM": 232
+    },
+    {
+      "code": "JMD",
+      "name": "Jamsar",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.31,
+      "lng": 73.48,
+      "elevationM": 222
+    },
+    {
+      "code": "LKS",
+      "name": "Lunkaransar",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.5,
+      "lng": 73.75,
+      "elevationM": 204
+    },
+    {
+      "code": "MHJ",
+      "name": "Mahajan",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.77,
+      "lng": 73.88,
+      "elevationM": 194
+    },
+    {
+      "code": "SOG",
+      "name": "Suratgarh Junction",
+      "distanceKm": 182,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.32,
+      "lng": 73.9,
+      "elevationM": 176
+    },
+    {
+      "code": "HMH",
+      "name": "Hanumangarh Junction",
+      "distanceKm": 232,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.61,
+      "lng": 74.28,
+      "elevationM": 178
+    },
+    {
+      "code": "SDS",
+      "name": "Sadulshahr",
+      "distanceKm": 269,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.79,
+      "lng": 74.15,
+      "elevationM": 176
+    },
+    {
+      "code": "SGNR",
+      "name": "Sri Ganganagar",
+      "distanceKm": 299,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.9038,
+      "lng": 73.8772,
+      "elevationM": 178
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12455",
+      "name": "Delhi Sarai Rohilla–Bikaner SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "20:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12456",
+      "name": "Bikaner–Delhi Sarai Rohilla SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "20:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14711",
+      "name": "Haridwar–Sri Ganganagar Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "04:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14712",
+      "name": "Sri Ganganagar–Haridwar Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "04:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22981",
+      "name": "Kota–Sri Ganganagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "05:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22982",
+      "name": "Sri Ganganagar–Kota SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 4
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "05:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

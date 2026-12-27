@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "CLT-TIR-SRR",
+    "name": "Kozhikode – Tirur – Shoranur Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 86,
+    "waypoints": [
+      {
+        "lat": 11.2478,
+        "lng": 75.812,
+        "worldX": -1366.77,
+        "worldY": 0.09,
+        "worldZ": 770.97
+      },
+      {
+        "lat": 11.2119,
+        "lng": 75.833,
+        "worldX": -1357.77,
+        "worldY": 0.1,
+        "worldZ": 786.76
+      },
+      {
+        "lat": 11.176,
+        "lng": 75.854,
+        "worldX": -1348.76,
+        "worldY": 0.1,
+        "worldZ": 802.56
+      },
+      {
+        "lat": 11.1105,
+        "lng": 75.875,
+        "worldX": -1339.76,
+        "worldY": 0.1,
+        "worldZ": 831.38
+      },
+      {
+        "lat": 11.045,
+        "lng": 75.896,
+        "worldX": -1330.76,
+        "worldY": 0.09,
+        "worldZ": 860.2
+      },
+      {
+        "lat": 10.9808,
+        "lng": 75.9155,
+        "worldX": -1322.4,
+        "worldY": 0.1,
+        "worldZ": 888.45
+      },
+      {
+        "lat": 10.9165,
+        "lng": 75.935,
+        "worldX": -1314.04,
+        "worldY": 0.12,
+        "worldZ": 916.74
+      },
+      {
+        "lat": 10.8773,
+        "lng": 75.9865,
+        "worldX": -1291.96,
+        "worldY": 0.16,
+        "worldZ": 933.99
+      },
+      {
+        "lat": 10.838,
+        "lng": 76.038,
+        "worldX": -1269.88,
+        "worldY": 0.2,
+        "worldZ": 951.28
+      },
+      {
+        "lat": 10.8215,
+        "lng": 76.115,
+        "worldX": -1236.87,
+        "worldY": 0.2,
+        "worldZ": 958.54
+      },
+      {
+        "lat": 10.805,
+        "lng": 76.192,
+        "worldX": -1203.85,
+        "worldY": 0.21,
+        "worldZ": 965.8
+      },
+      {
+        "lat": 10.7833,
+        "lng": 76.2315,
+        "worldX": -1186.92,
+        "worldY": 0.26,
+        "worldZ": 975.35
+      },
+      {
+        "lat": 10.7616,
+        "lng": 76.2711,
+        "worldX": -1169.94,
+        "worldY": 0.32,
+        "worldZ": 984.9
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CLT",
+      "name": "Kozhikode",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.2478,
+      "lng": 75.812,
+      "elevationM": 12
+    },
+    {
+      "code": "PGI",
+      "name": "Parappanangadi",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.045,
+      "lng": 75.896,
+      "elevationM": 12
+    },
+    {
+      "code": "TIR",
+      "name": "Tirur",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 10.9165,
+      "lng": 75.935,
+      "elevationM": 16
+    },
+    {
+      "code": "KTU",
+      "name": "Kuttippuram",
+      "distanceKm": 57,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.838,
+      "lng": 76.038,
+      "elevationM": 26
+    },
+    {
+      "code": "SRR",
+      "name": "Shoranur Junction",
+      "distanceKm": 86,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7616,
+      "lng": 76.2711,
+      "elevationM": 42
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16609",
+      "name": "Kozhikode–Coimbatore Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "07:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16610",
+      "name": "Coimbatore–Kozhikode Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 2
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "17:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16307",
+      "name": "Alappuzha–Kannur Executive Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16308",
+      "name": "Kannur–Alappuzha Executive Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 2
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "01:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22609",
+      "name": "Mangaluru Central–Coimbatore Intercity SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22610",
+      "name": "Coimbatore–Mangaluru Central Intercity SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 86,
+          "platform": 4
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "01:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

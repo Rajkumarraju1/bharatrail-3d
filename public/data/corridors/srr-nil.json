@@ -1,0 +1,297 @@
+{
+  "corridor": {
+    "id": "SRR-NIL",
+    "name": "Shoranur Jn – Nilambur Road Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 66,
+    "waypoints": [
+      {
+        "lat": 10.7616,
+        "lng": 76.2711,
+        "worldX": -1169.94,
+        "worldY": 0.32,
+        "worldZ": 984.9
+      },
+      {
+        "lat": 10.8188,
+        "lng": 76.2545,
+        "worldX": -1177.06,
+        "worldY": 0.32,
+        "worldZ": 959.73
+      },
+      {
+        "lat": 10.876,
+        "lng": 76.238,
+        "worldX": -1184.13,
+        "worldY": 0.32,
+        "worldZ": 934.56
+      },
+      {
+        "lat": 10.927,
+        "lng": 76.228,
+        "worldX": -1188.42,
+        "worldY": 0.34,
+        "worldZ": 912.12
+      },
+      {
+        "lat": 10.978,
+        "lng": 76.218,
+        "worldX": -1192.71,
+        "worldY": 0.36,
+        "worldZ": 889.68
+      },
+      {
+        "lat": 11.02,
+        "lng": 76.237,
+        "worldX": -1184.56,
+        "worldY": 0.38,
+        "worldZ": 871.2
+      },
+      {
+        "lat": 11.062,
+        "lng": 76.256,
+        "worldX": -1176.42,
+        "worldY": 0.39,
+        "worldZ": 852.72
+      },
+      {
+        "lat": 11.095,
+        "lng": 76.2535,
+        "worldX": -1177.49,
+        "worldY": 0.4,
+        "worldZ": 838.2
+      },
+      {
+        "lat": 11.128,
+        "lng": 76.251,
+        "worldX": -1178.56,
+        "worldY": 0.42,
+        "worldZ": 823.68
+      },
+      {
+        "lat": 11.157,
+        "lng": 76.248,
+        "worldX": -1179.85,
+        "worldY": 0.43,
+        "worldZ": 810.92
+      },
+      {
+        "lat": 11.186,
+        "lng": 76.245,
+        "worldX": -1181.13,
+        "worldY": 0.43,
+        "worldZ": 798.16
+      },
+      {
+        "lat": 11.232,
+        "lng": 76.235,
+        "worldX": -1185.42,
+        "worldY": 0.38,
+        "worldZ": 777.92
+      },
+      {
+        "lat": 11.278,
+        "lng": 76.225,
+        "worldX": -1189.71,
+        "worldY": 0.32,
+        "worldZ": 757.68
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SRR",
+      "name": "Shoranur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7616,
+      "lng": 76.2711,
+      "elevationM": 42
+    },
+    {
+      "code": "AAM",
+      "name": "Angadippuram",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.978,
+      "lng": 76.218,
+      "elevationM": 48
+    },
+    {
+      "code": "VAN",
+      "name": "Vaniyambalam",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.186,
+      "lng": 76.245,
+      "elevationM": 58
+    },
+    {
+      "code": "NIL",
+      "name": "Nilambur Road",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 11.278,
+      "lng": 76.225,
+      "elevationM": 42
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "56611",
+      "name": "Shoranur–Nilambur Road Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NIL",
+          "arr": "07:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 66,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56612",
+      "name": "Nilambur Road–Shoranur Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NIL",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 66,
+          "platform": 2
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "17:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56613",
+      "name": "Shoranur–Nilambur Road Morning Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NIL",
+          "arr": "01:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 66,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56614",
+      "name": "Nilambur Road–Shoranur Morning Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NIL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 66,
+          "platform": 2
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "00:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56615",
+      "name": "Shoranur–Nilambur Road Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SRR",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NIL",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 66,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56616",
+      "name": "Nilambur Road–Shoranur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NIL",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 66,
+          "platform": 4
+        },
+        {
+          "stationCode": "SRR",
+          "arr": "01:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

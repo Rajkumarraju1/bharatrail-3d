@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "AGC-MTJ-KSV",
+    "name": "Agra Cantt – Mathura Jn – Kosi Kalan Corridor",
+    "zones": [
+      "NCR"
+    ],
+    "totalDistanceKm": 95,
+    "waypoints": [
+      {
+        "lat": 27.1591,
+        "lng": 77.9899,
+        "worldX": -433.05,
+        "worldY": 1.28,
+        "worldZ": -6230
+      },
+      {
+        "lat": 27.2144,
+        "lng": 77.9149,
+        "worldX": -465.21,
+        "worldY": 1.29,
+        "worldZ": -6254.34
+      },
+      {
+        "lat": 27.2697,
+        "lng": 77.84,
+        "worldX": -497.32,
+        "worldY": 1.29,
+        "worldZ": -6278.67
+      },
+      {
+        "lat": 27.325,
+        "lng": 77.765,
+        "worldX": -529.47,
+        "worldY": 1.3,
+        "worldZ": -6303
+      },
+      {
+        "lat": 27.3764,
+        "lng": 77.7345,
+        "worldX": -542.55,
+        "worldY": 1.3,
+        "worldZ": -6325.62
+      },
+      {
+        "lat": 27.4279,
+        "lng": 77.7041,
+        "worldX": -555.58,
+        "worldY": 1.3,
+        "worldZ": -6348.28
+      },
+      {
+        "lat": 27.4793,
+        "lng": 77.6736,
+        "worldX": -568.66,
+        "worldY": 1.3,
+        "worldZ": -6370.89
+      },
+      {
+        "lat": 27.5595,
+        "lng": 77.6174,
+        "worldX": -592.75,
+        "worldY": 1.32,
+        "worldZ": -6406.18
+      },
+      {
+        "lat": 27.6398,
+        "lng": 77.5612,
+        "worldX": -616.85,
+        "worldY": 1.33,
+        "worldZ": -6441.51
+      },
+      {
+        "lat": 27.72,
+        "lng": 77.505,
+        "worldX": -640.94,
+        "worldY": 1.35,
+        "worldZ": -6476.8
+      },
+      {
+        "lat": 27.745,
+        "lng": 77.4833,
+        "worldX": -650.24,
+        "worldY": 1.36,
+        "worldZ": -6487.8
+      },
+      {
+        "lat": 27.77,
+        "lng": 77.4617,
+        "worldX": -659.5,
+        "worldY": 1.36,
+        "worldZ": -6498.8
+      },
+      {
+        "lat": 27.795,
+        "lng": 77.44,
+        "worldX": -668.81,
+        "worldY": 1.37,
+        "worldZ": -6509.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "AGC",
+      "name": "Agra Cantt",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1591,
+      "lng": 77.9899,
+      "elevationM": 171
+    },
+    {
+      "code": "FAR",
+      "name": "Farah",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.325,
+      "lng": 77.765,
+      "elevationM": 173
+    },
+    {
+      "code": "MTJ",
+      "name": "Mathura Junction",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 27.4793,
+      "lng": 77.6736,
+      "elevationM": 174
+    },
+    {
+      "code": "CHH",
+      "name": "Chhata",
+      "distanceKm": 80,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.72,
+      "lng": 77.505,
+      "elevationM": 180
+    },
+    {
+      "code": "KSV",
+      "name": "Kosi Kalan",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 27.795,
+      "lng": 77.44,
+      "elevationM": 183
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12179",
+      "name": "Lucknow Jn–Agra Fort Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "AGC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KSV",
+          "arr": "17:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 95,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12180",
+      "name": "Agra Fort–Lucknow Jn Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KSV",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "AGC",
+          "arr": "17:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12953",
+      "name": "Mumbai Central–Nizamuddin August Kranti Rajdhani",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AGC",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KSV",
+          "arr": "01:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 95,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12954",
+      "name": "Nizamuddin–Mumbai Central August Kranti Rajdhani",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KSV",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "AGC",
+          "arr": "01:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12595",
+      "name": "Gorakhpur–Anand Vihar Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AGC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KSV",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 95,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12596",
+      "name": "Anand Vihar–Gorakhpur Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KSV",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 95,
+          "platform": 4
+        },
+        {
+          "stationCode": "AGC",
+          "arr": "01:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

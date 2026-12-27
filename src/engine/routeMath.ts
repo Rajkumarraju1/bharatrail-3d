@@ -17,9 +17,11 @@ import type {
 export const MINUTES_PER_DAY = 1440;
 export const DEFAULT_TRACK_HALF_SPACING = 0.28;
 export const PLATFORM_BAY_STEP = 0.68;
-export const PLATFORM_DECK_WIDTH = 0.24;
+export const PLATFORM_DECK_WIDTH = 0.22;
+export const PLATFORM_CANOPY_WIDTH = 0.17;
 export const PLATFORM_DECK_CLEARANCE_OFFSET = 0.62;
-export const THROAT_LENGTH_KM = 4.2;
+export const TRAIN_ENVELOPE_HALF_WIDTH = 0.112;
+export const THROAT_LENGTH_KM = 5.8;
 export const KM_PER_WORLD_UNIT = 0.27;
 
 export const GEO_ORIGIN_LAT = 13.0;
@@ -146,7 +148,70 @@ export function buildSmoothedCurvePoints(waypoints: Waypoint[]): THREE.Vector3[]
 }
 
 /**
- * Builds an arc-length-parameterizable 3D Catmull-Rom spline from ordered corridor waypoints.
+ * Computes Fritsch-Carlson monotone cubic Hermite (PCHIP) slopes so steep elevation
+ * changes (e.g. NHLG 680m -> BPB 21m) transition smoothly without cubic Y undershoot
+ * dipping tracks/sleepers/ballast underneath the extruded mainland landmass (-0.04).
+ */
+function computeMonotoneCubicSlopes(values: readonly number[]): number[] {
+  const n = values.length;
+  const slopes = new Array<number>(n).fill(0);
+  if (n < 2) return slopes;
+
+  const deltas: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    deltas.push(values[i + 1]! - values[i]!);
+  }
+  if (n === 2) {
+    slopes[0] = deltas[0]!;
+    slopes[1] = deltas[0]!;
+    return slopes;
+  }
+
+  for (let i = 1; i < n - 1; i++) {
+    const prevD = deltas[i - 1]!;
+    const nextD = deltas[i]!;
+    slopes[i] = prevD * nextD <= 0 ? 0 : (2 * prevD * nextD) / (prevD + nextD);
+  }
+
+  const d0 = deltas[0]!;
+  slopes[0] = d0;
+  if (slopes[0]! * d0 <= 0) {
+    slopes[0] = 0;
+  } else if (Math.abs(slopes[0]!) > 3 * Math.abs(d0)) {
+    slopes[0] = 3 * d0;
+  }
+
+  const dLast = deltas[n - 2]!;
+  slopes[n - 1] = dLast;
+  if (slopes[n - 1]! * dLast <= 0) {
+    slopes[n - 1] = 0;
+  } else if (Math.abs(slopes[n - 1]!) > 3 * Math.abs(dLast)) {
+    slopes[n - 1] = 3 * dLast;
+  }
+
+  return slopes;
+}
+
+function evalMonotoneCubicAt(values: readonly number[], slopes: readonly number[], t: number): number {
+  const n = values.length;
+  if (n === 0) return 0;
+  if (n === 1) return values[0]!;
+  const scaled = clamp01(t) * (n - 1);
+  let i = Math.floor(scaled);
+  if (i >= n - 1) i = n - 2;
+  const w = scaled - i;
+  const w2 = w * w;
+  const w3 = w2 * w;
+  const h00 = 2 * w3 - 3 * w2 + 1;
+  const h10 = w3 - 2 * w2 + w;
+  const h01 = -2 * w3 + 3 * w2;
+  const h11 = w3 - w2;
+  return h00 * values[i]! + h10 * slopes[i]! + h01 * values[i + 1]! + h11 * slopes[i + 1]!;
+}
+
+/**
+ * Builds an arc-length-parameterizable 3D spline from ordered corridor waypoints:
+ * uses centripetal Catmull-Rom in (X, Z) and overshoot-free monotone cubic Hermite in Y.
  */
 export function buildCorridorCurve(waypoints: Waypoint[]): THREE.CatmullRomCurve3 {
   if (waypoints.length < 2) {
@@ -154,7 +219,15 @@ export function buildCorridorCurve(waypoints: Waypoint[]): THREE.CatmullRomCurve
   }
 
   const points = buildSmoothedCurvePoints(waypoints);
+  const ys = points.map((p) => p.y);
+  const ySlopes = computeMonotoneCubicSlopes(ys);
   const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5);
+  const origGetPoint = curve.getPoint.bind(curve);
+  curve.getPoint = (t: number, optionalTarget?: THREE.Vector3) => {
+    const out = origGetPoint(t, optionalTarget);
+    out.y = evalMonotoneCubicAt(ys, ySlopes, t);
+    return out;
+  };
   curve.arcLengthDivisions = CORRIDOR_ARC_LENGTH_DIVISIONS;
   curve.updateArcLengths();
   return curve;
@@ -265,17 +338,19 @@ function computeBasePlatformHalfKm(station: Station): {
   return { platformLengthWorld, platformHalfKm, isMultiPlatform, maxTier };
 }
 
-function computePlatformBoundsKm(
-  station: Station,
-  totalDistanceKm: number
-): {
+interface RawPlatformBounds {
   entryEndKm: number;
   exitStartKm: number;
   platformLengthWorld: number;
   platformHalfKm: number;
   isMultiPlatform: boolean;
   maxTier: number;
-} {
+}
+
+function computePlatformBoundsKm(
+  station: Station,
+  totalDistanceKm: number
+): RawPlatformBounds {
   const base = computeBasePlatformHalfKm(station);
   const terminalLengthKm = Math.max(
     base.platformHalfKm,
@@ -304,7 +379,56 @@ function computePlatformBoundsKm(
 }
 
 function computeDesiredThroatKm(isMultiPlatform: boolean, maxTier: number): number {
-  return isMultiPlatform ? Math.max(THROAT_LENGTH_KM, 2.2 + maxTier * 1.4) : 0;
+  return isMultiPlatform ? Math.max(THROAT_LENGTH_KM, 3.2 + maxTier * 1.55) : 0;
+}
+
+/**
+ * Ensures neighboring stations never overlap platform aprons and always preserve a valid
+ * turnout throat zone whenever multi-platform stations are closely spaced (e.g. MAS ↔ PER).
+ */
+function resolveNeighborClampedBounds(
+  sorted: Station[],
+  totalDistanceKm: number
+): Map<string, RawPlatformBounds> {
+  const map = new Map<string, RawPlatformBounds>();
+  for (const s of sorted) {
+    map.set(s.code, computePlatformBoundsKm(s, totalDistanceKm));
+  }
+
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const a = sorted[i]!;
+    const b = sorted[i + 1]!;
+    const boundsA = map.get(a.code)!;
+    const boundsB = map.get(b.code)!;
+
+    const minThroatReserve =
+      boundsA.isMultiPlatform || boundsB.isMultiPlatform ? 1.6 : 0.25;
+    const stationSpan = Math.max(0.2, b.distanceKm - a.distanceKm);
+    const neededExitA = boundsA.exitStartKm;
+    const neededEntryB = boundsB.entryEndKm;
+
+    if (neededEntryB - neededExitA >= minThroatReserve) {
+      continue;
+    }
+
+    const availableApronBudget = Math.max(0.4, stationSpan - Math.min(minThroatReserve, stationSpan * 0.45));
+    const desiredLenA = Math.max(0.15, boundsA.exitStartKm - a.distanceKm);
+    const desiredLenB = Math.max(0.15, b.distanceKm - boundsB.entryEndKm);
+    const weightA = desiredLenA / (desiredLenA + desiredLenB);
+    const clampedLenA = Math.min(desiredLenA, availableApronBudget * weightA);
+    const clampedLenB = Math.min(desiredLenB, availableApronBudget * (1 - weightA));
+
+    map.set(a.code, {
+      ...boundsA,
+      exitStartKm: Math.min(boundsA.exitStartKm, a.distanceKm + clampedLenA),
+    });
+    map.set(b.code, {
+      ...boundsB,
+      entryEndKm: Math.max(boundsB.entryEndKm, b.distanceKm - clampedLenB),
+    });
+  }
+
+  return map;
 }
 
 /**
@@ -319,6 +443,11 @@ export function computeStationTrackLayout(
   allStations?: Station[]
 ): StationTrackLayout {
   const count = Math.max(1, Math.round(station.platforms));
+  const sorted =
+    allStations && allStations.length > 1
+      ? [...allStations].sort((a, b) => a.distanceKm - b.distanceKm)
+      : [station];
+  const clampedMap = resolveNeighborClampedBounds(sorted, totalDistanceKm);
   const {
     entryEndKm,
     exitStartKm,
@@ -326,20 +455,19 @@ export function computeStationTrackLayout(
     platformHalfKm,
     isMultiPlatform,
     maxTier,
-  } = computePlatformBoundsKm(station, totalDistanceKm);
+  } = clampedMap.get(station.code) ?? computePlatformBoundsKm(station, totalDistanceKm);
 
   const desiredThroatKm = computeDesiredThroatKm(isMultiPlatform, maxTier);
 
   let minEntryStartKm = 0;
   let maxExitEndKm = totalDistanceKm;
 
-  if (allStations && allStations.length > 1) {
-    const sorted = [...allStations].sort((a, b) => a.distanceKm - b.distanceKm);
+  if (sorted.length > 1) {
     const idx = sorted.findIndex((s) => s.code === station.code);
-    const minBufferKm = 0.5;
+    const minBufferKm = 0.25;
     if (idx > 0) {
       const prev = sorted[idx - 1]!;
-      const prevBounds = computePlatformBoundsKm(prev, totalDistanceKm);
+      const prevBounds = clampedMap.get(prev.code)!;
       const prevDesired = computeDesiredThroatKm(prevBounds.isMultiPlatform, prevBounds.maxTier);
       const totalGap = Math.max(0, entryEndKm - prevBounds.exitStartKm);
       const share =
@@ -351,7 +479,7 @@ export function computeStationTrackLayout(
     }
     if (idx >= 0 && idx < sorted.length - 1) {
       const next = sorted[idx + 1]!;
-      const nextBounds = computePlatformBoundsKm(next, totalDistanceKm);
+      const nextBounds = clampedMap.get(next.code)!;
       const nextDesired = computeDesiredThroatKm(nextBounds.isMultiPlatform, nextBounds.maxTier);
       const totalGap = Math.max(0, nextBounds.entryEndKm - exitStartKm);
       const share =
@@ -439,11 +567,11 @@ export function getLadderSwitchWindow(
   const clampedTier = Math.min(maxTier, Math.max(1, tier));
 
   const entrySpan = Math.max(0, layout.entryEndKm - layout.entryStartKm);
-  const entryCrossoverEndKm = layout.entryStartKm + entrySpan * 0.18;
+  const entryCrossoverEndKm = layout.entryStartKm + entrySpan * 0.24;
   const entryLadderSpan = layout.entryEndKm - entryCrossoverEndKm;
 
   const exitSpan = Math.max(0, layout.exitEndKm - layout.exitStartKm);
-  const exitCrossoverStartKm = layout.exitEndKm - exitSpan * 0.18;
+  const exitCrossoverStartKm = layout.exitEndKm - exitSpan * 0.24;
   const exitLadderSpan = exitCrossoverStartKm - layout.exitStartKm;
 
   if (maxTier <= 1) {
@@ -572,7 +700,8 @@ export function computeTrainTrackOffset(
   train: Train,
   stations: Station[],
   km: number,
-  totalDistanceKm: number
+  totalDistanceKm: number,
+  platformOverridesByStation?: Record<string, number>
 ): number {
   const mainlineOffset =
     train.direction === 'DOWN' ? -DEFAULT_TRACK_HALF_SPACING : DEFAULT_TRACK_HALF_SPACING;
@@ -591,10 +720,11 @@ export function computeTrainTrackOffset(
     if (!layout.isMultiPlatform) continue;
     if (clampedKm < layout.entryStartKm || clampedKm > layout.exitEndKm) continue;
 
-    const assignedPf = Math.min(
-      Math.max(1, station.platforms),
-      Math.max(1, stop.platform ?? (train.direction === 'DOWN' ? 1 : 2))
-    );
+    const rawPf =
+      platformOverridesByStation?.[stop.stationCode] ??
+      stop.platform ??
+      (train.direction === 'DOWN' ? 1 : 2);
+    const assignedPf = Math.min(Math.max(1, station.platforms), Math.max(1, rawPf));
     const targetOffset = getPlatformTrackOffset(assignedPf);
     return evaluateTurnoutLateralAtKm(layout, assignedPf, clampedKm, mainlineOffset, targetOffset);
   }
@@ -1116,6 +1246,7 @@ export function computeStationETAs(
       stationCode: stop.stationCode,
       distanceKm: stop.distanceKm,
       platform: stop.platform,
+      isIntermediate: false,
       scheduledArr: stop.arr,
       scheduledDep: stop.dep,
       estimatedArr,
@@ -1125,4 +1256,253 @@ export function computeStationETAs(
       etaMinsFromNow,
     };
   });
+}
+
+/**
+ * Builds the full corridor-ordered Journey Timeline for `train`, combining main scheduled halt
+ * stations with all intermediate passing stations between them from `corridorStations`.
+ */
+export function computeCorridorJourneyTimeline(
+  train: Train,
+  corridorStations: Station[],
+  currentKm: number,
+  delayMins: number,
+  simMinutes: number
+): StationEta[] {
+  const mainEtas = computeStationETAs(train, currentKm, delayMins, simMinutes);
+  if (mainEtas.length === 0 || corridorStations.length === 0) {
+    return mainEtas;
+  }
+
+  const resolved = resolveScheduleTimeline(train.stops);
+  const first = resolved[0];
+  const last = resolved[resolved.length - 1];
+  if (!first || !last) return mainEtas;
+
+  const isDescending = train.direction === 'UP' || last.distanceKm < first.distanceKm;
+  const minKm = Math.min(first.distanceKm, last.distanceKm);
+  const maxKm = Math.max(first.distanceKm, last.distanceKm);
+  const normalizedSim = normalizeSimMinutesForTimeline(resolved, simMinutes);
+  const stationToleranceKm = 0.25;
+
+  const mainEtaByCode = new Map<string, StationEta>();
+  for (const eta of mainEtas) {
+    mainEtaByCode.set(eta.stationCode, eta);
+  }
+
+  const orderedRouteStations = corridorStations
+    .filter((s) => s.distanceKm >= minKm - 0.01 && s.distanceKm <= maxKm + 0.01)
+    .sort((a, b) => (isDescending ? b.distanceKm - a.distanceKm : a.distanceKm - b.distanceKm));
+
+  const timeline: StationEta[] = [];
+
+  for (const station of orderedRouteStations) {
+    const mainMatch = mainEtaByCode.get(station.code);
+    if (mainMatch) {
+      timeline.push({
+        ...mainMatch,
+        stationName: station.name,
+        isIntermediate: false,
+      });
+      continue;
+    }
+
+    // Find bracketing scheduled stops along travel direction to interpolate pass ETA
+    let prevStopIdx = 0;
+    for (let i = 0; i < resolved.length - 1; i++) {
+      const aKm = resolved[i]!.distanceKm;
+      const bKm = resolved[i + 1]!.distanceKm;
+      const inBracket = isDescending
+        ? station.distanceKm <= aKm && station.distanceKm >= bKm
+        : station.distanceKm >= aKm && station.distanceKm <= bKm;
+      if (inBracket) {
+        prevStopIdx = i;
+        break;
+      }
+    }
+
+    const prevRes = resolved[prevStopIdx]!;
+    const nextRes = resolved[Math.min(resolved.length - 1, prevStopIdx + 1)]!;
+    const legKmSpan = nextRes.distanceKm - prevRes.distanceKm;
+    const frac =
+      Math.abs(legKmSpan) > 1e-4 ? (station.distanceKm - prevRes.distanceKm) / legKmSpan : 0;
+    const scheduledPassMins =
+      prevRes.depMinutes + frac * (nextRes.arrMinutes - prevRes.depMinutes);
+
+    const distDiff = Math.abs(currentKm - station.distanceKm);
+    let status: StopProgressStatus;
+    if (distDiff <= stationToleranceKm) {
+      status = 'AT_STATION';
+    } else if (
+      (!isDescending && currentKm > station.distanceKm + stationToleranceKm) ||
+      (isDescending && currentKm < station.distanceKm - stationToleranceKm)
+    ) {
+      status = 'PASSED';
+    } else {
+      status = 'UPCOMING';
+    }
+
+    const appliedDelay = status === 'PASSED' ? 0 : delayMins;
+    const estimatedPass = formatMinutesToTime(scheduledPassMins + appliedDelay);
+    const etaMinsFromNow =
+      status === 'AT_STATION'
+        ? 0
+        : status === 'UPCOMING'
+          ? Math.max(0, Math.round(scheduledPassMins + delayMins - normalizedSim))
+          : null;
+
+    timeline.push({
+      stationCode: station.code,
+      stationName: station.name,
+      distanceKm: station.distanceKm,
+      isIntermediate: true,
+      scheduledArr: formatMinutesToTime(scheduledPassMins),
+      scheduledDep: null,
+      estimatedArr: estimatedPass,
+      estimatedDep: null,
+      haltMins: 0,
+      status,
+      etaMinsFromNow,
+    });
+  }
+
+  return timeline;
+}
+
+export interface StationClearanceAudit {
+  stationCode: string;
+  minTrackToDeckEdgeClearance: number;
+  minTrainEnvelopeClearance: number;
+  hasValidThroat: boolean;
+  overlapsNeighbor: boolean;
+  passed: boolean;
+}
+
+/**
+ * Audits every station across any corridor dataset to guarantee tracks & train envelopes stay
+ * strictly outside platform deck bounds and neighbor station aprons/throats never collide.
+ */
+export function auditCorridorStationClearances(
+  stations: Station[],
+  totalDistanceKm: number,
+  trainEnvelopeHalfWidth: number = TRAIN_ENVELOPE_HALF_WIDTH,
+  deckWidth: number = PLATFORM_DECK_WIDTH
+): StationClearanceAudit[] {
+  const sorted = [...stations].sort((a, b) => a.distanceKm - b.distanceKm);
+  const layouts = sorted.map((s) => computeStationTrackLayout(s, totalDistanceKm, sorted));
+  const deckHalfWidth = deckWidth * 0.5;
+
+  return layouts.map((layout, idx) => {
+    let minTrackToDeckEdgeClearance = Infinity;
+    for (const slot of layout.platformTracks) {
+      for (const deckOffset of layout.deckOffsets) {
+        const edgeGap = Math.abs(slot.trackOffset - deckOffset) - deckHalfWidth;
+        if (edgeGap < minTrackToDeckEdgeClearance) {
+          minTrackToDeckEdgeClearance = edgeGap;
+        }
+      }
+    }
+
+    const minTrainEnvelopeClearance = minTrackToDeckEdgeClearance - trainEnvelopeHalfWidth;
+    const isStartTerminus = layout.stationKm <= 0.5;
+    const isEndTerminus = layout.stationKm >= totalDistanceKm - 0.5;
+    const hasOrderedBounds =
+      layout.entryStartKm <= layout.entryEndKm &&
+      layout.entryEndKm < layout.exitStartKm &&
+      layout.exitStartKm <= layout.exitEndKm;
+    const hasValidThroat = !layout.isMultiPlatform
+      ? hasOrderedBounds
+      : hasOrderedBounds &&
+        (isStartTerminus || layout.entryEndKm - layout.entryStartKm > 0.25) &&
+        (isEndTerminus || layout.exitEndKm - layout.exitStartKm > 0.25);
+
+    const prevLayout = idx > 0 ? layouts[idx - 1]! : null;
+    const nextLayout = idx < layouts.length - 1 ? layouts[idx + 1]! : null;
+    const overlapsNeighbor =
+      (prevLayout !== null && prevLayout.exitEndKm > layout.entryStartKm + 1e-4) ||
+      (nextLayout !== null && layout.exitEndKm > nextLayout.entryStartKm + 1e-4);
+
+    return {
+      stationCode: layout.stationCode,
+      minTrackToDeckEdgeClearance,
+      minTrainEnvelopeClearance,
+      hasValidThroat,
+      overlapsNeighbor,
+      passed:
+        hasValidThroat &&
+        !overlapsNeighbor &&
+        minTrainEnvelopeClearance > 0.05,
+    };
+  });
+}
+
+export interface StationThroatSmoothness {
+  stationCode: string;
+  entryThroatKm: number;
+  exitThroatKm: number;
+  maxLadderAngleDeg: number;
+  maxCrossoverAngleDeg: number;
+}
+
+/**
+ * Computes turnout throat lengths and maximum lateral flare angles (in degrees, world units)
+ * across every multi-platform station in a corridor.
+ */
+export function auditStationThroatSmoothness(
+  stations: Station[],
+  totalDistanceKm: number
+): StationThroatSmoothness[] {
+  const sorted = [...stations].sort((a, b) => a.distanceKm - b.distanceKm);
+  const results: StationThroatSmoothness[] = [];
+  const stepKm = 0.05;
+  const stepWorld = stepKm / KM_PER_WORLD_UNIT;
+
+  for (const s of sorted) {
+    const layout = computeStationTrackLayout(s, totalDistanceKm, sorted);
+    if (!layout.isMultiPlatform) continue;
+
+    let maxLadderSlope = 0;
+    let maxCrossSlope = 0;
+    const firstWin = getLadderSwitchWindow(layout, 1);
+
+    for (const slot of layout.platformTracks) {
+      const startOff = slot.side * DEFAULT_TRACK_HALF_SPACING;
+      if (layout.entryEndKm > layout.entryStartKm) {
+        let prev = evaluateTurnoutLateralAtKm(layout, slot.platformNumber, layout.entryStartKm, startOff, slot.trackOffset);
+        for (let km = layout.entryStartKm + stepKm; km <= layout.entryEndKm + 1e-6; km += stepKm) {
+          const cur = evaluateTurnoutLateralAtKm(layout, slot.platformNumber, Math.min(km, layout.entryEndKm), startOff, slot.trackOffset);
+          const slope = Math.abs(cur - prev) / stepWorld;
+          if (km <= firstWin.entryCrossoverEndKm) {
+            maxCrossSlope = Math.max(maxCrossSlope, slope);
+          } else {
+            maxLadderSlope = Math.max(maxLadderSlope, slope);
+          }
+          prev = cur;
+        }
+      }
+      if (layout.exitEndKm > layout.exitStartKm) {
+        let prev = evaluateTurnoutLateralAtKm(layout, slot.platformNumber, layout.exitStartKm, startOff, slot.trackOffset);
+        for (let km = layout.exitStartKm + stepKm; km <= layout.exitEndKm + 1e-6; km += stepKm) {
+          const cur = evaluateTurnoutLateralAtKm(layout, slot.platformNumber, Math.min(km, layout.exitEndKm), startOff, slot.trackOffset);
+          const slope = Math.abs(cur - prev) / stepWorld;
+          if (km >= firstWin.exitCrossoverStartKm) {
+            maxCrossSlope = Math.max(maxCrossSlope, slope);
+          } else {
+            maxLadderSlope = Math.max(maxLadderSlope, slope);
+          }
+          prev = cur;
+        }
+      }
+    }
+
+    results.push({
+      stationCode: layout.stationCode,
+      entryThroatKm: Number((layout.entryEndKm - layout.entryStartKm).toFixed(3)),
+      exitThroatKm: Number((layout.exitEndKm - layout.exitStartKm).toFixed(3)),
+      maxLadderAngleDeg: Number(((Math.atan(maxLadderSlope) * 180) / Math.PI).toFixed(2)),
+      maxCrossoverAngleDeg: Number(((Math.atan(maxCrossSlope) * 180) / Math.PI).toFixed(2)),
+    });
+  }
+
+  return results;
 }

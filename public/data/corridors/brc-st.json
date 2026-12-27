@@ -1,0 +1,470 @@
+{
+  "corridor": {
+    "id": "BRC-ST",
+    "name": "Vadodara – Surat Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 129,
+    "waypoints": [
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 22.0255,
+        "lng": 73.1185,
+        "worldX": -2521.53,
+        "worldY": 0.23,
+        "worldZ": -3971.22
+      },
+      {
+        "lat": 21.9225,
+        "lng": 73.0825,
+        "worldX": -2536.97,
+        "worldY": 0.2,
+        "worldZ": -3925.9
+      },
+      {
+        "lat": 21.8125,
+        "lng": 73.0255,
+        "worldX": -2561.4,
+        "worldY": 0.16,
+        "worldZ": -3877.5
+      },
+      {
+        "lat": 21.7051,
+        "lng": 72.9959,
+        "worldX": -2574.09,
+        "worldY": 0.11,
+        "worldZ": -3830.24
+      },
+      {
+        "lat": 21.6264,
+        "lng": 73.0152,
+        "worldX": -2565.82,
+        "worldY": 0.12,
+        "worldZ": -3795.62
+      },
+      {
+        "lat": 21.4725,
+        "lng": 72.9525,
+        "worldX": -2592.7,
+        "worldY": 0.14,
+        "worldZ": -3727.9
+      },
+      {
+        "lat": 21.3925,
+        "lng": 72.9185,
+        "worldX": -2607.28,
+        "worldY": 0.11,
+        "worldZ": -3692.7
+      },
+      {
+        "lat": 21.3185,
+        "lng": 72.8855,
+        "worldX": -2621.43,
+        "worldY": 0.1,
+        "worldZ": -3660.14
+      },
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "MYG",
+      "name": "Miyagam Karjan Junction",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.0255,
+      "lng": 73.1185,
+      "elevationM": 31
+    },
+    {
+      "code": "PLJ",
+      "name": "Palej",
+      "distanceKm": 46,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.9225,
+      "lng": 73.0825,
+      "elevationM": 26
+    },
+    {
+      "code": "NBJ",
+      "name": "Nabipur",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.8125,
+      "lng": 73.0255,
+      "elevationM": 22
+    },
+    {
+      "code": "BH",
+      "name": "Bharuch Junction",
+      "distanceKm": 70,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.7051,
+      "lng": 72.9959,
+      "elevationM": 15
+    },
+    {
+      "code": "AKV",
+      "name": "Ankleshwar Junction",
+      "distanceKm": 80,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.6264,
+      "lng": 73.0152,
+      "elevationM": 16
+    },
+    {
+      "code": "KSB",
+      "name": "Kosamba Junction",
+      "distanceKm": 98,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.4725,
+      "lng": 72.9525,
+      "elevationM": 18
+    },
+    {
+      "code": "KIM",
+      "name": "Kim",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.3925,
+      "lng": 72.9185,
+      "elevationM": 15
+    },
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 129,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20905",
+      "name": "Vadodara–Surat Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BH",
+          "arr": "07:04",
+          "dep": "07:06",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 1
+        },
+        {
+          "stationCode": "ST",
+          "arr": "07:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 129,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20906",
+      "name": "Surat–Vadodara Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ST",
+          "arr": null,
+          "dep": "17:40",
+          "haltMins": 0,
+          "distanceKm": 129,
+          "platform": 2
+        },
+        {
+          "stationCode": "BH",
+          "arr": "18:18",
+          "dep": "18:20",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12929",
+      "name": "Vadodara–Surat Intercity Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BH",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 3
+        },
+        {
+          "stationCode": "ST",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 129,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12930",
+      "name": "Surat–Vadodara Intercity Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ST",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 129,
+          "platform": 4
+        },
+        {
+          "stationCode": "BH",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 4
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19035",
+      "name": "Vadodara–Surat Flying Queen Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "MYG",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 30,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLJ",
+          "arr": "23:48",
+          "dep": "23:50",
+          "haltMins": 2,
+          "distanceKm": 46,
+          "platform": 1
+        },
+        {
+          "stationCode": "NBJ",
+          "arr": "00:00",
+          "dep": "00:02",
+          "haltMins": 2,
+          "distanceKm": 58,
+          "platform": 1
+        },
+        {
+          "stationCode": "BH",
+          "arr": "00:14",
+          "dep": "00:16",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 1
+        },
+        {
+          "stationCode": "AKV",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 1
+        },
+        {
+          "stationCode": "KSB",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIM",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 1
+        },
+        {
+          "stationCode": "ST",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 129,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19036",
+      "name": "Surat–Vadodara Tapi Ganga Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "ST",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 129,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIM",
+          "arr": "23:28",
+          "dep": "23:30",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "KSB",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "AKV",
+          "arr": "00:04",
+          "dep": "00:06",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 2
+        },
+        {
+          "stationCode": "BH",
+          "arr": "00:16",
+          "dep": "00:18",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 2
+        },
+        {
+          "stationCode": "NBJ",
+          "arr": "00:30",
+          "dep": "00:32",
+          "haltMins": 2,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLJ",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 46,
+          "platform": 2
+        },
+        {
+          "stationCode": "MYG",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 30,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

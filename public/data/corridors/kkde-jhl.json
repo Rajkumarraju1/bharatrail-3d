@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "KKDE-JHL",
+    "name": "Kurukshetra Jn – Kaithal – Narwana Jn – Jakhal Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 149,
+    "waypoints": [
+      {
+        "lat": 29.9695,
+        "lng": 76.8548,
+        "worldX": -919.7,
+        "worldY": 1.92,
+        "worldZ": -7466.58
+      },
+      {
+        "lat": 29.9723,
+        "lng": 76.7149,
+        "worldX": -979.67,
+        "worldY": 1.89,
+        "worldZ": -7467.81
+      },
+      {
+        "lat": 29.975,
+        "lng": 76.575,
+        "worldX": -1039.65,
+        "worldY": 1.86,
+        "worldZ": -7469
+      },
+      {
+        "lat": 29.89,
+        "lng": 76.485,
+        "worldX": -1078.24,
+        "worldY": 1.83,
+        "worldZ": -7431.6
+      },
+      {
+        "lat": 29.805,
+        "lng": 76.395,
+        "worldX": -1116.82,
+        "worldY": 1.8,
+        "worldZ": -7394.2
+      },
+      {
+        "lat": 29.7425,
+        "lng": 76.3225,
+        "worldX": -1147.91,
+        "worldY": 1.78,
+        "worldZ": -7366.7
+      },
+      {
+        "lat": 29.68,
+        "lng": 76.25,
+        "worldX": -1178.99,
+        "worldY": 1.75,
+        "worldZ": -7339.2
+      },
+      {
+        "lat": 29.6425,
+        "lng": 76.1825,
+        "worldX": -1207.93,
+        "worldY": 1.74,
+        "worldZ": -7322.7
+      },
+      {
+        "lat": 29.605,
+        "lng": 76.115,
+        "worldX": -1236.87,
+        "worldY": 1.72,
+        "worldZ": -7306.2
+      },
+      {
+        "lat": 29.7,
+        "lng": 75.98,
+        "worldX": -1294.74,
+        "worldY": 1.71,
+        "worldZ": -7348
+      },
+      {
+        "lat": 29.795,
+        "lng": 75.845,
+        "worldX": -1352.62,
+        "worldY": 1.69,
+        "worldZ": -7389.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KKDE",
+      "name": "Kurukshetra Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.9695,
+      "lng": 76.8548,
+      "elevationM": 256
+    },
+    {
+      "code": "PEH",
+      "name": "Pehowa Road",
+      "distanceKm": 27,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.975,
+      "lng": 76.575,
+      "elevationM": 248
+    },
+    {
+      "code": "KLE",
+      "name": "Kaithal",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.805,
+      "lng": 76.395,
+      "elevationM": 240
+    },
+    {
+      "code": "KLAT",
+      "name": "Kalayat",
+      "distanceKm": 77,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.68,
+      "lng": 76.25,
+      "elevationM": 234
+    },
+    {
+      "code": "NRW",
+      "name": "Narwana Junction",
+      "distanceKm": 99,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 29.605,
+      "lng": 76.115,
+      "elevationM": 230
+    },
+    {
+      "code": "JHL",
+      "name": "Jakhal Junction",
+      "distanceKm": 149,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.795,
+      "lng": 75.845,
+      "elevationM": 225
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22479",
+      "name": "New Delhi–Lohian Khas Sarbat Da Bhala Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KKDE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JHL",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22480",
+      "name": "Lohian Khas–New Delhi Sarbat Da Bhala Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JHL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "KKDE",
+          "arr": "18:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12481",
+      "name": "Delhi–Sri Ganganagar Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KKDE",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JHL",
+          "arr": "02:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12482",
+      "name": "Sri Ganganagar–Delhi Intercity SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JHL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "KKDE",
+          "arr": "02:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14085",
+      "name": "Tilak Bridge–Sirsa Haryana Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KKDE",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JHL",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14086",
+      "name": "Sirsa–Tilak Bridge Haryana Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JHL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 4
+        },
+        {
+          "stationCode": "KKDE",
+          "arr": "02:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

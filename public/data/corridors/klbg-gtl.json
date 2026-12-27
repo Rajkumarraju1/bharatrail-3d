@@ -1,0 +1,503 @@
+{
+  "corridor": {
+    "id": "KLBG-GTL",
+    "name": "Kalaburagi – Guntakal Corridor",
+    "zones": [
+      "CR",
+      "SCR"
+    ],
+    "totalDistanceKm": 265,
+    "waypoints": [
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      },
+      {
+        "lat": 17.1325,
+        "lng": 76.9425,
+        "worldX": -882.1,
+        "worldY": 3.17,
+        "worldZ": -1818.3
+      },
+      {
+        "lat": 17.0501,
+        "lng": 76.9938,
+        "worldX": -860.1,
+        "worldY": 3.12,
+        "worldZ": -1782.04
+      },
+      {
+        "lat": 16.7702,
+        "lng": 77.1375,
+        "worldX": -798.5,
+        "worldY": 2.92,
+        "worldZ": -1658.89
+      },
+      {
+        "lat": 16.5355,
+        "lng": 77.2655,
+        "worldX": -743.62,
+        "worldY": 2.8,
+        "worldZ": -1555.62
+      },
+      {
+        "lat": 16.2008,
+        "lng": 77.3457,
+        "worldX": -709.24,
+        "worldY": 3.05,
+        "worldZ": -1408.35
+      },
+      {
+        "lat": 15.9325,
+        "lng": 77.3925,
+        "worldX": -689.17,
+        "worldY": 2.67,
+        "worldZ": -1290.3
+      },
+      {
+        "lat": 15.6275,
+        "lng": 77.2728,
+        "worldX": -740.49,
+        "worldY": 3.13,
+        "worldZ": -1156.1
+      },
+      {
+        "lat": 15.4255,
+        "lng": 77.365,
+        "worldX": -700.96,
+        "worldY": 3.19,
+        "worldZ": -1067.22
+      },
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    },
+    {
+      "code": "WADI",
+      "name": "Wadi Junction",
+      "distanceKm": 37,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.0501,
+      "lng": 76.9938,
+      "elevationM": 416
+    },
+    {
+      "code": "YG",
+      "name": "Yadgir",
+      "distanceKm": 76,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.7702,
+      "lng": 77.1375,
+      "elevationM": 389
+    },
+    {
+      "code": "SADP",
+      "name": "Saidapur",
+      "distanceKm": 104,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.5355,
+      "lng": 77.2655,
+      "elevationM": 374
+    },
+    {
+      "code": "RC",
+      "name": "Raichur Junction",
+      "distanceKm": 144,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 16.2008,
+      "lng": 77.3457,
+      "elevationM": 407
+    },
+    {
+      "code": "MALM",
+      "name": "Mantralayam Road",
+      "distanceKm": 174,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.9325,
+      "lng": 77.3925,
+      "elevationM": 356
+    },
+    {
+      "code": "AD",
+      "name": "Adoni",
+      "distanceKm": 213,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6275,
+      "lng": 77.2728,
+      "elevationM": 418
+    },
+    {
+      "code": "ASP",
+      "name": "Aspari",
+      "distanceKm": 240,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4255,
+      "lng": 77.365,
+      "elevationM": 425
+    },
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 265,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22231",
+      "name": "Kalaburagi–Guntakal Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "KLBG",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "06:42",
+          "dep": "06:44",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "RC",
+          "arr": "07:54",
+          "dep": "07:56",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "09:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22232",
+      "name": "Guntakal–Kalaburagi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 2
+        },
+        {
+          "stationCode": "RC",
+          "arr": "17:28",
+          "dep": "17:30",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "18:40",
+          "dep": "18:42",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "19:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12799",
+      "name": "Kalaburagi–Guntakal Rayalaseema Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KLBG",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "23:16",
+          "dep": "23:18",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 3
+        },
+        {
+          "stationCode": "RC",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 3
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12800",
+      "name": "Guntakal–Kalaburagi Rayalaseema Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 4
+        },
+        {
+          "stationCode": "RC",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 144,
+          "platform": 1
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 4
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "11303",
+      "name": "Kalaburagi–Guntakal Tungabhadra Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KLBG",
+          "arr": null,
+          "dep": "21:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "22:23",
+          "dep": "22:25",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "YG",
+          "arr": "22:57",
+          "dep": "22:59",
+          "haltMins": 2,
+          "distanceKm": 76,
+          "platform": 1
+        },
+        {
+          "stationCode": "SADP",
+          "arr": "23:23",
+          "dep": "23:25",
+          "haltMins": 2,
+          "distanceKm": 104,
+          "platform": 1
+        },
+        {
+          "stationCode": "RC",
+          "arr": "00:02",
+          "dep": "00:06",
+          "haltMins": 4,
+          "distanceKm": 144,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALM",
+          "arr": "00:30",
+          "dep": "00:32",
+          "haltMins": 2,
+          "distanceKm": 174,
+          "platform": 1
+        },
+        {
+          "stationCode": "AD",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASP",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 240,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17216",
+      "name": "Guntakal–Kalaburagi Basava Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "21:45",
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 6
+        },
+        {
+          "stationCode": "ASP",
+          "arr": "22:09",
+          "dep": "22:11",
+          "haltMins": 2,
+          "distanceKm": 240,
+          "platform": 2
+        },
+        {
+          "stationCode": "AD",
+          "arr": "22:35",
+          "dep": "22:37",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALM",
+          "arr": "23:13",
+          "dep": "23:15",
+          "haltMins": 2,
+          "distanceKm": 174,
+          "platform": 2
+        },
+        {
+          "stationCode": "RC",
+          "arr": "23:43",
+          "dep": "23:47",
+          "haltMins": 4,
+          "distanceKm": 144,
+          "platform": 3
+        },
+        {
+          "stationCode": "SADP",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 104,
+          "platform": 2
+        },
+        {
+          "stationCode": "YG",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 76,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "01:32",
+          "dep": "01:34",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

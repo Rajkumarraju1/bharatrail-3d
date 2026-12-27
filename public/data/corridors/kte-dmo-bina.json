@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "KTE-DMO-BINA",
+    "name": "Katni – Damoh – Sagar – Khurai – Bina Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 263,
+    "waypoints": [
+      {
+        "lat": 23.835,
+        "lng": 80.405,
+        "worldX": 602.36,
+        "worldY": 2.94,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.835,
+        "lng": 80.09,
+        "worldX": 467.31,
+        "worldY": 3.04,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.835,
+        "lng": 79.6,
+        "worldX": 257.23,
+        "worldY": 2.86,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.8342,
+        "lng": 79.4422,
+        "worldX": 189.58,
+        "worldY": 2.77,
+        "worldZ": -4767.05
+      },
+      {
+        "lat": 23.895,
+        "lng": 79.185,
+        "worldX": 79.31,
+        "worldY": 2.96,
+        "worldZ": -4793.8
+      },
+      {
+        "lat": 23.875,
+        "lng": 78.95,
+        "worldX": -21.44,
+        "worldY": 3.44,
+        "worldZ": -4785
+      },
+      {
+        "lat": 23.8482,
+        "lng": 78.738,
+        "worldX": -112.33,
+        "worldY": 3.93,
+        "worldZ": -4773.21
+      },
+      {
+        "lat": 23.92,
+        "lng": 78.55,
+        "worldX": -192.93,
+        "worldY": 3.65,
+        "worldZ": -4804.8
+      },
+      {
+        "lat": 24.045,
+        "lng": 78.332,
+        "worldX": -286.39,
+        "worldY": 3.36,
+        "worldZ": -4859.8
+      },
+      {
+        "lat": 24.1844,
+        "lng": 78.2031,
+        "worldX": -341.65,
+        "worldY": 3.09,
+        "worldZ": -4921.14
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KTE",
+      "name": "Katni Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.835,
+      "lng": 80.405,
+      "elevationM": 392
+    },
+    {
+      "code": "RHI",
+      "name": "Rithi",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.835,
+      "lng": 80.09,
+      "elevationM": 405
+    },
+    {
+      "code": "BDN",
+      "name": "Bandakpur",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.835,
+      "lng": 79.6,
+      "elevationM": 382
+    },
+    {
+      "code": "DMO",
+      "name": "Damoh",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.8342,
+      "lng": 79.4422,
+      "elevationM": 369
+    },
+    {
+      "code": "PHT",
+      "name": "Patharia",
+      "distanceKm": 137,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.895,
+      "lng": 79.185,
+      "elevationM": 395
+    },
+    {
+      "code": "GJG",
+      "name": "Ganeshganj",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.875,
+      "lng": 78.95,
+      "elevationM": 458
+    },
+    {
+      "code": "SGO",
+      "name": "Sagar",
+      "distanceKm": 188,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.8482,
+      "lng": 78.738,
+      "elevationM": 524
+    },
+    {
+      "code": "NRYO",
+      "name": "Nariaoli",
+      "distanceKm": 208,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.92,
+      "lng": 78.55,
+      "elevationM": 486
+    },
+    {
+      "code": "KYE",
+      "name": "Khurai",
+      "distanceKm": 238,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.045,
+      "lng": 78.332,
+      "elevationM": 448
+    },
+    {
+      "code": "BINA",
+      "name": "Bina Junction",
+      "distanceKm": 263,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.1844,
+      "lng": 78.2031,
+      "elevationM": 412
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22161",
+      "name": "Bhopal–Damoh Rajyarani Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BINA",
+          "arr": "19:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22162",
+      "name": "Damoh–Bhopal Rajyarani Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BINA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 2
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "20:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19663",
+      "name": "Madar–Khajuraho Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BINA",
+          "arr": "03:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19664",
+      "name": "Khajuraho–Madar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BINA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 2
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "03:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22179",
+      "name": "LTT–Rewa Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BINA",
+          "arr": "04:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22180",
+      "name": "Rewa–LTT Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BINA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 4
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "04:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

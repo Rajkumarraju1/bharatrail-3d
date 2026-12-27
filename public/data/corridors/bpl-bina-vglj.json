@@ -1,0 +1,337 @@
+{
+  "corridor": {
+    "id": "BPL-BINA-VGLJ",
+    "name": "Bhopal Jn – Bina Jn – Virangana Lakshmibai Jhansi Jn Corridor",
+    "zones": [
+      "WCR",
+      "NCR"
+    ],
+    "totalDistanceKm": 291,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 23.525,
+        "lng": 77.812,
+        "worldX": -509.32,
+        "worldY": 3.22,
+        "worldZ": -4631
+      },
+      {
+        "lat": 23.852,
+        "lng": 77.942,
+        "worldX": -453.59,
+        "worldY": 3.03,
+        "worldZ": -4774.88
+      },
+      {
+        "lat": 24.045,
+        "lng": 78.082,
+        "worldX": -393.57,
+        "worldY": 3.06,
+        "worldZ": -4859.8
+      },
+      {
+        "lat": 24.1844,
+        "lng": 78.2031,
+        "worldX": -341.65,
+        "worldY": 3.09,
+        "worldZ": -4921.14
+      },
+      {
+        "lat": 24.442,
+        "lng": 78.315,
+        "worldX": -293.68,
+        "worldY": 2.83,
+        "worldZ": -5034.48
+      },
+      {
+        "lat": 24.6881,
+        "lng": 78.4142,
+        "worldX": -251.15,
+        "worldY": 2.56,
+        "worldZ": -5142.76
+      },
+      {
+        "lat": 25.035,
+        "lng": 78.445,
+        "worldX": -237.94,
+        "worldY": 2.38,
+        "worldZ": -5295.4
+      },
+      {
+        "lat": 25.252,
+        "lng": 78.468,
+        "worldX": -228.08,
+        "worldY": 2.22,
+        "worldZ": -5390.88
+      },
+      {
+        "lat": 25.4484,
+        "lng": 78.5567,
+        "worldX": -190.05,
+        "worldY": 2.13,
+        "worldZ": -5477.3
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "VDS",
+      "name": "Vidisha",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.525,
+      "lng": 77.812,
+      "elevationM": 429
+    },
+    {
+      "code": "BAQ",
+      "name": "Ganj Basoda",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.852,
+      "lng": 77.942,
+      "elevationM": 404
+    },
+    {
+      "code": "MABA",
+      "name": "Mandi Bamora",
+      "distanceKm": 119,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.045,
+      "lng": 78.082,
+      "elevationM": 408
+    },
+    {
+      "code": "BINA",
+      "name": "Bina Junction",
+      "distanceKm": 139,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.1844,
+      "lng": 78.2031,
+      "elevationM": 412
+    },
+    {
+      "code": "DHA",
+      "name": "Dhaura",
+      "distanceKm": 169,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.442,
+      "lng": 78.315,
+      "elevationM": 378
+    },
+    {
+      "code": "LAR",
+      "name": "Lalitpur Junction",
+      "distanceKm": 202,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.6881,
+      "lng": 78.4142,
+      "elevationM": 341
+    },
+    {
+      "code": "TAL",
+      "name": "Talbahat",
+      "distanceKm": 241,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.035,
+      "lng": 78.445,
+      "elevationM": 318
+    },
+    {
+      "code": "BAJ",
+      "name": "Babina",
+      "distanceKm": 269,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.252,
+      "lng": 78.468,
+      "elevationM": 296
+    },
+    {
+      "code": "VGLJ",
+      "name": "Virangana Lakshmibai Jhansi",
+      "distanceKm": 291,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4484,
+      "lng": 78.5567,
+      "elevationM": 284
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12001",
+      "name": "Rani Kamalapati–New Delhi Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "20:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 291,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12002",
+      "name": "New Delhi–Rani Kamalapati Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 291,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "20:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12197",
+      "name": "Bhopal–Gwalior Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "04:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 291,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12198",
+      "name": "Gwalior–Bhopal Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 291,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "04:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12919",
+      "name": "Dr. Ambedkar Nagar–SMVD Katra Malwa SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "04:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 291,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12920",
+      "name": "SMVD Katra–Dr. Ambedkar Nagar Malwa SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 291,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "04:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

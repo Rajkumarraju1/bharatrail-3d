@@ -1,0 +1,310 @@
+{
+  "corridor": {
+    "id": "MAS-MDU",
+    "name": "Chennai – Madurai Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 495,
+    "waypoints": [
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      },
+      {
+        "lat": 13.005,
+        "lng": 80.205,
+        "worldX": 516.61,
+        "worldY": 0.14,
+        "worldZ": -2.2
+      },
+      {
+        "lat": 12.9249,
+        "lng": 80.118,
+        "worldX": 479.31,
+        "worldY": 0.24,
+        "worldZ": 33.04
+      },
+      {
+        "lat": 12.6939,
+        "lng": 79.9806,
+        "worldX": 420.41,
+        "worldY": 0.28,
+        "worldZ": 134.68
+      },
+      {
+        "lat": 12.24,
+        "lng": 79.66,
+        "worldX": 282.96,
+        "worldY": 0.3,
+        "worldZ": 334.4
+      },
+      {
+        "lat": 11.9367,
+        "lng": 79.4979,
+        "worldX": 213.46,
+        "worldY": 0.32,
+        "worldZ": 467.85
+      },
+      {
+        "lat": 11.5162,
+        "lng": 79.3183,
+        "worldX": 136.46,
+        "worldY": 0.34,
+        "worldZ": 652.87
+      },
+      {
+        "lat": 11.1401,
+        "lng": 79.0786,
+        "worldX": 33.7,
+        "worldY": 0.63,
+        "worldZ": 818.36
+      },
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      },
+      {
+        "lat": 10.56,
+        "lng": 78.32,
+        "worldX": -291.53,
+        "worldY": 1.39,
+        "worldZ": 1073.6
+      },
+      {
+        "lat": 10.3547,
+        "lng": 77.9776,
+        "worldX": -438.33,
+        "worldY": 2.1,
+        "worldZ": 1163.93
+      },
+      {
+        "lat": 10.1815,
+        "lng": 78.0098,
+        "worldX": -424.52,
+        "worldY": 1.84,
+        "worldZ": 1240.14
+      },
+      {
+        "lat": 9.9195,
+        "lng": 78.1101,
+        "worldX": -381.52,
+        "worldY": 1.03,
+        "worldZ": 1355.42
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    },
+    {
+      "code": "TBM",
+      "name": "Tambaram",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 12.9249,
+      "lng": 80.118,
+      "elevationM": 32
+    },
+    {
+      "code": "CGL",
+      "name": "Chengalpattu Junction",
+      "distanceKm": 58,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.6939,
+      "lng": 79.9806,
+      "elevationM": 38
+    },
+    {
+      "code": "VM",
+      "name": "Villupuram Junction",
+      "distanceKm": 159,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.9367,
+      "lng": 79.4979,
+      "elevationM": 42
+    },
+    {
+      "code": "VRI",
+      "name": "Vriddhachalam Junction",
+      "distanceKm": 213,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.5162,
+      "lng": 79.3183,
+      "elevationM": 46
+    },
+    {
+      "code": "ALU",
+      "name": "Ariyalur",
+      "distanceKm": 268,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.1401,
+      "lng": 79.0786,
+      "elevationM": 84
+    },
+    {
+      "code": "TPJ",
+      "name": "Tiruchirappalli Junction",
+      "distanceKm": 336,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    },
+    {
+      "code": "DG",
+      "name": "Dindigul Junction",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.3547,
+      "lng": 77.9776,
+      "elevationM": 280
+    },
+    {
+      "code": "KQN",
+      "name": "Kodaikanal Road",
+      "distanceKm": 456,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.1815,
+      "lng": 78.0098,
+      "elevationM": 245
+    },
+    {
+      "code": "MDU",
+      "name": "Madurai Junction",
+      "distanceKm": 495,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9195,
+      "lng": 78.1101,
+      "elevationM": 138
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12635",
+      "name": "Vaigai Superfast Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "13:50", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "TBM", "arr": "14:18", "dep": "14:20", "haltMins": 2, "distanceKm": 28, "platform": 1 },
+        { "stationCode": "CGL", "arr": "14:48", "dep": "14:50", "haltMins": 2, "distanceKm": 58, "platform": 1 },
+        { "stationCode": "VM", "arr": "16:08", "dep": "16:10", "haltMins": 2, "distanceKm": 159, "platform": 1 },
+        { "stationCode": "VRI", "arr": "16:50", "dep": "16:52", "haltMins": 2, "distanceKm": 213, "platform": 1 },
+        { "stationCode": "ALU", "arr": "17:32", "dep": "17:34", "haltMins": 2, "distanceKm": 268, "platform": 1 },
+        { "stationCode": "TPJ", "arr": "18:25", "dep": "18:30", "haltMins": 5, "distanceKm": 336, "platform": 1 },
+        { "stationCode": "DG", "arr": "19:43", "dep": "19:45", "haltMins": 2, "distanceKm": 431, "platform": 1 },
+        { "stationCode": "MDU", "arr": "21:15", "dep": null, "haltMins": 0, "distanceKm": 495, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "12636",
+      "name": "Vaigai Superfast Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MDU", "arr": null, "dep": "07:10", "haltMins": 0, "distanceKm": 495, "platform": 2 },
+        { "stationCode": "DG", "arr": "07:58", "dep": "08:00", "haltMins": 2, "distanceKm": 431, "platform": 2 },
+        { "stationCode": "TPJ", "arr": "09:05", "dep": "09:10", "haltMins": 5, "distanceKm": 336, "platform": 2 },
+        { "stationCode": "ALU", "arr": "09:58", "dep": "10:00", "haltMins": 2, "distanceKm": 268, "platform": 2 },
+        { "stationCode": "VRI", "arr": "10:38", "dep": "10:40", "haltMins": 2, "distanceKm": 213, "platform": 2 },
+        { "stationCode": "VM", "arr": "11:23", "dep": "11:25", "haltMins": 2, "distanceKm": 159, "platform": 2 },
+        { "stationCode": "CGL", "arr": "12:43", "dep": "12:45", "haltMins": 2, "distanceKm": 58, "platform": 2 },
+        { "stationCode": "TBM", "arr": "13:13", "dep": "13:15", "haltMins": 2, "distanceKm": 28, "platform": 2 },
+        { "stationCode": "MAS", "arr": "14:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12637",
+      "name": "Pandian Superfast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "21:40", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "TBM", "arr": "22:08", "dep": "22:10", "haltMins": 2, "distanceKm": 28, "platform": 3 },
+        { "stationCode": "CGL", "arr": "22:38", "dep": "22:40", "haltMins": 2, "distanceKm": 58, "platform": 3 },
+        { "stationCode": "VM", "arr": "00:08", "dep": "00:10", "haltMins": 2, "distanceKm": 159, "platform": 3 },
+        { "stationCode": "VRI", "arr": "00:53", "dep": "00:55", "haltMins": 2, "distanceKm": 213, "platform": 3 },
+        { "stationCode": "TPJ", "arr": "02:20", "dep": "02:25", "haltMins": 5, "distanceKm": 336, "platform": 3 },
+        { "stationCode": "DG", "arr": "03:58", "dep": "04:00", "haltMins": 2, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "KQN", "arr": "04:20", "dep": "04:22", "haltMins": 2, "distanceKm": 456, "platform": 1 },
+        { "stationCode": "MDU", "arr": "05:25", "dep": null, "haltMins": 0, "distanceKm": 495, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12638",
+      "name": "Pandian Superfast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MDU", "arr": null, "dep": "21:35", "haltMins": 0, "distanceKm": 495, "platform": 4 },
+        { "stationCode": "KQN", "arr": "22:03", "dep": "22:05", "haltMins": 2, "distanceKm": 456, "platform": 2 },
+        { "stationCode": "DG", "arr": "22:28", "dep": "22:30", "haltMins": 2, "distanceKm": 431, "platform": 4 },
+        { "stationCode": "TPJ", "arr": "23:55", "dep": "00:00", "haltMins": 5, "distanceKm": 336, "platform": 4 },
+        { "stationCode": "VRI", "arr": "01:28", "dep": "01:30", "haltMins": 2, "distanceKm": 213, "platform": 4 },
+        { "stationCode": "VM", "arr": "02:13", "dep": "02:15", "haltMins": 2, "distanceKm": 159, "platform": 4 },
+        { "stationCode": "CGL", "arr": "03:43", "dep": "03:45", "haltMins": 2, "distanceKm": 58, "platform": 4 },
+        { "stationCode": "TBM", "arr": "04:13", "dep": "04:15", "haltMins": 2, "distanceKm": 28, "platform": 4 },
+        { "stationCode": "MAS", "arr": "05:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "20627",
+      "name": "Chennai–Madurai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "05:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "TBM", "arr": "05:23", "dep": "05:25", "haltMins": 2, "distanceKm": 28, "platform": 5 },
+        { "stationCode": "VM", "arr": "06:55", "dep": "06:57", "haltMins": 2, "distanceKm": 159, "platform": 5 },
+        { "stationCode": "TPJ", "arr": "08:48", "dep": "08:50", "haltMins": 2, "distanceKm": 336, "platform": 5 },
+        { "stationCode": "DG", "arr": "09:50", "dep": "09:52", "haltMins": 2, "distanceKm": 431, "platform": 5 },
+        { "stationCode": "MDU", "arr": "10:45", "dep": null, "haltMins": 0, "distanceKm": 495, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12083",
+      "name": "Madurai–Chennai Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "MDU", "arr": null, "dep": "15:20", "haltMins": 0, "distanceKm": 495, "platform": 6 },
+        { "stationCode": "DG", "arr": "16:03", "dep": "16:05", "haltMins": 2, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "TPJ", "arr": "17:10", "dep": "17:15", "haltMins": 5, "distanceKm": 336, "platform": 6 },
+        { "stationCode": "VM", "arr": "19:18", "dep": "19:20", "haltMins": 2, "distanceKm": 159, "platform": 6 },
+        { "stationCode": "CGL", "arr": "20:38", "dep": "20:40", "haltMins": 2, "distanceKm": 58, "platform": 5 },
+        { "stationCode": "TBM", "arr": "21:08", "dep": "21:10", "haltMins": 2, "distanceKm": 28, "platform": 6 },
+        { "stationCode": "MAS", "arr": "21:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

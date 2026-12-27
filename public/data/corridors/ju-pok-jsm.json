@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "JU-POK-JSM",
+    "name": "Jodhpur – Osian – Phalodi – Pokhran – Jaisalmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 299,
+    "waypoints": [
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      },
+      {
+        "lat": 26.535,
+        "lng": 72.985,
+        "worldX": -2578.77,
+        "worldY": 2.02,
+        "worldZ": -5955.4
+      },
+      {
+        "lat": 26.7265,
+        "lng": 72.9125,
+        "worldX": -2609.85,
+        "worldY": 2.34,
+        "worldZ": -6039.66
+      },
+      {
+        "lat": 26.86,
+        "lng": 72.76,
+        "worldX": -2675.23,
+        "worldY": 2.23,
+        "worldZ": -6098.4
+      },
+      {
+        "lat": 26.975,
+        "lng": 72.595,
+        "worldX": -2745.97,
+        "worldY": 2.14,
+        "worldZ": -6149
+      },
+      {
+        "lat": 27.131,
+        "lng": 72.368,
+        "worldX": -2843.29,
+        "worldY": 1.73,
+        "worldZ": -6217.64
+      },
+      {
+        "lat": 26.96,
+        "lng": 72.18,
+        "worldX": -2923.89,
+        "worldY": 1.78,
+        "worldZ": -6142.4
+      },
+      {
+        "lat": 26.92,
+        "lng": 71.9185,
+        "worldX": -3036,
+        "worldY": 1.81,
+        "worldZ": -6124.8
+      },
+      {
+        "lat": 27.025,
+        "lng": 71.505,
+        "worldX": -3213.28,
+        "worldY": 1.76,
+        "worldZ": -6171
+      },
+      {
+        "lat": 26.985,
+        "lng": 71.265,
+        "worldX": -3316.17,
+        "worldY": 1.74,
+        "worldZ": -6153.4
+      },
+      {
+        "lat": 26.9157,
+        "lng": 70.9083,
+        "worldX": -3469.1,
+        "worldY": 1.72,
+        "worldZ": -6122.91
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    },
+    {
+      "code": "MTW",
+      "name": "Mathania",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.535,
+      "lng": 72.985,
+      "elevationM": 270
+    },
+    {
+      "code": "OSN",
+      "name": "Osian",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.7265,
+      "lng": 72.9125,
+      "elevationM": 312
+    },
+    {
+      "code": "MWA",
+      "name": "Marwar Lohawat",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.975,
+      "lng": 72.595,
+      "elevationM": 285
+    },
+    {
+      "code": "PLCJ",
+      "name": "Phalodi Junction",
+      "distanceKm": 137,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 27.131,
+      "lng": 72.368,
+      "elevationM": 231
+    },
+    {
+      "code": "SHLT",
+      "name": "Shaitansingh Nagar",
+      "distanceKm": 166,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.96,
+      "lng": 72.18,
+      "elevationM": 238
+    },
+    {
+      "code": "POK",
+      "name": "Pokhran",
+      "distanceKm": 194,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.92,
+      "lng": 71.9185,
+      "elevationM": 242
+    },
+    {
+      "code": "SLHA",
+      "name": "Sri Bhadriya Lathi",
+      "distanceKm": 234,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.025,
+      "lng": 71.505,
+      "elevationM": 235
+    },
+    {
+      "code": "CHB",
+      "name": "Chandan",
+      "distanceKm": 262,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.985,
+      "lng": 71.265,
+      "elevationM": 232
+    },
+    {
+      "code": "JSM",
+      "name": "Jaisalmer",
+      "distanceKm": 299,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 26.9157,
+      "lng": 70.9083,
+      "elevationM": 229
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14801",
+      "name": "Jodhpur–Indore Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "20:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14802",
+      "name": "Indore–Jodhpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "20:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14863",
+      "name": "Varanasi City–Jodhpur Marudhar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "04:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14864",
+      "name": "Jodhpur–Varanasi City Marudhar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "04:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14865",
+      "name": "Varanasi City–Jaisalmer Marudhar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "05:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14866",
+      "name": "Jaisalmer–Varanasi City Marudhar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 4
+        },
+        {
+          "stationCode": "JU",
+          "arr": "05:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

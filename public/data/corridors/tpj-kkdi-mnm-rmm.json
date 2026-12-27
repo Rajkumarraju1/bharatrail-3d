@@ -1,0 +1,370 @@
+{
+  "corridor": {
+    "id": "TPJ-KKDI-MNM-RMM",
+    "name": "Tiruchchirappalli Jn – Karaikkudi Jn – Manamadurai Jn – Rameswaram Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 268,
+    "waypoints": [
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      },
+      {
+        "lat": 10.573,
+        "lng": 78.786,
+        "worldX": -91.75,
+        "worldY": 0.7,
+        "worldZ": 1067.88
+      },
+      {
+        "lat": 10.379,
+        "lng": 78.821,
+        "worldX": -76.74,
+        "worldY": 0.69,
+        "worldZ": 1153.24
+      },
+      {
+        "lat": 10.172,
+        "lng": 78.784,
+        "worldX": -92.6,
+        "worldY": 0.66,
+        "worldZ": 1244.32
+      },
+      {
+        "lat": 10.072,
+        "lng": 78.784,
+        "worldX": -92.6,
+        "worldY": 0.63,
+        "worldZ": 1288.32
+      },
+      {
+        "lat": 9.935,
+        "lng": 78.645,
+        "worldX": -152.2,
+        "worldY": 0.54,
+        "worldZ": 1348.6
+      },
+      {
+        "lat": 9.847,
+        "lng": 78.486,
+        "worldX": -220.36,
+        "worldY": 0.53,
+        "worldZ": 1387.32
+      },
+      {
+        "lat": 9.692,
+        "lng": 78.448,
+        "worldX": -236.66,
+        "worldY": 0.48,
+        "worldZ": 1455.52
+      },
+      {
+        "lat": 9.543,
+        "lng": 78.591,
+        "worldX": -175.35,
+        "worldY": 0.32,
+        "worldZ": 1521.08
+      },
+      {
+        "lat": 9.364,
+        "lng": 78.831,
+        "worldX": -72.45,
+        "worldY": 0.09,
+        "worldZ": 1599.84
+      },
+      {
+        "lat": 9.277,
+        "lng": 79.126,
+        "worldX": 54.02,
+        "worldY": 0.06,
+        "worldZ": 1638.12
+      },
+      {
+        "lat": 9.288,
+        "lng": 79.313,
+        "worldX": 134.19,
+        "worldY": 0.06,
+        "worldZ": 1633.28
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TPJ",
+      "name": "Tiruchchirappalli Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    },
+    {
+      "code": "KRNR",
+      "name": "Keeranur",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.573,
+      "lng": 78.786,
+      "elevationM": 94
+    },
+    {
+      "code": "PDKT",
+      "name": "Pudukkottai",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 10.379,
+      "lng": 78.821,
+      "elevationM": 92
+    },
+    {
+      "code": "CTND",
+      "name": "Chettinad",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.172,
+      "lng": 78.784,
+      "elevationM": 88
+    },
+    {
+      "code": "KKDI",
+      "name": "Karaikkudi Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.072,
+      "lng": 78.784,
+      "elevationM": 84
+    },
+    {
+      "code": "KLL",
+      "name": "Kallal",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.935,
+      "lng": 78.645,
+      "elevationM": 72
+    },
+    {
+      "code": "SVGA",
+      "name": "Sivaganga",
+      "distanceKm": 131,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.847,
+      "lng": 78.486,
+      "elevationM": 70
+    },
+    {
+      "code": "MNM",
+      "name": "Manamadurai Junction",
+      "distanceKm": 151,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 9.692,
+      "lng": 78.448,
+      "elevationM": 64
+    },
+    {
+      "code": "PMK",
+      "name": "Paramakkudi",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.543,
+      "lng": 78.591,
+      "elevationM": 42
+    },
+    {
+      "code": "RMD",
+      "name": "Ramanathapuram",
+      "distanceKm": 211,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.364,
+      "lng": 78.831,
+      "elevationM": 12
+    },
+    {
+      "code": "MMM",
+      "name": "Mandapam",
+      "distanceKm": 247,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.277,
+      "lng": 79.126,
+      "elevationM": 8
+    },
+    {
+      "code": "RMM",
+      "name": "Rameswaram",
+      "distanceKm": 268,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 9.288,
+      "lng": 79.313,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16751",
+      "name": "Chennai Egmore–Rameswaram Boat Mail Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RMM",
+          "arr": "10:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16752",
+      "name": "Rameswaram–Chennai Egmore Boat Mail Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RMM",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 2
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "20:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22661",
+      "name": "Chennai Egmore–Rameswaram Sethu SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RMM",
+          "arr": "04:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22662",
+      "name": "Rameswaram–Chennai Egmore Sethu SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RMM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 2
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "04:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16851",
+      "name": "Chennai Egmore–Rameswaram Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RMM",
+          "arr": "05:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16852",
+      "name": "Rameswaram–Chennai Egmore Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RMM",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 268,
+          "platform": 4
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "05:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

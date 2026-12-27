@@ -1,0 +1,593 @@
+{
+  "corridor": {
+    "id": "BPL-NGP",
+    "name": "Bhopal – Nagpur Corridor",
+    "zones": [
+      "WCR",
+      "CR"
+    ],
+    "totalDistanceKm": 390,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 22.9908,
+        "lng": 77.5612,
+        "worldX": -616.85,
+        "worldY": 3.41,
+        "worldZ": -4395.95
+      },
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      },
+      {
+        "lat": 22.3458,
+        "lng": 77.8482,
+        "worldX": -493.8,
+        "worldY": 3.07,
+        "worldZ": -4112.15
+      },
+      {
+        "lat": 22.0947,
+        "lng": 77.9681,
+        "worldX": -442.4,
+        "worldY": 3.84,
+        "worldZ": -4001.67
+      },
+      {
+        "lat": 21.9016,
+        "lng": 77.9022,
+        "worldX": -470.65,
+        "worldY": 4.93,
+        "worldZ": -3916.7
+      },
+      {
+        "lat": 21.7712,
+        "lng": 78.2572,
+        "worldX": -318.46,
+        "worldY": 5.61,
+        "worldZ": -3859.33
+      },
+      {
+        "lat": 21.5947,
+        "lng": 78.5269,
+        "worldX": -202.83,
+        "worldY": 3.55,
+        "worldZ": -3781.67
+      },
+      {
+        "lat": 21.2725,
+        "lng": 78.5872,
+        "worldX": -176.98,
+        "worldY": 3.13,
+        "worldZ": -3639.9
+      },
+      {
+        "lat": 21.1517,
+        "lng": 79.0887,
+        "worldX": 38.03,
+        "worldY": 2.32,
+        "worldZ": -3586.75
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "ODG",
+      "name": "Obaidullaganj",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9908,
+      "lng": 77.5612,
+      "elevationM": 455
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    },
+    {
+      "code": "DHR",
+      "name": "Dhodramohar",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.3458,
+      "lng": 77.8482,
+      "elevationM": 410
+    },
+    {
+      "code": "GDYA",
+      "name": "Ghoradongri",
+      "distanceKm": 169,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.0947,
+      "lng": 77.9681,
+      "elevationM": 512
+    },
+    {
+      "code": "BZU",
+      "name": "Betul",
+      "distanceKm": 205,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 21.9016,
+      "lng": 77.9022,
+      "elevationM": 658
+    },
+    {
+      "code": "MTY",
+      "name": "Multai",
+      "distanceKm": 251,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.7712,
+      "lng": 78.2572,
+      "elevationM": 748
+    },
+    {
+      "code": "PAR",
+      "name": "Pandhurna",
+      "distanceKm": 292,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.5947,
+      "lng": 78.5269,
+      "elevationM": 474
+    },
+    {
+      "code": "KATL",
+      "name": "Katol",
+      "distanceKm": 335,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.2725,
+      "lng": 78.5872,
+      "elevationM": 417
+    },
+    {
+      "code": "NGP",
+      "name": "Nagpur Junction",
+      "distanceKm": 390,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.1517,
+      "lng": 79.0887,
+      "elevationM": 310
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22125",
+      "name": "Bhopal–Nagpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "06:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ET",
+          "arr": "07:12",
+          "dep": "07:16",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 1
+        },
+        {
+          "stationCode": "BZU",
+          "arr": "08:36",
+          "dep": "08:39",
+          "haltMins": 3,
+          "distanceKm": 205,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "10:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22126",
+      "name": "Nagpur–Bhopal Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "14:30",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 2
+        },
+        {
+          "stationCode": "BZU",
+          "arr": "16:44",
+          "dep": "16:47",
+          "haltMins": 3,
+          "distanceKm": 205,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "18:08",
+          "dep": "18:12",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12061",
+      "name": "Bhopal–Nagpur Satpura Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "20:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ODG",
+          "arr": "21:05",
+          "dep": "21:07",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "ET",
+          "arr": "22:02",
+          "dep": "22:08",
+          "haltMins": 6,
+          "distanceKm": 98,
+          "platform": 3
+        },
+        {
+          "stationCode": "BZU",
+          "arr": "23:38",
+          "dep": "23:43",
+          "haltMins": 5,
+          "distanceKm": 205,
+          "platform": 3
+        },
+        {
+          "stationCode": "MTY",
+          "arr": "00:24",
+          "dep": "00:27",
+          "haltMins": 3,
+          "distanceKm": 251,
+          "platform": 1
+        },
+        {
+          "stationCode": "PAR",
+          "arr": "01:02",
+          "dep": "01:05",
+          "haltMins": 3,
+          "distanceKm": 292,
+          "platform": 1
+        },
+        {
+          "stationCode": "KATL",
+          "arr": "01:38",
+          "dep": "01:41",
+          "haltMins": 3,
+          "distanceKm": 335,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12160",
+      "name": "Nagpur–Bhopal Satpura Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "20:45",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 4
+        },
+        {
+          "stationCode": "KATL",
+          "arr": "21:35",
+          "dep": "21:38",
+          "haltMins": 3,
+          "distanceKm": 335,
+          "platform": 2
+        },
+        {
+          "stationCode": "PAR",
+          "arr": "22:12",
+          "dep": "22:15",
+          "haltMins": 3,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "MTY",
+          "arr": "22:50",
+          "dep": "22:53",
+          "haltMins": 3,
+          "distanceKm": 251,
+          "platform": 2
+        },
+        {
+          "stationCode": "BZU",
+          "arr": "23:34",
+          "dep": "23:39",
+          "haltMins": 5,
+          "distanceKm": 205,
+          "platform": 4
+        },
+        {
+          "stationCode": "GDYA",
+          "arr": "00:10",
+          "dep": "00:13",
+          "haltMins": 3,
+          "distanceKm": 169,
+          "platform": 1
+        },
+        {
+          "stationCode": "ET",
+          "arr": "01:18",
+          "dep": "01:24",
+          "haltMins": 6,
+          "distanceKm": 98,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12155",
+      "name": "Bhopal–Nagpur Deccan Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "21:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "ODG",
+          "arr": "21:54",
+          "dep": "21:56",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "22:58",
+          "dep": "23:04",
+          "haltMins": 6,
+          "distanceKm": 98,
+          "platform": 5
+        },
+        {
+          "stationCode": "DHR",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 1
+        },
+        {
+          "stationCode": "GDYA",
+          "arr": "00:18",
+          "dep": "00:21",
+          "haltMins": 3,
+          "distanceKm": 169,
+          "platform": 2
+        },
+        {
+          "stationCode": "BZU",
+          "arr": "01:02",
+          "dep": "01:07",
+          "haltMins": 5,
+          "distanceKm": 205,
+          "platform": 5
+        },
+        {
+          "stationCode": "MTY",
+          "arr": "01:54",
+          "dep": "01:57",
+          "haltMins": 3,
+          "distanceKm": 251,
+          "platform": 3
+        },
+        {
+          "stationCode": "PAR",
+          "arr": "02:38",
+          "dep": "02:41",
+          "haltMins": 3,
+          "distanceKm": 292,
+          "platform": 3
+        },
+        {
+          "stationCode": "KATL",
+          "arr": "03:20",
+          "dep": "03:23",
+          "haltMins": 3,
+          "distanceKm": 335,
+          "platform": 3
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "04:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "12156",
+      "name": "Nagpur–Bhopal Gondwana Overnight Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "21:00",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 6
+        },
+        {
+          "stationCode": "KATL",
+          "arr": "21:58",
+          "dep": "22:01",
+          "haltMins": 3,
+          "distanceKm": 335,
+          "platform": 4
+        },
+        {
+          "stationCode": "PAR",
+          "arr": "22:42",
+          "dep": "22:45",
+          "haltMins": 3,
+          "distanceKm": 292,
+          "platform": 4
+        },
+        {
+          "stationCode": "MTY",
+          "arr": "23:28",
+          "dep": "23:31",
+          "haltMins": 3,
+          "distanceKm": 251,
+          "platform": 4
+        },
+        {
+          "stationCode": "BZU",
+          "arr": "00:16",
+          "dep": "00:21",
+          "haltMins": 5,
+          "distanceKm": 205,
+          "platform": 6
+        },
+        {
+          "stationCode": "GDYA",
+          "arr": "01:02",
+          "dep": "01:05",
+          "haltMins": 3,
+          "distanceKm": 169,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHR",
+          "arr": "01:40",
+          "dep": "01:42",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "02:24",
+          "dep": "02:30",
+          "haltMins": 6,
+          "distanceKm": 98,
+          "platform": 6
+        },
+        {
+          "stationCode": "ODG",
+          "arr": "03:32",
+          "dep": "03:34",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 3
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "04:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

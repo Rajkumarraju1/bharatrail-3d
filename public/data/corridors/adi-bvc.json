@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "ADI-BVC",
+    "name": "Ahmedabad – Surendranagar – Botad – Bhavnagar Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 295,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 23.1229,
+        "lng": 72.0545,
+        "worldX": -2977.69,
+        "worldY": 0.21,
+        "worldZ": -4454.08
+      },
+      {
+        "lat": 22.7285,
+        "lng": 71.6378,
+        "worldX": -3156.34,
+        "worldY": 0.55,
+        "worldZ": -4280.54
+      },
+      {
+        "lat": 22.58,
+        "lng": 71.64,
+        "worldX": -3155.4,
+        "worldY": 0.55,
+        "worldZ": -4215.2
+      },
+      {
+        "lat": 22.362,
+        "lng": 71.706,
+        "worldX": -3127.1,
+        "worldY": 0.48,
+        "worldZ": -4119.28
+      },
+      {
+        "lat": 22.1716,
+        "lng": 71.6626,
+        "worldX": -3145.71,
+        "worldY": 0.55,
+        "worldZ": -4035.5
+      },
+      {
+        "lat": 22.025,
+        "lng": 71.718,
+        "worldX": -3121.96,
+        "worldY": 0.46,
+        "worldZ": -3971
+      },
+      {
+        "lat": 21.8832,
+        "lng": 71.7712,
+        "worldX": -3099.15,
+        "worldY": 0.42,
+        "worldZ": -3908.61
+      },
+      {
+        "lat": 21.72,
+        "lng": 71.875,
+        "worldX": -3054.65,
+        "worldY": 0.32,
+        "worldZ": -3836.8
+      },
+      {
+        "lat": 21.72,
+        "lng": 71.96,
+        "worldX": -3018.21,
+        "worldY": 0.24,
+        "worldZ": -3836.8
+      },
+      {
+        "lat": 21.7685,
+        "lng": 72.1265,
+        "worldX": -2946.83,
+        "worldY": 0.1,
+        "worldZ": -3858.14
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "VG",
+      "name": "Viramgam Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1229,
+      "lng": 72.0545,
+      "elevationM": 28
+    },
+    {
+      "code": "SUNR",
+      "name": "Surendranagar Junction",
+      "distanceKm": 131,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7285,
+      "lng": 71.6378,
+      "elevationM": 73
+    },
+    {
+      "code": "RAN",
+      "name": "Ranpur",
+      "distanceKm": 170,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.362,
+      "lng": 71.706,
+      "elevationM": 64
+    },
+    {
+      "code": "BTD",
+      "name": "Botad Junction",
+      "distanceKm": 191,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.1716,
+      "lng": 71.6626,
+      "elevationM": 74
+    },
+    {
+      "code": "NGD",
+      "name": "Ningala Junction",
+      "distanceKm": 213,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 22.025,
+      "lng": 71.718,
+      "elevationM": 62
+    },
+    {
+      "code": "DLJ",
+      "name": "Dhola Junction",
+      "distanceKm": 231,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.8832,
+      "lng": 71.7712,
+      "elevationM": 56
+    },
+    {
+      "code": "SNGD",
+      "name": "Songadh",
+      "distanceKm": 254,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.72,
+      "lng": 71.875,
+      "elevationM": 42
+    },
+    {
+      "code": "SON",
+      "name": "Sihor Gujarat Junction",
+      "distanceKm": 274,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 21.72,
+      "lng": 71.96,
+      "elevationM": 32
+    },
+    {
+      "code": "BVC",
+      "name": "Bhavnagar Terminus",
+      "distanceKm": 295,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 21.7685,
+      "lng": 72.1265,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20965",
+      "name": "Sabarmati–Bhavnagar Terminus Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BVC",
+          "arr": "20:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 295,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20966",
+      "name": "Bhavnagar Terminus–Sabarmati Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BVC",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 295,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "20:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22963",
+      "name": "Bandra Terminus–Bhavnagar Terminus SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BVC",
+          "arr": "04:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 295,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22964",
+      "name": "Bhavnagar Terminus–Bandra Terminus SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BVC",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 295,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "04:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20967",
+      "name": "Sabarmati–Bhavnagar Terminus SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BVC",
+          "arr": "04:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 295,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20968",
+      "name": "Bhavnagar Terminus–Sabarmati SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BVC",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 295,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "05:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

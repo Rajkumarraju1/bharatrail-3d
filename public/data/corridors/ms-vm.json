@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "MS-VM",
+    "name": "Chennai Egmore – Tambaram – Villupuram Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 159,
+    "waypoints": [
+      {
+        "lat": 13.0819,
+        "lng": 80.2753,
+        "worldX": 546.75,
+        "worldY": 0.09,
+        "worldZ": -36.04
+      },
+      {
+        "lat": 13.0034,
+        "lng": 80.1967,
+        "worldX": 513.05,
+        "worldY": 0.16,
+        "worldZ": -1.5
+      },
+      {
+        "lat": 12.9249,
+        "lng": 80.118,
+        "worldX": 479.31,
+        "worldY": 0.24,
+        "worldZ": 33.04
+      },
+      {
+        "lat": 12.8094,
+        "lng": 80.0493,
+        "worldX": 449.86,
+        "worldY": 0.26,
+        "worldZ": 83.86
+      },
+      {
+        "lat": 12.6939,
+        "lng": 79.9806,
+        "worldX": 420.41,
+        "worldY": 0.28,
+        "worldZ": 134.68
+      },
+      {
+        "lat": 12.56,
+        "lng": 79.9033,
+        "worldX": 387.27,
+        "worldY": 0.34,
+        "worldZ": 193.6
+      },
+      {
+        "lat": 12.426,
+        "lng": 79.826,
+        "worldX": 354.13,
+        "worldY": 0.39,
+        "worldZ": 252.56
+      },
+      {
+        "lat": 12.329,
+        "lng": 79.74,
+        "worldX": 317.25,
+        "worldY": 0.38,
+        "worldZ": 295.24
+      },
+      {
+        "lat": 12.232,
+        "lng": 79.654,
+        "worldX": 280.38,
+        "worldY": 0.36,
+        "worldZ": 337.92
+      },
+      {
+        "lat": 12.0844,
+        "lng": 79.576,
+        "worldX": 246.94,
+        "worldY": 0.34,
+        "worldZ": 402.86
+      },
+      {
+        "lat": 11.9367,
+        "lng": 79.4979,
+        "worldX": 213.46,
+        "worldY": 0.32,
+        "worldZ": 467.85
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MS",
+      "name": "Chennai Egmore",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 11,
+      "lat": 13.0819,
+      "lng": 80.2753,
+      "elevationM": 12
+    },
+    {
+      "code": "TBM",
+      "name": "Tambaram",
+      "distanceKm": 25,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 12.9249,
+      "lng": 80.118,
+      "elevationM": 32
+    },
+    {
+      "code": "CGL",
+      "name": "Chengalpattu Junction",
+      "distanceKm": 56,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 12.6939,
+      "lng": 79.9806,
+      "elevationM": 38
+    },
+    {
+      "code": "MLMR",
+      "name": "Melmaruvathur",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.426,
+      "lng": 79.826,
+      "elevationM": 52
+    },
+    {
+      "code": "TMV",
+      "name": "Tindivanam",
+      "distanceKm": 122,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.232,
+      "lng": 79.654,
+      "elevationM": 48
+    },
+    {
+      "code": "VM",
+      "name": "Villupuram Junction",
+      "distanceKm": 159,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.9367,
+      "lng": 79.4979,
+      "elevationM": 42
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12605",
+      "name": "Chennai Egmore–Karaikkudi Pallavan SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MS",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VM",
+          "arr": "08:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 159,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12606",
+      "name": "Karaikkudi–Chennai Egmore Pallavan SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 159,
+          "platform": 2
+        },
+        {
+          "stationCode": "MS",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12653",
+      "name": "Chennai Egmore–Tiruchchirappalli Rockfort SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MS",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VM",
+          "arr": "02:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 159,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12654",
+      "name": "Tiruchchirappalli–Chennai Egmore Rockfort SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 159,
+          "platform": 2
+        },
+        {
+          "stationCode": "MS",
+          "arr": "02:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12631",
+      "name": "Chennai Egmore–Tirunelveli Nellai SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MS",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VM",
+          "arr": "03:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 159,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12632",
+      "name": "Tirunelveli–Chennai Egmore Nellai SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 159,
+          "platform": 4
+        },
+        {
+          "stationCode": "MS",
+          "arr": "03:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "SCL-BHRB",
+    "name": "Silchar – Katakhal – Hailakandi – Bairabi Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 102,
+    "waypoints": [
+      {
+        "lat": 24.83,
+        "lng": 92.78,
+        "worldX": 5907.8,
+        "worldY": 0.19,
+        "worldZ": -5205.2
+      },
+      {
+        "lat": 24.8233,
+        "lng": 92.7367,
+        "worldX": 5889.24,
+        "worldY": 0.18,
+        "worldZ": -5202.25
+      },
+      {
+        "lat": 24.8167,
+        "lng": 92.6933,
+        "worldX": 5870.63,
+        "worldY": 0.18,
+        "worldZ": -5199.35
+      },
+      {
+        "lat": 24.81,
+        "lng": 92.65,
+        "worldX": 5852.07,
+        "worldY": 0.17,
+        "worldZ": -5196.4
+      },
+      {
+        "lat": 24.7667,
+        "lng": 92.62,
+        "worldX": 5839.2,
+        "worldY": 0.18,
+        "worldZ": -5177.35
+      },
+      {
+        "lat": 24.7233,
+        "lng": 92.59,
+        "worldX": 5826.34,
+        "worldY": 0.19,
+        "worldZ": -5158.25
+      },
+      {
+        "lat": 24.68,
+        "lng": 92.56,
+        "worldX": 5813.48,
+        "worldY": 0.2,
+        "worldZ": -5139.2
+      },
+      {
+        "lat": 24.6233,
+        "lng": 92.5633,
+        "worldX": 5814.9,
+        "worldY": 0.22,
+        "worldZ": -5114.25
+      },
+      {
+        "lat": 24.5667,
+        "lng": 92.5667,
+        "worldX": 5816.35,
+        "worldY": 0.23,
+        "worldZ": -5089.35
+      },
+      {
+        "lat": 24.51,
+        "lng": 92.57,
+        "worldX": 5817.77,
+        "worldY": 0.26,
+        "worldZ": -5064.4
+      },
+      {
+        "lat": 24.4,
+        "lng": 92.59,
+        "worldX": 5826.34,
+        "worldY": 0.34,
+        "worldZ": -5016
+      },
+      {
+        "lat": 24.29,
+        "lng": 92.61,
+        "worldX": 5834.92,
+        "worldY": 0.43,
+        "worldZ": -4967.6
+      },
+      {
+        "lat": 24.18,
+        "lng": 92.63,
+        "worldX": 5843.49,
+        "worldY": 0.51,
+        "worldZ": -4919.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SCL",
+      "name": "Silchar",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 24.83,
+      "lng": 92.78,
+      "elevationM": 25
+    },
+    {
+      "code": "KTX",
+      "name": "Katakhal Junction",
+      "distanceKm": 19,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 24.81,
+      "lng": 92.65,
+      "elevationM": 23
+    },
+    {
+      "code": "HKD",
+      "name": "Hailakandi",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.68,
+      "lng": 92.56,
+      "elevationM": 26
+    },
+    {
+      "code": "LBR",
+      "name": "Lalabazar",
+      "distanceKm": 68,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.51,
+      "lng": 92.57,
+      "elevationM": 34
+    },
+    {
+      "code": "BHRB",
+      "name": "Bairabi",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.18,
+      "lng": 92.63,
+      "elevationM": 68
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15661",
+      "name": "Ranchi–Kamakhya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SCL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHRB",
+          "arr": "17:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15662",
+      "name": "Kamakhya–Ranchi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BHRB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 2
+        },
+        {
+          "stationCode": "SCL",
+          "arr": "17:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15667",
+      "name": "Gandhidham–Kamakhya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SCL",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHRB",
+          "arr": "01:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15668",
+      "name": "Kamakhya–Gandhidham Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BHRB",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 2
+        },
+        {
+          "stationCode": "SCL",
+          "arr": "01:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15669",
+      "name": "Guwahati–Dibrugarh Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SCL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BHRB",
+          "arr": "01:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15670",
+      "name": "Dibrugarh–Guwahati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BHRB",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 3
+        },
+        {
+          "stationCode": "SCL",
+          "arr": "01:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

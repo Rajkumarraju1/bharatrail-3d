@@ -1,0 +1,535 @@
+{
+  "corridor": {
+    "id": "GTL-UBL",
+    "name": "Guntakal – Hubballi Corridor",
+    "zones": [
+      "SCR",
+      "SWR"
+    ],
+    "totalDistanceKm": 257,
+    "waypoints": [
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      },
+      {
+        "lat": 15.151,
+        "lng": 77.145,
+        "worldX": -795.28,
+        "worldY": 3.44,
+        "worldZ": -946.44
+      },
+      {
+        "lat": 15.1394,
+        "lng": 76.9214,
+        "worldX": -891.14,
+        "worldY": 3.64,
+        "worldZ": -941.34
+      },
+      {
+        "lat": 15.193,
+        "lng": 76.67,
+        "worldX": -998.92,
+        "worldY": 3.54,
+        "worldZ": -964.92
+      },
+      {
+        "lat": 15.2689,
+        "lng": 76.3877,
+        "worldX": -1119.95,
+        "worldY": 3.59,
+        "worldZ": -998.32
+      },
+      {
+        "lat": 15.349,
+        "lng": 76.155,
+        "worldX": -1219.72,
+        "worldY": 3.97,
+        "worldZ": -1033.56
+      },
+      {
+        "lat": 15.3675,
+        "lng": 75.875,
+        "worldX": -1339.76,
+        "worldY": 4.39,
+        "worldZ": -1041.7
+      },
+      {
+        "lat": 15.4292,
+        "lng": 75.6297,
+        "worldX": -1444.92,
+        "worldY": 4.88,
+        "worldZ": -1068.85
+      },
+      {
+        "lat": 15.425,
+        "lng": 75.435,
+        "worldX": -1528.4,
+        "worldY": 4.74,
+        "worldZ": -1067
+      },
+      {
+        "lat": 15.3458,
+        "lng": 75.1494,
+        "worldX": -1650.84,
+        "worldY": 4.81,
+        "worldZ": -1032.15
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    },
+    {
+      "code": "BAY",
+      "name": "Ballari Junction",
+      "distanceKm": 50,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.1394,
+      "lng": 76.9214,
+      "elevationM": 485
+    },
+    {
+      "code": "TNGL",
+      "name": "Toranagallu",
+      "distanceKm": 82,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.193,
+      "lng": 76.67,
+      "elevationM": 472
+    },
+    {
+      "code": "HPT",
+      "name": "Hosapete Junction",
+      "distanceKm": 115,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.2689,
+      "lng": 76.3877,
+      "elevationM": 479
+    },
+    {
+      "code": "KBL",
+      "name": "Koppal",
+      "distanceKm": 143,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.349,
+      "lng": 76.155,
+      "elevationM": 530
+    },
+    {
+      "code": "BNH",
+      "name": "Bhanapur",
+      "distanceKm": 171,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.3675,
+      "lng": 75.875,
+      "elevationM": 585
+    },
+    {
+      "code": "GDG",
+      "name": "Gadag Junction",
+      "distanceKm": 199,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.4292,
+      "lng": 75.6297,
+      "elevationM": 650
+    },
+    {
+      "code": "ANR",
+      "name": "Annigeri",
+      "distanceKm": 228,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.425,
+      "lng": 75.435,
+      "elevationM": 632
+    },
+    {
+      "code": "UBL",
+      "name": "SSS Hubballi Junction",
+      "distanceKm": 257,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 15.3458,
+      "lng": 75.1494,
+      "elevationM": 641
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20689",
+      "name": "Guntakal–Hubballi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "06:55",
+          "dep": "06:57",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 1
+        },
+        {
+          "stationCode": "HPT",
+          "arr": "07:45",
+          "dep": "07:47",
+          "haltMins": 2,
+          "distanceKm": 115,
+          "platform": 1
+        },
+        {
+          "stationCode": "GDG",
+          "arr": "08:48",
+          "dep": "08:50",
+          "haltMins": 2,
+          "distanceKm": 199,
+          "platform": 1
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "09:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 257,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20690",
+      "name": "Hubballi–Guntakal Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "16:10",
+          "haltMins": 0,
+          "distanceKm": 257,
+          "platform": 2
+        },
+        {
+          "stationCode": "GDG",
+          "arr": "16:53",
+          "dep": "16:55",
+          "haltMins": 2,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "HPT",
+          "arr": "17:56",
+          "dep": "17:58",
+          "haltMins": 2,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "18:46",
+          "dep": "18:48",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 2
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12089",
+      "name": "Guntakal–Hubballi Tungabhadra Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "23:21",
+          "dep": "23:23",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 3
+        },
+        {
+          "stationCode": "HPT",
+          "arr": "00:15",
+          "dep": "00:17",
+          "haltMins": 2,
+          "distanceKm": 115,
+          "platform": 3
+        },
+        {
+          "stationCode": "GDG",
+          "arr": "01:24",
+          "dep": "01:26",
+          "haltMins": 2,
+          "distanceKm": 199,
+          "platform": 3
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 257,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12090",
+      "name": "Hubballi–Guntakal Tungabhadra Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "22:35",
+          "haltMins": 0,
+          "distanceKm": 257,
+          "platform": 4
+        },
+        {
+          "stationCode": "GDG",
+          "arr": "23:22",
+          "dep": "23:24",
+          "haltMins": 2,
+          "distanceKm": 199,
+          "platform": 4
+        },
+        {
+          "stationCode": "HPT",
+          "arr": "00:29",
+          "dep": "00:31",
+          "haltMins": 2,
+          "distanceKm": 115,
+          "platform": 1
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "01:23",
+          "dep": "01:25",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 4
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17329",
+      "name": "Guntakal–Hubballi Vijaynagar Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "22:25",
+          "dep": "22:27",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 1
+        },
+        {
+          "stationCode": "TNGL",
+          "arr": "22:55",
+          "dep": "22:57",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 1
+        },
+        {
+          "stationCode": "HPT",
+          "arr": "23:26",
+          "dep": "23:29",
+          "haltMins": 3,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "KBL",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 143,
+          "platform": 1
+        },
+        {
+          "stationCode": "BNH",
+          "arr": "00:20",
+          "dep": "00:22",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 1
+        },
+        {
+          "stationCode": "GDG",
+          "arr": "00:52",
+          "dep": "00:55",
+          "haltMins": 3,
+          "distanceKm": 199,
+          "platform": 1
+        },
+        {
+          "stationCode": "ANR",
+          "arr": "01:21",
+          "dep": "01:23",
+          "haltMins": 2,
+          "distanceKm": 228,
+          "platform": 1
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 257,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17330",
+      "name": "Hubballi–Guntakal Hampi Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "21:25",
+          "haltMins": 0,
+          "distanceKm": 257,
+          "platform": 5
+        },
+        {
+          "stationCode": "ANR",
+          "arr": "21:52",
+          "dep": "21:54",
+          "haltMins": 2,
+          "distanceKm": 228,
+          "platform": 2
+        },
+        {
+          "stationCode": "GDG",
+          "arr": "22:22",
+          "dep": "22:25",
+          "haltMins": 3,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "BNH",
+          "arr": "22:52",
+          "dep": "22:54",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 2
+        },
+        {
+          "stationCode": "KBL",
+          "arr": "23:21",
+          "dep": "23:23",
+          "haltMins": 2,
+          "distanceKm": 143,
+          "platform": 2
+        },
+        {
+          "stationCode": "HPT",
+          "arr": "23:50",
+          "dep": "23:54",
+          "haltMins": 4,
+          "distanceKm": 115,
+          "platform": 4
+        },
+        {
+          "stationCode": "TNGL",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 2
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

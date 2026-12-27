@@ -16,8 +16,15 @@ import {
   computeStationTrackLayout,
   evaluateTurnoutLateralAtKm,
 } from '../engine/routeMath';
-import type { Corridor, CorridorDataset, Station, TrainTelemetry } from '../types/railway';
-import { type CameraFocusRequest, type CameraMode, CameraRig } from './CameraRig';
+import type { Corridor, CorridorDataset, Station, TrainTelemetry, Waypoint } from '../types/railway';
+import {
+  CAMERA_CLIP_PLANES,
+  type CameraFocusRequest,
+  type CameraMode,
+  CameraRig,
+  type DragInteractionMode,
+  PAN_INDIA_OVERVIEW_ANCHORS,
+} from './CameraRig';
 import { CorridorTrack } from './CorridorTrack';
 import { HorizontalRakeScene } from './HorizontalRakeScene';
 import { IndiaMap, computeDeccanTerrainY } from './IndiaMap';
@@ -32,11 +39,18 @@ import { finalizeGeometry } from './geometryUtils';
 export interface RailwayCanvasProps {
   dataset: CorridorDataset;
   telemetryByTrain: Record<string, TrainTelemetry>;
+  assignedPlatformsByTrain?: Record<string, Record<string, number>>;
   simSpeed?: number;
   cameraMode: CameraMode;
+  dragMode?: DragInteractionMode;
   cameraResetSeq?: number;
   selectedTrainNumber: string | null;
   selectedStationCode: string | null;
+  corridorHighlighted?: boolean;
+  highlightedStopCodes?: readonly string[];
+  panIndiaOverview?: boolean;
+  secondaryHighlightWaypoints?: readonly Waypoint[];
+  dynamicRouteWaypoints?: readonly Waypoint[];
   selectedCoachUnitIdx?: number | null;
   selectedSeatNumber?: number | null;
   rakeExplorerOpen?: boolean;
@@ -53,13 +67,28 @@ export interface RailwayCanvasProps {
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
 /**
+ * Computes terrain-skirt top and bottom heights below the ballast embankment,
+ * guaranteeing the skirt tucks underneath embankment/ballast (-0.06..+0.09) and
+ * never rises above tracks/rails even when plateau terrain exceeds local spline elevation.
+ */
+export function computeTerrainSkirtVerticalSpan(
+  trackCenterY: number,
+  rawTerrainY: number
+): { topY: number; baseGroundY: number } {
+  const topY = trackCenterY - 0.02;
+  const clampedTerrainGround = Math.max(-0.34, rawTerrainY - 0.34);
+  const baseGroundY = Math.min(topY - 0.08, clampedTerrainGround);
+  return { topY, baseGroundY };
+}
+
+/**
  * Builds a dark-slate vertex-colored terrain skirt underneath the elevated ballast embankment,
  * smoothly grounding high-elevation plateau sections down onto the Deccan Plateau / India terrain.
  */
 function buildTerrainSkirtGeometry(
   corridor: Corridor,
   stations: Station[],
-  samples = 640
+  samples = Math.min(2600, Math.max(1200, Math.round(corridor.totalDistanceKm * 3.8)))
 ): THREE.BufferGeometry {
   const baseCurve = buildCorridorCurve(corridor.waypoints);
   const stationLayouts = stations.map((s) =>
@@ -90,7 +119,7 @@ function buildTerrainSkirtGeometry(
 
     for (const layout of stationLayouts) {
       if (!layout.isMultiPlatform) continue;
-      if (km < layout.entryStartKm || km > layout.exitEndKm) continue;
+      if (km < layout.entryStartKm - 0.35 || km > layout.exitEndKm + 0.35) continue;
 
       const oddTracks = layout.platformTracks.filter((t) => t.side === -1);
       const evenTracks = layout.platformTracks.filter((t) => t.side === 1);
@@ -107,7 +136,7 @@ function buildTerrainSkirtGeometry(
             maxOdd.trackOffset
           )
         );
-        leftTopHalf = Math.max(leftTopHalf, curLeft + 0.5);
+        leftTopHalf = Math.max(leftTopHalf, curLeft + 0.56);
       }
       if (maxEven) {
         const curRight = Math.abs(
@@ -119,12 +148,14 @@ function buildTerrainSkirtGeometry(
             maxEven.trackOffset
           )
         );
-        rightTopHalf = Math.max(rightTopHalf, curRight + 0.5);
+        rightTopHalf = Math.max(rightTopHalf, curRight + 0.56);
       }
     }
 
-    const baseGroundY = Math.max(-0.08, computeDeccanTerrainY(center.x, center.z) - 0.25);
-    const topY = Math.max(baseGroundY + 0.02, center.y - 0.055);
+    const { topY, baseGroundY } = computeTerrainSkirtVerticalSpan(
+      center.y,
+      computeDeccanTerrainY(center.x, center.z)
+    );
     const drop = Math.max(0.12, topY - baseGroundY);
     const leftBotHalf = leftTopHalf + 0.5 + drop * 0.65;
     const rightBotHalf = rightTopHalf + 0.5 + drop * 0.65;
@@ -242,14 +273,87 @@ class SceneErrorBoundary extends Component<
   }
 }
 
+function SecondaryCorridorHighlightRibbon({
+  waypoints,
+}: {
+  waypoints: readonly Waypoint[];
+}) {
+  const { geometry, material } = useMemo(() => {
+    const baseCurve = buildCorridorCurve([...waypoints]);
+    const pts = baseCurve.getPoints(360).map((p) => new THREE.Vector3(p.x, p.y + 0.34, p.z));
+    const ribbonCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
+    const geo = finalizeGeometry(new THREE.TubeGeometry(ribbonCurve, 260, 0.72, 6, false));
+    const mat = new THREE.MeshBasicMaterial({
+      color: '#fbbf24',
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    return { geometry: geo, material: mat };
+  }, [waypoints]);
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
+
+  return <mesh geometry={geometry} material={material} renderOrder={4} />;
+}
+
+/**
+ * Renders a subtle, rail-width 3D guide polyline ONLY for the extension segment outside
+ * the mapped 3D corridor (e.g. TBM -> MS -> MSB -> SPE), connecting flush onto the first
+ * shared corridor station without obstructing Station View yards.
+ */
+function DynamicRealRouteOverlay({
+  waypoints,
+}: {
+  waypoints: readonly Waypoint[];
+}) {
+  const { geometry, material } = useMemo(() => {
+    const baseCurve = buildCorridorCurve([...waypoints]);
+    const sampleCount = Math.max(64, Math.min(220, waypoints.length * 16));
+    const pts = baseCurve.getPoints(sampleCount).map((p) => new THREE.Vector3(p.x, p.y + 0.06, p.z));
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.25);
+    const geo = finalizeGeometry(new THREE.TubeGeometry(curve, sampleCount, 0.045, 5, false));
+    const mat = new THREE.MeshBasicMaterial({
+      color: '#38bdf8',
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    return { geometry: geo, material: mat };
+  }, [waypoints]);
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
+
+  return <mesh geometry={geometry} material={material} renderOrder={4} />;
+}
+
 export function RailwayCanvas({
   dataset,
   telemetryByTrain,
+  assignedPlatformsByTrain,
   simSpeed = 1,
   cameraMode,
+  dragMode = 'PAN',
   cameraResetSeq = 0,
   selectedTrainNumber,
   selectedStationCode,
+  corridorHighlighted = false,
+  highlightedStopCodes = [],
+  panIndiaOverview = false,
+  secondaryHighlightWaypoints,
+  dynamicRouteWaypoints,
   selectedCoachUnitIdx = null,
   selectedSeatNumber = null,
   rakeExplorerOpen = false,
@@ -282,12 +386,34 @@ export function RailwayCanvas({
     };
   }, []);
 
+  const handleSceneDoubleClick = (
+    e: { stopPropagation: () => void; point: { x: number; y: number; z: number } },
+    preserveDistance: boolean
+  ) => {
+    if (rakeExplorerOpen) return;
+    e.stopPropagation();
+    const p = e.point;
+    if (Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)) {
+      focusSeqRef.current += 1;
+      setFocusRequest({
+        point: [p.x, p.y, p.z],
+        seq: focusSeqRef.current,
+        preserveDistance,
+      });
+    }
+  };
+
   return (
     <div className="relative h-full w-full">
       <SceneErrorBoundary>
         <Canvas
           dpr={[1, 1.5]}
-          camera={{ position: [-32, 480, 720], fov: 46, near: 0.025, far: 36000 }}
+          camera={{
+            position: [...PAN_INDIA_OVERVIEW_ANCHORS.position],
+            fov: 46,
+            near: CAMERA_CLIP_PLANES.closeNear,
+            far: CAMERA_CLIP_PLANES.far,
+          }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
           className="h-full w-full"
           onCreated={({ gl }) => {
@@ -309,59 +435,65 @@ export function RailwayCanvas({
           }}
         >
           <color attach="background" args={['#040812']} />
-          <fog attach="fog" args={['#040812', 11000, 34000]} />
+          <fog attach="fog" args={['#040812', 11000, 30000]} />
 
           <ambientLight intensity={0.48} />
           <hemisphereLight args={['#93c5fd', '#0f172a', 0.78]} />
           <directionalLight position={[220, 420, 180]} intensity={1.45} color="#f8fafc" />
           <directionalLight position={[-240, 160, -260]} intensity={0.65} color="#38bdf8" />
 
-          <group
-            visible={!rakeExplorerOpen}
-            onDoubleClick={(e) => {
-              if (rakeExplorerOpen) return;
-              e.stopPropagation();
-              const p = e.point;
-              if (Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)) {
-                focusSeqRef.current += 1;
-                setFocusRequest({
-                  point: [p.x, p.y, p.z],
-                  seq: focusSeqRef.current,
-                });
-              }
-            }}
-          >
-            <IndiaMap corridor={dataset.corridor} />
-            <CorridorTerrainSkirt corridor={dataset.corridor} stations={dataset.stations} />
+          <group key={`corridor-scene-${dataset.corridor.id}`} visible={!rakeExplorerOpen}>
+            <group onDoubleClick={(e) => handleSceneDoubleClick(e, true)}>
+              <IndiaMap corridor={dataset.corridor} />
+              <CorridorTerrainSkirt corridor={dataset.corridor} stations={dataset.stations} />
+            </group>
 
-            <Suspense fallback={null}>
-              <CorridorTrack
-                corridor={dataset.corridor}
-                stations={dataset.stations}
-                trains={dataset.trains}
-                telemetryByTrain={telemetryByTrain}
-                cameraMode={cameraMode}
-                selectedStationCode={selectedStationCode}
-                compactStationLabels={cameraMode === 'STATION'}
-                showStationLabels={showCorridorHtmlLabels}
-                onSelectStation={onSelectStation}
-              />
+            <group onDoubleClick={(e) => handleSceneDoubleClick(e, false)}>
+              <Suspense fallback={null}>
+                <CorridorTrack
+                  corridor={dataset.corridor}
+                  stations={dataset.stations}
+                  trains={dataset.trains}
+                  telemetryByTrain={telemetryByTrain}
+                  cameraMode={cameraMode}
+                  selectedStationCode={selectedStationCode}
+                  corridorHighlighted={corridorHighlighted}
+                  highlightedStopCodes={highlightedStopCodes}
+                  compactStationLabels={cameraMode === 'STATION'}
+                  showStationLabels={!panIndiaOverview && showCorridorHtmlLabels}
+                  onSelectStation={onSelectStation}
+                />
 
-              <TrainFleet
-                corridor={dataset.corridor}
-                stations={dataset.stations}
-                trains={dataset.trains}
-                telemetryByTrain={telemetryByTrain}
-                simSpeed={simSpeed}
-                selectedTrainNumber={selectedTrainNumber}
-                selectedCoachUnitIdx={selectedCoachUnitIdx}
-                selectedSeatNumber={selectedSeatNumber}
-                showTrainLabels={showCorridorHtmlLabels}
-                onSelectTrain={onSelectTrain}
-                trainPoseMapRef={trainPoseMapRef}
-                activeSeatPoseRef={activeSeatPoseRef}
-              />
-            </Suspense>
+                {corridorHighlighted &&
+                  secondaryHighlightWaypoints &&
+                  secondaryHighlightWaypoints.length >= 2 && (
+                    <SecondaryCorridorHighlightRibbon waypoints={secondaryHighlightWaypoints} />
+                  )}
+
+                {cameraMode !== 'STATION' &&
+                  dynamicRouteWaypoints &&
+                  dynamicRouteWaypoints.length >= 2 && (
+                    <DynamicRealRouteOverlay waypoints={dynamicRouteWaypoints} />
+                  )}
+
+                <TrainFleet
+                  corridor={dataset.corridor}
+                  stations={dataset.stations}
+                  trains={dataset.trains}
+                  telemetryByTrain={telemetryByTrain}
+                  assignedPlatformsByTrain={assignedPlatformsByTrain}
+                  cameraMode={cameraMode}
+                  simSpeed={simSpeed}
+                  selectedTrainNumber={selectedTrainNumber}
+                  selectedCoachUnitIdx={selectedCoachUnitIdx}
+                  selectedSeatNumber={selectedSeatNumber}
+                  showTrainLabels={!panIndiaOverview && showCorridorHtmlLabels}
+                  onSelectTrain={onSelectTrain}
+                  trainPoseMapRef={trainPoseMapRef}
+                  activeSeatPoseRef={activeSeatPoseRef}
+                />
+              </Suspense>
+            </group>
           </group>
 
           {rakeExplorerOpen && selectedTrainNumber ? (
@@ -369,6 +501,7 @@ export function RailwayCanvas({
               const rakeTrain = dataset.trains.find((t) => t.trainNumber === selectedTrainNumber);
               return rakeTrain ? (
                 <HorizontalRakeScene
+                  key={`rake-${dataset.corridor.id}-${selectedTrainNumber}`}
                   train={rakeTrain}
                   selectedUnitIdx={selectedCoachUnitIdx ?? 0}
                   selectedSeatNumber={selectedSeatNumber}
@@ -383,9 +516,13 @@ export function RailwayCanvas({
             })()
           ) : (
             <CameraRig
+              key="camera-rig-main"
               corridor={dataset.corridor}
               stations={dataset.stations}
               cameraMode={cameraMode}
+              dragMode={dragMode}
+              panIndiaOverview={panIndiaOverview}
+              secondaryHighlightWaypoints={secondaryHighlightWaypoints}
               cameraResetSeq={cameraResetSeq}
               focusRequest={focusRequest}
               selectedTrainNumber={selectedTrainNumber}

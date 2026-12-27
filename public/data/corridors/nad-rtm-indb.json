@@ -1,0 +1,331 @@
+{
+  "corridor": {
+    "id": "NAD-RTM-INDB",
+    "name": "Nagda Jn – Ratlam Jn – Indore Jn Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 154,
+    "waypoints": [
+      {
+        "lat": 23.4583,
+        "lng": 75.4176,
+        "worldX": -1535.86,
+        "worldY": 3.49,
+        "worldZ": -4601.65
+      },
+      {
+        "lat": 23.4302,
+        "lng": 75.3298,
+        "worldX": -1573.5,
+        "worldY": 3.55,
+        "worldZ": -4589.29
+      },
+      {
+        "lat": 23.402,
+        "lng": 75.242,
+        "worldX": -1611.14,
+        "worldY": 3.61,
+        "worldZ": -4576.88
+      },
+      {
+        "lat": 23.3717,
+        "lng": 75.1458,
+        "worldX": -1652.38,
+        "worldY": 3.66,
+        "worldZ": -4563.55
+      },
+      {
+        "lat": 23.3414,
+        "lng": 75.0497,
+        "worldX": -1693.58,
+        "worldY": 3.71,
+        "worldZ": -4550.22
+      },
+      {
+        "lat": 23.2807,
+        "lng": 75.0148,
+        "worldX": -1708.55,
+        "worldY": 3.69,
+        "worldZ": -4523.51
+      },
+      {
+        "lat": 23.22,
+        "lng": 74.98,
+        "worldX": -1723.47,
+        "worldY": 3.67,
+        "worldZ": -4496.8
+      },
+      {
+        "lat": 23.14,
+        "lng": 75.035,
+        "worldX": -1699.89,
+        "worldY": 3.67,
+        "worldZ": -4461.6
+      },
+      {
+        "lat": 23.06,
+        "lng": 75.09,
+        "worldX": -1676.31,
+        "worldY": 3.66,
+        "worldZ": -4426.4
+      },
+      {
+        "lat": 23.0543,
+        "lng": 75.2361,
+        "worldX": -1613.67,
+        "worldY": 3.65,
+        "worldZ": -4423.89
+      },
+      {
+        "lat": 23.0487,
+        "lng": 75.3822,
+        "worldX": -1551.03,
+        "worldY": 3.65,
+        "worldZ": -4421.43
+      },
+      {
+        "lat": 22.991,
+        "lng": 75.5147,
+        "worldX": -1494.23,
+        "worldY": 3.73,
+        "worldZ": -4396.04
+      },
+      {
+        "lat": 22.9333,
+        "lng": 75.6472,
+        "worldX": -1437.42,
+        "worldY": 3.81,
+        "worldZ": -4370.65
+      },
+      {
+        "lat": 22.8255,
+        "lng": 75.7585,
+        "worldX": -1389.71,
+        "worldY": 3.98,
+        "worldZ": -4323.22
+      },
+      {
+        "lat": 22.7176,
+        "lng": 75.8698,
+        "worldX": -1341.99,
+        "worldY": 4.15,
+        "worldZ": -4275.74
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NAD",
+      "name": "Nagda Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.4583,
+      "lng": 75.4176,
+      "elevationM": 465
+    },
+    {
+      "code": "KCH",
+      "name": "Khachrod",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.402,
+      "lng": 75.242,
+      "elevationM": 482
+    },
+    {
+      "code": "RTM",
+      "name": "Ratlam Junction",
+      "distanceKm": 42,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.3414,
+      "lng": 75.0497,
+      "elevationM": 494
+    },
+    {
+      "code": "BNG",
+      "name": "Barnagar",
+      "distanceKm": 90,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.0487,
+      "lng": 75.3822,
+      "elevationM": 486
+    },
+    {
+      "code": "FTD",
+      "name": "Fatehabad Chandrawatiganj",
+      "distanceKm": 121,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.9333,
+      "lng": 75.6472,
+      "elevationM": 508
+    },
+    {
+      "code": "INDB",
+      "name": "Indore Junction",
+      "distanceKm": 154,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7176,
+      "lng": 75.8698,
+      "elevationM": 553
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12961",
+      "name": "Mumbai Central–Indore Avantika SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NAD",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "18:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12962",
+      "name": "Indore–Mumbai Central Avantika SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "18:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14317",
+      "name": "Indore–Yog Nagari Rishikesh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NAD",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "02:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14318",
+      "name": "Yog Nagari Rishikesh–Indore Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "02:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19301",
+      "name": "Dr. Ambedkar Nagar–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NAD",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "02:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19302",
+      "name": "Yesvantpur–Dr. Ambedkar Nagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 4
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "LRJ-SRE",
+    "name": "Laksar Jn – Roorkee – Saharanpur Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 54,
+    "waypoints": [
+      {
+        "lat": 29.758,
+        "lng": 78.095,
+        "worldX": -387.99,
+        "worldY": 1.81,
+        "worldZ": -7373.52
+      },
+      {
+        "lat": 29.7773,
+        "lng": 78.0536,
+        "worldX": -405.74,
+        "worldY": 1.85,
+        "worldZ": -7382.01
+      },
+      {
+        "lat": 29.7965,
+        "lng": 78.0122,
+        "worldX": -423.49,
+        "worldY": 1.89,
+        "worldZ": -7390.46
+      },
+      {
+        "lat": 29.8158,
+        "lng": 77.9708,
+        "worldX": -441.24,
+        "worldY": 1.93,
+        "worldZ": -7398.95
+      },
+      {
+        "lat": 29.835,
+        "lng": 77.9294,
+        "worldX": -458.99,
+        "worldY": 1.97,
+        "worldZ": -7407.4
+      },
+      {
+        "lat": 29.8543,
+        "lng": 77.888,
+        "worldX": -476.74,
+        "worldY": 2.01,
+        "worldZ": -7415.89
+      },
+      {
+        "lat": 29.8762,
+        "lng": 77.8195,
+        "worldX": -506.11,
+        "worldY": 2.01,
+        "worldZ": -7425.53
+      },
+      {
+        "lat": 29.8982,
+        "lng": 77.7509,
+        "worldX": -535.52,
+        "worldY": 2.02,
+        "worldZ": -7435.21
+      },
+      {
+        "lat": 29.9201,
+        "lng": 77.6824,
+        "worldX": -564.89,
+        "worldY": 2.02,
+        "worldZ": -7444.84
+      },
+      {
+        "lat": 29.9421,
+        "lng": 77.6138,
+        "worldX": -594.3,
+        "worldY": 2.02,
+        "worldZ": -7454.52
+      },
+      {
+        "lat": 29.964,
+        "lng": 77.5453,
+        "worldX": -623.66,
+        "worldY": 2.02,
+        "worldZ": -7464.16
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LRJ",
+      "name": "Laksar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.758,
+      "lng": 78.095,
+      "elevationM": 242
+    },
+    {
+      "code": "RK",
+      "name": "Roorkee",
+      "distanceKm": 19,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 29.8543,
+      "lng": 77.888,
+      "elevationM": 268
+    },
+    {
+      "code": "SRE",
+      "name": "Saharanpur Junction",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 29.964,
+      "lng": 77.5453,
+      "elevationM": 270
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15011",
+      "name": "Lucknow–Chandigarh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LRJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRE",
+          "arr": "17:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 54,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15012",
+      "name": "Chandigarh–Lucknow Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SRE",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 54,
+          "platform": 2
+        },
+        {
+          "stationCode": "LRJ",
+          "arr": "17:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12287",
+      "name": "Kochuveli–Yog Nagari Rishikesh SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LRJ",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRE",
+          "arr": "01:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 54,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12288",
+      "name": "Yog Nagari Rishikesh–Kochuveli SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SRE",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 54,
+          "platform": 2
+        },
+        {
+          "stationCode": "LRJ",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14521",
+      "name": "Delhi–Ambala Cantt Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LRJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SRE",
+          "arr": "01:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 54,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14522",
+      "name": "Ambala Cantt–Delhi Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SRE",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 54,
+          "platform": 4
+        },
+        {
+          "stationCode": "LRJ",
+          "arr": "01:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "corridor": {
+    "id": "CBE-PTJ-PGT",
+    "name": "Coimbatore Jn – Podanur Jn – Palakkad Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 55,
+    "waypoints": [
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      },
+      {
+        "lat": 10.985,
+        "lng": 76.974,
+        "worldX": -868.59,
+        "worldY": 3.04,
+        "worldZ": 886.6
+      },
+      {
+        "lat": 10.9732,
+        "lng": 76.981,
+        "worldX": -865.59,
+        "worldY": 3.01,
+        "worldZ": 891.79
+      },
+      {
+        "lat": 10.9614,
+        "lng": 76.9881,
+        "worldX": -862.55,
+        "worldY": 2.97,
+        "worldZ": 896.98
+      },
+      {
+        "lat": 10.9203,
+        "lng": 76.9411,
+        "worldX": -882.7,
+        "worldY": 2.48,
+        "worldZ": 915.07
+      },
+      {
+        "lat": 10.8791,
+        "lng": 76.894,
+        "worldX": -902.89,
+        "worldY": 1.98,
+        "worldZ": 933.2
+      },
+      {
+        "lat": 10.838,
+        "lng": 76.847,
+        "worldX": -923.04,
+        "worldY": 1.48,
+        "worldZ": 951.28
+      },
+      {
+        "lat": 10.8272,
+        "lng": 76.779,
+        "worldX": -952.19,
+        "worldY": 1.22,
+        "worldZ": 956.03
+      },
+      {
+        "lat": 10.8164,
+        "lng": 76.7111,
+        "worldX": -981.3,
+        "worldY": 0.97,
+        "worldZ": 960.78
+      },
+      {
+        "lat": 10.8056,
+        "lng": 76.6431,
+        "worldX": -1010.46,
+        "worldY": 0.7,
+        "worldZ": 965.54
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CBE",
+      "name": "Coimbatore Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    },
+    {
+      "code": "WRA",
+      "name": "Walayar",
+      "distanceKm": 27,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.838,
+      "lng": 76.847,
+      "elevationM": 198
+    },
+    {
+      "code": "PGT",
+      "name": "Palakkad Junction",
+      "distanceKm": 55,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.8056,
+      "lng": 76.6431,
+      "elevationM": 94
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "56603",
+      "name": "Coimbatore–Shoranur Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "07:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56604",
+      "name": "Shoranur–Coimbatore Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "18:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22651",
+      "name": "MGR Chennai Central–Palakkad SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22652",
+      "name": "Palakkad–MGR Chennai Central SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "01:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12625",
+      "name": "Thiruvananthapuram–New Delhi Kerala SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "01:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12626",
+      "name": "New Delhi–Thiruvananthapuram Kerala SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 4
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "01:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

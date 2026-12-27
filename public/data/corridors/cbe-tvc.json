@@ -1,0 +1,341 @@
+{
+  "corridor": {
+    "id": "CBE-TVC",
+    "name": "Coimbatore – Thiruvananthapuram Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 432,
+    "waypoints": [
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      },
+      {
+        "lat": 10.895,
+        "lng": 76.815,
+        "worldX": -936.76,
+        "worldY": 1.65,
+        "worldZ": 926.2
+      },
+      {
+        "lat": 10.8056,
+        "lng": 76.6431,
+        "worldX": -1010.46,
+        "worldY": 0.7,
+        "worldZ": 965.54
+      },
+      {
+        "lat": 10.7616,
+        "lng": 76.2711,
+        "worldX": -1169.94,
+        "worldY": 0.32,
+        "worldZ": 984.9
+      },
+      {
+        "lat": 10.5142,
+        "lng": 76.2082,
+        "worldX": -1196.91,
+        "worldY": 0.14,
+        "worldZ": 1093.75
+      },
+      {
+        "lat": 10.3005,
+        "lng": 76.3338,
+        "worldX": -1143.06,
+        "worldY": 0.09,
+        "worldZ": 1187.78
+      },
+      {
+        "lat": 9.9693,
+        "lng": 76.2907,
+        "worldX": -1161.54,
+        "worldY": 0.04,
+        "worldZ": 1333.51
+      },
+      {
+        "lat": 9.775,
+        "lng": 76.41,
+        "worldX": -1110.39,
+        "worldY": 0.06,
+        "worldZ": 1419
+      },
+      {
+        "lat": 9.5931,
+        "lng": 76.5312,
+        "worldX": -1058.43,
+        "worldY": 0.09,
+        "worldZ": 1499.04
+      },
+      {
+        "lat": 9.3198,
+        "lng": 76.6177,
+        "worldX": -1021.35,
+        "worldY": 0.07,
+        "worldZ": 1619.29
+      },
+      {
+        "lat": 9.1712,
+        "lng": 76.5067,
+        "worldX": -1068.93,
+        "worldY": 0.06,
+        "worldZ": 1684.67
+      },
+      {
+        "lat": 8.8861,
+        "lng": 76.5944,
+        "worldX": -1031.34,
+        "worldY": 0.1,
+        "worldZ": 1810.12
+      },
+      {
+        "lat": 8.715,
+        "lng": 76.735,
+        "worldX": -971.06,
+        "worldY": 0.16,
+        "worldZ": 1885.4
+      },
+      {
+        "lat": 8.4875,
+        "lng": 76.9525,
+        "worldX": -877.81,
+        "worldY": 0.19,
+        "worldZ": 1985.5
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CBE",
+      "name": "Coimbatore Jn",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    },
+    {
+      "code": "PGT",
+      "name": "Palakkad Junction",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.8056,
+      "lng": 76.6431,
+      "elevationM": 94
+    },
+    {
+      "code": "SRR",
+      "name": "Shoranur Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7616,
+      "lng": 76.2711,
+      "elevationM": 42
+    },
+    {
+      "code": "TCR",
+      "name": "Thrissur",
+      "distanceKm": 131,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 10.5142,
+      "lng": 76.2082,
+      "elevationM": 18
+    },
+    {
+      "code": "CKI",
+      "name": "Chalakudy",
+      "distanceKm": 161,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.3005,
+      "lng": 76.3338,
+      "elevationM": 12
+    },
+    {
+      "code": "ERS",
+      "name": "Ernakulam Junction",
+      "distanceKm": 205,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9693,
+      "lng": 76.2907,
+      "elevationM": 5
+    },
+    {
+      "code": "KTYM",
+      "name": "Kottayam",
+      "distanceKm": 265,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 9.5931,
+      "lng": 76.5312,
+      "elevationM": 12
+    },
+    {
+      "code": "CNGR",
+      "name": "Chengannur",
+      "distanceKm": 300,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.3198,
+      "lng": 76.6177,
+      "elevationM": 10
+    },
+    {
+      "code": "KYJ",
+      "name": "Kayamkulam Junction",
+      "distanceKm": 326,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 9.1712,
+      "lng": 76.5067,
+      "elevationM": 8
+    },
+    {
+      "code": "QLN",
+      "name": "Kollam Junction",
+      "distanceKm": 367,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 8.8861,
+      "lng": 76.5944,
+      "elevationM": 14
+    },
+    {
+      "code": "TVC",
+      "name": "Thiruvananthapuram Central",
+      "distanceKm": 432,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 8.4875,
+      "lng": 76.9525,
+      "elevationM": 25
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20631",
+      "name": "Coimbatore–Thiruvananthapuram Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "CBE", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "PGT", "arr": "06:20", "dep": "06:22", "haltMins": 2, "distanceKm": 54, "platform": 1 },
+        { "stationCode": "SRR", "arr": "07:02", "dep": "07:04", "haltMins": 2, "distanceKm": 98, "platform": 1 },
+        { "stationCode": "TCR", "arr": "07:32", "dep": "07:34", "haltMins": 2, "distanceKm": 131, "platform": 1 },
+        { "stationCode": "ERS", "arr": "08:35", "dep": "08:38", "haltMins": 3, "distanceKm": 205, "platform": 1 },
+        { "stationCode": "KTYM", "arr": "09:30", "dep": "09:32", "haltMins": 2, "distanceKm": 265, "platform": 1 },
+        { "stationCode": "CNGR", "arr": "10:02", "dep": "10:04", "haltMins": 2, "distanceKm": 300, "platform": 1 },
+        { "stationCode": "KYJ", "arr": "10:28", "dep": "10:30", "haltMins": 2, "distanceKm": 326, "platform": 1 },
+        { "stationCode": "QLN", "arr": "11:05", "dep": "11:07", "haltMins": 2, "distanceKm": 367, "platform": 1 },
+        { "stationCode": "TVC", "arr": "12:05", "dep": null, "haltMins": 0, "distanceKm": 432, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20632",
+      "name": "Thiruvananthapuram–Coimbatore Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "TVC", "arr": null, "dep": "13:20", "haltMins": 0, "distanceKm": 432, "platform": 2 },
+        { "stationCode": "QLN", "arr": "14:12", "dep": "14:14", "haltMins": 2, "distanceKm": 367, "platform": 2 },
+        { "stationCode": "KYJ", "arr": "14:48", "dep": "14:50", "haltMins": 2, "distanceKm": 326, "platform": 2 },
+        { "stationCode": "CNGR", "arr": "15:14", "dep": "15:16", "haltMins": 2, "distanceKm": 300, "platform": 2 },
+        { "stationCode": "KTYM", "arr": "15:46", "dep": "15:48", "haltMins": 2, "distanceKm": 265, "platform": 2 },
+        { "stationCode": "ERS", "arr": "16:40", "dep": "16:43", "haltMins": 3, "distanceKm": 205, "platform": 2 },
+        { "stationCode": "TCR", "arr": "17:44", "dep": "17:46", "haltMins": 2, "distanceKm": 131, "platform": 2 },
+        { "stationCode": "SRR", "arr": "18:14", "dep": "18:16", "haltMins": 2, "distanceKm": 98, "platform": 2 },
+        { "stationCode": "PGT", "arr": "18:56", "dep": "18:58", "haltMins": 2, "distanceKm": 54, "platform": 2 },
+        { "stationCode": "CBE", "arr": "19:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12076",
+      "name": "Thiruvananthapuram–Coimbatore Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "TVC", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 432, "platform": 3 },
+        { "stationCode": "QLN", "arr": "06:55", "dep": "06:57", "haltMins": 2, "distanceKm": 367, "platform": 3 },
+        { "stationCode": "KYJ", "arr": "07:32", "dep": "07:34", "haltMins": 2, "distanceKm": 326, "platform": 3 },
+        { "stationCode": "CNGR", "arr": "07:58", "dep": "08:00", "haltMins": 2, "distanceKm": 300, "platform": 3 },
+        { "stationCode": "KTYM", "arr": "08:32", "dep": "08:34", "haltMins": 2, "distanceKm": 265, "platform": 3 },
+        { "stationCode": "ERS", "arr": "09:30", "dep": "09:33", "haltMins": 3, "distanceKm": 205, "platform": 3 },
+        { "stationCode": "TCR", "arr": "10:35", "dep": "10:37", "haltMins": 2, "distanceKm": 131, "platform": 3 },
+        { "stationCode": "SRR", "arr": "11:07", "dep": "11:09", "haltMins": 2, "distanceKm": 98, "platform": 3 },
+        { "stationCode": "PGT", "arr": "11:52", "dep": "11:54", "haltMins": 2, "distanceKm": 54, "platform": 3 },
+        { "stationCode": "CBE", "arr": "12:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "16301",
+      "name": "Coimbatore–Thiruvananthapuram Venad Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "CBE", "arr": null, "dep": "14:15", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "PGT", "arr": "15:10", "dep": "15:12", "haltMins": 2, "distanceKm": 54, "platform": 4 },
+        { "stationCode": "SRR", "arr": "15:58", "dep": "16:00", "haltMins": 2, "distanceKm": 98, "platform": 4 },
+        { "stationCode": "TCR", "arr": "16:33", "dep": "16:35", "haltMins": 2, "distanceKm": 131, "platform": 4 },
+        { "stationCode": "CKI", "arr": "17:04", "dep": "17:06", "haltMins": 2, "distanceKm": 161, "platform": 1 },
+        { "stationCode": "ERS", "arr": "17:52", "dep": "17:55", "haltMins": 3, "distanceKm": 205, "platform": 4 },
+        { "stationCode": "KTYM", "arr": "18:55", "dep": "18:57", "haltMins": 2, "distanceKm": 265, "platform": 4 },
+        { "stationCode": "CNGR", "arr": "19:30", "dep": "19:32", "haltMins": 2, "distanceKm": 300, "platform": 2 },
+        { "stationCode": "KYJ", "arr": "19:58", "dep": "20:00", "haltMins": 2, "distanceKm": 326, "platform": 4 },
+        { "stationCode": "QLN", "arr": "20:42", "dep": "20:44", "haltMins": 2, "distanceKm": 367, "platform": 4 },
+        { "stationCode": "TVC", "arr": "21:50", "dep": null, "haltMins": 0, "distanceKm": 432, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "16343",
+      "name": "Amritha Overnight Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "CBE", "arr": null, "dep": "21:15", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "PGT", "arr": "22:15", "dep": "22:18", "haltMins": 3, "distanceKm": 54, "platform": 5 },
+        { "stationCode": "SRR", "arr": "23:05", "dep": "23:10", "haltMins": 5, "distanceKm": 98, "platform": 5 },
+        { "stationCode": "TCR", "arr": "23:45", "dep": "23:48", "haltMins": 3, "distanceKm": 131, "platform": 2 },
+        { "stationCode": "CKI", "arr": "00:18", "dep": "00:20", "haltMins": 2, "distanceKm": 161, "platform": 2 },
+        { "stationCode": "ERS", "arr": "01:10", "dep": "01:15", "haltMins": 5, "distanceKm": 205, "platform": 5 },
+        { "stationCode": "KTYM", "arr": "02:20", "dep": "02:23", "haltMins": 3, "distanceKm": 265, "platform": 5 },
+        { "stationCode": "CNGR", "arr": "02:58", "dep": "03:00", "haltMins": 2, "distanceKm": 300, "platform": 1 },
+        { "stationCode": "KYJ", "arr": "03:28", "dep": "03:30", "haltMins": 2, "distanceKm": 326, "platform": 5 },
+        { "stationCode": "QLN", "arr": "04:15", "dep": "04:18", "haltMins": 3, "distanceKm": 367, "platform": 5 },
+        { "stationCode": "TVC", "arr": "05:30", "dep": null, "haltMins": 0, "distanceKm": 432, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "16344",
+      "name": "Amritha Overnight Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "TVC", "arr": null, "dep": "20:30", "haltMins": 0, "distanceKm": 432, "platform": 1 },
+        { "stationCode": "QLN", "arr": "21:35", "dep": "21:38", "haltMins": 3, "distanceKm": 367, "platform": 6 },
+        { "stationCode": "KYJ", "arr": "22:18", "dep": "22:20", "haltMins": 2, "distanceKm": 326, "platform": 1 },
+        { "stationCode": "CNGR", "arr": "22:48", "dep": "22:50", "haltMins": 2, "distanceKm": 300, "platform": 3 },
+        { "stationCode": "KTYM", "arr": "23:25", "dep": "23:28", "haltMins": 3, "distanceKm": 265, "platform": 2 },
+        { "stationCode": "ERS", "arr": "00:35", "dep": "00:40", "haltMins": 5, "distanceKm": 205, "platform": 6 },
+        { "stationCode": "CKI", "arr": "01:28", "dep": "01:30", "haltMins": 2, "distanceKm": 161, "platform": 1 },
+        { "stationCode": "TCR", "arr": "02:02", "dep": "02:05", "haltMins": 3, "distanceKm": 131, "platform": 1 },
+        { "stationCode": "SRR", "arr": "02:42", "dep": "02:45", "haltMins": 3, "distanceKm": 98, "platform": 6 },
+        { "stationCode": "PGT", "arr": "03:35", "dep": "03:38", "haltMins": 3, "distanceKm": 54, "platform": 1 },
+        { "stationCode": "CBE", "arr": "04:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

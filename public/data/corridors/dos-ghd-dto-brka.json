@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "DOS-GHD-DTO-BRKA",
+    "name": "Dehri-on-Sone – Garhwa Road – Daltonganj – Barkakana Jn Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 282,
+    "waypoints": [
+      {
+        "lat": 24.9,
+        "lng": 84.18,
+        "worldX": 2220.78,
+        "worldY": 0.79,
+        "worldZ": -5236
+      },
+      {
+        "lat": 24.615,
+        "lng": 84.125,
+        "worldX": 2197.2,
+        "worldY": 1.03,
+        "worldZ": -5110.6
+      },
+      {
+        "lat": 24.53,
+        "lng": 84.01,
+        "worldX": 2147.9,
+        "worldY": 1.14,
+        "worldZ": -5073.2
+      },
+      {
+        "lat": 24.425,
+        "lng": 83.945,
+        "worldX": 2120.03,
+        "worldY": 1.24,
+        "worldZ": -5027
+      },
+      {
+        "lat": 24.215,
+        "lng": 83.865,
+        "worldX": 2085.74,
+        "worldY": 1.33,
+        "worldZ": -4934.6
+      },
+      {
+        "lat": 24.04,
+        "lng": 84.07,
+        "worldX": 2173.62,
+        "worldY": 1.65,
+        "worldZ": -4857.6
+      },
+      {
+        "lat": 23.845,
+        "lng": 84.125,
+        "worldX": 2197.2,
+        "worldY": 1.91,
+        "worldZ": -4771.8
+      },
+      {
+        "lat": 23.745,
+        "lng": 84.505,
+        "worldX": 2360.12,
+        "worldY": 2.89,
+        "worldZ": -4727.8
+      },
+      {
+        "lat": 23.695,
+        "lng": 84.855,
+        "worldX": 2510.17,
+        "worldY": 3.11,
+        "worldZ": -4705.8
+      },
+      {
+        "lat": 23.66,
+        "lng": 85.015,
+        "worldX": 2578.77,
+        "worldY": 2.85,
+        "worldZ": -4690.4
+      },
+      {
+        "lat": 23.6228,
+        "lng": 85.4688,
+        "worldX": 2773.32,
+        "worldY": 2.56,
+        "worldZ": -4674.03
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "DOS",
+      "name": "Dehri-on-Sone",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.9,
+      "lng": 84.18,
+      "elevationM": 106
+    },
+    {
+      "code": "NBG",
+      "name": "Nabinagar Road",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.615,
+      "lng": 84.125,
+      "elevationM": 138
+    },
+    {
+      "code": "JPN",
+      "name": "Japla",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.53,
+      "lng": 84.01,
+      "elevationM": 152
+    },
+    {
+      "code": "HDN",
+      "name": "Haidernagar",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.425,
+      "lng": 83.945,
+      "elevationM": 165
+    },
+    {
+      "code": "GHD",
+      "name": "Garhwa Road Junction",
+      "distanceKm": 104,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 24.215,
+      "lng": 83.865,
+      "elevationM": 178
+    },
+    {
+      "code": "DTO",
+      "name": "Daltonganj",
+      "distanceKm": 136,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.04,
+      "lng": 84.07,
+      "elevationM": 220
+    },
+    {
+      "code": "BRWD",
+      "name": "Barwadih Junction",
+      "distanceKm": 163,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.845,
+      "lng": 84.125,
+      "elevationM": 255
+    },
+    {
+      "code": "LTHR",
+      "name": "Latehar",
+      "distanceKm": 197,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.745,
+      "lng": 84.505,
+      "elevationM": 385
+    },
+    {
+      "code": "TORI",
+      "name": "Tori Junction",
+      "distanceKm": 230,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.695,
+      "lng": 84.855,
+      "elevationM": 415
+    },
+    {
+      "code": "KLRE",
+      "name": "Khalari",
+      "distanceKm": 255,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.66,
+      "lng": 85.015,
+      "elevationM": 380
+    },
+    {
+      "code": "BRKA",
+      "name": "Barkakana Junction",
+      "distanceKm": 282,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.6228,
+      "lng": 85.4688,
+      "elevationM": 342
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18101",
+      "name": "Tatanagar–Jammu Tawi Muri Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DOS",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "20:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 282,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18102",
+      "name": "Jammu Tawi–Tatanagar Muri Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRKA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 282,
+          "platform": 2
+        },
+        {
+          "stationCode": "DOS",
+          "arr": "20:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11447",
+      "name": "Jabalpur–Howrah Shaktipunj Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DOS",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "04:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 282,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11448",
+      "name": "Howrah–Jabalpur Shaktipunj Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRKA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 282,
+          "platform": 2
+        },
+        {
+          "stationCode": "DOS",
+          "arr": "04:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18635",
+      "name": "Ranchi–Sasaram Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DOS",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "04:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 282,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18636",
+      "name": "Sasaram–Ranchi Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRKA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 282,
+          "platform": 4
+        },
+        {
+          "stationCode": "DOS",
+          "arr": "04:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

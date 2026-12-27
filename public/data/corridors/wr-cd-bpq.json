@@ -1,0 +1,331 @@
+{
+  "corridor": {
+    "id": "WR-CD-BPQ",
+    "name": "Wardha Jn – Chandrapur – Balharshah Jn Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 136,
+    "waypoints": [
+      {
+        "lat": 20.745,
+        "lng": 78.601,
+        "worldX": -171.06,
+        "worldY": 1.75,
+        "worldZ": -3407.8
+      },
+      {
+        "lat": 20.6477,
+        "lng": 78.7212,
+        "worldX": -119.53,
+        "worldY": 1.68,
+        "worldZ": -3364.99
+      },
+      {
+        "lat": 20.5504,
+        "lng": 78.8414,
+        "worldX": -68,
+        "worldY": 1.6,
+        "worldZ": -3322.18
+      },
+      {
+        "lat": 20.4702,
+        "lng": 78.8832,
+        "worldX": -50.07,
+        "worldY": 1.6,
+        "worldZ": -3286.89
+      },
+      {
+        "lat": 20.39,
+        "lng": 78.925,
+        "worldX": -32.15,
+        "worldY": 1.59,
+        "worldZ": -3251.6
+      },
+      {
+        "lat": 20.3107,
+        "lng": 78.9653,
+        "worldX": -14.88,
+        "worldY": 1.57,
+        "worldZ": -3216.71
+      },
+      {
+        "lat": 20.2314,
+        "lng": 79.0056,
+        "worldX": 2.4,
+        "worldY": 1.54,
+        "worldZ": -3181.82
+      },
+      {
+        "lat": 20.1817,
+        "lng": 79.0338,
+        "worldX": 14.49,
+        "worldY": 1.53,
+        "worldZ": -3159.95
+      },
+      {
+        "lat": 20.132,
+        "lng": 79.062,
+        "worldX": 26.58,
+        "worldY": 1.51,
+        "worldZ": -3138.08
+      },
+      {
+        "lat": 20.0885,
+        "lng": 79.119,
+        "worldX": 51.02,
+        "worldY": 1.49,
+        "worldZ": -3118.94
+      },
+      {
+        "lat": 20.045,
+        "lng": 79.176,
+        "worldX": 75.46,
+        "worldY": 1.46,
+        "worldZ": -3099.8
+      },
+      {
+        "lat": 20.002,
+        "lng": 79.2335,
+        "worldX": 100.11,
+        "worldY": 1.44,
+        "worldZ": -3080.88
+      },
+      {
+        "lat": 19.959,
+        "lng": 79.291,
+        "worldX": 124.76,
+        "worldY": 1.42,
+        "worldZ": -3061.96
+      },
+      {
+        "lat": 19.8994,
+        "lng": 79.3228,
+        "worldX": 138.39,
+        "worldY": 1.39,
+        "worldZ": -3035.74
+      },
+      {
+        "lat": 19.8398,
+        "lng": 79.3547,
+        "worldX": 152.07,
+        "worldY": 1.36,
+        "worldZ": -3009.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "WR",
+      "name": "Wardha Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.745,
+      "lng": 78.601,
+      "elevationM": 234
+    },
+    {
+      "code": "HGT",
+      "name": "Hinganghat",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.5504,
+      "lng": 78.8414,
+      "elevationM": 214
+    },
+    {
+      "code": "WRR",
+      "name": "Warora",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.2314,
+      "lng": 79.0056,
+      "elevationM": 205
+    },
+    {
+      "code": "MJRI",
+      "name": "Majri Junction",
+      "distanceKm": 96,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 20.132,
+      "lng": 79.062,
+      "elevationM": 202
+    },
+    {
+      "code": "CD",
+      "name": "Chandrapur",
+      "distanceKm": 121,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.959,
+      "lng": 79.291,
+      "elevationM": 189
+    },
+    {
+      "code": "BPQ",
+      "name": "Balharshah Junction",
+      "distanceKm": 136,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 19.8398,
+      "lng": 79.3547,
+      "elevationM": 181
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12669",
+      "name": "MGR Chennai Central–Chhapra Ganga Kaveri SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "WR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPQ",
+          "arr": "18:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12670",
+      "name": "Chhapra–MGR Chennai Central Ganga Kaveri SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPQ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 2
+        },
+        {
+          "stationCode": "WR",
+          "arr": "18:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12803",
+      "name": "Visakhapatnam–Hazrat Nizamuddin Swarna Jayanti SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "WR",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPQ",
+          "arr": "02:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12804",
+      "name": "Hazrat Nizamuddin–Visakhapatnam Swarna Jayanti SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPQ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 2
+        },
+        {
+          "stationCode": "WR",
+          "arr": "02:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12295",
+      "name": "SMVT Bengaluru–Danapur Sanghamitra SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "WR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BPQ",
+          "arr": "02:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12296",
+      "name": "Danapur–SMVT Bengaluru Sanghamitra SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPQ",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 4
+        },
+        {
+          "stationCode": "WR",
+          "arr": "02:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

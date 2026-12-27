@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "PUNE-DD-SUR",
+    "name": "Pune Jn – Daund Jn – Solapur Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 267,
+    "waypoints": [
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.5099,
+        "lng": 74.0034,
+        "worldX": -2142.16,
+        "worldY": 4.16,
+        "worldZ": -2424.36
+      },
+      {
+        "lat": 18.491,
+        "lng": 74.1325,
+        "worldX": -2086.81,
+        "worldY": 4.13,
+        "worldZ": -2416.04
+      },
+      {
+        "lat": 18.4933,
+        "lng": 74.2407,
+        "worldX": -2040.42,
+        "worldY": 4.11,
+        "worldZ": -2417.05
+      },
+      {
+        "lat": 18.4956,
+        "lng": 74.349,
+        "worldX": -1993.99,
+        "worldY": 4.09,
+        "worldZ": -2418.06
+      },
+      {
+        "lat": 18.4802,
+        "lng": 74.4641,
+        "worldX": -1944.64,
+        "worldY": 3.97,
+        "worldZ": -2411.29
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 18.382,
+        "lng": 74.6743,
+        "worldX": -1854.53,
+        "worldY": 3.86,
+        "worldZ": -2368.08
+      },
+      {
+        "lat": 18.2994,
+        "lng": 74.7695,
+        "worldX": -1813.71,
+        "worldY": 3.86,
+        "worldZ": -2331.74
+      },
+      {
+        "lat": 18.2739,
+        "lng": 74.964,
+        "worldX": -1730.33,
+        "worldY": 3.9,
+        "worldZ": -2320.52
+      },
+      {
+        "lat": 18.2484,
+        "lng": 75.1585,
+        "worldX": -1646.94,
+        "worldY": 3.94,
+        "worldZ": -2309.3
+      },
+      {
+        "lat": 18.1652,
+        "lng": 75.2914,
+        "worldX": -1589.96,
+        "worldY": 3.85,
+        "worldZ": -2272.69
+      },
+      {
+        "lat": 18.0819,
+        "lng": 75.4244,
+        "worldX": -1532.94,
+        "worldY": 3.76,
+        "worldZ": -2236.04
+      },
+      {
+        "lat": 17.9462,
+        "lng": 75.5327,
+        "worldX": -1486.51,
+        "worldY": 3.65,
+        "worldZ": -2176.33
+      },
+      {
+        "lat": 17.8104,
+        "lng": 75.641,
+        "worldX": -1440.08,
+        "worldY": 3.54,
+        "worldZ": -2116.58
+      },
+      {
+        "lat": 17.7352,
+        "lng": 75.7737,
+        "worldX": -1383.19,
+        "worldY": 3.49,
+        "worldZ": -2083.49
+      },
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "URI",
+      "name": "Uruli",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.491,
+      "lng": 74.1325,
+      "elevationM": 550
+    },
+    {
+      "code": "KDG",
+      "name": "Kedgaon",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.4956,
+      "lng": 74.349,
+      "elevationM": 545
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 81,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "BGVN",
+      "name": "Bhigwan",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2994,
+      "lng": 74.7695,
+      "elevationM": 515
+    },
+    {
+      "code": "JEUR",
+      "name": "Jeur",
+      "distanceKm": 155,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.2484,
+      "lng": 75.1585,
+      "elevationM": 525
+    },
+    {
+      "code": "KWV",
+      "name": "Kurduwadi Junction",
+      "distanceKm": 193,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.0819,
+      "lng": 75.4244,
+      "elevationM": 502
+    },
+    {
+      "code": "MO",
+      "name": "Mohol",
+      "distanceKm": 234,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.8104,
+      "lng": 75.641,
+      "elevationM": 472
+    },
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 267,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 457
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12219",
+      "name": "Lokmanya Tilak (T)–Secunderabad Duronto Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "20:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 267,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12220",
+      "name": "Secunderabad–Lokmanya Tilak (T) Duronto Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 267,
+          "platform": 2
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "20:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11139",
+      "name": "CSMT Mumbai–Hosapete SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "03:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 267,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11140",
+      "name": "Hosapete–CSMT Mumbai SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUR",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 267,
+          "platform": 2
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "03:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22157",
+      "name": "CSMT Mumbai–MGR Chennai Central Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "04:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 267,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22158",
+      "name": "MGR Chennai Central–CSMT Mumbai Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUR",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 267,
+          "platform": 4
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "04:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

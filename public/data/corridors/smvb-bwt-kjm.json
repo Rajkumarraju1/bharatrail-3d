@@ -1,0 +1,283 @@
+{
+  "corridor": {
+    "id": "SMVB-BWT-KJM",
+    "name": "SMVT Bengaluru – Krishnarajapuram – Bangarapet Jn Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 70,
+    "waypoints": [
+      {
+        "lat": 12.999,
+        "lng": 77.652,
+        "worldX": -577.92,
+        "worldY": 6.78,
+        "worldZ": 0.44
+      },
+      {
+        "lat": 12.9998,
+        "lng": 77.6738,
+        "worldX": -568.57,
+        "worldY": 6.76,
+        "worldZ": 0.09
+      },
+      {
+        "lat": 13.0005,
+        "lng": 77.6956,
+        "worldX": -559.23,
+        "worldY": 6.75,
+        "worldZ": -0.22
+      },
+      {
+        "lat": 12.9987,
+        "lng": 77.7283,
+        "worldX": -545.21,
+        "worldY": 6.68,
+        "worldZ": 0.57
+      },
+      {
+        "lat": 12.9968,
+        "lng": 77.761,
+        "worldX": -531.19,
+        "worldY": 6.61,
+        "worldZ": 1.41
+      },
+      {
+        "lat": 13.0009,
+        "lng": 77.85,
+        "worldX": -493.03,
+        "worldY": 6.58,
+        "worldZ": -0.4
+      },
+      {
+        "lat": 13.005,
+        "lng": 77.939,
+        "worldX": -454.87,
+        "worldY": 6.55,
+        "worldZ": -2.2
+      },
+      {
+        "lat": 13,
+        "lng": 78.01,
+        "worldX": -424.44,
+        "worldY": 6.43,
+        "worldZ": 0
+      },
+      {
+        "lat": 12.995,
+        "lng": 78.081,
+        "worldX": -394,
+        "worldY": 6.31,
+        "worldZ": 2.2
+      },
+      {
+        "lat": 12.9928,
+        "lng": 78.1308,
+        "worldX": -372.65,
+        "worldY": 6.33,
+        "worldZ": 3.17
+      },
+      {
+        "lat": 12.9906,
+        "lng": 78.1806,
+        "worldX": -351.3,
+        "worldY": 6.34,
+        "worldZ": 4.14
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SMVB",
+      "name": "SMVT Bengaluru",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 12.999,
+      "lng": 77.652,
+      "elevationM": 904
+    },
+    {
+      "code": "KJM",
+      "name": "Krishnarajapuram",
+      "distanceKm": 20,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.0005,
+      "lng": 77.6956,
+      "elevationM": 900
+    },
+    {
+      "code": "MLO",
+      "name": "Malur",
+      "distanceKm": 45,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.005,
+      "lng": 77.939,
+      "elevationM": 874
+    },
+    {
+      "code": "BWT",
+      "name": "Bangarapet Junction",
+      "distanceKm": 70,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.9906,
+      "lng": 78.1806,
+      "elevationM": 845
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "06527",
+      "name": "Bangarapet–SMVT Bengaluru MEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SMVB",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "07:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 70,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "06528",
+      "name": "SMVT Bengaluru–Bangarapet MEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BWT",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 70,
+          "platform": 2
+        },
+        {
+          "stationCode": "SMVB",
+          "arr": "17:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12639",
+      "name": "MGR Chennai Central–KSR Bengaluru Brindavan SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SMVB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "01:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 70,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12640",
+      "name": "KSR Bengaluru–MGR Chennai Central Brindavan SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BWT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 70,
+          "platform": 2
+        },
+        {
+          "stationCode": "SMVB",
+          "arr": "01:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16521",
+      "name": "Bangarapet–KSR Bengaluru Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SMVB",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "01:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 70,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16522",
+      "name": "KSR Bengaluru–Bangarapet Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BWT",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 70,
+          "platform": 4
+        },
+        {
+          "stationCode": "SMVB",
+          "arr": "01:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

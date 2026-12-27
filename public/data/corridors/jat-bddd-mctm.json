@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "JAT-BDDD-MCTM",
+    "name": "Jammu Tawi – Bajalta – Manwal – Martyr Capt. Tushar Mahajan Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 53,
+    "waypoints": [
+      {
+        "lat": 32.7069,
+        "lng": 74.8801,
+        "worldX": -1766.3,
+        "worldY": 2.45,
+        "worldZ": -8671.04
+      },
+      {
+        "lat": 32.7346,
+        "lng": 74.9017,
+        "worldX": -1757.03,
+        "worldY": 2.63,
+        "worldZ": -8683.22
+      },
+      {
+        "lat": 32.7623,
+        "lng": 74.9234,
+        "worldX": -1747.73,
+        "worldY": 2.79,
+        "worldZ": -8695.41
+      },
+      {
+        "lat": 32.79,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 2.96,
+        "worldZ": -8707.6
+      },
+      {
+        "lat": 32.8083,
+        "lng": 74.995,
+        "worldX": -1717.03,
+        "worldY": 3.28,
+        "worldZ": -8715.65
+      },
+      {
+        "lat": 32.8267,
+        "lng": 75.045,
+        "worldX": -1695.6,
+        "worldY": 3.58,
+        "worldZ": -8723.75
+      },
+      {
+        "lat": 32.845,
+        "lng": 75.095,
+        "worldX": -1674.16,
+        "worldY": 3.9,
+        "worldZ": -8731.8
+      },
+      {
+        "lat": 32.8683,
+        "lng": 75.1017,
+        "worldX": -1671.29,
+        "worldY": 4.25,
+        "worldZ": -8742.05
+      },
+      {
+        "lat": 32.8917,
+        "lng": 75.1083,
+        "worldX": -1668.46,
+        "worldY": 4.6,
+        "worldZ": -8752.35
+      },
+      {
+        "lat": 32.915,
+        "lng": 75.115,
+        "worldX": -1665.59,
+        "worldY": 4.95,
+        "worldZ": -8762.6
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JAT",
+      "name": "Jammu Tawi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.7069,
+      "lng": 74.8801,
+      "elevationM": 327
+    },
+    {
+      "code": "BDDD",
+      "name": "Bajalta",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.79,
+      "lng": 74.945,
+      "elevationM": 395
+    },
+    {
+      "code": "MNVL",
+      "name": "Manwal",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.845,
+      "lng": 75.095,
+      "elevationM": 520
+    },
+    {
+      "code": "MCTM",
+      "name": "Martyr Capt. Tushar Mahajan (Udhampur)",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.915,
+      "lng": 75.115,
+      "elevationM": 660
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22401",
+      "name": "Delhi Sarai Rohilla–MCTM Udhampur AC SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MCTM",
+          "arr": "17:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 53,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22402",
+      "name": "MCTM Udhampur–Delhi Sarai Rohilla AC SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MCTM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "17:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20847",
+      "name": "Durg–MCTM Udhampur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MCTM",
+          "arr": "01:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 53,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20848",
+      "name": "MCTM Udhampur–Durg SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MCTM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "01:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22431",
+      "name": "Subedarganj–MCTM Udhampur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MCTM",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 53,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22432",
+      "name": "MCTM Udhampur–Subedarganj SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MCTM",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 53,
+          "platform": 4
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

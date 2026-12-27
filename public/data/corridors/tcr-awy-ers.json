@@ -1,0 +1,297 @@
+{
+  "corridor": {
+    "id": "TCR-AWY-ERS",
+    "name": "Thrissur – Aluva – Ernakulam Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 74,
+    "waypoints": [
+      {
+        "lat": 10.5142,
+        "lng": 76.2082,
+        "worldX": -1196.91,
+        "worldY": 0.14,
+        "worldZ": 1093.75
+      },
+      {
+        "lat": 10.4326,
+        "lng": 76.2321,
+        "worldX": -1186.66,
+        "worldY": 0.14,
+        "worldZ": 1129.66
+      },
+      {
+        "lat": 10.351,
+        "lng": 76.256,
+        "worldX": -1176.42,
+        "worldY": 0.14,
+        "worldZ": 1165.56
+      },
+      {
+        "lat": 10.3257,
+        "lng": 76.2949,
+        "worldX": -1159.74,
+        "worldY": 0.11,
+        "worldZ": 1176.69
+      },
+      {
+        "lat": 10.3005,
+        "lng": 76.3338,
+        "worldX": -1143.06,
+        "worldY": 0.09,
+        "worldZ": 1187.78
+      },
+      {
+        "lat": 10.2473,
+        "lng": 76.3599,
+        "worldX": -1131.87,
+        "worldY": 0.1,
+        "worldZ": 1211.19
+      },
+      {
+        "lat": 10.194,
+        "lng": 76.386,
+        "worldX": -1120.68,
+        "worldY": 0.12,
+        "worldZ": 1234.64
+      },
+      {
+        "lat": 10.1505,
+        "lng": 76.371,
+        "worldX": -1127.11,
+        "worldY": 0.11,
+        "worldZ": 1253.78
+      },
+      {
+        "lat": 10.107,
+        "lng": 76.356,
+        "worldX": -1133.54,
+        "worldY": 0.1,
+        "worldZ": 1272.92
+      },
+      {
+        "lat": 10.049,
+        "lng": 76.322,
+        "worldX": -1148.12,
+        "worldY": 0.09,
+        "worldZ": 1298.44
+      },
+      {
+        "lat": 9.991,
+        "lng": 76.288,
+        "worldX": -1162.7,
+        "worldY": 0.07,
+        "worldZ": 1323.96
+      },
+      {
+        "lat": 9.9802,
+        "lng": 76.2893,
+        "worldX": -1162.14,
+        "worldY": 0.06,
+        "worldZ": 1328.71
+      },
+      {
+        "lat": 9.9693,
+        "lng": 76.2907,
+        "worldX": -1161.54,
+        "worldY": 0.04,
+        "worldZ": 1333.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TCR",
+      "name": "Thrissur",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 10.5142,
+      "lng": 76.2082,
+      "elevationM": 18
+    },
+    {
+      "code": "CKI",
+      "name": "Chalakudy",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.3005,
+      "lng": 76.3338,
+      "elevationM": 12
+    },
+    {
+      "code": "AWY",
+      "name": "Aluva",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 10.107,
+      "lng": 76.356,
+      "elevationM": 14
+    },
+    {
+      "code": "ERS",
+      "name": "Ernakulam Junction",
+      "distanceKm": 74,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9693,
+      "lng": 76.2907,
+      "elevationM": 5
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16303",
+      "name": "Ernakulam–Thiruvananthapuram Vanchinad Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TCR",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "07:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16304",
+      "name": "Thiruvananthapuram–Ernakulam Vanchinad Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "TCR",
+          "arr": "17:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16325",
+      "name": "Nilambur Road–Kottayam Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TCR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "01:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16326",
+      "name": "Kottayam–Nilambur Road Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "TCR",
+          "arr": "01:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16365",
+      "name": "Guruvayur–Punalur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TCR",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16366",
+      "name": "Punalur–Guruvayur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 4
+        },
+        {
+          "stationCode": "TCR",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

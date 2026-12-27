@@ -1,0 +1,376 @@
+{
+  "corridor": {
+    "id": "R-MSMD-TIG",
+    "name": "Raipur Jn – Mahasamund – Kantabanji – Titlagarh Jn Corridor",
+    "zones": [
+      "SECR",
+      "ECoR"
+    ],
+    "totalDistanceKm": 203,
+    "waypoints": [
+      {
+        "lat": 21.2571,
+        "lng": 81.6295,
+        "worldX": 1127.33,
+        "worldY": 2.23,
+        "worldZ": -3633.12
+      },
+      {
+        "lat": 21.2336,
+        "lng": 81.7022,
+        "worldX": 1158.49,
+        "worldY": 2.23,
+        "worldZ": -3622.78
+      },
+      {
+        "lat": 21.21,
+        "lng": 81.775,
+        "worldX": 1189.71,
+        "worldY": 2.21,
+        "worldZ": -3612.4
+      },
+      {
+        "lat": 21.1975,
+        "lng": 81.87,
+        "worldX": 1230.43,
+        "worldY": 2.15,
+        "worldZ": -3606.9
+      },
+      {
+        "lat": 21.185,
+        "lng": 81.965,
+        "worldX": 1271.16,
+        "worldY": 2.08,
+        "worldZ": -3601.4
+      },
+      {
+        "lat": 21.1465,
+        "lng": 82.0315,
+        "worldX": 1299.67,
+        "worldY": 2.23,
+        "worldZ": -3584.46
+      },
+      {
+        "lat": 21.108,
+        "lng": 82.098,
+        "worldX": 1328.18,
+        "worldY": 2.38,
+        "worldZ": -3567.52
+      },
+      {
+        "lat": 21.0765,
+        "lng": 82.2415,
+        "worldX": 1389.71,
+        "worldY": 2.42,
+        "worldZ": -3553.66
+      },
+      {
+        "lat": 21.045,
+        "lng": 82.385,
+        "worldX": 1451.23,
+        "worldY": 2.44,
+        "worldZ": -3539.8
+      },
+      {
+        "lat": 20.9835,
+        "lng": 82.4835,
+        "worldX": 1493.46,
+        "worldY": 2.38,
+        "worldZ": -3512.74
+      },
+      {
+        "lat": 20.922,
+        "lng": 82.582,
+        "worldX": 1535.69,
+        "worldY": 2.31,
+        "worldZ": -3485.68
+      },
+      {
+        "lat": 20.8085,
+        "lng": 82.6835,
+        "worldX": 1579.2,
+        "worldY": 2.16,
+        "worldZ": -3435.74
+      },
+      {
+        "lat": 20.695,
+        "lng": 82.785,
+        "worldX": 1622.72,
+        "worldY": 2.01,
+        "worldZ": -3385.8
+      },
+      {
+        "lat": 20.5865,
+        "lng": 82.8515,
+        "worldX": 1651.23,
+        "worldY": 1.9,
+        "worldZ": -3338.06
+      },
+      {
+        "lat": 20.478,
+        "lng": 82.918,
+        "worldX": 1679.74,
+        "worldY": 1.78,
+        "worldZ": -3290.32
+      },
+      {
+        "lat": 20.3815,
+        "lng": 83.033,
+        "worldX": 1729.04,
+        "worldY": 1.69,
+        "worldZ": -3247.86
+      },
+      {
+        "lat": 20.285,
+        "lng": 83.148,
+        "worldX": 1778.34,
+        "worldY": 1.6,
+        "worldZ": -3205.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "R",
+      "name": "Raipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.2571,
+      "lng": 81.6295,
+      "elevationM": 298
+    },
+    {
+      "code": "MRH",
+      "name": "Mandir Hasaud",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.21,
+      "lng": 81.775,
+      "elevationM": 295
+    },
+    {
+      "code": "ARN",
+      "name": "Arang Mahanadi",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.185,
+      "lng": 81.965,
+      "elevationM": 278
+    },
+    {
+      "code": "MSMD",
+      "name": "Mahasamund",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.108,
+      "lng": 82.098,
+      "elevationM": 318
+    },
+    {
+      "code": "BGN",
+      "name": "Bagbahara",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.045,
+      "lng": 82.385,
+      "elevationM": 326
+    },
+    {
+      "code": "KRAR",
+      "name": "Khariar Road",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.922,
+      "lng": 82.582,
+      "elevationM": 308
+    },
+    {
+      "code": "HSX",
+      "name": "Harishanker Road",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.695,
+      "lng": 82.785,
+      "elevationM": 268
+    },
+    {
+      "code": "KBJ",
+      "name": "Kantabanji",
+      "distanceKm": 170,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 20.478,
+      "lng": 82.918,
+      "elevationM": 238
+    },
+    {
+      "code": "TIG",
+      "name": "Titlagarh Junction",
+      "distanceKm": 203,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.285,
+      "lng": 83.148,
+      "elevationM": 214
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17481",
+      "name": "Bilaspur–Tirupati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "R",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17482",
+      "name": "Tirupati–Bilaspur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 2
+        },
+        {
+          "stationCode": "R",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12807",
+      "name": "Visakhapatnam–Hazrat Nizamuddin Samta SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "R",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "02:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12808",
+      "name": "Hazrat Nizamuddin–Visakhapatnam Samta SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 2
+        },
+        {
+          "stationCode": "R",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18425",
+      "name": "Puri–Durg Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "R",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "03:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18426",
+      "name": "Durg–Puri Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 4
+        },
+        {
+          "stationCode": "R",
+          "arr": "03:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

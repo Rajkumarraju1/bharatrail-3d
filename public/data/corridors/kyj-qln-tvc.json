@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "KYJ-QLN-TVC",
+    "name": "Kayamkulam Jn – Kollam Jn – Thiruvananthapuram Central Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 106,
+    "waypoints": [
+      {
+        "lat": 9.1712,
+        "lng": 76.5067,
+        "worldX": -1068.93,
+        "worldY": 0.06,
+        "worldZ": 1684.67
+      },
+      {
+        "lat": 9.1126,
+        "lng": 76.5233,
+        "worldX": -1061.82,
+        "worldY": 0.07,
+        "worldZ": 1710.46
+      },
+      {
+        "lat": 9.054,
+        "lng": 76.54,
+        "worldX": -1054.66,
+        "worldY": 0.09,
+        "worldZ": 1736.24
+      },
+      {
+        "lat": 8.9701,
+        "lng": 76.5672,
+        "worldX": -1043,
+        "worldY": 0.1,
+        "worldZ": 1773.16
+      },
+      {
+        "lat": 8.8861,
+        "lng": 76.5944,
+        "worldX": -1031.34,
+        "worldY": 0.1,
+        "worldZ": 1810.12
+      },
+      {
+        "lat": 8.8111,
+        "lng": 76.6587,
+        "worldX": -1003.77,
+        "worldY": 0.16,
+        "worldZ": 1843.12
+      },
+      {
+        "lat": 8.736,
+        "lng": 76.723,
+        "worldX": -976.2,
+        "worldY": 0.21,
+        "worldZ": 1876.16
+      },
+      {
+        "lat": 8.6515,
+        "lng": 76.7945,
+        "worldX": -945.55,
+        "worldY": 0.19,
+        "worldZ": 1913.34
+      },
+      {
+        "lat": 8.567,
+        "lng": 76.866,
+        "worldX": -914.89,
+        "worldY": 0.16,
+        "worldZ": 1950.52
+      },
+      {
+        "lat": 8.5273,
+        "lng": 76.9093,
+        "worldX": -896.33,
+        "worldY": 0.18,
+        "worldZ": 1967.99
+      },
+      {
+        "lat": 8.4875,
+        "lng": 76.9525,
+        "worldX": -877.81,
+        "worldY": 0.19,
+        "worldZ": 1985.5
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KYJ",
+      "name": "Kayamkulam Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 9.1712,
+      "lng": 76.5067,
+      "elevationM": 8
+    },
+    {
+      "code": "KPY",
+      "name": "Karunagapalli",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.054,
+      "lng": 76.54,
+      "elevationM": 12
+    },
+    {
+      "code": "QLN",
+      "name": "Kollam Junction",
+      "distanceKm": 41,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 8.8861,
+      "lng": 76.5944,
+      "elevationM": 14
+    },
+    {
+      "code": "VAK",
+      "name": "Varkala Sivagiri",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 8.736,
+      "lng": 76.723,
+      "elevationM": 28
+    },
+    {
+      "code": "KZK",
+      "name": "Kazhakoottam",
+      "distanceKm": 91,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.567,
+      "lng": 76.866,
+      "elevationM": 22
+    },
+    {
+      "code": "TVC",
+      "name": "Thiruvananthapuram Central",
+      "distanceKm": 106,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 8.4875,
+      "lng": 76.9525,
+      "elevationM": 25
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16317",
+      "name": "Kanyakumari–Shri Mata Vaishno Devi Katra Himsagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TVC",
+          "arr": "07:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16318",
+      "name": "Shri Mata Vaishno Devi Katra–Kanyakumari Himsagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TVC",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 2
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "18:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16331",
+      "name": "CSMT Mumbai–Thiruvananthapuram Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TVC",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16332",
+      "name": "Thiruvananthapuram–CSMT Mumbai Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TVC",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 2
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56307",
+      "name": "Kollam–Thiruvananthapuram Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TVC",
+          "arr": "02:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56308",
+      "name": "Thiruvananthapuram–Kollam Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TVC",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 4
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "02:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

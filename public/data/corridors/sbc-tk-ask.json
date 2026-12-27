@@ -1,0 +1,478 @@
+{
+  "corridor": {
+    "id": "SBC-TK-ASK",
+    "name": "KSR Bengaluru – Tumakuru – Arsikere Jn Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 166,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 13.0235,
+        "lng": 77.5508,
+        "worldX": -621.31,
+        "worldY": 6.84,
+        "worldZ": -10.34
+      },
+      {
+        "lat": 13.076,
+        "lng": 77.508,
+        "worldX": -639.65,
+        "worldY": 6.76,
+        "worldZ": -33.44
+      },
+      {
+        "lat": 13.148,
+        "lng": 77.418,
+        "worldX": -678.24,
+        "worldY": 6.61,
+        "worldZ": -65.12
+      },
+      {
+        "lat": 13.198,
+        "lng": 77.338,
+        "worldX": -712.54,
+        "worldY": 6.49,
+        "worldZ": -87.12
+      },
+      {
+        "lat": 13.268,
+        "lng": 77.224,
+        "worldX": -761.41,
+        "worldY": 6.34,
+        "worldZ": -117.92
+      },
+      {
+        "lat": 13.3449,
+        "lng": 77.1011,
+        "worldX": -814.1,
+        "worldY": 6.17,
+        "worldZ": -151.76
+      },
+      {
+        "lat": 13.311,
+        "lng": 76.942,
+        "worldX": -882.31,
+        "worldY": 5.96,
+        "worldZ": -136.84
+      },
+      {
+        "lat": 13.264,
+        "lng": 76.768,
+        "worldX": -956.91,
+        "worldY": 5.79,
+        "worldZ": -116.16
+      },
+      {
+        "lat": 13.249,
+        "lng": 76.625,
+        "worldX": -1018.22,
+        "worldY": 5.98,
+        "worldZ": -109.56
+      },
+      {
+        "lat": 13.2572,
+        "lng": 76.4774,
+        "worldX": -1081.5,
+        "worldY": 6.4,
+        "worldZ": -113.17
+      },
+      {
+        "lat": 13.3144,
+        "lng": 76.2564,
+        "worldX": -1176.24,
+        "worldY": 6.04,
+        "worldZ": -138.34
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "GHL",
+      "name": "Golhalli",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.148,
+      "lng": 77.418,
+      "elevationM": 882
+    },
+    {
+      "code": "DBL",
+      "name": "Dodbele",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.198,
+      "lng": 77.338,
+      "elevationM": 865
+    },
+    {
+      "code": "NDV",
+      "name": "Nidvandha",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.268,
+      "lng": 77.224,
+      "elevationM": 845
+    },
+    {
+      "code": "TK",
+      "name": "Tumakuru",
+      "distanceKm": 72,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.3449,
+      "lng": 77.1011,
+      "elevationM": 822
+    },
+    {
+      "code": "GBI",
+      "name": "Gubbi",
+      "distanceKm": 88,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.311,
+      "lng": 76.942,
+      "elevationM": 795
+    },
+    {
+      "code": "SPGR",
+      "name": "Sampige Road",
+      "distanceKm": 106,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.264,
+      "lng": 76.768,
+      "elevationM": 772
+    },
+    {
+      "code": "BSN",
+      "name": "Banasandra",
+      "distanceKm": 123,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.249,
+      "lng": 76.625,
+      "elevationM": 798
+    },
+    {
+      "code": "TTR",
+      "name": "Tiptur",
+      "distanceKm": 140,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.2572,
+      "lng": 76.4774,
+      "elevationM": 854
+    },
+    {
+      "code": "ASK",
+      "name": "Arsikere Junction",
+      "distanceKm": 166,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.3144,
+      "lng": 76.2564,
+      "elevationM": 806
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20651",
+      "name": "KSR Bengaluru–Talguppa Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TK",
+          "arr": "07:24",
+          "dep": "07:26",
+          "haltMins": 2,
+          "distanceKm": 72,
+          "platform": 1
+        },
+        {
+          "stationCode": "TTR",
+          "arr": "08:25",
+          "dep": "08:26",
+          "haltMins": 1,
+          "distanceKm": 140,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASK",
+          "arr": "08:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 166,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20652",
+      "name": "Talguppa–KSR Bengaluru Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ASK",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 166,
+          "platform": 2
+        },
+        {
+          "stationCode": "TTR",
+          "arr": "17:03",
+          "dep": "17:05",
+          "haltMins": 2,
+          "distanceKm": 140,
+          "platform": 2
+        },
+        {
+          "stationCode": "TK",
+          "arr": "18:04",
+          "dep": "18:06",
+          "haltMins": 2,
+          "distanceKm": 72,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "19:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16579",
+      "name": "Yesvantpur–Shivamogga Town Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GHL",
+          "arr": "00:20",
+          "dep": "00:21",
+          "haltMins": 1,
+          "distanceKm": 25,
+          "platform": 1
+        },
+        {
+          "stationCode": "DBL",
+          "arr": "00:37",
+          "dep": "00:38",
+          "haltMins": 1,
+          "distanceKm": 41,
+          "platform": 1
+        },
+        {
+          "stationCode": "NDV",
+          "arr": "00:52",
+          "dep": "00:53",
+          "haltMins": 1,
+          "distanceKm": 56,
+          "platform": 1
+        },
+        {
+          "stationCode": "TK",
+          "arr": "01:09",
+          "dep": "01:11",
+          "haltMins": 2,
+          "distanceKm": 72,
+          "platform": 1
+        },
+        {
+          "stationCode": "GBI",
+          "arr": "01:26",
+          "dep": "01:27",
+          "haltMins": 1,
+          "distanceKm": 88,
+          "platform": 1
+        },
+        {
+          "stationCode": "TTR",
+          "arr": "02:20",
+          "dep": "02:22",
+          "haltMins": 2,
+          "distanceKm": 140,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASK",
+          "arr": "02:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 166,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16580",
+      "name": "Shivamogga Town–Yesvantpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ASK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 166,
+          "platform": 2
+        },
+        {
+          "stationCode": "TTR",
+          "arr": "00:15",
+          "dep": "00:17",
+          "haltMins": 2,
+          "distanceKm": 140,
+          "platform": 2
+        },
+        {
+          "stationCode": "GBI",
+          "arr": "01:10",
+          "dep": "01:11",
+          "haltMins": 1,
+          "distanceKm": 88,
+          "platform": 2
+        },
+        {
+          "stationCode": "TK",
+          "arr": "01:26",
+          "dep": "01:28",
+          "haltMins": 2,
+          "distanceKm": 72,
+          "platform": 2
+        },
+        {
+          "stationCode": "NDV",
+          "arr": "01:43",
+          "dep": "01:44",
+          "haltMins": 1,
+          "distanceKm": 56,
+          "platform": 2
+        },
+        {
+          "stationCode": "DBL",
+          "arr": "01:58",
+          "dep": "01:59",
+          "haltMins": 1,
+          "distanceKm": 41,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHL",
+          "arr": "02:15",
+          "dep": "02:16",
+          "haltMins": 1,
+          "distanceKm": 25,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "02:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12629",
+      "name": "Yesvantpur–Hazrat Nizamuddin Karnataka Sampark Kranti SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ASK",
+          "arr": "03:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 166,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12630",
+      "name": "Hazrat Nizamuddin–Yesvantpur Karnataka Sampark Kranti SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASK",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 166,
+          "platform": 4
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "03:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

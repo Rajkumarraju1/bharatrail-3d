@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "KYN-NK-MMR-BSL",
+    "name": "Kalyan Jn – Nashik Road – Manmad Jn – Bhusaval Jn Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 390,
+    "waypoints": [
+      {
+        "lat": 19.2352,
+        "lng": 73.1302,
+        "worldX": -2516.52,
+        "worldY": 0.08,
+        "worldZ": -2743.49
+      },
+      {
+        "lat": 19.647,
+        "lng": 73.474,
+        "worldX": -2369.12,
+        "worldY": 2.21,
+        "worldZ": -2924.68
+      },
+      {
+        "lat": 19.698,
+        "lng": 73.562,
+        "worldX": -2331.39,
+        "worldY": 4.49,
+        "worldZ": -2947.12
+      },
+      {
+        "lat": 19.9545,
+        "lng": 73.8412,
+        "worldX": -2211.7,
+        "worldY": 4.24,
+        "worldZ": -3059.98
+      },
+      {
+        "lat": 20.145,
+        "lng": 74.228,
+        "worldX": -2045.87,
+        "worldY": 4.21,
+        "worldZ": -3143.8
+      },
+      {
+        "lat": 20.2519,
+        "lng": 74.4394,
+        "worldX": -1955.23,
+        "worldY": 4.35,
+        "worldZ": -3190.84
+      },
+      {
+        "lat": 20.461,
+        "lng": 74.999,
+        "worldX": -1715.32,
+        "worldY": 2.58,
+        "worldZ": -3282.84
+      },
+      {
+        "lat": 20.667,
+        "lng": 75.349,
+        "worldX": -1565.27,
+        "worldY": 1.96,
+        "worldZ": -3373.48
+      },
+      {
+        "lat": 21.007,
+        "lng": 75.568,
+        "worldX": -1471.38,
+        "worldY": 1.6,
+        "worldZ": -3523.08
+      },
+      {
+        "lat": 21.0456,
+        "lng": 75.7882,
+        "worldX": -1376.97,
+        "worldY": 1.57,
+        "worldZ": -3540.06
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KYN",
+      "name": "Kalyan Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 19.2352,
+      "lng": 73.1302,
+      "elevationM": 11
+    },
+    {
+      "code": "KSRA",
+      "name": "Kasara",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.647,
+      "lng": 73.474,
+      "elevationM": 295
+    },
+    {
+      "code": "IGP",
+      "name": "Igatpuri",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.698,
+      "lng": 73.562,
+      "elevationM": 599
+    },
+    {
+      "code": "NK",
+      "name": "Nashik Road",
+      "distanceKm": 133,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.9545,
+      "lng": 73.8412,
+      "elevationM": 565
+    },
+    {
+      "code": "LS",
+      "name": "Lasalgaon",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.145,
+      "lng": 74.228,
+      "elevationM": 562
+    },
+    {
+      "code": "MMR",
+      "name": "Manmad Junction",
+      "distanceKm": 206,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2519,
+      "lng": 74.4394,
+      "elevationM": 580
+    },
+    {
+      "code": "CSN",
+      "name": "Chalisgaon Junction",
+      "distanceKm": 274,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.461,
+      "lng": 74.999,
+      "elevationM": 344
+    },
+    {
+      "code": "PC",
+      "name": "Pachora Junction",
+      "distanceKm": 319,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 20.667,
+      "lng": 75.349,
+      "elevationM": 261
+    },
+    {
+      "code": "JL",
+      "name": "Jalgaon Junction",
+      "distanceKm": 366,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.007,
+      "lng": 75.568,
+      "elevationM": 214
+    },
+    {
+      "code": "BSL",
+      "name": "Bhusaval Junction",
+      "distanceKm": 390,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.0456,
+      "lng": 75.7882,
+      "elevationM": 209
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12109",
+      "name": "CSMT Mumbai–Manmad Panchavati Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KYN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "21:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12110",
+      "name": "Manmad–CSMT Mumbai Panchavati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 2
+        },
+        {
+          "stationCode": "KYN",
+          "arr": "22:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12111",
+      "name": "CSMT Mumbai–Amravati SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYN",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "05:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12112",
+      "name": "Amravati–CSMT Mumbai SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 2
+        },
+        {
+          "stationCode": "KYN",
+          "arr": "05:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12321",
+      "name": "Howrah–CSMT Mumbai Mail (Via Prayagraj)",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYN",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "06:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12322",
+      "name": "CSMT Mumbai–Howrah Mail (Via Prayagraj)",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 4
+        },
+        {
+          "stationCode": "KYN",
+          "arr": "06:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "corridor": {
+    "id": "APR-SGRL",
+    "name": "Anuppur Jn – Shahdol – Beohari – Singrauli Corridor",
+    "zones": [
+      "SECR",
+      "WCR"
+    ],
+    "totalDistanceKm": 276,
+    "waypoints": [
+      {
+        "lat": 23.105,
+        "lng": 81.692,
+        "worldX": 1154.12,
+        "worldY": 3.78,
+        "worldZ": -4446.2
+      },
+      {
+        "lat": 23.185,
+        "lng": 81.535,
+        "worldX": 1086.81,
+        "worldY": 3.66,
+        "worldZ": -4481.4
+      },
+      {
+        "lat": 23.298,
+        "lng": 81.362,
+        "worldX": 1012.64,
+        "worldY": 3.46,
+        "worldZ": -4531.12
+      },
+      {
+        "lat": 23.368,
+        "lng": 81.148,
+        "worldX": 920.9,
+        "worldY": 3.4,
+        "worldZ": -4561.92
+      },
+      {
+        "lat": 23.528,
+        "lng": 80.838,
+        "worldX": 787.99,
+        "worldY": 3.36,
+        "worldZ": -4632.32
+      },
+      {
+        "lat": 23.72,
+        "lng": 80.86,
+        "worldX": 797.42,
+        "worldY": 3.09,
+        "worldZ": -4716.8
+      },
+      {
+        "lat": 24.02,
+        "lng": 81.37,
+        "worldX": 1016.07,
+        "worldY": 2.67,
+        "worldZ": -4848.8
+      },
+      {
+        "lat": 24.11,
+        "lng": 81.78,
+        "worldX": 1191.85,
+        "worldY": 2.5,
+        "worldZ": -4888.4
+      },
+      {
+        "lat": 24.19,
+        "lng": 82.22,
+        "worldX": 1380.49,
+        "worldY": 2.38,
+        "worldZ": -4923.6
+      },
+      {
+        "lat": 24.202,
+        "lng": 82.642,
+        "worldX": 1561.41,
+        "worldY": 2.31,
+        "worldZ": -4928.88
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "APR",
+      "name": "Anuppur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.105,
+      "lng": 81.692,
+      "elevationM": 504
+    },
+    {
+      "code": "AML",
+      "name": "Amlai",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.185,
+      "lng": 81.535,
+      "elevationM": 488
+    },
+    {
+      "code": "SDL",
+      "name": "Shahdol",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.298,
+      "lng": 81.362,
+      "elevationM": 462
+    },
+    {
+      "code": "GHQ",
+      "name": "Ghunghuti",
+      "distanceKm": 69,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.368,
+      "lng": 81.148,
+      "elevationM": 454
+    },
+    {
+      "code": "UMR",
+      "name": "Umaria",
+      "distanceKm": 107,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.528,
+      "lng": 80.838,
+      "elevationM": 448
+    },
+    {
+      "code": "KHBJ",
+      "name": "Khanna Banjari",
+      "distanceKm": 148,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.72,
+      "lng": 80.86,
+      "elevationM": 412
+    },
+    {
+      "code": "BEHR",
+      "name": "Beohari",
+      "distanceKm": 189,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.02,
+      "lng": 81.37,
+      "elevationM": 356
+    },
+    {
+      "code": "MWJ",
+      "name": "Marwasgram",
+      "distanceKm": 220,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.11,
+      "lng": 81.78,
+      "elevationM": 334
+    },
+    {
+      "code": "BRGW",
+      "name": "Bargawan",
+      "distanceKm": 248,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.19,
+      "lng": 82.22,
+      "elevationM": 318
+    },
+    {
+      "code": "SGRL",
+      "name": "Singrauli",
+      "distanceKm": 276,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.202,
+      "lng": 82.642,
+      "elevationM": 308
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "11651",
+      "name": "Jabalpur–Singrauli Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "APR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGRL",
+          "arr": "20:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 276,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11652",
+      "name": "Singrauli–Jabalpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SGRL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 276,
+          "platform": 2
+        },
+        {
+          "stationCode": "APR",
+          "arr": "20:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13025",
+      "name": "Howrah–Bhopal Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "APR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGRL",
+          "arr": "03:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 276,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13026",
+      "name": "Bhopal–Howrah Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGRL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 276,
+          "platform": 2
+        },
+        {
+          "stationCode": "APR",
+          "arr": "04:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19413",
+      "name": "Ahmedabad–Kolkata Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "APR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SGRL",
+          "arr": "04:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 276,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19414",
+      "name": "Kolkata–Ahmedabad Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGRL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 276,
+          "platform": 4
+        },
+        {
+          "stationCode": "APR",
+          "arr": "04:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

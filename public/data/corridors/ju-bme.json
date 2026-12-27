@@ -1,0 +1,550 @@
+{
+  "corridor": {
+    "id": "JU-BME",
+    "name": "Jodhpur – Barmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 212,
+    "waypoints": [
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      },
+      {
+        "lat": 26.1395,
+        "lng": 73.014,
+        "worldX": -2566.33,
+        "worldY": 1.61,
+        "worldZ": -5781.38
+      },
+      {
+        "lat": 25.9955,
+        "lng": 73.0055,
+        "worldX": -2569.98,
+        "worldY": 1.47,
+        "worldZ": -5718.02
+      },
+      {
+        "lat": 25.9085,
+        "lng": 72.7755,
+        "worldX": -2668.59,
+        "worldY": 1.26,
+        "worldZ": -5679.74
+      },
+      {
+        "lat": 25.8125,
+        "lng": 72.5785,
+        "worldX": -2753.04,
+        "worldY": 1.06,
+        "worldZ": -5637.5
+      },
+      {
+        "lat": 25.8315,
+        "lng": 72.2415,
+        "worldX": -2897.52,
+        "worldY": 0.81,
+        "worldZ": -5645.86
+      },
+      {
+        "lat": 25.8455,
+        "lng": 72.0785,
+        "worldX": -2967.41,
+        "worldY": 0.89,
+        "worldZ": -5652.02
+      },
+      {
+        "lat": 25.8985,
+        "lng": 71.7755,
+        "worldX": -3097.31,
+        "worldY": 1.14,
+        "worldZ": -5675.34
+      },
+      {
+        "lat": 25.8755,
+        "lng": 71.5525,
+        "worldX": -3192.91,
+        "worldY": 1.3,
+        "worldZ": -5665.22
+      },
+      {
+        "lat": 25.7521,
+        "lng": 71.3967,
+        "worldX": -3259.71,
+        "worldY": 1.7,
+        "worldZ": -5610.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    },
+    {
+      "code": "LUNI",
+      "name": "Luni Junction",
+      "distanceKm": 32,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.9955,
+      "lng": 73.0055,
+      "elevationM": 196
+    },
+    {
+      "code": "DND",
+      "name": "Dundara",
+      "distanceKm": 57,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.9085,
+      "lng": 72.7755,
+      "elevationM": 168
+    },
+    {
+      "code": "SMR",
+      "name": "Samdari Junction",
+      "distanceKm": 82,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8125,
+      "lng": 72.5785,
+      "elevationM": 142
+    },
+    {
+      "code": "BLT",
+      "name": "Balotra Junction",
+      "distanceKm": 112,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8315,
+      "lng": 72.2415,
+      "elevationM": 108
+    },
+    {
+      "code": "TIL",
+      "name": "Tilwara",
+      "distanceKm": 137,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8455,
+      "lng": 72.0785,
+      "elevationM": 118
+    },
+    {
+      "code": "BUT",
+      "name": "Baytu",
+      "distanceKm": 162,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8985,
+      "lng": 71.7755,
+      "elevationM": 152
+    },
+    {
+      "code": "KVA",
+      "name": "Kavas",
+      "distanceKm": 187,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8755,
+      "lng": 71.5525,
+      "elevationM": 174
+    },
+    {
+      "code": "BME",
+      "name": "Barmer",
+      "distanceKm": 212,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 25.7521,
+      "lng": 71.3967,
+      "elevationM": 227
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20495",
+      "name": "Jodhpur–Barmer Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "06:44",
+          "dep": "06:46",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "07:20",
+          "dep": "07:22",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "07:44",
+          "dep": "07:46",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "09:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20496",
+      "name": "Barmer–Jodhpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "17:30",
+          "dep": "17:32",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "17:54",
+          "dep": "17:56",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 2
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "18:30",
+          "dep": "18:32",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "19:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12489",
+      "name": "Jodhpur–Barmer Thar Maru Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 3
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 3
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 3
+        },
+        {
+          "stationCode": "BUT",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12490",
+      "name": "Barmer–Jodhpur Thar Maru Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "23:05",
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 4
+        },
+        {
+          "stationCode": "BUT",
+          "arr": "23:46",
+          "dep": "23:48",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 4
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 4
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 4
+        },
+        {
+          "stationCode": "JU",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14661",
+      "name": "Jodhpur–Barmer Malani Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "23:10",
+          "dep": "23:12",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 1
+        },
+        {
+          "stationCode": "DND",
+          "arr": "23:34",
+          "dep": "23:36",
+          "haltMins": 2,
+          "distanceKm": 57,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 1
+        },
+        {
+          "stationCode": "TIL",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 137,
+          "platform": 1
+        },
+        {
+          "stationCode": "BUT",
+          "arr": "01:20",
+          "dep": "01:22",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 2
+        },
+        {
+          "stationCode": "KVA",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 187,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "14894",
+      "name": "Barmer–Jodhpur Munabao Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 1
+        },
+        {
+          "stationCode": "KVA",
+          "arr": "22:54",
+          "dep": "22:56",
+          "haltMins": 2,
+          "distanceKm": 187,
+          "platform": 2
+        },
+        {
+          "stationCode": "BUT",
+          "arr": "23:20",
+          "dep": "23:22",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIL",
+          "arr": "23:46",
+          "dep": "23:48",
+          "haltMins": 2,
+          "distanceKm": 137,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 82,
+          "platform": 2
+        },
+        {
+          "stationCode": "DND",
+          "arr": "01:20",
+          "dep": "01:22",
+          "haltMins": 2,
+          "distanceKm": 57,
+          "platform": 2
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

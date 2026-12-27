@@ -1,0 +1,267 @@
+{
+  "corridor": {
+    "id": "SBC-MYS",
+    "name": "Bengaluru – Mysuru Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 139,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.952,
+        "lng": 77.53,
+        "worldX": -630.22,
+        "worldY": 6.64,
+        "worldZ": 21.12
+      },
+      {
+        "lat": 12.9172,
+        "lng": 77.4828,
+        "worldX": -650.46,
+        "worldY": 6.19,
+        "worldZ": 36.43
+      },
+      {
+        "lat": 12.7965,
+        "lng": 77.386,
+        "worldX": -691.96,
+        "worldY": 5.79,
+        "worldZ": 89.54
+      },
+      {
+        "lat": 12.7209,
+        "lng": 77.2812,
+        "worldX": -736.89,
+        "worldY": 5.59,
+        "worldZ": 122.8
+      },
+      {
+        "lat": 12.6518,
+        "lng": 77.2067,
+        "worldX": -768.83,
+        "worldY": 5.44,
+        "worldZ": 153.21
+      },
+      {
+        "lat": 12.5844,
+        "lng": 77.0439,
+        "worldX": -838.62,
+        "worldY": 5.08,
+        "worldZ": 182.86
+      },
+      {
+        "lat": 12.5223,
+        "lng": 76.8951,
+        "worldX": -902.42,
+        "worldY": 5.12,
+        "worldZ": 210.19
+      },
+      {
+        "lat": 12.4256,
+        "lng": 76.678,
+        "worldX": -995.49,
+        "worldY": 5.36,
+        "worldZ": 252.74
+      },
+      {
+        "lat": 12.352,
+        "lng": 76.652,
+        "worldX": -1006.64,
+        "worldY": 5.61,
+        "worldZ": 285.12
+      },
+      {
+        "lat": 12.3133,
+        "lng": 76.6426,
+        "worldX": -1010.67,
+        "worldY": 5.75,
+        "worldZ": 302.15
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "KGI",
+      "name": "Kengeri",
+      "distanceKm": 14,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.9172,
+      "lng": 77.4828,
+      "elevationM": 825
+    },
+    {
+      "code": "BID",
+      "name": "Bidadi",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.7965,
+      "lng": 77.386,
+      "elevationM": 772
+    },
+    {
+      "code": "RMGM",
+      "name": "Ramanagaram",
+      "distanceKm": 46,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.7209,
+      "lng": 77.2812,
+      "elevationM": 745
+    },
+    {
+      "code": "CPT",
+      "name": "Channapatna",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.6518,
+      "lng": 77.2067,
+      "elevationM": 725
+    },
+    {
+      "code": "MAD",
+      "name": "Maddur",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.5844,
+      "lng": 77.0439,
+      "elevationM": 678
+    },
+    {
+      "code": "MYA",
+      "name": "Mandya",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 12.5223,
+      "lng": 76.8951,
+      "elevationM": 682
+    },
+    {
+      "code": "PANP",
+      "name": "Pandavapura",
+      "distanceKm": 119,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.4256,
+      "lng": 76.678,
+      "elevationM": 715
+    },
+    {
+      "code": "MYS",
+      "name": "Mysuru Junction",
+      "distanceKm": 139,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.3133,
+      "lng": 76.6426,
+      "elevationM": 767
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12007",
+      "name": "Bengaluru–Mysuru Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "11:00", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "MYA", "arr": "12:18", "dep": "12:20", "haltMins": 2, "distanceKm": 93, "platform": 1 },
+        { "stationCode": "MYS", "arr": "13:05", "dep": null, "haltMins": 0, "distanceKm": 139, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "12008",
+      "name": "Mysuru–Bengaluru Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "MYS", "arr": null, "dep": "14:15", "haltMins": 0, "distanceKm": 139, "platform": 2 },
+        { "stationCode": "MYA", "arr": "14:53", "dep": "14:55", "haltMins": 2, "distanceKm": 93, "platform": 2 },
+        { "stationCode": "SBC", "arr": "16:10", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "20607",
+      "name": "Bengaluru–Mysuru Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "10:25", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "MYA", "arr": "11:36", "dep": "11:38", "haltMins": 2, "distanceKm": 93, "platform": 3 },
+        { "stationCode": "MYS", "arr": "12:25", "dep": null, "haltMins": 0, "distanceKm": 139, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "20608",
+      "name": "Mysuru–Bengaluru Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MYS", "arr": null, "dep": "13:05", "haltMins": 0, "distanceKm": 139, "platform": 4 },
+        { "stationCode": "MYA", "arr": "13:40", "dep": "13:42", "haltMins": 2, "distanceKm": 93, "platform": 4 },
+        { "stationCode": "SBC", "arr": "14:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "16216",
+      "name": "Chamundi Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MYS", "arr": null, "dep": "06:45", "haltMins": 0, "distanceKm": 139, "platform": 6 },
+        { "stationCode": "PANP", "arr": "07:08", "dep": "07:10", "haltMins": 2, "distanceKm": 119, "platform": 2 },
+        { "stationCode": "MYA", "arr": "07:38", "dep": "07:40", "haltMins": 2, "distanceKm": 93, "platform": 2 },
+        { "stationCode": "MAD", "arr": "08:03", "dep": "08:05", "haltMins": 2, "distanceKm": 75, "platform": 2 },
+        { "stationCode": "CPT", "arr": "08:23", "dep": "08:25", "haltMins": 2, "distanceKm": 58, "platform": 2 },
+        { "stationCode": "RMGM", "arr": "08:38", "dep": "08:40", "haltMins": 2, "distanceKm": 46, "platform": 2 },
+        { "stationCode": "BID", "arr": "08:56", "dep": "08:58", "haltMins": 2, "distanceKm": 30, "platform": 2 },
+        { "stationCode": "KGI", "arr": "09:16", "dep": "09:18", "haltMins": 2, "distanceKm": 14, "platform": 2 },
+        { "stationCode": "SBC", "arr": "09:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    },
+    {
+      "trainNumber": "16021",
+      "name": "Kaveri Overnight Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "23:30", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "KGI", "arr": "23:48", "dep": "23:50", "haltMins": 2, "distanceKm": 14, "platform": 1 },
+        { "stationCode": "BID", "arr": "00:08", "dep": "00:10", "haltMins": 2, "distanceKm": 30, "platform": 1 },
+        { "stationCode": "RMGM", "arr": "00:28", "dep": "00:30", "haltMins": 2, "distanceKm": 46, "platform": 1 },
+        { "stationCode": "CPT", "arr": "00:43", "dep": "00:45", "haltMins": 2, "distanceKm": 58, "platform": 1 },
+        { "stationCode": "MAD", "arr": "01:03", "dep": "01:05", "haltMins": 2, "distanceKm": 75, "platform": 1 },
+        { "stationCode": "MYA", "arr": "01:25", "dep": "01:27", "haltMins": 2, "distanceKm": 93, "platform": 1 },
+        { "stationCode": "PANP", "arr": "01:55", "dep": "01:57", "haltMins": 2, "distanceKm": 119, "platform": 1 },
+        { "stationCode": "MYS", "arr": "02:25", "dep": null, "haltMins": 0, "distanceKm": 139, "platform": 5 }
+      ]
+    }
+  ]
+}

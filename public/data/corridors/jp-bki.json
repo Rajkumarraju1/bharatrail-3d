@@ -1,0 +1,649 @@
+{
+  "corridor": {
+    "id": "JP-BKI",
+    "name": "Jaipur – Bikaner Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 382,
+    "waypoints": [
+      {
+        "lat": 26.9196,
+        "lng": 75.7878,
+        "worldX": -1377.14,
+        "worldY": 3.23,
+        "worldZ": -6124.62
+      },
+      {
+        "lat": 26.9065,
+        "lng": 75.4912,
+        "worldX": -1504.3,
+        "worldY": 2.98,
+        "worldZ": -6118.86
+      },
+      {
+        "lat": 26.8726,
+        "lng": 75.2386,
+        "worldX": -1612.6,
+        "worldY": 2.91,
+        "worldZ": -6103.94
+      },
+      {
+        "lat": 27.0185,
+        "lng": 75.0042,
+        "worldX": -1713.09,
+        "worldY": 2.82,
+        "worldZ": -6168.14
+      },
+      {
+        "lat": 27.0394,
+        "lng": 74.7255,
+        "worldX": -1832.58,
+        "worldY": 3.06,
+        "worldZ": -6177.34
+      },
+      {
+        "lat": 26.8979,
+        "lng": 74.3279,
+        "worldX": -2003.04,
+        "worldY": 2.76,
+        "worldZ": -6115.08
+      },
+      {
+        "lat": 26.7161,
+        "lng": 73.9242,
+        "worldX": -2176.11,
+        "worldY": 2.38,
+        "worldZ": -6035.08
+      },
+      {
+        "lat": 27.2025,
+        "lng": 73.7365,
+        "worldX": -2256.58,
+        "worldY": 2.27,
+        "worldZ": -6249.1
+      },
+      {
+        "lat": 27.5585,
+        "lng": 73.4725,
+        "worldX": -2369.77,
+        "worldY": 2.11,
+        "worldZ": -6405.74
+      },
+      {
+        "lat": 27.7925,
+        "lng": 73.3415,
+        "worldX": -2425.93,
+        "worldY": 1.99,
+        "worldZ": -6508.7
+      },
+      {
+        "lat": 28.0159,
+        "lng": 73.3185,
+        "worldX": -2435.79,
+        "worldY": 1.78,
+        "worldZ": -6607
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JP",
+      "name": "Jaipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.9196,
+      "lng": 75.7878,
+      "elevationM": 431
+    },
+    {
+      "code": "JOB",
+      "name": "Asalpur Jobner",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9065,
+      "lng": 75.4912,
+      "elevationM": 398
+    },
+    {
+      "code": "FL",
+      "name": "Phulera Junction",
+      "distanceKm": 55,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.8726,
+      "lng": 75.2386,
+      "elevationM": 388
+    },
+    {
+      "code": "NAC",
+      "name": "Nawa City",
+      "distanceKm": 91,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.0185,
+      "lng": 75.0042,
+      "elevationM": 376
+    },
+    {
+      "code": "MKN",
+      "name": "Makrana Junction",
+      "distanceKm": 120,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.0394,
+      "lng": 74.7255,
+      "elevationM": 408
+    },
+    {
+      "code": "DNA",
+      "name": "Degana Junction",
+      "distanceKm": 164,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.8979,
+      "lng": 74.3279,
+      "elevationM": 368
+    },
+    {
+      "code": "MTD",
+      "name": "Merta Road Junction",
+      "distanceKm": 208,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.7161,
+      "lng": 73.9242,
+      "elevationM": 318
+    },
+    {
+      "code": "NGO",
+      "name": "Nagaur",
+      "distanceKm": 266,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.2025,
+      "lng": 73.7365,
+      "elevationM": 302
+    },
+    {
+      "code": "NOK",
+      "name": "Nokha",
+      "distanceKm": 318,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.5585,
+      "lng": 73.4725,
+      "elevationM": 282
+    },
+    {
+      "code": "DSO",
+      "name": "Deshnoke",
+      "distanceKm": 350,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.7925,
+      "lng": 73.3415,
+      "elevationM": 265
+    },
+    {
+      "code": "BKN",
+      "name": "Bikaner Junction",
+      "distanceKm": 382,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.0159,
+      "lng": 73.3185,
+      "elevationM": 237
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20973",
+      "name": "Jaipur–Bikaner Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "FL",
+          "arr": "06:54",
+          "dep": "06:56",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 1
+        },
+        {
+          "stationCode": "MKN",
+          "arr": "07:38",
+          "dep": "07:40",
+          "haltMins": 2,
+          "distanceKm": 120,
+          "platform": 1
+        },
+        {
+          "stationCode": "MTD",
+          "arr": "08:36",
+          "dep": "08:40",
+          "haltMins": 4,
+          "distanceKm": 208,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGO",
+          "arr": "09:20",
+          "dep": "09:22",
+          "haltMins": 2,
+          "distanceKm": 266,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "10:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 382,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20974",
+      "name": "Bikaner–Jaipur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 382,
+          "platform": 2
+        },
+        {
+          "stationCode": "NGO",
+          "arr": "17:14",
+          "dep": "17:16",
+          "haltMins": 2,
+          "distanceKm": 266,
+          "platform": 2
+        },
+        {
+          "stationCode": "MTD",
+          "arr": "17:54",
+          "dep": "17:58",
+          "haltMins": 4,
+          "distanceKm": 208,
+          "platform": 2
+        },
+        {
+          "stationCode": "MKN",
+          "arr": "18:54",
+          "dep": "18:56",
+          "haltMins": 2,
+          "distanceKm": 120,
+          "platform": 2
+        },
+        {
+          "stationCode": "FL",
+          "arr": "19:38",
+          "dep": "19:40",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "JP",
+          "arr": "20:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12467",
+      "name": "Jaipur–Bikaner Leelan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "FL",
+          "arr": "23:00",
+          "dep": "23:02",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 3
+        },
+        {
+          "stationCode": "MKN",
+          "arr": "23:50",
+          "dep": "23:52",
+          "haltMins": 2,
+          "distanceKm": 120,
+          "platform": 3
+        },
+        {
+          "stationCode": "DNA",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 164,
+          "platform": 3
+        },
+        {
+          "stationCode": "MTD",
+          "arr": "01:02",
+          "dep": "01:06",
+          "haltMins": 4,
+          "distanceKm": 208,
+          "platform": 3
+        },
+        {
+          "stationCode": "NGO",
+          "arr": "01:50",
+          "dep": "01:52",
+          "haltMins": 2,
+          "distanceKm": 266,
+          "platform": 3
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "03:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 382,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12468",
+      "name": "Bikaner–Jaipur Leelan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 382,
+          "platform": 4
+        },
+        {
+          "stationCode": "NOK",
+          "arr": "22:48",
+          "dep": "22:50",
+          "haltMins": 2,
+          "distanceKm": 318,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGO",
+          "arr": "23:28",
+          "dep": "23:30",
+          "haltMins": 2,
+          "distanceKm": 266,
+          "platform": 4
+        },
+        {
+          "stationCode": "MTD",
+          "arr": "00:14",
+          "dep": "00:18",
+          "haltMins": 4,
+          "distanceKm": 208,
+          "platform": 4
+        },
+        {
+          "stationCode": "DNA",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 164,
+          "platform": 4
+        },
+        {
+          "stationCode": "MKN",
+          "arr": "01:30",
+          "dep": "01:32",
+          "haltMins": 2,
+          "distanceKm": 120,
+          "platform": 4
+        },
+        {
+          "stationCode": "FL",
+          "arr": "02:22",
+          "dep": "02:24",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 4
+        },
+        {
+          "stationCode": "JP",
+          "arr": "03:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14721",
+      "name": "Jaipur–Bikaner Marudhar Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "JOB",
+          "arr": "22:08",
+          "dep": "22:10",
+          "haltMins": 2,
+          "distanceKm": 30,
+          "platform": 1
+        },
+        {
+          "stationCode": "FL",
+          "arr": "22:32",
+          "dep": "22:34",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 5
+        },
+        {
+          "stationCode": "NAC",
+          "arr": "23:06",
+          "dep": "23:08",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 1
+        },
+        {
+          "stationCode": "MKN",
+          "arr": "23:34",
+          "dep": "23:36",
+          "haltMins": 2,
+          "distanceKm": 120,
+          "platform": 1
+        },
+        {
+          "stationCode": "DNA",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 164,
+          "platform": 1
+        },
+        {
+          "stationCode": "MTD",
+          "arr": "00:52",
+          "dep": "00:56",
+          "haltMins": 4,
+          "distanceKm": 208,
+          "platform": 3
+        },
+        {
+          "stationCode": "NGO",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 266,
+          "platform": 3
+        },
+        {
+          "stationCode": "NOK",
+          "arr": "02:28",
+          "dep": "02:30",
+          "haltMins": 2,
+          "distanceKm": 318,
+          "platform": 1
+        },
+        {
+          "stationCode": "DSO",
+          "arr": "02:56",
+          "dep": "02:58",
+          "haltMins": 2,
+          "distanceKm": 350,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 382,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "22472",
+      "name": "Bikaner–Jaipur Ranikhet SF Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "21:10",
+          "haltMins": 0,
+          "distanceKm": 382,
+          "platform": 6
+        },
+        {
+          "stationCode": "DSO",
+          "arr": "21:38",
+          "dep": "21:40",
+          "haltMins": 2,
+          "distanceKm": 350,
+          "platform": 2
+        },
+        {
+          "stationCode": "NOK",
+          "arr": "22:08",
+          "dep": "22:10",
+          "haltMins": 2,
+          "distanceKm": 318,
+          "platform": 2
+        },
+        {
+          "stationCode": "NGO",
+          "arr": "22:54",
+          "dep": "22:56",
+          "haltMins": 2,
+          "distanceKm": 266,
+          "platform": 1
+        },
+        {
+          "stationCode": "MTD",
+          "arr": "23:42",
+          "dep": "23:46",
+          "haltMins": 4,
+          "distanceKm": 208,
+          "platform": 5
+        },
+        {
+          "stationCode": "DNA",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 164,
+          "platform": 2
+        },
+        {
+          "stationCode": "MKN",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 120,
+          "platform": 2
+        },
+        {
+          "stationCode": "NAC",
+          "arr": "01:30",
+          "dep": "01:32",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 2
+        },
+        {
+          "stationCode": "FL",
+          "arr": "02:02",
+          "dep": "02:04",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "JOB",
+          "arr": "02:28",
+          "dep": "02:30",
+          "haltMins": 2,
+          "distanceKm": 30,
+          "platform": 2
+        },
+        {
+          "stationCode": "JP",
+          "arr": "03:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "corridor": {
+    "id": "DDU-MZP-PRYJ",
+    "name": "Pt. DD Upadhyaya Jn – Mirzapur – Prayagraj Jn Corridor",
+    "zones": [
+      "ECR",
+      "NCR"
+    ],
+    "totalDistanceKm": 153,
+    "waypoints": [
+      {
+        "lat": 25.2804,
+        "lng": 83.1195,
+        "worldX": 1766.12,
+        "worldY": 0.61,
+        "worldZ": -5403.38
+      },
+      {
+        "lat": 25.2027,
+        "lng": 82.9973,
+        "worldX": 1713.73,
+        "worldY": 0.62,
+        "worldZ": -5369.19
+      },
+      {
+        "lat": 25.125,
+        "lng": 82.875,
+        "worldX": 1661.3,
+        "worldY": 0.63,
+        "worldZ": -5335
+      },
+      {
+        "lat": 25.135,
+        "lng": 82.72,
+        "worldX": 1594.85,
+        "worldY": 0.64,
+        "worldZ": -5339.4
+      },
+      {
+        "lat": 25.145,
+        "lng": 82.565,
+        "worldX": 1528.4,
+        "worldY": 0.64,
+        "worldZ": -5343.8
+      },
+      {
+        "lat": 25.16,
+        "lng": 82.455,
+        "worldX": 1481.24,
+        "worldY": 0.65,
+        "worldZ": -5350.4
+      },
+      {
+        "lat": 25.175,
+        "lng": 82.345,
+        "worldX": 1434.08,
+        "worldY": 0.66,
+        "worldZ": -5357
+      },
+      {
+        "lat": 25.215,
+        "lng": 82.235,
+        "worldX": 1386.92,
+        "worldY": 0.67,
+        "worldZ": -5374.6
+      },
+      {
+        "lat": 25.255,
+        "lng": 82.125,
+        "worldX": 1339.76,
+        "worldY": 0.69,
+        "worldZ": -5392.2
+      },
+      {
+        "lat": 25.29,
+        "lng": 82.035,
+        "worldX": 1301.17,
+        "worldY": 0.7,
+        "worldZ": -5407.6
+      },
+      {
+        "lat": 25.325,
+        "lng": 81.945,
+        "worldX": 1262.59,
+        "worldY": 0.72,
+        "worldZ": -5423
+      },
+      {
+        "lat": 25.3852,
+        "lng": 81.8896,
+        "worldX": 1238.84,
+        "worldY": 0.73,
+        "worldZ": -5449.49
+      },
+      {
+        "lat": 25.4455,
+        "lng": 81.8342,
+        "worldX": 1215.09,
+        "worldY": 0.73,
+        "worldZ": -5476.02
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "DDU",
+      "name": "Pt. DD Upadhyaya Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.2804,
+      "lng": 83.1195,
+      "elevationM": 81
+    },
+    {
+      "code": "CAR",
+      "name": "Chunar Junction",
+      "distanceKm": 34,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.125,
+      "lng": 82.875,
+      "elevationM": 84
+    },
+    {
+      "code": "MZP",
+      "name": "Mirzapur",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.145,
+      "lng": 82.565,
+      "elevationM": 85
+    },
+    {
+      "code": "GAE",
+      "name": "Gaipura",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.175,
+      "lng": 82.345,
+      "elevationM": 88
+    },
+    {
+      "code": "MJA",
+      "name": "Meja Road",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.255,
+      "lng": 82.125,
+      "elevationM": 92
+    },
+    {
+      "code": "KCN",
+      "name": "Karchana",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.325,
+      "lng": 81.945,
+      "elevationM": 96
+    },
+    {
+      "code": "PRYJ",
+      "name": "Prayagraj Junction",
+      "distanceKm": 153,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.4455,
+      "lng": 81.8342,
+      "elevationM": 98
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22435",
+      "name": "Varanasi–New Delhi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRYJ",
+          "arr": "17:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 153,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22436",
+      "name": "New Delhi–Varanasi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "PRYJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 153,
+          "platform": 2
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "18:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12427",
+      "name": "Rewa–Anand Vihar Rewa SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRYJ",
+          "arr": "02:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 153,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12428",
+      "name": "Anand Vihar–Rewa Rewa SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRYJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 153,
+          "platform": 2
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12275",
+      "name": "Prayagraj–New Delhi Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PRYJ",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 153,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12276",
+      "name": "New Delhi–Prayagraj Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRYJ",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 153,
+          "platform": 4
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "02:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "UMB-LDH-JUC-ASR",
+    "name": "Ambala Cantt Jn – Ludhiana Jn – Jalandhar City Jn – Amritsar Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 248,
+    "waypoints": [
+      {
+        "lat": 30.3398,
+        "lng": 76.8271,
+        "worldX": -931.57,
+        "worldY": 2.05,
+        "worldZ": -7629.51
+      },
+      {
+        "lat": 30.4789,
+        "lng": 76.5944,
+        "worldX": -1031.34,
+        "worldY": 1.97,
+        "worldZ": -7690.72
+      },
+      {
+        "lat": 30.6305,
+        "lng": 76.3822,
+        "worldX": -1122.31,
+        "worldY": 1.92,
+        "worldZ": -7757.42
+      },
+      {
+        "lat": 30.705,
+        "lng": 76.225,
+        "worldX": -1189.71,
+        "worldY": 1.91,
+        "worldZ": -7790.2
+      },
+      {
+        "lat": 30.912,
+        "lng": 75.8473,
+        "worldX": -1351.63,
+        "worldY": 1.87,
+        "worldZ": -7881.28
+      },
+      {
+        "lat": 31.215,
+        "lng": 75.77,
+        "worldX": -1384.77,
+        "worldY": 1.75,
+        "worldZ": -8014.6
+      },
+      {
+        "lat": 31.326,
+        "lng": 75.5762,
+        "worldX": -1467.86,
+        "worldY": 1.71,
+        "worldZ": -8063.44
+      },
+      {
+        "lat": 31.5146,
+        "lng": 75.2912,
+        "worldX": -1590.05,
+        "worldY": 1.69,
+        "worldZ": -8146.42
+      },
+      {
+        "lat": 31.565,
+        "lng": 75.025,
+        "worldX": -1704.17,
+        "worldY": 1.73,
+        "worldZ": -8168.6
+      },
+      {
+        "lat": 31.634,
+        "lng": 74.8648,
+        "worldX": -1772.85,
+        "worldY": 1.75,
+        "worldZ": -8198.96
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UMB",
+      "name": "Ambala Cantt Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.3398,
+      "lng": 76.8271,
+      "elevationM": 274
+    },
+    {
+      "code": "RPJ",
+      "name": "Rajpura Junction",
+      "distanceKm": 28,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.4789,
+      "lng": 76.5944,
+      "elevationM": 263
+    },
+    {
+      "code": "SIR",
+      "name": "Sirhind Junction",
+      "distanceKm": 53,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.6305,
+      "lng": 76.3822,
+      "elevationM": 256
+    },
+    {
+      "code": "KNN",
+      "name": "Khanna",
+      "distanceKm": 72,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.705,
+      "lng": 76.225,
+      "elevationM": 254
+    },
+    {
+      "code": "LDH",
+      "name": "Ludhiana Junction",
+      "distanceKm": 113,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.912,
+      "lng": 75.8473,
+      "elevationM": 249
+    },
+    {
+      "code": "PGW",
+      "name": "Phagwara Junction",
+      "distanceKm": 149,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 31.215,
+      "lng": 75.77,
+      "elevationM": 234
+    },
+    {
+      "code": "JUC",
+      "name": "Jalandhar City Junction",
+      "distanceKm": 170,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.326,
+      "lng": 75.5762,
+      "elevationM": 228
+    },
+    {
+      "code": "BEAS",
+      "name": "Beas",
+      "distanceKm": 212,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 31.5146,
+      "lng": 75.2912,
+      "elevationM": 225
+    },
+    {
+      "code": "JNL",
+      "name": "Jandiala",
+      "distanceKm": 230,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 31.565,
+      "lng": 75.025,
+      "elevationM": 231
+    },
+    {
+      "code": "ASR",
+      "name": "Amritsar Junction",
+      "distanceKm": 248,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.634,
+      "lng": 74.8648,
+      "elevationM": 234
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12029",
+      "name": "New Delhi–Amritsar Swarna Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 248,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12030",
+      "name": "Amritsar–New Delhi Swarna Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 248,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "20:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12715",
+      "name": "Hazur Sahib Nanded–Amritsar Sachkhand SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "03:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 248,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12716",
+      "name": "Amritsar–Hazur Sahib Nanded Sachkhand SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 248,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "03:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12459",
+      "name": "New Delhi–Amritsar Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "04:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 248,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12460",
+      "name": "Amritsar–New Delhi Intercity SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 248,
+          "platform": 4
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "04:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

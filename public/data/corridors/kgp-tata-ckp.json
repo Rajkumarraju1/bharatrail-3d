@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "KGP-TATA-CKP",
+    "name": "Kharagpur Jn – Tatanagar Jn – Chakradharpur Corridor",
+    "zones": [
+      "SER"
+    ],
+    "totalDistanceKm": 196,
+    "waypoints": [
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.3923,
+        "lng": 87.1596,
+        "worldX": 3498.21,
+        "worldY": 0.45,
+        "worldZ": -4132.61
+      },
+      {
+        "lat": 22.4449,
+        "lng": 86.9936,
+        "worldX": 3427.04,
+        "worldY": 0.61,
+        "worldZ": -4155.76
+      },
+      {
+        "lat": 22.4638,
+        "lng": 86.8572,
+        "worldX": 3368.56,
+        "worldY": 0.68,
+        "worldZ": -4164.07
+      },
+      {
+        "lat": 22.4827,
+        "lng": 86.7209,
+        "worldX": 3310.13,
+        "worldY": 0.76,
+        "worldZ": -4172.39
+      },
+      {
+        "lat": 22.5352,
+        "lng": 86.6007,
+        "worldX": 3258.59,
+        "worldY": 0.77,
+        "worldZ": -4195.49
+      },
+      {
+        "lat": 22.5877,
+        "lng": 86.4805,
+        "worldX": 3207.06,
+        "worldY": 0.77,
+        "worldZ": -4218.59
+      },
+      {
+        "lat": 22.6264,
+        "lng": 86.4178,
+        "worldX": 3180.18,
+        "worldY": 0.85,
+        "worldZ": -4235.62
+      },
+      {
+        "lat": 22.665,
+        "lng": 86.355,
+        "worldX": 3153.26,
+        "worldY": 0.94,
+        "worldZ": -4252.6
+      },
+      {
+        "lat": 22.7169,
+        "lng": 86.2761,
+        "worldX": 3119.43,
+        "worldY": 1.06,
+        "worldZ": -4275.44
+      },
+      {
+        "lat": 22.7689,
+        "lng": 86.1972,
+        "worldX": 3085.6,
+        "worldY": 1.19,
+        "worldZ": -4298.32
+      },
+      {
+        "lat": 22.7769,
+        "lng": 86.0711,
+        "worldX": 3031.54,
+        "worldY": 1.33,
+        "worldZ": -4301.84
+      },
+      {
+        "lat": 22.785,
+        "lng": 85.945,
+        "worldX": 2977.48,
+        "worldY": 1.46,
+        "worldZ": -4305.4
+      },
+      {
+        "lat": 22.7635,
+        "lng": 85.885,
+        "worldX": 2951.76,
+        "worldY": 1.52,
+        "worldZ": -4295.94
+      },
+      {
+        "lat": 22.742,
+        "lng": 85.825,
+        "worldX": 2926.03,
+        "worldY": 1.57,
+        "worldZ": -4286.48
+      },
+      {
+        "lat": 22.7085,
+        "lng": 85.725,
+        "worldX": 2883.16,
+        "worldY": 1.64,
+        "worldZ": -4271.74
+      },
+      {
+        "lat": 22.675,
+        "lng": 85.625,
+        "worldX": 2840.29,
+        "worldY": 1.7,
+        "worldZ": -4257
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "JGM",
+      "name": "Jhargram",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.4449,
+      "lng": 86.9936,
+      "elevationM": 81
+    },
+    {
+      "code": "CKU",
+      "name": "Chakulia",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.4827,
+      "lng": 86.7209,
+      "elevationM": 101
+    },
+    {
+      "code": "GTS",
+      "name": "Ghatsila",
+      "distanceKm": 97,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.5877,
+      "lng": 86.4805,
+      "elevationM": 103
+    },
+    {
+      "code": "GUD",
+      "name": "Galudih",
+      "distanceKm": 114,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.665,
+      "lng": 86.355,
+      "elevationM": 125
+    },
+    {
+      "code": "TATA",
+      "name": "Tatanagar Junction",
+      "distanceKm": 134,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7689,
+      "lng": 86.1972,
+      "elevationM": 159
+    },
+    {
+      "code": "SINI",
+      "name": "Sini Junction",
+      "distanceKm": 161,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.785,
+      "lng": 85.945,
+      "elevationM": 195
+    },
+    {
+      "code": "RKSN",
+      "name": "Rajkharsawan Junction",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.742,
+      "lng": 85.825,
+      "elevationM": 210
+    },
+    {
+      "code": "CKP",
+      "name": "Chakradharpur",
+      "distanceKm": 196,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.675,
+      "lng": 85.625,
+      "elevationM": 227
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12813",
+      "name": "Howrah–Tatanagar Steel SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KGP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CKP",
+          "arr": "18:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 196,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12814",
+      "name": "Tatanagar–Howrah Steel SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CKP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 196,
+          "platform": 2
+        },
+        {
+          "stationCode": "KGP",
+          "arr": "19:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12869",
+      "name": "Mumbai CSMT–Howrah Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CKP",
+          "arr": "02:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 196,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12870",
+      "name": "Howrah–Mumbai CSMT Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CKP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 196,
+          "platform": 2
+        },
+        {
+          "stationCode": "KGP",
+          "arr": "02:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18181",
+      "name": "Tatanagar–Thawe Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CKP",
+          "arr": "03:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 196,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18182",
+      "name": "Thawe–Tatanagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CKP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 196,
+          "platform": 4
+        },
+        {
+          "stationCode": "KGP",
+          "arr": "03:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

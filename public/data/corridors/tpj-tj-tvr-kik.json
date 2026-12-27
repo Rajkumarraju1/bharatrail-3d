@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "TPJ-TJ-TVR-KIK",
+    "name": "Tiruchchirappalli Jn – Thanjavur Jn – Tiruvarur Jn – Karaikal Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 149,
+    "waypoints": [
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      },
+      {
+        "lat": 10.7867,
+        "lng": 78.8365,
+        "worldX": -70.1,
+        "worldY": 0.58,
+        "worldZ": 973.85
+      },
+      {
+        "lat": 10.7828,
+        "lng": 78.9877,
+        "worldX": -5.27,
+        "worldY": 0.51,
+        "worldZ": 975.57
+      },
+      {
+        "lat": 10.779,
+        "lng": 79.139,
+        "worldX": 59.59,
+        "worldY": 0.43,
+        "worldZ": 977.24
+      },
+      {
+        "lat": 10.7763,
+        "lng": 79.304,
+        "worldX": 130.33,
+        "worldY": 0.32,
+        "worldZ": 978.43
+      },
+      {
+        "lat": 10.7737,
+        "lng": 79.469,
+        "worldX": 201.07,
+        "worldY": 0.2,
+        "worldZ": 979.57
+      },
+      {
+        "lat": 10.771,
+        "lng": 79.634,
+        "worldX": 271.81,
+        "worldY": 0.09,
+        "worldZ": 980.76
+      },
+      {
+        "lat": 10.769,
+        "lng": 79.7037,
+        "worldX": 301.69,
+        "worldY": 0.08,
+        "worldZ": 981.64
+      },
+      {
+        "lat": 10.767,
+        "lng": 79.7733,
+        "worldX": 331.53,
+        "worldY": 0.07,
+        "worldZ": 982.52
+      },
+      {
+        "lat": 10.765,
+        "lng": 79.843,
+        "worldX": 361.41,
+        "worldY": 0.07,
+        "worldZ": 983.4
+      },
+      {
+        "lat": 10.8177,
+        "lng": 79.8393,
+        "worldX": 359.83,
+        "worldY": 0.07,
+        "worldZ": 960.21
+      },
+      {
+        "lat": 10.8703,
+        "lng": 79.8357,
+        "worldX": 358.28,
+        "worldY": 0.06,
+        "worldZ": 937.07
+      },
+      {
+        "lat": 10.923,
+        "lng": 79.832,
+        "worldX": 356.7,
+        "worldY": 0.06,
+        "worldZ": 913.88
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TPJ",
+      "name": "Tiruchchirappalli Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    },
+    {
+      "code": "TJ",
+      "name": "Thanjavur Junction",
+      "distanceKm": 50,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.779,
+      "lng": 79.139,
+      "elevationM": 58
+    },
+    {
+      "code": "TVR",
+      "name": "Tiruvarur Junction",
+      "distanceKm": 105,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 10.771,
+      "lng": 79.634,
+      "elevationM": 12
+    },
+    {
+      "code": "NGT",
+      "name": "Nagapattinam",
+      "distanceKm": 129,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 10.765,
+      "lng": 79.843,
+      "elevationM": 9
+    },
+    {
+      "code": "KIK",
+      "name": "Karaikal",
+      "distanceKm": 149,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 10.923,
+      "lng": 79.832,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "56811",
+      "name": "Tiruchchirappalli–Karaikal Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIK",
+          "arr": "08:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56812",
+      "name": "Karaikal–Tiruchchirappalli Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KIK",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "18:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16175",
+      "name": "Chennai Egmore–Karaikal Kamban Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIK",
+          "arr": "02:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16176",
+      "name": "Karaikal–Chennai Egmore Kamban Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "02:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16187",
+      "name": "Karaikal–Ernakulam Tea Garden Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KIK",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16188",
+      "name": "Ernakulam–Karaikal Tea Garden Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIK",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 4
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

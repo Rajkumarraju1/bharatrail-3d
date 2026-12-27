@@ -1,0 +1,337 @@
+{
+  "corridor": {
+    "id": "PNU-ABR-AII",
+    "name": "Palanpur Jn – Abu Road – Marwar Jn – Ajmer Jn Corridor",
+    "zones": [
+      "NWR",
+      "WR"
+    ],
+    "totalDistanceKm": 358,
+    "waypoints": [
+      {
+        "lat": 24.1724,
+        "lng": 72.4293,
+        "worldX": -2817.01,
+        "worldY": 1.61,
+        "worldZ": -4915.86
+      },
+      {
+        "lat": 24.4773,
+        "lng": 72.7798,
+        "worldX": -2666.74,
+        "worldY": 1.97,
+        "worldZ": -5050.01
+      },
+      {
+        "lat": 24.7945,
+        "lng": 73.0585,
+        "worldX": -2547.26,
+        "worldY": 2.79,
+        "worldZ": -5189.58
+      },
+      {
+        "lat": 25.2435,
+        "lng": 73.2414,
+        "worldX": -2468.84,
+        "worldY": 2.16,
+        "worldZ": -5387.14
+      },
+      {
+        "lat": 25.498,
+        "lng": 73.448,
+        "worldX": -2380.27,
+        "worldY": 2.05,
+        "worldZ": -5499.12
+      },
+      {
+        "lat": 25.7224,
+        "lng": 73.6114,
+        "worldX": -2310.22,
+        "worldY": 2,
+        "worldZ": -5597.86
+      },
+      {
+        "lat": 25.8625,
+        "lng": 73.7685,
+        "worldX": -2242.86,
+        "worldY": 2.38,
+        "worldZ": -5659.5
+      },
+      {
+        "lat": 26.0125,
+        "lng": 74.032,
+        "worldX": -2129.9,
+        "worldY": 2.89,
+        "worldZ": -5725.5
+      },
+      {
+        "lat": 26.1011,
+        "lng": 74.3186,
+        "worldX": -2007.02,
+        "worldY": 3.29,
+        "worldZ": -5764.48
+      },
+      {
+        "lat": 26.4563,
+        "lng": 74.6376,
+        "worldX": -1870.26,
+        "worldY": 3.65,
+        "worldZ": -5920.77
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PNU",
+      "name": "Palanpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 24.1724,
+      "lng": 72.4293,
+      "elevationM": 215
+    },
+    {
+      "code": "ABR",
+      "name": "Abu Road",
+      "distanceKm": 52,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.4773,
+      "lng": 72.7798,
+      "elevationM": 263
+    },
+    {
+      "code": "PDWA",
+      "name": "Pindwara",
+      "distanceKm": 97,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.7945,
+      "lng": 73.0585,
+      "elevationM": 372
+    },
+    {
+      "code": "FA",
+      "name": "Falna",
+      "distanceKm": 151,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.2435,
+      "lng": 73.2414,
+      "elevationM": 288
+    },
+    {
+      "code": "SOMS",
+      "name": "Somesar",
+      "distanceKm": 187,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.498,
+      "lng": 73.448,
+      "elevationM": 274
+    },
+    {
+      "code": "MJ",
+      "name": "Marwar Junction",
+      "distanceKm": 218,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7224,
+      "lng": 73.6114,
+      "elevationM": 267
+    },
+    {
+      "code": "SOD",
+      "name": "Sojat Road",
+      "distanceKm": 248,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8625,
+      "lng": 73.7685,
+      "elevationM": 318
+    },
+    {
+      "code": "HAR",
+      "name": "Haripur",
+      "distanceKm": 278,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.0125,
+      "lng": 74.032,
+      "elevationM": 385
+    },
+    {
+      "code": "BER",
+      "name": "Beawar",
+      "distanceKm": 306,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.1011,
+      "lng": 74.3186,
+      "elevationM": 439
+    },
+    {
+      "code": "AII",
+      "name": "Ajmer Junction",
+      "distanceKm": 358,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.4563,
+      "lng": 74.6376,
+      "elevationM": 486
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14701",
+      "name": "Sri Ganganagar–Bandra Terminus Amrapur Aravali Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AII",
+          "arr": "21:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14702",
+      "name": "Bandra Terminus–Sri Ganganagar Amrapur Aravali Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "21:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12215",
+      "name": "Delhi Sarai Rohilla–Bandra Terminus Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AII",
+          "arr": "05:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12216",
+      "name": "Bandra Terminus–Delhi Sarai Rohilla Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "05:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20937",
+      "name": "Porbandar–Delhi Sarai Rohilla SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "AII",
+          "arr": "06:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20938",
+      "name": "Delhi Sarai Rohilla–Porbandar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 4
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "06:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

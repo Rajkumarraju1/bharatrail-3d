@@ -1,0 +1,384 @@
+{
+  "corridor": {
+    "id": "BPL-ET-JBP",
+    "name": "Bhopal – Itarsi – Pipariya – Narsinghpur – Jabalpur Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 331,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 23.02,
+        "lng": 77.56,
+        "worldX": -617.36,
+        "worldY": 3.51,
+        "worldZ": -4408.8
+      },
+      {
+        "lat": 22.745,
+        "lng": 77.725,
+        "worldX": -546.62,
+        "worldY": 2.34,
+        "worldZ": -4287.8
+      },
+      {
+        "lat": 22.655,
+        "lng": 77.755,
+        "worldX": -533.76,
+        "worldY": 2.29,
+        "worldZ": -4248.2
+      },
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      },
+      {
+        "lat": 22.625,
+        "lng": 77.96,
+        "worldX": -445.87,
+        "worldY": 2.35,
+        "worldZ": -4235
+      },
+      {
+        "lat": 22.708,
+        "lng": 78.198,
+        "worldX": -343.84,
+        "worldY": 2.48,
+        "worldZ": -4271.52
+      },
+      {
+        "lat": 22.7628,
+        "lng": 78.3526,
+        "worldX": -277.56,
+        "worldY": 2.5,
+        "worldZ": -4295.63
+      },
+      {
+        "lat": 22.9218,
+        "lng": 78.7862,
+        "worldX": -91.66,
+        "worldY": 2.56,
+        "worldZ": -4365.59
+      },
+      {
+        "lat": 22.936,
+        "lng": 79.062,
+        "worldX": 26.58,
+        "worldY": 2.65,
+        "worldZ": -4371.84
+      },
+      {
+        "lat": 22.9482,
+        "lng": 79.1938,
+        "worldX": 83.09,
+        "worldY": 2.6,
+        "worldZ": -4377.21
+      },
+      {
+        "lat": 22.9765,
+        "lng": 79.5554,
+        "worldX": 238.11,
+        "worldY": 2.83,
+        "worldZ": -4389.66
+      },
+      {
+        "lat": 23.125,
+        "lng": 79.81,
+        "worldX": 347.27,
+        "worldY": 2.98,
+        "worldZ": -4455
+      },
+      {
+        "lat": 23.1656,
+        "lng": 79.951,
+        "worldX": 407.72,
+        "worldY": 3.09,
+        "worldZ": -4472.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "OBD",
+      "name": "Obedullaganj",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.02,
+      "lng": 77.56,
+      "elevationM": 468
+    },
+    {
+      "code": "HBD",
+      "name": "Narmadapuram",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.745,
+      "lng": 77.725,
+      "elevationM": 312
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 92,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    },
+    {
+      "code": "SOH",
+      "name": "Sohagpur",
+      "distanceKm": 141,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.708,
+      "lng": 78.198,
+      "elevationM": 330
+    },
+    {
+      "code": "PPI",
+      "name": "Pipariya",
+      "distanceKm": 160,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.7628,
+      "lng": 78.3526,
+      "elevationM": 334
+    },
+    {
+      "code": "GAR",
+      "name": "Gadarwara",
+      "distanceKm": 204,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9218,
+      "lng": 78.7862,
+      "elevationM": 342
+    },
+    {
+      "code": "KY",
+      "name": "Kareli",
+      "distanceKm": 232,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.936,
+      "lng": 79.062,
+      "elevationM": 354
+    },
+    {
+      "code": "NU",
+      "name": "Narsinghpur",
+      "distanceKm": 247,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.9482,
+      "lng": 79.1938,
+      "elevationM": 347
+    },
+    {
+      "code": "SRID",
+      "name": "Shridham",
+      "distanceKm": 280,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.9765,
+      "lng": 79.5554,
+      "elevationM": 378
+    },
+    {
+      "code": "BHER",
+      "name": "Bheraghat",
+      "distanceKm": 312,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.125,
+      "lng": 79.81,
+      "elevationM": 398
+    },
+    {
+      "code": "JBP",
+      "name": "Jabalpur Junction",
+      "distanceKm": 331,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1656,
+      "lng": 79.951,
+      "elevationM": 412
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12193",
+      "name": "Yesvantpur–Jabalpur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "21:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 331,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12194",
+      "name": "Jabalpur–Yesvantpur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 331,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "21:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12187",
+      "name": "Jabalpur–Mumbai CSMT Garib Rath Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "04:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 331,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12188",
+      "name": "Mumbai CSMT–Jabalpur Garib Rath Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 331,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "04:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22169",
+      "name": "Rani Kamalapati–Santragachi Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "05:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 331,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22170",
+      "name": "Santragachi–Rani Kamalapati Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 331,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "05:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

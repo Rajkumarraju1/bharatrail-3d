@@ -1,0 +1,283 @@
+{
+  "corridor": {
+    "id": "SBC-HSR-HSRA",
+    "name": "KSR Bengaluru – Heelalige – Hosur Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 62,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9845,
+        "lng": 77.6094,
+        "worldX": -596.18,
+        "worldY": 6.83,
+        "worldZ": 6.82
+      },
+      {
+        "lat": 12.991,
+        "lng": 77.649,
+        "worldX": -579.2,
+        "worldY": 6.76,
+        "worldZ": 3.96
+      },
+      {
+        "lat": 12.9518,
+        "lng": 77.6771,
+        "worldX": -567.16,
+        "worldY": 6.69,
+        "worldZ": 21.21
+      },
+      {
+        "lat": 12.9125,
+        "lng": 77.7052,
+        "worldX": -555.11,
+        "worldY": 6.61,
+        "worldZ": 38.5
+      },
+      {
+        "lat": 12.8702,
+        "lng": 77.7286,
+        "worldX": -545.08,
+        "worldY": 6.56,
+        "worldZ": 57.11
+      },
+      {
+        "lat": 12.828,
+        "lng": 77.752,
+        "worldX": -535.05,
+        "worldY": 6.51,
+        "worldZ": 75.68
+      },
+      {
+        "lat": 12.798,
+        "lng": 77.769,
+        "worldX": -527.76,
+        "worldY": 6.53,
+        "worldZ": 88.88
+      },
+      {
+        "lat": 12.768,
+        "lng": 77.786,
+        "worldX": -520.47,
+        "worldY": 6.55,
+        "worldZ": 102.08
+      },
+      {
+        "lat": 12.7545,
+        "lng": 77.8056,
+        "worldX": -512.07,
+        "worldY": 6.58,
+        "worldZ": 108.02
+      },
+      {
+        "lat": 12.7409,
+        "lng": 77.8253,
+        "worldX": -503.62,
+        "worldY": 6.59,
+        "worldZ": 114
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "CRLM",
+      "name": "Carmelaram",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.9125,
+      "lng": 77.7052,
+      "elevationM": 882
+    },
+    {
+      "code": "HLE",
+      "name": "Heelalige",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.828,
+      "lng": 77.752,
+      "elevationM": 868
+    },
+    {
+      "code": "HSRA",
+      "name": "Hosur",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.7409,
+      "lng": 77.8253,
+      "elevationM": 879
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "06591",
+      "name": "KSR Bengaluru–Hosur MEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "07:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "06592",
+      "name": "Hosur–KSR Bengaluru MEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "HSRA",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "18:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16573",
+      "name": "Yesvantpur–Puducherry Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "01:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16574",
+      "name": "Puducherry–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSRA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "01:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16527",
+      "name": "Yesvantpur–Kannur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "01:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16528",
+      "name": "Kannur–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSRA",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 4
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "01:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

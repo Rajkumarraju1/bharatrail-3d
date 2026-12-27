@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import type { CorridorDataset, TrainTelemetry } from '../types/railway';
-import { MINUTES_PER_DAY, parseTimeToMinutes } from './routeMath';
+import { MINUTES_PER_DAY, computeStationTrackLayout, parseTimeToMinutes } from './routeMath';
 import {
   ASPECT_CODE_DOUBLE_YELLOW,
   ASPECT_CODE_GREEN,
@@ -10,11 +10,13 @@ import {
   SIGNAL_HOLD_STOP_KM,
   aspectFromClearBlockCount,
   buildCorridorSignals,
+  checkStationThroatPathClear,
   evaluateBlockSignals,
   evaluateDirectionAspectsInto,
   evaluateTrainSignalControl,
 } from './signaling';
 import {
+  type SimulationState,
   advanceSimulation,
   computeFleetTelemetry,
   createSimulationState,
@@ -188,7 +190,7 @@ describe('Indian Railways 4-aspect ABS block signaling', () => {
     const targetLeadKm = (redSignal.blockStartKm + redSignal.blockEndKm) * 0.5;
     const stopKm = redSignal.km - SIGNAL_HOLD_STOP_KM - 0.2;
 
-    const baseState = createSimulationState(subsetDataset, 10, '2026-12-14T09:00:00.000Z');
+    const baseState = createSimulationState(subsetDataset, '2026-12-14T09:00:00.000Z');
     const depLead = parseTimeToMinutes('22:40');
     const depTrail = parseTimeToMinutes('14:45');
 
@@ -200,8 +202,9 @@ describe('Indian Railways 4-aspect ABS block signaling', () => {
       (depTrail + 94 - baseState.profilesByTrain[trail.trainNumber]!.startMinutes + MINUTES_PER_DAY) %
       MINUTES_PER_DAY;
 
-    let simState = {
+    let simState: SimulationState = {
       ...baseState,
+      istSynced: false,
       profilesByTrain: {
         ...baseState.profilesByTrain,
         [lead.trainNumber]: {
@@ -228,8 +231,8 @@ describe('Indian Railways 4-aspect ABS block signaling', () => {
     expect(occupiedSig).toBeDefined();
 
     // Advance fast trailing Vande Bharat toward lead's occupied block; it must slow and hold before RED signal
-    for (let step = 0; step < 36; step++) {
-      simState = advanceSimulation(simState, 2, '2026-12-14T09:01:00.000Z');
+    for (let step = 0; step < 24; step++) {
+      simState = advanceSimulation(simState, 20, '2026-12-14T09:01:00.000Z');
       const snap = computeFleetTelemetry(subsetDataset, simState);
       const lKm = snap.telemetryByTrain[lead.trainNumber]!.currentKm;
       const tKm = snap.telemetryByTrain[trail.trainNumber]!.currentKm;
@@ -237,5 +240,82 @@ describe('Indian Railways 4-aspect ABS block signaling', () => {
       expect(targetLeadKm).toBeGreaterThan(0);
       expect(stopKm).toBeGreaterThan(0);
     }
+  });
+
+  it('holds an incoming train at the outer HOME signal when throat switches are fouled or all platforms are occupied', () => {
+    const kpd = dataset.stations.find((s) => s.code === 'KPD')!; // 5 PF at 232 km
+    const kpdLayout = computeStationTrackLayout(kpd, 362, dataset.stations);
+    const signals = buildCorridorSignals(dataset.stations, 362);
+    const kpdHomeDown = signals.DOWN.find((s) => s.kind === 'HOME' && s.stationCode === 'KPD')!;
+    expect(kpdHomeDown).toBeDefined();
+
+    const incoming = dataset.trains.find((t) => t.direction === 'DOWN')!;
+    const blocker = dataset.trains.find(
+      (t) => t.direction === 'DOWN' && t.trainNumber !== incoming.trainNumber
+    )!;
+
+    // Blocker fouling the DOWN entry throat just inside entryStartKm..entryEndKm
+    const throatFouledTel: Record<string, Pick<TrainTelemetry, 'currentKm' | 'status'>> = {
+      [incoming.trainNumber]: { currentKm: kpdHomeDown.km - 0.35, status: 'RUNNING' },
+      [blocker.trainNumber]: { currentKm: kpdLayout.entryStartKm + 1.0, status: 'RUNNING' },
+    };
+    const clearanceBlocked = checkStationThroatPathClear(
+      kpdLayout,
+      kpd,
+      incoming,
+      [incoming, blocker],
+      throatFouledTel,
+      {},
+      362
+    );
+    expect(clearanceBlocked.clear).toBe(false);
+    expect(clearanceBlocked.reason).toBe('THROAT_OCCUPIED');
+
+    const evalSignals = evaluateBlockSignals(signals, [incoming, blocker], throatFouledTel, 362);
+    const holdCtrl = evaluateTrainSignalControl(
+      incoming,
+      kpdHomeDown.km - 0.35,
+      110,
+      evalSignals,
+      clearanceBlocked
+    );
+    expect(holdCtrl.nextSignal?.kind).toBe('HOME');
+    expect(holdCtrl.shouldHoldAtRed).toBe(true);
+    expect(holdCtrl.speedCapKmph).toBe(0);
+
+    // Clear throat and free platform lets incoming train proceed cleanly
+    const clearTel: Record<string, Pick<TrainTelemetry, 'currentKm' | 'status'>> = {
+      [incoming.trainNumber]: { currentKm: kpdHomeDown.km - 0.35, status: 'RUNNING' },
+    };
+    const clearanceOk = checkStationThroatPathClear(
+      kpdLayout,
+      kpd,
+      incoming,
+      [incoming],
+      clearTel,
+      {},
+      362
+    );
+    expect(clearanceOk.clear).toBe(true);
+
+    // STARTER hold: departing train cannot enter exit ladder while lead train's consist still occupies exit throat
+    const sbc = dataset.stations[0]!;
+    const sbcLayout = computeStationTrackLayout(sbc, 362, dataset.stations);
+    const starterBlocked = checkStationThroatPathClear(
+      sbcLayout,
+      sbc,
+      incoming,
+      [incoming, blocker],
+      {
+        [incoming.trainNumber]: { currentKm: sbcLayout.exitStartKm - 0.1, status: 'RUNNING' },
+        [blocker.trainNumber]: { currentKm: sbcLayout.exitStartKm + 2.0, status: 'RUNNING' },
+      },
+      {},
+      362,
+      0.14,
+      'STARTER'
+    );
+    expect(starterBlocked.clear).toBe(false);
+    expect(starterBlocked.reason).toBe('THROAT_OCCUPIED');
   });
 });

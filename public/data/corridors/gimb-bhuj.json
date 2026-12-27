@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "GIMB-BHUJ",
+    "name": "Gandhidham – Anjar – Kukma – Bhuj Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 58,
+    "waypoints": [
+      {
+        "lat": 23.0753,
+        "lng": 70.1337,
+        "worldX": -3801.19,
+        "worldY": 0.2,
+        "worldZ": -4433.13
+      },
+      {
+        "lat": 23.0875,
+        "lng": 70.0975,
+        "worldX": -3816.7,
+        "worldY": 0.28,
+        "worldZ": -4438.5
+      },
+      {
+        "lat": 23.0998,
+        "lng": 70.0612,
+        "worldX": -3832.27,
+        "worldY": 0.36,
+        "worldZ": -4443.91
+      },
+      {
+        "lat": 23.112,
+        "lng": 70.025,
+        "worldX": -3847.79,
+        "worldY": 0.43,
+        "worldZ": -4449.28
+      },
+      {
+        "lat": 23.1447,
+        "lng": 69.9583,
+        "worldX": -3876.38,
+        "worldY": 0.51,
+        "worldZ": -4463.67
+      },
+      {
+        "lat": 23.1773,
+        "lng": 69.8917,
+        "worldX": -3904.94,
+        "worldY": 0.58,
+        "worldZ": -4478.01
+      },
+      {
+        "lat": 23.21,
+        "lng": 69.825,
+        "worldX": -3933.53,
+        "worldY": 0.66,
+        "worldZ": -4492.4
+      },
+      {
+        "lat": 23.2245,
+        "lng": 69.7737,
+        "worldX": -3955.53,
+        "worldY": 0.71,
+        "worldZ": -4498.78
+      },
+      {
+        "lat": 23.239,
+        "lng": 69.7223,
+        "worldX": -3977.56,
+        "worldY": 0.77,
+        "worldZ": -4505.16
+      },
+      {
+        "lat": 23.2535,
+        "lng": 69.671,
+        "worldX": -3999.56,
+        "worldY": 0.82,
+        "worldZ": -4511.54
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GIMB",
+      "name": "Gandhidham Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.0753,
+      "lng": 70.1337,
+      "elevationM": 27
+    },
+    {
+      "code": "AIO",
+      "name": "Anjar",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.112,
+      "lng": 70.025,
+      "elevationM": 58
+    },
+    {
+      "code": "KUK",
+      "name": "Kukma",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.21,
+      "lng": 69.825,
+      "elevationM": 88
+    },
+    {
+      "code": "BHUJ",
+      "name": "Bhuj",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 23.2535,
+      "lng": 69.671,
+      "elevationM": 110
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20935",
+      "name": "Gandhidham–Indore Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHUJ",
+          "arr": "17:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20936",
+      "name": "Indore–Gandhidham Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BHUJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "17:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "09447",
+      "name": "Ahmedabad–Bhuj Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHUJ",
+          "arr": "01:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "09448",
+      "name": "Bhuj–Ahmedabad Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BHUJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "01:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "09077",
+      "name": "Gandhidham–Bhuj MEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BHUJ",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "09078",
+      "name": "Bhuj–Gandhidham MEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BHUJ",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 4
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

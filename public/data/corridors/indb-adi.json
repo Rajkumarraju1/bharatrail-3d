@@ -1,0 +1,657 @@
+{
+  "corridor": {
+    "id": "INDB-ADI",
+    "name": "Indore – Ahmedabad Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 536,
+    "waypoints": [
+      {
+        "lat": 22.7176,
+        "lng": 75.8698,
+        "worldX": -1341.99,
+        "worldY": 4.15,
+        "worldZ": -4275.74
+      },
+      {
+        "lat": 22.9676,
+        "lng": 76.0534,
+        "worldX": -1263.27,
+        "worldY": 4.01,
+        "worldZ": -4385.74
+      },
+      {
+        "lat": 23.1785,
+        "lng": 75.7798,
+        "worldX": -1380.57,
+        "worldY": 3.69,
+        "worldZ": -4478.54
+      },
+      {
+        "lat": 23.4583,
+        "lng": 75.4176,
+        "worldX": -1535.86,
+        "worldY": 3.49,
+        "worldZ": -4601.65
+      },
+      {
+        "lat": 23.3414,
+        "lng": 75.0497,
+        "worldX": -1693.58,
+        "worldY": 3.71,
+        "worldZ": -4550.22
+      },
+      {
+        "lat": 22.9005,
+        "lng": 74.5446,
+        "worldX": -1910.13,
+        "worldY": 2.44,
+        "worldZ": -4356.22
+      },
+      {
+        "lat": 22.8336,
+        "lng": 74.2602,
+        "worldX": -2032.06,
+        "worldY": 2.33,
+        "worldZ": -4326.78
+      },
+      {
+        "lat": 22.7712,
+        "lng": 73.6212,
+        "worldX": -2306.01,
+        "worldY": 0.89,
+        "worldZ": -4299.33
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 22.556,
+        "lng": 72.9636,
+        "worldX": -2587.94,
+        "worldY": 0.29,
+        "worldZ": -4204.64
+      },
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "INDB",
+      "name": "Indore Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7176,
+      "lng": 75.8698,
+      "elevationM": 553
+    },
+    {
+      "code": "DWX",
+      "name": "Dewas Junction",
+      "distanceKm": 39,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.9676,
+      "lng": 76.0534,
+      "elevationM": 535
+    },
+    {
+      "code": "UJN",
+      "name": "Ujjain Junction",
+      "distanceKm": 80,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.1785,
+      "lng": 75.7798,
+      "elevationM": 492
+    },
+    {
+      "code": "NAD",
+      "name": "Nagda Junction",
+      "distanceKm": 135,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.4583,
+      "lng": 75.4176,
+      "elevationM": 465
+    },
+    {
+      "code": "RTM",
+      "name": "Ratlam Junction",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.3414,
+      "lng": 75.0497,
+      "elevationM": 494
+    },
+    {
+      "code": "MGN",
+      "name": "Meghnagar",
+      "distanceKm": 258,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9005,
+      "lng": 74.5446,
+      "elevationM": 325
+    },
+    {
+      "code": "DHD",
+      "name": "Dahod",
+      "distanceKm": 292,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.8336,
+      "lng": 74.2602,
+      "elevationM": 311
+    },
+    {
+      "code": "GDA",
+      "name": "Godhra Junction",
+      "distanceKm": 365,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7712,
+      "lng": 73.6212,
+      "elevationM": 118
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 437,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "ANND",
+      "name": "Anand Junction",
+      "distanceKm": 473,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.556,
+      "lng": 72.9636,
+      "elevationM": 39
+    },
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 536,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20957",
+      "name": "Indore–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "07:08",
+          "dep": "07:11",
+          "haltMins": 3,
+          "distanceKm": 80,
+          "platform": 1
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "07:48",
+          "dep": "07:50",
+          "haltMins": 2,
+          "distanceKm": 135,
+          "platform": 1
+        },
+        {
+          "stationCode": "RTM",
+          "arr": "08:20",
+          "dep": "08:25",
+          "haltMins": 5,
+          "distanceKm": 177,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "09:38",
+          "dep": "09:40",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "11:12",
+          "dep": "11:16",
+          "haltMins": 4,
+          "distanceKm": 437,
+          "platform": 1
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "11:42",
+          "dep": "11:44",
+          "haltMins": 2,
+          "distanceKm": 473,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "12:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 536,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20958",
+      "name": "Ahmedabad–Indore Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "15:30",
+          "haltMins": 0,
+          "distanceKm": 536,
+          "platform": 2
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "16:12",
+          "dep": "16:14",
+          "haltMins": 2,
+          "distanceKm": 473,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "16:40",
+          "dep": "16:44",
+          "haltMins": 4,
+          "distanceKm": 437,
+          "platform": 2
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "18:16",
+          "dep": "18:18",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "RTM",
+          "arr": "19:30",
+          "dep": "19:35",
+          "haltMins": 5,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "20:06",
+          "dep": "20:08",
+          "haltMins": 2,
+          "distanceKm": 135,
+          "platform": 2
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "20:46",
+          "dep": "20:49",
+          "haltMins": 3,
+          "distanceKm": 80,
+          "platform": 2
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "21:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12065",
+      "name": "Indore–Ahmedabad Malwa Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "23:38",
+          "dep": "23:42",
+          "haltMins": 4,
+          "distanceKm": 80,
+          "platform": 3
+        },
+        {
+          "stationCode": "RTM",
+          "arr": "01:08",
+          "dep": "01:13",
+          "haltMins": 5,
+          "distanceKm": 177,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "02:34",
+          "dep": "02:36",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 3
+        },
+        {
+          "stationCode": "GDA",
+          "arr": "03:28",
+          "dep": "03:30",
+          "haltMins": 2,
+          "distanceKm": 365,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "04:22",
+          "dep": "04:26",
+          "haltMins": 4,
+          "distanceKm": 437,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "05:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 536,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12066",
+      "name": "Ahmedabad–Indore Malwa Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 536,
+          "platform": 4
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "23:36",
+          "dep": "23:40",
+          "haltMins": 4,
+          "distanceKm": 437,
+          "platform": 4
+        },
+        {
+          "stationCode": "GDA",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 365,
+          "platform": 2
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "02:04",
+          "dep": "02:06",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 4
+        },
+        {
+          "stationCode": "RTM",
+          "arr": "03:26",
+          "dep": "03:31",
+          "haltMins": 5,
+          "distanceKm": 177,
+          "platform": 4
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "04:36",
+          "dep": "04:40",
+          "haltMins": 4,
+          "distanceKm": 80,
+          "platform": 4
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "05:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19310",
+      "name": "Indore–Ahmedabad Shanti Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "21:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "DWX",
+          "arr": "22:22",
+          "dep": "22:24",
+          "haltMins": 2,
+          "distanceKm": 39,
+          "platform": 1
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "22:58",
+          "dep": "23:02",
+          "haltMins": 4,
+          "distanceKm": 80,
+          "platform": 5
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 135,
+          "platform": 3
+        },
+        {
+          "stationCode": "RTM",
+          "arr": "01:10",
+          "dep": "01:15",
+          "haltMins": 5,
+          "distanceKm": 177,
+          "platform": 5
+        },
+        {
+          "stationCode": "MGN",
+          "arr": "02:18",
+          "dep": "02:20",
+          "haltMins": 2,
+          "distanceKm": 258,
+          "platform": 1
+        },
+        {
+          "stationCode": "GDA",
+          "arr": "03:42",
+          "dep": "03:44",
+          "haltMins": 2,
+          "distanceKm": 365,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "04:40",
+          "dep": "04:44",
+          "haltMins": 4,
+          "distanceKm": 437,
+          "platform": 5
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "05:14",
+          "dep": "05:16",
+          "haltMins": 2,
+          "distanceKm": 473,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "06:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 536,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19309",
+      "name": "Ahmedabad–Indore Shanti Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "21:35",
+          "haltMins": 0,
+          "distanceKm": 536,
+          "platform": 6
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "22:22",
+          "dep": "22:24",
+          "haltMins": 2,
+          "distanceKm": 473,
+          "platform": 4
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "22:54",
+          "dep": "22:58",
+          "haltMins": 4,
+          "distanceKm": 437,
+          "platform": 6
+        },
+        {
+          "stationCode": "GDA",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 365,
+          "platform": 4
+        },
+        {
+          "stationCode": "MGN",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 258,
+          "platform": 2
+        },
+        {
+          "stationCode": "RTM",
+          "arr": "02:18",
+          "dep": "02:23",
+          "haltMins": 5,
+          "distanceKm": 177,
+          "platform": 6
+        },
+        {
+          "stationCode": "NAD",
+          "arr": "02:56",
+          "dep": "02:58",
+          "haltMins": 2,
+          "distanceKm": 135,
+          "platform": 4
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "03:42",
+          "dep": "03:46",
+          "haltMins": 4,
+          "distanceKm": 80,
+          "platform": 6
+        },
+        {
+          "stationCode": "DWX",
+          "arr": "04:20",
+          "dep": "04:22",
+          "haltMins": 2,
+          "distanceKm": 39,
+          "platform": 2
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "05:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

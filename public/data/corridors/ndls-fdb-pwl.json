@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "NDLS-FDB-PWL",
+    "name": "New Delhi – Faridabad – Palwal Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 58,
+    "waypoints": [
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      },
+      {
+        "lat": 28.5945,
+        "lng": 77.2375,
+        "worldX": -755.62,
+        "worldY": 1.6,
+        "worldZ": -6861.58
+      },
+      {
+        "lat": 28.5471,
+        "lng": 77.2556,
+        "worldX": -747.86,
+        "worldY": 1.59,
+        "worldZ": -6840.72
+      },
+      {
+        "lat": 28.4998,
+        "lng": 77.2738,
+        "worldX": -740.06,
+        "worldY": 1.57,
+        "worldZ": -6819.91
+      },
+      {
+        "lat": 28.4524,
+        "lng": 77.2919,
+        "worldX": -732.3,
+        "worldY": 1.55,
+        "worldZ": -6799.06
+      },
+      {
+        "lat": 28.405,
+        "lng": 77.31,
+        "worldX": -724.54,
+        "worldY": 1.54,
+        "worldZ": -6778.2
+      },
+      {
+        "lat": 28.353,
+        "lng": 77.3143,
+        "worldX": -722.7,
+        "worldY": 1.52,
+        "worldZ": -6755.32
+      },
+      {
+        "lat": 28.301,
+        "lng": 77.3186,
+        "worldX": -720.85,
+        "worldY": 1.51,
+        "worldZ": -6732.44
+      },
+      {
+        "lat": 28.2489,
+        "lng": 77.323,
+        "worldX": -718.97,
+        "worldY": 1.5,
+        "worldZ": -6709.52
+      },
+      {
+        "lat": 28.1969,
+        "lng": 77.3273,
+        "worldX": -717.12,
+        "worldY": 1.48,
+        "worldZ": -6686.64
+      },
+      {
+        "lat": 28.1449,
+        "lng": 77.3316,
+        "worldX": -715.28,
+        "worldY": 1.47,
+        "worldZ": -6663.76
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    },
+    {
+      "code": "FDB",
+      "name": "Faridabad",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 28.405,
+      "lng": 77.31,
+      "elevationM": 205
+    },
+    {
+      "code": "PWL",
+      "name": "Palwal",
+      "distanceKm": 58,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 28.1449,
+      "lng": 77.3316,
+      "elevationM": 196
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12279",
+      "name": "Virangana Lakshmibai Jhansi–New Delhi Taj Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "NDLS",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PWL",
+          "arr": "17:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12280",
+      "name": "New Delhi–Virangana Lakshmibai Jhansi Taj Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PWL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "NDLS",
+          "arr": "17:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12415",
+      "name": "Indore–New Delhi Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NDLS",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PWL",
+          "arr": "01:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12416",
+      "name": "New Delhi–Indore Intercity SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PWL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "NDLS",
+          "arr": "01:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14311",
+      "name": "Bareilly–Bhuj Ala Hazrat Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NDLS",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PWL",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14312",
+      "name": "Bhuj–Bareilly Ala Hazrat Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PWL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 58,
+          "platform": 4
+        },
+        {
+          "stationCode": "NDLS",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "DMM-PAK",
+    "name": "Dharmavaram – Kadiri – Madanapalle Road – Pakala Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 227,
+    "waypoints": [
+      {
+        "lat": 14.4135,
+        "lng": 77.7212,
+        "worldX": -548.25,
+        "worldY": 2.83,
+        "worldZ": -621.94
+      },
+      {
+        "lat": 14.2815,
+        "lng": 77.9145,
+        "worldX": -465.38,
+        "worldY": 3.28,
+        "worldZ": -563.86
+      },
+      {
+        "lat": 14.3495,
+        "lng": 77.9915,
+        "worldX": -432.37,
+        "worldY": 3.51,
+        "worldZ": -593.78
+      },
+      {
+        "lat": 14.1115,
+        "lng": 78.1615,
+        "worldX": -359.48,
+        "worldY": 3.79,
+        "worldZ": -489.06
+      },
+      {
+        "lat": 13.8065,
+        "lng": 78.2685,
+        "worldX": -313.61,
+        "worldY": 4.61,
+        "worldZ": -354.86
+      },
+      {
+        "lat": 13.6615,
+        "lng": 78.4785,
+        "worldX": -223.58,
+        "worldY": 4.84,
+        "worldZ": -291.06
+      },
+      {
+        "lat": 13.6415,
+        "lng": 78.6345,
+        "worldX": -156.7,
+        "worldY": 3.86,
+        "worldZ": -282.26
+      },
+      {
+        "lat": 13.6435,
+        "lng": 78.7985,
+        "worldX": -86.39,
+        "worldY": 4.01,
+        "worldZ": -283.14
+      },
+      {
+        "lat": 13.6545,
+        "lng": 78.9415,
+        "worldX": -25.08,
+        "worldY": 3.34,
+        "worldZ": -287.98
+      },
+      {
+        "lat": 13.4578,
+        "lng": 79.1156,
+        "worldX": 49.56,
+        "worldY": 2.74,
+        "worldZ": -201.43
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "DMM",
+      "name": "Dharmavaram Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.4135,
+      "lng": 77.7212,
+      "elevationM": 378
+    },
+    {
+      "code": "BSPL",
+      "name": "Battulapuram",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.2815,
+      "lng": 77.9145,
+      "elevationM": 438
+    },
+    {
+      "code": "MGBA",
+      "name": "Mudigubba",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.3495,
+      "lng": 77.9915,
+      "elevationM": 468
+    },
+    {
+      "code": "KRY",
+      "name": "Kadiri",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.1115,
+      "lng": 78.1615,
+      "elevationM": 505
+    },
+    {
+      "code": "MLU",
+      "name": "Mulakalacheruvu",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.8065,
+      "lng": 78.2685,
+      "elevationM": 615
+    },
+    {
+      "code": "MPL",
+      "name": "Madanapalle Road",
+      "distanceKm": 145,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.6615,
+      "lng": 78.4785,
+      "elevationM": 645
+    },
+    {
+      "code": "VLD",
+      "name": "Vayalpad",
+      "distanceKm": 168,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.6415,
+      "lng": 78.6345,
+      "elevationM": 515
+    },
+    {
+      "code": "KCI",
+      "name": "Kalikiri",
+      "distanceKm": 185,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.6435,
+      "lng": 78.7985,
+      "elevationM": 535
+    },
+    {
+      "code": "PLR",
+      "name": "Piler",
+      "distanceKm": 202,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.6545,
+      "lng": 78.9415,
+      "elevationM": 445
+    },
+    {
+      "code": "PAK",
+      "name": "Pakala Junction",
+      "distanceKm": 227,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.4578,
+      "lng": 79.1156,
+      "elevationM": 365
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12732",
+      "name": "Secunderabad–Tirupati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DMM",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PAK",
+          "arr": "08:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 227,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12731",
+      "name": "Tirupati–Secunderabad Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PAK",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 227,
+          "platform": 2
+        },
+        {
+          "stationCode": "DMM",
+          "arr": "19:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12770",
+      "name": "Secunderabad–Tirupati Seven Hills SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DMM",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PAK",
+          "arr": "02:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 227,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12769",
+      "name": "Tirupati–Secunderabad Seven Hills SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PAK",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 227,
+          "platform": 4
+        },
+        {
+          "stationCode": "DMM",
+          "arr": "02:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "57478",
+      "name": "Kadiri–Tirupati Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DMM",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "PAK",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 227,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "57477",
+      "name": "Tirupati–Kadiri Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PAK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 227,
+          "platform": 2
+        },
+        {
+          "stationCode": "DMM",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

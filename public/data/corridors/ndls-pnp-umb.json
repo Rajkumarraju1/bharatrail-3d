@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "NDLS-PNP-UMB",
+    "name": "New Delhi – Sonipat – Panipat Jn – Karnal – Kurukshetra Jn – Ambala Cantt Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 199,
+    "waypoints": [
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      },
+      {
+        "lat": 28.855,
+        "lng": 77.095,
+        "worldX": -816.72,
+        "worldY": 1.64,
+        "worldZ": -6976.2
+      },
+      {
+        "lat": 28.995,
+        "lng": 77.015,
+        "worldX": -851.01,
+        "worldY": 1.66,
+        "worldZ": -7037.8
+      },
+      {
+        "lat": 29.235,
+        "lng": 77.005,
+        "worldX": -855.3,
+        "worldY": 1.69,
+        "worldZ": -7143.4
+      },
+      {
+        "lat": 29.3909,
+        "lng": 76.9635,
+        "worldX": -873.09,
+        "worldY": 1.72,
+        "worldZ": -7212
+      },
+      {
+        "lat": 29.54,
+        "lng": 76.97,
+        "worldX": -870.31,
+        "worldY": 1.78,
+        "worldZ": -7277.6
+      },
+      {
+        "lat": 29.6857,
+        "lng": 76.9794,
+        "worldX": -866.28,
+        "worldY": 1.84,
+        "worldZ": -7341.71
+      },
+      {
+        "lat": 29.835,
+        "lng": 76.925,
+        "worldX": -889.6,
+        "worldY": 1.88,
+        "worldZ": -7407.4
+      },
+      {
+        "lat": 29.9695,
+        "lng": 76.8548,
+        "worldX": -919.7,
+        "worldY": 1.92,
+        "worldZ": -7466.58
+      },
+      {
+        "lat": 30.165,
+        "lng": 76.865,
+        "worldX": -915.32,
+        "worldY": 1.99,
+        "worldZ": -7552.6
+      },
+      {
+        "lat": 30.3398,
+        "lng": 76.8271,
+        "worldX": -931.57,
+        "worldY": 2.05,
+        "worldZ": -7629.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    },
+    {
+      "code": "NUR",
+      "name": "Narela",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.855,
+      "lng": 77.095,
+      "elevationM": 219
+    },
+    {
+      "code": "SNP",
+      "name": "Sonipat",
+      "distanceKm": 44,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 28.995,
+      "lng": 77.015,
+      "elevationM": 221
+    },
+    {
+      "code": "SMK",
+      "name": "Samalkha",
+      "distanceKm": 72,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.235,
+      "lng": 77.005,
+      "elevationM": 225
+    },
+    {
+      "code": "PNP",
+      "name": "Panipat Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.3909,
+      "lng": 76.9635,
+      "elevationM": 229
+    },
+    {
+      "code": "GHNA",
+      "name": "Gharaunda",
+      "distanceKm": 107,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.54,
+      "lng": 76.97,
+      "elevationM": 237
+    },
+    {
+      "code": "KUN",
+      "name": "Karnal",
+      "distanceKm": 123,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.6857,
+      "lng": 76.9794,
+      "elevationM": 245
+    },
+    {
+      "code": "NLK",
+      "name": "Nilokheri",
+      "distanceKm": 142,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.835,
+      "lng": 76.925,
+      "elevationM": 251
+    },
+    {
+      "code": "KKDE",
+      "name": "Kurukshetra Junction",
+      "distanceKm": 157,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.9695,
+      "lng": 76.8548,
+      "elevationM": 256
+    },
+    {
+      "code": "SHDM",
+      "name": "Shahbad Markanda",
+      "distanceKm": 178,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.165,
+      "lng": 76.865,
+      "elevationM": 265
+    },
+    {
+      "code": "UMB",
+      "name": "Ambala Cantt Junction",
+      "distanceKm": 199,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.3398,
+      "lng": 76.8271,
+      "elevationM": 274
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12449",
+      "name": "Madgaon–Chandigarh Goa Sampark Kranti",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NDLS",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "19:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12450",
+      "name": "Chandigarh–Madgaon Goa Sampark Kranti",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "NDLS",
+          "arr": "19:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14035",
+      "name": "Delhi Sarai Rohilla–Pathankot Dhauladhar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NDLS",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "02:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14036",
+      "name": "Pathankot–Delhi Sarai Rohilla Dhauladhar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "NDLS",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14519",
+      "name": "Delhi–Bathinda Kisan Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NDLS",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "03:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14520",
+      "name": "Bathinda–Delhi Kisan Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 4
+        },
+        {
+          "stationCode": "NDLS",
+          "arr": "03:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

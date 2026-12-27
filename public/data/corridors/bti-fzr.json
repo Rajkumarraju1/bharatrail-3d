@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "BTI-FZR",
+    "name": "Bathinda Jn – Jaitu – Kot Kapura Jn – Faridkot – Firozpur Cantt Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 88,
+    "waypoints": [
+      {
+        "lat": 30.211,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 1.55,
+        "worldZ": -7572.84
+      },
+      {
+        "lat": 30.289,
+        "lng": 74.925,
+        "worldX": -1747.05,
+        "worldY": 1.54,
+        "worldZ": -7607.16
+      },
+      {
+        "lat": 30.367,
+        "lng": 74.905,
+        "worldX": -1755.62,
+        "worldY": 1.54,
+        "worldZ": -7641.48
+      },
+      {
+        "lat": 30.445,
+        "lng": 74.885,
+        "worldX": -1764.19,
+        "worldY": 1.54,
+        "worldZ": -7675.8
+      },
+      {
+        "lat": 30.4917,
+        "lng": 74.865,
+        "worldX": -1772.77,
+        "worldY": 1.54,
+        "worldZ": -7696.35
+      },
+      {
+        "lat": 30.5383,
+        "lng": 74.845,
+        "worldX": -1781.34,
+        "worldY": 1.53,
+        "worldZ": -7716.85
+      },
+      {
+        "lat": 30.585,
+        "lng": 74.825,
+        "worldX": -1789.92,
+        "worldY": 1.53,
+        "worldZ": -7737.4
+      },
+      {
+        "lat": 30.615,
+        "lng": 74.8017,
+        "worldX": -1799.91,
+        "worldY": 1.53,
+        "worldZ": -7750.6
+      },
+      {
+        "lat": 30.645,
+        "lng": 74.7783,
+        "worldX": -1809.94,
+        "worldY": 1.52,
+        "worldZ": -7763.8
+      },
+      {
+        "lat": 30.675,
+        "lng": 74.755,
+        "worldX": -1819.93,
+        "worldY": 1.52,
+        "worldZ": -7777
+      },
+      {
+        "lat": 30.7583,
+        "lng": 74.7083,
+        "worldX": -1839.95,
+        "worldY": 1.51,
+        "worldZ": -7813.65
+      },
+      {
+        "lat": 30.8417,
+        "lng": 74.6617,
+        "worldX": -1859.93,
+        "worldY": 1.51,
+        "worldZ": -7850.35
+      },
+      {
+        "lat": 30.925,
+        "lng": 74.615,
+        "worldX": -1879.95,
+        "worldY": 1.5,
+        "worldZ": -7887
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BTIJ",
+      "name": "Bathinda Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.211,
+      "lng": 74.945,
+      "elevationM": 207
+    },
+    {
+      "code": "GJUT",
+      "name": "Gangasar Jaitu",
+      "distanceKm": 27,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.445,
+      "lng": 74.885,
+      "elevationM": 205
+    },
+    {
+      "code": "KKP",
+      "name": "Kot Kapura Junction",
+      "distanceKm": 44,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.585,
+      "lng": 74.825,
+      "elevationM": 204
+    },
+    {
+      "code": "FDK",
+      "name": "Faridkot",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.675,
+      "lng": 74.755,
+      "elevationM": 203
+    },
+    {
+      "code": "FZR",
+      "name": "Firozpur Cantt Junction",
+      "distanceKm": 88,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.925,
+      "lng": 74.615,
+      "elevationM": 200
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19225",
+      "name": "Bhagat Ki Kothi–Jammu Tawi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "FZR",
+          "arr": "17:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 88,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19226",
+      "name": "Jammu Tawi–Bhagat Ki Kothi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "FZR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 88,
+          "platform": 2
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "17:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14601",
+      "name": "Firozpur–Hanumangarh Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "FZR",
+          "arr": "01:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 88,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14602",
+      "name": "Hanumangarh–Firozpur Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "FZR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 88,
+          "platform": 2
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "01:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14713",
+      "name": "Sri Ganganagar–Jammu Tawi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "FZR",
+          "arr": "01:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 88,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14714",
+      "name": "Jammu Tawi–Sri Ganganagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "FZR",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 88,
+          "platform": 4
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "01:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

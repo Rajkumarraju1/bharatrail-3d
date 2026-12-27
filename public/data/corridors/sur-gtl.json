@@ -1,0 +1,594 @@
+{
+  "corridor": {
+    "id": "SUR-GTL",
+    "name": "Solapur – Guntakal Corridor",
+    "zones": [
+      "CR",
+      "SCR"
+    ],
+    "totalDistanceKm": 378,
+    "waypoints": [
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      },
+      {
+        "lat": 17.5225,
+        "lng": 76.1985,
+        "worldX": -1201.07,
+        "worldY": 3.42,
+        "worldZ": -1989.9
+      },
+      {
+        "lat": 17.3925,
+        "lng": 76.3785,
+        "worldX": -1123.9,
+        "worldY": 3.36,
+        "worldZ": -1932.7
+      },
+      {
+        "lat": 17.3485,
+        "lng": 76.5655,
+        "worldX": -1043.73,
+        "worldY": 3.31,
+        "worldZ": -1913.34
+      },
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      },
+      {
+        "lat": 17.0501,
+        "lng": 76.9938,
+        "worldX": -860.1,
+        "worldY": 3.12,
+        "worldZ": -1782.04
+      },
+      {
+        "lat": 16.7702,
+        "lng": 77.1375,
+        "worldX": -798.5,
+        "worldY": 2.92,
+        "worldZ": -1658.89
+      },
+      {
+        "lat": 16.2008,
+        "lng": 77.3457,
+        "worldX": -709.24,
+        "worldY": 3.05,
+        "worldZ": -1408.35
+      },
+      {
+        "lat": 15.9325,
+        "lng": 77.3925,
+        "worldX": -689.17,
+        "worldY": 2.67,
+        "worldZ": -1290.3
+      },
+      {
+        "lat": 15.6275,
+        "lng": 77.2728,
+        "worldX": -740.49,
+        "worldY": 3.13,
+        "worldZ": -1156.1
+      },
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 457
+    },
+    {
+      "code": "AKOR",
+      "name": "Akalkot Road",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.5225,
+      "lng": 76.1985,
+      "elevationM": 456
+    },
+    {
+      "code": "DUD",
+      "name": "Dudhani",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.3925,
+      "lng": 76.3785,
+      "elevationM": 448
+    },
+    {
+      "code": "GUR",
+      "name": "Gangapur Road",
+      "distanceKm": 88,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.3485,
+      "lng": 76.5655,
+      "elevationM": 442
+    },
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi Junction",
+      "distanceKm": 113,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    },
+    {
+      "code": "WADI",
+      "name": "Wadi Junction",
+      "distanceKm": 150,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.0501,
+      "lng": 76.9938,
+      "elevationM": 416
+    },
+    {
+      "code": "YG",
+      "name": "Yadgir",
+      "distanceKm": 189,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.7702,
+      "lng": 77.1375,
+      "elevationM": 389
+    },
+    {
+      "code": "RC",
+      "name": "Raichur Junction",
+      "distanceKm": 257,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 16.2008,
+      "lng": 77.3457,
+      "elevationM": 407
+    },
+    {
+      "code": "MALM",
+      "name": "Mantralayam Road",
+      "distanceKm": 287,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.9325,
+      "lng": 77.3925,
+      "elevationM": 356
+    },
+    {
+      "code": "AD",
+      "name": "Adoni",
+      "distanceKm": 326,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6275,
+      "lng": 77.2728,
+      "elevationM": 418
+    },
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 378,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20701",
+      "name": "Solapur–Guntakal Deccan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SUR",
+          "arr": null,
+          "dep": "06:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "07:10",
+          "dep": "07:12",
+          "haltMins": 2,
+          "distanceKm": 113,
+          "platform": 1
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "07:38",
+          "dep": "07:40",
+          "haltMins": 2,
+          "distanceKm": 150,
+          "platform": 1
+        },
+        {
+          "stationCode": "RC",
+          "arr": "08:42",
+          "dep": "08:44",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "09:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 378,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20702",
+      "name": "Guntakal–Solapur Deccan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "16:10",
+          "haltMins": 0,
+          "distanceKm": 378,
+          "platform": 2
+        },
+        {
+          "stationCode": "RC",
+          "arr": "17:14",
+          "dep": "17:16",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "18:18",
+          "dep": "18:20",
+          "haltMins": 2,
+          "distanceKm": 150,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "18:46",
+          "dep": "18:48",
+          "haltMins": 2,
+          "distanceKm": 113,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "19:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12037",
+      "name": "Solapur–Guntakal Siddheshwar Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SUR",
+          "arr": null,
+          "dep": "22:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 113,
+          "platform": 3
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 150,
+          "platform": 3
+        },
+        {
+          "stationCode": "RC",
+          "arr": "01:22",
+          "dep": "01:24",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 3
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 378,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12038",
+      "name": "Guntakal–Solapur Siddheshwar Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 378,
+          "platform": 4
+        },
+        {
+          "stationCode": "RC",
+          "arr": "23:30",
+          "dep": "23:32",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 1
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "00:50",
+          "dep": "00:52",
+          "haltMins": 2,
+          "distanceKm": 150,
+          "platform": 4
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "01:20",
+          "dep": "01:22",
+          "haltMins": 2,
+          "distanceKm": 113,
+          "platform": 4
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "11307",
+      "name": "Solapur–Guntakal Kalyana Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SUR",
+          "arr": null,
+          "dep": "21:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "AKOR",
+          "arr": "21:48",
+          "dep": "21:50",
+          "haltMins": 2,
+          "distanceKm": 35,
+          "platform": 1
+        },
+        {
+          "stationCode": "DUD",
+          "arr": "22:12",
+          "dep": "22:14",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUR",
+          "arr": "22:36",
+          "dep": "22:38",
+          "haltMins": 2,
+          "distanceKm": 88,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "23:00",
+          "dep": "23:03",
+          "haltMins": 3,
+          "distanceKm": 113,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "23:34",
+          "dep": "23:37",
+          "haltMins": 3,
+          "distanceKm": 150,
+          "platform": 1
+        },
+        {
+          "stationCode": "YG",
+          "arr": "00:10",
+          "dep": "00:12",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 1
+        },
+        {
+          "stationCode": "RC",
+          "arr": "01:06",
+          "dep": "01:10",
+          "haltMins": 4,
+          "distanceKm": 257,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALM",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 287,
+          "platform": 1
+        },
+        {
+          "stationCode": "AD",
+          "arr": "02:10",
+          "dep": "02:12",
+          "haltMins": 2,
+          "distanceKm": 326,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 378,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "11308",
+      "name": "Guntakal–Solapur Rayalaseema Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "21:10",
+          "haltMins": 0,
+          "distanceKm": 378,
+          "platform": 6
+        },
+        {
+          "stationCode": "AD",
+          "arr": "21:53",
+          "dep": "21:55",
+          "haltMins": 2,
+          "distanceKm": 326,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALM",
+          "arr": "22:27",
+          "dep": "22:29",
+          "haltMins": 2,
+          "distanceKm": 287,
+          "platform": 2
+        },
+        {
+          "stationCode": "RC",
+          "arr": "22:55",
+          "dep": "22:59",
+          "haltMins": 4,
+          "distanceKm": 257,
+          "platform": 3
+        },
+        {
+          "stationCode": "YG",
+          "arr": "23:55",
+          "dep": "23:57",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "00:31",
+          "dep": "00:35",
+          "haltMins": 4,
+          "distanceKm": 150,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "01:06",
+          "dep": "01:09",
+          "haltMins": 3,
+          "distanceKm": 113,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUR",
+          "arr": "01:31",
+          "dep": "01:33",
+          "haltMins": 2,
+          "distanceKm": 88,
+          "platform": 2
+        },
+        {
+          "stationCode": "DUD",
+          "arr": "01:55",
+          "dep": "01:57",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "AKOR",
+          "arr": "02:20",
+          "dep": "02:22",
+          "haltMins": 2,
+          "distanceKm": 35,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

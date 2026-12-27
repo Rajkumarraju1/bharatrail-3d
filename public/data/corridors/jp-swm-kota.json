@@ -1,0 +1,334 @@
+{
+  "corridor": {
+    "id": "JP-SWM-KOTA",
+    "name": "Jaipur – Sawai Madhopur – Lakheri – Kota Corridor",
+    "zones": [
+      "NWR",
+      "WCR"
+    ],
+    "totalDistanceKm": 240,
+    "waypoints": [
+      {
+        "lat": 26.9196,
+        "lng": 75.7878,
+        "worldX": -1377.14,
+        "worldY": 3.23,
+        "worldZ": -6124.62
+      },
+      {
+        "lat": 26.605,
+        "lng": 75.95,
+        "worldX": -1307.6,
+        "worldY": 2.44,
+        "worldZ": -5986.2
+      },
+      {
+        "lat": 26.365,
+        "lng": 75.93,
+        "worldX": -1316.18,
+        "worldY": 2.27,
+        "worldZ": -5880.6
+      },
+      {
+        "lat": 26.145,
+        "lng": 76.04,
+        "worldX": -1269.02,
+        "worldY": 2.1,
+        "worldZ": -5783.8
+      },
+      {
+        "lat": 26.115,
+        "lng": 76.245,
+        "worldX": -1181.13,
+        "worldY": 2.04,
+        "worldZ": -5770.6
+      },
+      {
+        "lat": 26.0173,
+        "lng": 76.3563,
+        "worldX": -1133.41,
+        "worldY": 2.01,
+        "worldZ": -5727.61
+      },
+      {
+        "lat": 25.92,
+        "lng": 76.355,
+        "worldX": -1133.97,
+        "worldY": 1.96,
+        "worldZ": -5684.8
+      },
+      {
+        "lat": 25.73,
+        "lng": 76.21,
+        "worldX": -1196.14,
+        "worldY": 1.89,
+        "worldZ": -5601.2
+      },
+      {
+        "lat": 25.665,
+        "lng": 76.175,
+        "worldX": -1211.14,
+        "worldY": 1.88,
+        "worldZ": -5572.6
+      },
+      {
+        "lat": 25.285,
+        "lng": 75.935,
+        "worldX": -1314.04,
+        "worldY": 1.89,
+        "worldZ": -5405.4
+      },
+      {
+        "lat": 25.2237,
+        "lng": 75.8819,
+        "worldX": -1336.8,
+        "worldY": 1.9,
+        "worldZ": -5378.43
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JP",
+      "name": "Jaipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.9196,
+      "lng": 75.7878,
+      "elevationM": 431
+    },
+    {
+      "code": "CKS",
+      "name": "Chaksu",
+      "distanceKm": 40,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.605,
+      "lng": 75.95,
+      "elevationM": 325
+    },
+    {
+      "code": "BNLW",
+      "name": "Banasthali Niwai",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.365,
+      "lng": 75.93,
+      "elevationM": 302
+    },
+    {
+      "code": "ISA",
+      "name": "Isarda",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.145,
+      "lng": 76.04,
+      "elevationM": 280
+    },
+    {
+      "code": "SWM",
+      "name": "Sawai Madhopur Junction",
+      "distanceKm": 132,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.0173,
+      "lng": 76.3563,
+      "elevationM": 268
+    },
+    {
+      "code": "IDG",
+      "name": "Indargarh Sumerganj Mandi",
+      "distanceKm": 168,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.73,
+      "lng": 76.21,
+      "elevationM": 252
+    },
+    {
+      "code": "LKE",
+      "name": "Lakheri",
+      "distanceKm": 184,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.665,
+      "lng": 76.175,
+      "elevationM": 250
+    },
+    {
+      "code": "KPTN",
+      "name": "Keshorai Patan",
+      "distanceKm": 222,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.285,
+      "lng": 75.935,
+      "elevationM": 252
+    },
+    {
+      "code": "KOTA",
+      "name": "Kota Junction",
+      "distanceKm": 240,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.2237,
+      "lng": 75.8819,
+      "elevationM": 253
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19713",
+      "name": "Jaipur–Secunderabad Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KOTA",
+          "arr": "19:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 240,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19714",
+      "name": "Secunderabad–Jaipur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOTA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 240,
+          "platform": 2
+        },
+        {
+          "stationCode": "JP",
+          "arr": "19:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19715",
+      "name": "Jaipur–Gomti Nagar Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KOTA",
+          "arr": "03:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 240,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19716",
+      "name": "Gomti Nagar–Jaipur Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KOTA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 240,
+          "platform": 2
+        },
+        {
+          "stationCode": "JP",
+          "arr": "03:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22997",
+      "name": "Jhalawar City–Sri Ganganagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KOTA",
+          "arr": "03:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 240,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22998",
+      "name": "Sri Ganganagar–Jhalawar City SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOTA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 240,
+          "platform": 4
+        },
+        {
+          "stationCode": "JP",
+          "arr": "04:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

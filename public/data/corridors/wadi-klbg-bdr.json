@@ -1,0 +1,304 @@
+{
+  "corridor": {
+    "id": "WADI-KLBG-BDR",
+    "name": "Wadi Jn – Kalaburagi – Bidar Corridor",
+    "zones": [
+      "CR",
+      "SCR"
+    ],
+    "totalDistanceKm": 152,
+    "waypoints": [
+      {
+        "lat": 17.0501,
+        "lng": 76.9938,
+        "worldX": -860.1,
+        "worldY": 3.12,
+        "worldZ": -1782.04
+      },
+      {
+        "lat": 17.0911,
+        "lng": 76.9644,
+        "worldX": -872.71,
+        "worldY": 3.2,
+        "worldZ": -1800.08
+      },
+      {
+        "lat": 17.132,
+        "lng": 76.935,
+        "worldX": -885.31,
+        "worldY": 3.28,
+        "worldZ": -1818.08
+      },
+      {
+        "lat": 17.2309,
+        "lng": 76.8846,
+        "worldX": -906.92,
+        "worldY": 3.35,
+        "worldZ": -1861.6
+      },
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      },
+      {
+        "lat": 17.4489,
+        "lng": 76.9012,
+        "worldX": -899.8,
+        "worldY": 3.75,
+        "worldZ": -1957.52
+      },
+      {
+        "lat": 17.568,
+        "lng": 76.968,
+        "worldX": -871.16,
+        "worldY": 4.09,
+        "worldZ": -2009.92
+      },
+      {
+        "lat": 17.67,
+        "lng": 77.051,
+        "worldX": -835.58,
+        "worldY": 4.44,
+        "worldZ": -2054.8
+      },
+      {
+        "lat": 17.772,
+        "lng": 77.134,
+        "worldX": -800,
+        "worldY": 4.79,
+        "worldZ": -2099.68
+      },
+      {
+        "lat": 17.8425,
+        "lng": 77.3265,
+        "worldX": -717.47,
+        "worldY": 4.7,
+        "worldZ": -2130.7
+      },
+      {
+        "lat": 17.913,
+        "lng": 77.519,
+        "worldX": -634.94,
+        "worldY": 4.61,
+        "worldZ": -2161.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "WADI",
+      "name": "Wadi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.0501,
+      "lng": 76.9938,
+      "elevationM": 416
+    },
+    {
+      "code": "SHAH",
+      "name": "Shahabad",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.132,
+      "lng": 76.935,
+      "elevationM": 438
+    },
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi",
+      "distanceKm": 37,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    },
+    {
+      "code": "KMLR",
+      "name": "Kamalapur",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.568,
+      "lng": 76.968,
+      "elevationM": 545
+    },
+    {
+      "code": "HUMN",
+      "name": "Humnabad",
+      "distanceKm": 104,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.772,
+      "lng": 77.134,
+      "elevationM": 638
+    },
+    {
+      "code": "BIDR",
+      "name": "Bidar",
+      "distanceKm": 152,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.913,
+      "lng": 77.519,
+      "elevationM": 615
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16571",
+      "name": "Bidar–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "WADI",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BIDR",
+          "arr": "08:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16572",
+      "name": "Yesvantpur–Bidar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BIDR",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "18:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16577",
+      "name": "Yesvantpur–Bidar Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "WADI",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BIDR",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16578",
+      "name": "Bidar–Yesvantpur Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BIDR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 2
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "02:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57455",
+      "name": "Kalaburagi–Bidar Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "WADI",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BIDR",
+          "arr": "02:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "57456",
+      "name": "Bidar–Kalaburagi Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BIDR",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 4
+        },
+        {
+          "stationCode": "WADI",
+          "arr": "02:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

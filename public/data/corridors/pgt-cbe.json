@@ -1,0 +1,496 @@
+{
+  "corridor": {
+    "id": "PGT-CBE",
+    "name": "Palakkad – Coimbatore Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 55,
+    "waypoints": [
+      {
+        "lat": 10.8056,
+        "lng": 76.6431,
+        "worldX": -1010.46,
+        "worldY": 0.7,
+        "worldZ": 965.54
+      },
+      {
+        "lat": 10.7995,
+        "lng": 76.692,
+        "worldX": -989.49,
+        "worldY": 0.79,
+        "worldZ": 968.22
+      },
+      {
+        "lat": 10.7942,
+        "lng": 76.7368,
+        "worldX": -970.29,
+        "worldY": 0.9,
+        "worldZ": 970.55
+      },
+      {
+        "lat": 10.8125,
+        "lng": 76.7745,
+        "worldX": -954.12,
+        "worldY": 1.09,
+        "worldZ": 962.5
+      },
+      {
+        "lat": 10.8488,
+        "lng": 76.8355,
+        "worldX": -927.97,
+        "worldY": 1.46,
+        "worldZ": 946.53
+      },
+      {
+        "lat": 10.8965,
+        "lng": 76.898,
+        "worldX": -901.18,
+        "worldY": 2.14,
+        "worldZ": 925.54
+      },
+      {
+        "lat": 10.9035,
+        "lng": 76.951,
+        "worldX": -878.45,
+        "worldY": 2.46,
+        "worldZ": 922.46
+      },
+      {
+        "lat": 10.938,
+        "lng": 76.9765,
+        "worldX": -867.52,
+        "worldY": 2.74,
+        "worldZ": 907.28
+      },
+      {
+        "lat": 10.9614,
+        "lng": 76.9881,
+        "worldX": -862.55,
+        "worldY": 2.94,
+        "worldZ": 896.98
+      },
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PGT",
+      "name": "Palakkad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.8056,
+      "lng": 76.6431,
+      "elevationM": 94
+    },
+    {
+      "code": "KTCR",
+      "name": "Kottekad",
+      "distanceKm": 10.5,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.7995,
+      "lng": 76.692,
+      "elevationM": 105
+    },
+    {
+      "code": "KJKD",
+      "name": "Kanjikode",
+      "distanceKm": 14.5,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.7942,
+      "lng": 76.7368,
+      "elevationM": 120
+    },
+    {
+      "code": "PDSY",
+      "name": "Pudusseri",
+      "distanceKm": 18.5,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.8125,
+      "lng": 76.7745,
+      "elevationM": 145
+    },
+    {
+      "code": "WLR",
+      "name": "Walayar",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.8488,
+      "lng": 76.8355,
+      "elevationM": 195
+    },
+    {
+      "code": "ETMD",
+      "name": "Ettimadai",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.8965,
+      "lng": 76.898,
+      "elevationM": 285
+    },
+    {
+      "code": "MDKI",
+      "name": "Madukkarai",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.9035,
+      "lng": 76.951,
+      "elevationM": 328
+    },
+    {
+      "code": "SDTP",
+      "name": "Sundarapuram",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.938,
+      "lng": 76.9765,
+      "elevationM": 365
+    },
+    {
+      "code": "PTJ",
+      "name": "Podanur Junction",
+      "distanceKm": 43,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 10.9614,
+      "lng": 76.9881,
+      "elevationM": 392
+    },
+    {
+      "code": "CBE",
+      "name": "Coimbatore Jn",
+      "distanceKm": 55,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20719",
+      "name": "Palakkad–Coimbatore Palakkad Gap Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "06:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "07:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20720",
+      "name": "Coimbatore–Palakkad Palakkad Gap Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "17:30",
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12091",
+      "name": "Palakkad–Coimbatore Nilgiri Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "WLR",
+          "arr": "00:31",
+          "dep": "00:33",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTJ",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 1
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "01:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12092",
+      "name": "Coimbatore–Palakkad Nilgiri Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "00:14",
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 4
+        },
+        {
+          "stationCode": "PTJ",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 2
+        },
+        {
+          "stationCode": "WLR",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 2
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "01:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "16327",
+      "name": "Palakkad–Coimbatore Palakkad Gap Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KTCR",
+          "arr": "00:09",
+          "dep": "00:11",
+          "haltMins": 2,
+          "distanceKm": 10.5,
+          "platform": 1
+        },
+        {
+          "stationCode": "KJKD",
+          "arr": "00:15",
+          "dep": "00:17",
+          "haltMins": 2,
+          "distanceKm": 14.5,
+          "platform": 1
+        },
+        {
+          "stationCode": "PDSY",
+          "arr": "00:21",
+          "dep": "00:23",
+          "haltMins": 2,
+          "distanceKm": 18.5,
+          "platform": 1
+        },
+        {
+          "stationCode": "WLR",
+          "arr": "00:27",
+          "dep": "00:29",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 1
+        },
+        {
+          "stationCode": "ETMD",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 1
+        },
+        {
+          "stationCode": "MDKI",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 1
+        },
+        {
+          "stationCode": "SDTP",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 38,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTJ",
+          "arr": "01:05",
+          "dep": "01:07",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 1
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "16608",
+      "name": "Coimbatore–Palakkad West Coast Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 100,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "00:02",
+          "haltMins": 0,
+          "distanceKm": 55,
+          "platform": 6
+        },
+        {
+          "stationCode": "PTJ",
+          "arr": "00:14",
+          "dep": "00:16",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 2
+        },
+        {
+          "stationCode": "SDTP",
+          "arr": "00:20",
+          "dep": "00:22",
+          "haltMins": 2,
+          "distanceKm": 38,
+          "platform": 2
+        },
+        {
+          "stationCode": "MDKI",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 2
+        },
+        {
+          "stationCode": "ETMD",
+          "arr": "00:33",
+          "dep": "00:35",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 2
+        },
+        {
+          "stationCode": "WLR",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 23,
+          "platform": 2
+        },
+        {
+          "stationCode": "PDSY",
+          "arr": "00:57",
+          "dep": "00:59",
+          "haltMins": 2,
+          "distanceKm": 18.5,
+          "platform": 2
+        },
+        {
+          "stationCode": "KJKD",
+          "arr": "01:03",
+          "dep": "01:05",
+          "haltMins": 2,
+          "distanceKm": 14.5,
+          "platform": 2
+        },
+        {
+          "stationCode": "KTCR",
+          "arr": "01:09",
+          "dep": "01:11",
+          "haltMins": 2,
+          "distanceKm": 10.5,
+          "platform": 2
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

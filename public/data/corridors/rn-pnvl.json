@@ -1,0 +1,487 @@
+{
+  "corridor": {
+    "id": "RN-PNVL",
+    "name": "Ratnagiri – Panvel Corridor",
+    "zones": [
+      "KR",
+      "CR"
+    ],
+    "totalDistanceKm": 321,
+    "waypoints": [
+      {
+        "lat": 16.9945,
+        "lng": 73.3485,
+        "worldX": -2422.93,
+        "worldY": 0.22,
+        "worldZ": -1757.58
+      },
+      {
+        "lat": 17.1815,
+        "lng": 73.5415,
+        "worldX": -2340.18,
+        "worldY": 0.27,
+        "worldZ": -1839.86
+      },
+      {
+        "lat": 17.5325,
+        "lng": 73.5245,
+        "worldX": -2347.47,
+        "worldY": 0.1,
+        "worldZ": -1994.3
+      },
+      {
+        "lat": 17.7175,
+        "lng": 73.4015,
+        "worldX": -2400.2,
+        "worldY": 0.19,
+        "worldZ": -2075.7
+      },
+      {
+        "lat": 17.925,
+        "lng": 73.385,
+        "worldX": -2407.28,
+        "worldY": 0.24,
+        "worldZ": -2167
+      },
+      {
+        "lat": 18.1215,
+        "lng": 73.3725,
+        "worldX": -2412.64,
+        "worldY": 0.16,
+        "worldZ": -2253.46
+      },
+      {
+        "lat": 18.2345,
+        "lng": 73.2855,
+        "worldX": -2449.94,
+        "worldY": 0.14,
+        "worldZ": -2303.18
+      },
+      {
+        "lat": 18.4385,
+        "lng": 73.1185,
+        "worldX": -2521.53,
+        "worldY": 0.11,
+        "worldZ": -2392.94
+      },
+      {
+        "lat": 18.7385,
+        "lng": 73.0955,
+        "worldX": -2531.39,
+        "worldY": 0.12,
+        "worldZ": -2524.94
+      },
+      {
+        "lat": 18.9894,
+        "lng": 73.1175,
+        "worldX": -2521.96,
+        "worldY": 0.1,
+        "worldZ": -2635.34
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RN",
+      "name": "Ratnagiri",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.9945,
+      "lng": 73.3485,
+      "elevationM": 30
+    },
+    {
+      "code": "SGR",
+      "name": "Sangameshwar Road",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.1815,
+      "lng": 73.5415,
+      "elevationM": 36
+    },
+    {
+      "code": "CHI",
+      "name": "Chiplun",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.5325,
+      "lng": 73.5245,
+      "elevationM": 14
+    },
+    {
+      "code": "KHED",
+      "name": "Khed",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.7175,
+      "lng": 73.4015,
+      "elevationM": 25
+    },
+    {
+      "code": "VEER",
+      "name": "Veer",
+      "distanceKm": 181,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.1215,
+      "lng": 73.3725,
+      "elevationM": 22
+    },
+    {
+      "code": "MNI",
+      "name": "Mangaon",
+      "distanceKm": 207,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2345,
+      "lng": 73.2855,
+      "elevationM": 18
+    },
+    {
+      "code": "ROHA",
+      "name": "Roha",
+      "distanceKm": 246,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.4385,
+      "lng": 73.1185,
+      "elevationM": 15
+    },
+    {
+      "code": "PEN",
+      "name": "Pen",
+      "distanceKm": 283,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.7385,
+      "lng": 73.0955,
+      "elevationM": 16
+    },
+    {
+      "code": "PNVL",
+      "name": "Panvel Junction",
+      "distanceKm": 321,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.9894,
+      "lng": 73.1175,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20711",
+      "name": "Ratnagiri–Panvel Konkan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "RN",
+          "arr": null,
+          "dep": "06:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROHA",
+          "arr": "08:28",
+          "dep": "08:30",
+          "haltMins": 2,
+          "distanceKm": 246,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "09:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 321,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20712",
+      "name": "Panvel–Ratnagiri Konkan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "16:10",
+          "haltMins": 0,
+          "distanceKm": 321,
+          "platform": 2
+        },
+        {
+          "stationCode": "ROHA",
+          "arr": "16:58",
+          "dep": "17:00",
+          "haltMins": 2,
+          "distanceKm": 246,
+          "platform": 2
+        },
+        {
+          "stationCode": "RN",
+          "arr": "19:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12047",
+      "name": "Ratnagiri–Panvel Sahyadri Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "RN",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "23:12",
+          "dep": "23:14",
+          "haltMins": 2,
+          "distanceKm": 92,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROHA",
+          "arr": "00:55",
+          "dep": "00:57",
+          "haltMins": 2,
+          "distanceKm": 246,
+          "platform": 3
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 321,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12048",
+      "name": "Panvel–Ratnagiri Sahyadri Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "22:20",
+          "haltMins": 0,
+          "distanceKm": 321,
+          "platform": 4
+        },
+        {
+          "stationCode": "ROHA",
+          "arr": "23:18",
+          "dep": "23:20",
+          "haltMins": 2,
+          "distanceKm": 246,
+          "platform": 4
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 92,
+          "platform": 2
+        },
+        {
+          "stationCode": "RN",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "10105",
+      "name": "Ratnagiri–Panvel Sawantwadi Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RN",
+          "arr": null,
+          "dep": "21:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "SGR",
+          "arr": "21:33",
+          "dep": "21:35",
+          "haltMins": 2,
+          "distanceKm": 34,
+          "platform": 1
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "22:19",
+          "dep": "22:21",
+          "haltMins": 2,
+          "distanceKm": 92,
+          "platform": 1
+        },
+        {
+          "stationCode": "KHED",
+          "arr": "22:53",
+          "dep": "22:55",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 1
+        },
+        {
+          "stationCode": "VEER",
+          "arr": "23:29",
+          "dep": "23:31",
+          "haltMins": 2,
+          "distanceKm": 181,
+          "platform": 1
+        },
+        {
+          "stationCode": "MNI",
+          "arr": "23:51",
+          "dep": "23:53",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROHA",
+          "arr": "00:23",
+          "dep": "00:26",
+          "haltMins": 3,
+          "distanceKm": 246,
+          "platform": 1
+        },
+        {
+          "stationCode": "PEN",
+          "arr": "00:57",
+          "dep": "00:59",
+          "haltMins": 2,
+          "distanceKm": 283,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 321,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "10106",
+      "name": "Panvel–Ratnagiri Tutari Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "21:03",
+          "haltMins": 0,
+          "distanceKm": 321,
+          "platform": 6
+        },
+        {
+          "stationCode": "PEN",
+          "arr": "21:37",
+          "dep": "21:39",
+          "haltMins": 2,
+          "distanceKm": 283,
+          "platform": 2
+        },
+        {
+          "stationCode": "ROHA",
+          "arr": "22:10",
+          "dep": "22:14",
+          "haltMins": 4,
+          "distanceKm": 246,
+          "platform": 2
+        },
+        {
+          "stationCode": "MNI",
+          "arr": "22:46",
+          "dep": "22:48",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 2
+        },
+        {
+          "stationCode": "VEER",
+          "arr": "23:09",
+          "dep": "23:11",
+          "haltMins": 2,
+          "distanceKm": 181,
+          "platform": 2
+        },
+        {
+          "stationCode": "KHED",
+          "arr": "23:47",
+          "dep": "23:49",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "00:22",
+          "dep": "00:25",
+          "haltMins": 3,
+          "distanceKm": 92,
+          "platform": 2
+        },
+        {
+          "stationCode": "SGR",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 34,
+          "platform": 2
+        },
+        {
+          "stationCode": "RN",
+          "arr": "01:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

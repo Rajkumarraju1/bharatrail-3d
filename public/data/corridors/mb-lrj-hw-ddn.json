@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "MB-LRJ-HW-DDN",
+    "name": "Moradabad Jn – Laksar Jn – Haridwar Jn – Dehradun Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 218,
+    "waypoints": [
+      {
+        "lat": 28.8317,
+        "lng": 78.7738,
+        "worldX": -96.98,
+        "worldY": 1.48,
+        "worldZ": -6965.95
+      },
+      {
+        "lat": 29.06,
+        "lng": 78.63,
+        "worldX": -158.63,
+        "worldY": 1.57,
+        "worldZ": -7066.4
+      },
+      {
+        "lat": 29.21,
+        "lng": 78.585,
+        "worldX": -177.92,
+        "worldY": 1.65,
+        "worldZ": -7132.4
+      },
+      {
+        "lat": 29.315,
+        "lng": 78.505,
+        "worldX": -212.22,
+        "worldY": 1.72,
+        "worldZ": -7178.6
+      },
+      {
+        "lat": 29.445,
+        "lng": 78.435,
+        "worldX": -242.23,
+        "worldY": 1.81,
+        "worldZ": -7235.8
+      },
+      {
+        "lat": 29.615,
+        "lng": 78.345,
+        "worldX": -280.81,
+        "worldY": 1.93,
+        "worldZ": -7310.6
+      },
+      {
+        "lat": 29.758,
+        "lng": 78.095,
+        "worldX": -387.99,
+        "worldY": 1.81,
+        "worldZ": -7373.52
+      },
+      {
+        "lat": 29.9482,
+        "lng": 78.1558,
+        "worldX": -361.93,
+        "worldY": 2.21,
+        "worldZ": -7457.21
+      },
+      {
+        "lat": 30.18,
+        "lng": 78.12,
+        "worldX": -377.28,
+        "worldY": 3.64,
+        "worldZ": -7559.2
+      },
+      {
+        "lat": 30.3165,
+        "lng": 78.0322,
+        "worldX": -414.92,
+        "worldY": 4.8,
+        "worldZ": -7619.26
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MB",
+      "name": "Moradabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.8317,
+      "lng": 78.7738,
+      "elevationM": 198
+    },
+    {
+      "code": "KNT",
+      "name": "Kanth",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.06,
+      "lng": 78.63,
+      "elevationM": 210
+    },
+    {
+      "code": "SEOH",
+      "name": "Seohara",
+      "distanceKm": 47,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.21,
+      "lng": 78.585,
+      "elevationM": 220
+    },
+    {
+      "code": "DPR",
+      "name": "Dhampur",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.315,
+      "lng": 78.505,
+      "elevationM": 230
+    },
+    {
+      "code": "NGY",
+      "name": "Nagina",
+      "distanceKm": 81,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.445,
+      "lng": 78.435,
+      "elevationM": 242
+    },
+    {
+      "code": "NBD",
+      "name": "Najibabad Junction",
+      "distanceKm": 99,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.615,
+      "lng": 78.345,
+      "elevationM": 258
+    },
+    {
+      "code": "LRJ",
+      "name": "Laksar Junction",
+      "distanceKm": 140,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.758,
+      "lng": 78.095,
+      "elevationM": 242
+    },
+    {
+      "code": "HW",
+      "name": "Haridwar Junction",
+      "distanceKm": 167,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 29.9482,
+      "lng": 78.1558,
+      "elevationM": 294
+    },
+    {
+      "code": "DWO",
+      "name": "Doiwala",
+      "distanceKm": 198,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.18,
+      "lng": 78.12,
+      "elevationM": 485
+    },
+    {
+      "code": "DDN",
+      "name": "Dehradun",
+      "distanceKm": 218,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.3165,
+      "lng": 78.0322,
+      "elevationM": 640
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22545",
+      "name": "Lucknow–Dehradun Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DDN",
+          "arr": "18:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22546",
+      "name": "Dehradun–Lucknow Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "DDN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 2
+        },
+        {
+          "stationCode": "MB",
+          "arr": "19:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14119",
+      "name": "Kathgodam–Dehradun Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DDN",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14120",
+      "name": "Dehradun–Kathgodam Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDN",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 2
+        },
+        {
+          "stationCode": "MB",
+          "arr": "03:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13009",
+      "name": "Howrah–Yog Nagari Rishikesh Doon Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DDN",
+          "arr": "03:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13010",
+      "name": "Yog Nagari Rishikesh–Howrah Doon Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDN",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 4
+        },
+        {
+          "stationCode": "MB",
+          "arr": "03:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

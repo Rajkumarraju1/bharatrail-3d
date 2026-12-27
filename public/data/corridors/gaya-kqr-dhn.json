@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "GAYA-KQR-DHN",
+    "name": "Gaya Jn – Koderma Jn – Parasnath – Dhanbad Jn Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 199,
+    "waypoints": [
+      {
+        "lat": 24.8041,
+        "lng": 84.9994,
+        "worldX": 2572.08,
+        "worldY": 0.86,
+        "worldZ": -5193.8
+      },
+      {
+        "lat": 24.695,
+        "lng": 85.155,
+        "worldX": 2638.79,
+        "worldY": 0.97,
+        "worldZ": -5145.8
+      },
+      {
+        "lat": 24.6758,
+        "lng": 85.1945,
+        "worldX": 2655.72,
+        "worldY": 1.24,
+        "worldZ": -5137.35
+      },
+      {
+        "lat": 24.5594,
+        "lng": 85.3948,
+        "worldX": 2741.6,
+        "worldY": 1.89,
+        "worldZ": -5086.14
+      },
+      {
+        "lat": 24.4326,
+        "lng": 85.5349,
+        "worldX": 2801.66,
+        "worldY": 2.98,
+        "worldZ": -5030.34
+      },
+      {
+        "lat": 24.345,
+        "lng": 85.685,
+        "worldX": 2866.01,
+        "worldY": 2.74,
+        "worldZ": -4991.8
+      },
+      {
+        "lat": 24.165,
+        "lng": 85.885,
+        "worldX": 2951.76,
+        "worldY": 2.48,
+        "worldZ": -4912.6
+      },
+      {
+        "lat": 23.975,
+        "lng": 86.055,
+        "worldX": 3024.64,
+        "worldY": 2.02,
+        "worldZ": -4829
+      },
+      {
+        "lat": 23.872,
+        "lng": 86.156,
+        "worldX": 3067.94,
+        "worldY": 1.81,
+        "worldZ": -4783.68
+      },
+      {
+        "lat": 23.7916,
+        "lng": 86.4281,
+        "worldX": 3184.6,
+        "worldY": 1.71,
+        "worldZ": -4748.3
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GAYA",
+      "name": "Gaya Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 24.8041,
+      "lng": 84.9994,
+      "elevationM": 115
+    },
+    {
+      "code": "TPO",
+      "name": "Tankuppa",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.695,
+      "lng": 85.155,
+      "elevationM": 130
+    },
+    {
+      "code": "PRP",
+      "name": "Paharpur",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.6758,
+      "lng": 85.1945,
+      "elevationM": 165
+    },
+    {
+      "code": "GJPA",
+      "name": "Gujhandi",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.5594,
+      "lng": 85.3948,
+      "elevationM": 252
+    },
+    {
+      "code": "KQR",
+      "name": "Koderma Junction",
+      "distanceKm": 76,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.4326,
+      "lng": 85.5349,
+      "elevationM": 398
+    },
+    {
+      "code": "HRE",
+      "name": "Hirodih",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.345,
+      "lng": 85.685,
+      "elevationM": 365
+    },
+    {
+      "code": "HZD",
+      "name": "Hazaribagh Road",
+      "distanceKm": 122,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 24.165,
+      "lng": 85.885,
+      "elevationM": 330
+    },
+    {
+      "code": "PNME",
+      "name": "Parasnath",
+      "distanceKm": 150,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.975,
+      "lng": 86.055,
+      "elevationM": 270
+    },
+    {
+      "code": "GMO",
+      "name": "Netaji SC Bose Gomoh Junction",
+      "distanceKm": 170,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.872,
+      "lng": 86.156,
+      "elevationM": 242
+    },
+    {
+      "code": "DHN",
+      "name": "Dhanbad Junction",
+      "distanceKm": 199,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.7916,
+      "lng": 86.4281,
+      "elevationM": 228
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13305",
+      "name": "Dhanbad–Dehri-on-Sone Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GAYA",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHN",
+          "arr": "19:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13306",
+      "name": "Dehri-on-Sone–Dhanbad Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DHN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "19:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13329",
+      "name": "Dhanbad–Patna Ganga Damodar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GAYA",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHN",
+          "arr": "02:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13330",
+      "name": "Patna–Dhanbad Ganga Damodar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHN",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 2
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13347",
+      "name": "Barkakana–Patna Palamu Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GAYA",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHN",
+          "arr": "03:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13348",
+      "name": "Patna–Barkakana Palamu Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHN",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 199,
+          "platform": 4
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "03:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

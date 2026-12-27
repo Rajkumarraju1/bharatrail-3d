@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "G-RIG-BSP",
+    "name": "Gondia Jn – Rajnandgaon – Durg Jn – Raipur Jn – Bilaspur Jn Corridor",
+    "zones": [
+      "SECR"
+    ],
+    "totalDistanceKm": 281,
+    "waypoints": [
+      {
+        "lat": 21.4549,
+        "lng": 80.1961,
+        "worldX": 512.8,
+        "worldY": 2.34,
+        "worldZ": -3720.16
+      },
+      {
+        "lat": 21.375,
+        "lng": 80.382,
+        "worldX": 592.49,
+        "worldY": 2.38,
+        "worldZ": -3685
+      },
+      {
+        "lat": 21.186,
+        "lng": 80.758,
+        "worldX": 753.69,
+        "worldY": 2.76,
+        "worldZ": -3601.84
+      },
+      {
+        "lat": 21.098,
+        "lng": 81.032,
+        "worldX": 871.16,
+        "worldY": 2.34,
+        "worldZ": -3563.12
+      },
+      {
+        "lat": 21.1966,
+        "lng": 81.2923,
+        "worldX": 982.76,
+        "worldY": 2.29,
+        "worldZ": -3606.5
+      },
+      {
+        "lat": 21.2571,
+        "lng": 81.6295,
+        "worldX": 1127.33,
+        "worldY": 2.23,
+        "worldZ": -3633.12
+      },
+      {
+        "lat": 21.552,
+        "lng": 81.805,
+        "worldX": 1202.57,
+        "worldY": 2.14,
+        "worldZ": -3762.88
+      },
+      {
+        "lat": 21.735,
+        "lng": 81.942,
+        "worldX": 1261.3,
+        "worldY": 2.05,
+        "worldZ": -3843.4
+      },
+      {
+        "lat": 21.965,
+        "lng": 82.088,
+        "worldX": 1323.9,
+        "worldY": 1.99,
+        "worldZ": -3944.6
+      },
+      {
+        "lat": 22.0626,
+        "lng": 82.1642,
+        "worldX": 1356.56,
+        "worldY": 1.96,
+        "worldZ": -3987.54
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "G",
+      "name": "Gondia Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.4549,
+      "lng": 80.1961,
+      "elevationM": 312
+    },
+    {
+      "code": "AGN",
+      "name": "Amgaon",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.375,
+      "lng": 80.382,
+      "elevationM": 318
+    },
+    {
+      "code": "DGG",
+      "name": "Dongargarh",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.186,
+      "lng": 80.758,
+      "elevationM": 368
+    },
+    {
+      "code": "RJN",
+      "name": "Rajnandgaon",
+      "distanceKm": 104,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.098,
+      "lng": 81.032,
+      "elevationM": 312
+    },
+    {
+      "code": "DURG",
+      "name": "Durg Junction",
+      "distanceKm": 134,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.1966,
+      "lng": 81.2923,
+      "elevationM": 305
+    },
+    {
+      "code": "R",
+      "name": "Raipur Junction",
+      "distanceKm": 171,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.2571,
+      "lng": 81.6295,
+      "elevationM": 298
+    },
+    {
+      "code": "TLD",
+      "name": "Tilda Neora",
+      "distanceKm": 209,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.552,
+      "lng": 81.805,
+      "elevationM": 285
+    },
+    {
+      "code": "BYT",
+      "name": "Bhatapara",
+      "distanceKm": 235,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.735,
+      "lng": 81.942,
+      "elevationM": 274
+    },
+    {
+      "code": "BYL",
+      "name": "Bilha",
+      "distanceKm": 264,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.965,
+      "lng": 82.088,
+      "elevationM": 266
+    },
+    {
+      "code": "BSP",
+      "name": "Bilaspur Junction",
+      "distanceKm": 281,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.0626,
+      "lng": 82.1642,
+      "elevationM": 262
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18237",
+      "name": "Korba–Amritsar Chhattisgarh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "G",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "20:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 281,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18238",
+      "name": "Amritsar–Korba Chhattisgarh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 281,
+          "platform": 2
+        },
+        {
+          "stationCode": "G",
+          "arr": "20:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12101",
+      "name": "Lokmanya Tilak (T)–Shalimar Jnaneswari SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "G",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "04:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 281,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12102",
+      "name": "Shalimar–Lokmanya Tilak (T) Jnaneswari SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 281,
+          "platform": 2
+        },
+        {
+          "stationCode": "G",
+          "arr": "04:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18029",
+      "name": "Lokmanya Tilak (T)–Shalimar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "G",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "04:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 281,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18030",
+      "name": "Shalimar–Lokmanya Tilak (T) Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 281,
+          "platform": 4
+        },
+        {
+          "stationCode": "G",
+          "arr": "04:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

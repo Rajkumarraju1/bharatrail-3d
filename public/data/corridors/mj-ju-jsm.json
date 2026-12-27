@@ -1,0 +1,370 @@
+{
+  "corridor": {
+    "id": "MJ-JU-JSM",
+    "name": "Marwar Jn – Jodhpur Jn – Jaisalmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 410,
+    "waypoints": [
+      {
+        "lat": 25.7224,
+        "lng": 73.6114,
+        "worldX": -2310.22,
+        "worldY": 2,
+        "worldZ": -5597.86
+      },
+      {
+        "lat": 25.771,
+        "lng": 73.323,
+        "worldX": -2433.86,
+        "worldY": 1.6,
+        "worldZ": -5619.24
+      },
+      {
+        "lat": 25.9955,
+        "lng": 73.0055,
+        "worldX": -2569.98,
+        "worldY": 1.47,
+        "worldZ": -5718.02
+      },
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      },
+      {
+        "lat": 26.551,
+        "lng": 72.9365,
+        "worldX": -2599.56,
+        "worldY": 2.16,
+        "worldZ": -5962.44
+      },
+      {
+        "lat": 26.7265,
+        "lng": 72.9125,
+        "worldX": -2609.85,
+        "worldY": 2.34,
+        "worldZ": -6039.66
+      },
+      {
+        "lat": 26.9825,
+        "lng": 72.5885,
+        "worldX": -2748.76,
+        "worldY": 1.91,
+        "worldZ": -6152.3
+      },
+      {
+        "lat": 27.131,
+        "lng": 72.368,
+        "worldX": -2843.29,
+        "worldY": 1.73,
+        "worldZ": -6217.64
+      },
+      {
+        "lat": 27.0085,
+        "lng": 71.915,
+        "worldX": -3037.5,
+        "worldY": 1.78,
+        "worldZ": -6163.74
+      },
+      {
+        "lat": 26.9125,
+        "lng": 71.615,
+        "worldX": -3166.12,
+        "worldY": 1.84,
+        "worldZ": -6121.5
+      },
+      {
+        "lat": 26.9425,
+        "lng": 71.365,
+        "worldX": -3273.3,
+        "worldY": 1.76,
+        "worldZ": -6134.7
+      },
+      {
+        "lat": 26.9157,
+        "lng": 70.9083,
+        "worldX": -3469.1,
+        "worldY": 1.72,
+        "worldZ": -6122.91
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MJ",
+      "name": "Marwar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7224,
+      "lng": 73.6114,
+      "elevationM": 267
+    },
+    {
+      "code": "PMY",
+      "name": "Pali Marwar",
+      "distanceKm": 31,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.771,
+      "lng": 73.323,
+      "elevationM": 214
+    },
+    {
+      "code": "LUNI",
+      "name": "Luni Junction",
+      "distanceKm": 71,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.9955,
+      "lng": 73.0055,
+      "elevationM": 196
+    },
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 103,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    },
+    {
+      "code": "TIWR",
+      "name": "Tiwari",
+      "distanceKm": 139,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.551,
+      "lng": 72.9365,
+      "elevationM": 288
+    },
+    {
+      "code": "OSN",
+      "name": "Osian",
+      "distanceKm": 166,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.7265,
+      "lng": 72.9125,
+      "elevationM": 312
+    },
+    {
+      "code": "LOHA",
+      "name": "Lohawat",
+      "distanceKm": 211,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9825,
+      "lng": 72.5885,
+      "elevationM": 254
+    },
+    {
+      "code": "PLCJ",
+      "name": "Phalodi Junction",
+      "distanceKm": 240,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.131,
+      "lng": 72.368,
+      "elevationM": 231
+    },
+    {
+      "code": "RDRA",
+      "name": "Ramdevra",
+      "distanceKm": 284,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.0085,
+      "lng": 71.915,
+      "elevationM": 238
+    },
+    {
+      "code": "ODN",
+      "name": "Odhania Chacha",
+      "distanceKm": 343,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9125,
+      "lng": 71.615,
+      "elevationM": 246
+    },
+    {
+      "code": "SHRD",
+      "name": "Shri Bhadriya Lathi",
+      "distanceKm": 370,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9425,
+      "lng": 71.365,
+      "elevationM": 235
+    },
+    {
+      "code": "JSM",
+      "name": "Jaisalmer",
+      "distanceKm": 410,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.9157,
+      "lng": 70.9083,
+      "elevationM": 229
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14087",
+      "name": "Old Delhi–Jaisalmer Runicha Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "22:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 410,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14088",
+      "name": "Jaisalmer–Old Delhi Runicha Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 410,
+          "platform": 2
+        },
+        {
+          "stationCode": "MJ",
+          "arr": "22:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22931",
+      "name": "Bandra Terminus–Jaisalmer SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MJ",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "06:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 410,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22932",
+      "name": "Jaisalmer–Bandra Terminus SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 410,
+          "platform": 2
+        },
+        {
+          "stationCode": "MJ",
+          "arr": "06:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20481",
+      "name": "Bhagat Ki Kothi–Tiruchchirappalli Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MJ",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "07:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 410,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20482",
+      "name": "Tiruchchirappalli–Bhagat Ki Kothi Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 410,
+          "platform": 4
+        },
+        {
+          "stationCode": "MJ",
+          "arr": "07:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

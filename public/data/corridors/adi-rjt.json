@@ -1,0 +1,518 @@
+{
+  "corridor": {
+    "id": "ADI-RJT",
+    "name": "Ahmedabad – Rajkot Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 247,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 22.9922,
+        "lng": 72.3782,
+        "worldX": -2838.92,
+        "worldY": 0.28,
+        "worldZ": -4396.57
+      },
+      {
+        "lat": 23.1229,
+        "lng": 72.0545,
+        "worldX": -2977.69,
+        "worldY": 0.21,
+        "worldZ": -4454.08
+      },
+      {
+        "lat": 22.8528,
+        "lng": 71.7875,
+        "worldX": -3092.16,
+        "worldY": 0.36,
+        "worldZ": -4335.23
+      },
+      {
+        "lat": 22.7285,
+        "lng": 71.6378,
+        "worldX": -3156.34,
+        "worldY": 0.55,
+        "worldZ": -4280.54
+      },
+      {
+        "lat": 22.6345,
+        "lng": 71.4548,
+        "worldX": -3234.8,
+        "worldY": 0.71,
+        "worldZ": -4239.18
+      },
+      {
+        "lat": 22.5738,
+        "lng": 71.2025,
+        "worldX": -3342.97,
+        "worldY": 1.07,
+        "worldZ": -4212.47
+      },
+      {
+        "lat": 22.6164,
+        "lng": 70.9502,
+        "worldX": -3451.13,
+        "worldY": 0.65,
+        "worldZ": -4231.22
+      },
+      {
+        "lat": 22.465,
+        "lng": 70.875,
+        "worldX": -3483.37,
+        "worldY": 0.84,
+        "worldZ": -4164.6
+      },
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "SNLR",
+      "name": "Sanand",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9922,
+      "lng": 72.3782,
+      "elevationM": 37
+    },
+    {
+      "code": "VG",
+      "name": "Viramgam Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1229,
+      "lng": 72.0545,
+      "elevationM": 28
+    },
+    {
+      "code": "LTR",
+      "name": "Lakhtar",
+      "distanceKm": 98,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.8528,
+      "lng": 71.7875,
+      "elevationM": 48
+    },
+    {
+      "code": "SUNR",
+      "name": "Surendranagar Junction",
+      "distanceKm": 131,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7285,
+      "lng": 71.6378,
+      "elevationM": 73
+    },
+    {
+      "code": "MOL",
+      "name": "Muli Road",
+      "distanceKm": 156,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.6345,
+      "lng": 71.4548,
+      "elevationM": 94
+    },
+    {
+      "code": "THAN",
+      "name": "Than Junction",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.5738,
+      "lng": 71.2025,
+      "elevationM": 142
+    },
+    {
+      "code": "WKR",
+      "name": "Wankaner Junction",
+      "distanceKm": 207,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.6164,
+      "lng": 70.9502,
+      "elevationM": 86
+    },
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 247,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20945",
+      "name": "Ahmedabad–Rajkot Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VG",
+          "arr": "07:04",
+          "dep": "07:06",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "07:54",
+          "dep": "07:56",
+          "haltMins": 2,
+          "distanceKm": 131,
+          "platform": 1
+        },
+        {
+          "stationCode": "THAN",
+          "arr": "08:34",
+          "dep": "08:36",
+          "haltMins": 2,
+          "distanceKm": 182,
+          "platform": 1
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "08:58",
+          "dep": "09:00",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 1
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "09:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20946",
+      "name": "Rajkot–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 2
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "16:48",
+          "dep": "16:50",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 2
+        },
+        {
+          "stationCode": "THAN",
+          "arr": "17:12",
+          "dep": "17:14",
+          "haltMins": 2,
+          "distanceKm": 182,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "17:52",
+          "dep": "17:54",
+          "haltMins": 2,
+          "distanceKm": 131,
+          "platform": 2
+        },
+        {
+          "stationCode": "VG",
+          "arr": "18:42",
+          "dep": "18:44",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "19:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22923",
+      "name": "Ahmedabad–Rajkot Hapa Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "22:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VG",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 3
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 131,
+          "platform": 3
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "02:14",
+          "dep": "02:16",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22924",
+      "name": "Rajkot–Ahmedabad Hapa Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 4
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "23:20",
+          "dep": "23:22",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 4
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 131,
+          "platform": 4
+        },
+        {
+          "stationCode": "VG",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "22959",
+      "name": "Ahmedabad–Rajkot Saurashtra Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "SNLR",
+          "arr": "22:42",
+          "dep": "22:44",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 1
+        },
+        {
+          "stationCode": "VG",
+          "arr": "23:16",
+          "dep": "23:18",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 5
+        },
+        {
+          "stationCode": "LTR",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 1
+        },
+        {
+          "stationCode": "MOL",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 156,
+          "platform": 1
+        },
+        {
+          "stationCode": "THAN",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 182,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19016",
+      "name": "Rajkot–Ahmedabad Saurashtra Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 6
+        },
+        {
+          "stationCode": "MOL",
+          "arr": "23:20",
+          "dep": "23:22",
+          "haltMins": 2,
+          "distanceKm": 156,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 131,
+          "platform": 5
+        },
+        {
+          "stationCode": "LTR",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "VG",
+          "arr": "01:42",
+          "dep": "01:44",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 6
+        },
+        {
+          "stationCode": "SNLR",
+          "arr": "02:20",
+          "dep": "02:22",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

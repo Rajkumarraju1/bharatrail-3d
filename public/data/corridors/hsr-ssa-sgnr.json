@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "HSR-SSA-SGNR",
+    "name": "Hisar Jn – Sirsa – Mandi Dabwali – Sri Ganganagar Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 218,
+    "waypoints": [
+      {
+        "lat": 29.155,
+        "lng": 75.72,
+        "worldX": -1406.21,
+        "worldY": 1.61,
+        "worldZ": -7108.2
+      },
+      {
+        "lat": 29.285,
+        "lng": 75.475,
+        "worldX": -1511.25,
+        "worldY": 1.57,
+        "worldZ": -7165.4
+      },
+      {
+        "lat": 29.38,
+        "lng": 75.315,
+        "worldX": -1579.84,
+        "worldY": 1.53,
+        "worldZ": -7207.2
+      },
+      {
+        "lat": 29.46,
+        "lng": 75.175,
+        "worldX": -1639.86,
+        "worldY": 1.51,
+        "worldZ": -7242.4
+      },
+      {
+        "lat": 29.535,
+        "lng": 75.025,
+        "worldX": -1704.17,
+        "worldY": 1.49,
+        "worldZ": -7275.4
+      },
+      {
+        "lat": 29.83,
+        "lng": 74.96,
+        "worldX": -1732.04,
+        "worldY": 1.46,
+        "worldZ": -7405.2
+      },
+      {
+        "lat": 29.95,
+        "lng": 74.705,
+        "worldX": -1841.36,
+        "worldY": 1.44,
+        "worldZ": -7458
+      },
+      {
+        "lat": 29.9,
+        "lng": 74.45,
+        "worldX": -1950.69,
+        "worldY": 1.41,
+        "worldZ": -7436
+      },
+      {
+        "lat": 29.79,
+        "lng": 74.15,
+        "worldX": -2079.31,
+        "worldY": 1.32,
+        "worldZ": -7387.6
+      },
+      {
+        "lat": 29.9038,
+        "lng": 73.8772,
+        "worldX": -2196.26,
+        "worldY": 1.33,
+        "worldZ": -7437.67
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HSR",
+      "name": "Hisar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 29.155,
+      "lng": 75.72,
+      "elevationM": 215
+    },
+    {
+      "code": "ADR",
+      "name": "Mandi Adampur",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.285,
+      "lng": 75.475,
+      "elevationM": 210
+    },
+    {
+      "code": "BHT",
+      "name": "Bhattu",
+      "distanceKm": 45,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.38,
+      "lng": 75.315,
+      "elevationM": 204
+    },
+    {
+      "code": "DING",
+      "name": "Ding",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.46,
+      "lng": 75.175,
+      "elevationM": 201
+    },
+    {
+      "code": "SSA",
+      "name": "Sirsa",
+      "distanceKm": 81,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.535,
+      "lng": 75.025,
+      "elevationM": 199
+    },
+    {
+      "code": "KLY",
+      "name": "Kalanwali",
+      "distanceKm": 114,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.83,
+      "lng": 74.96,
+      "elevationM": 195
+    },
+    {
+      "code": "MDB",
+      "name": "Mandi Dabwali",
+      "distanceKm": 144,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.95,
+      "lng": 74.705,
+      "elevationM": 192
+    },
+    {
+      "code": "SGRR",
+      "name": "Sangaria",
+      "distanceKm": 169,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.9,
+      "lng": 74.45,
+      "elevationM": 188
+    },
+    {
+      "code": "SDS",
+      "name": "Sadulshahr",
+      "distanceKm": 194,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.79,
+      "lng": 74.15,
+      "elevationM": 176
+    },
+    {
+      "code": "SGNR",
+      "name": "Sri Ganganagar",
+      "distanceKm": 218,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.9038,
+      "lng": 73.8772,
+      "elevationM": 178
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12457",
+      "name": "Delhi Sarai Rohilla–Bikaner SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "19:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12458",
+      "name": "Bikaner–Delhi Sarai Rohilla SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 2
+        },
+        {
+          "stationCode": "HSR",
+          "arr": "19:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12463",
+      "name": "Delhi Sarai Rohilla–Jodhpur Rajasthan SK Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12464",
+      "name": "Jodhpur–Delhi Sarai Rohilla Rajasthan SK Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 2
+        },
+        {
+          "stationCode": "HSR",
+          "arr": "03:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22481",
+      "name": "Jodhpur–Delhi Sarai Rohilla SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "03:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22482",
+      "name": "Delhi Sarai Rohilla–Jodhpur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 218,
+          "platform": 4
+        },
+        {
+          "stationCode": "HSR",
+          "arr": "03:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "VGLJ-ORAI-CNB",
+    "name": "Virangana Lakshmibai Jhansi Jn – Orai – Kanpur Central Corridor",
+    "zones": [
+      "NCR"
+    ],
+    "totalDistanceKm": 220,
+    "waypoints": [
+      {
+        "lat": 25.4484,
+        "lng": 78.5567,
+        "worldX": -190.05,
+        "worldY": 2.13,
+        "worldZ": -5477.3
+      },
+      {
+        "lat": 25.5117,
+        "lng": 78.6883,
+        "worldX": -133.63,
+        "worldY": 1.95,
+        "worldZ": -5505.15
+      },
+      {
+        "lat": 25.575,
+        "lng": 78.82,
+        "worldX": -77.17,
+        "worldY": 1.76,
+        "worldZ": -5533
+      },
+      {
+        "lat": 25.6475,
+        "lng": 78.8825,
+        "worldX": -50.37,
+        "worldY": 1.61,
+        "worldZ": -5564.9
+      },
+      {
+        "lat": 25.72,
+        "lng": 78.945,
+        "worldX": -23.58,
+        "worldY": 1.46,
+        "worldZ": -5596.8
+      },
+      {
+        "lat": 25.8025,
+        "lng": 79.095,
+        "worldX": 40.73,
+        "worldY": 1.33,
+        "worldZ": -5633.1
+      },
+      {
+        "lat": 25.885,
+        "lng": 79.245,
+        "worldX": 105.04,
+        "worldY": 1.19,
+        "worldZ": -5669.4
+      },
+      {
+        "lat": 25.935,
+        "lng": 79.35,
+        "worldX": 150.05,
+        "worldY": 1.13,
+        "worldZ": -5691.4
+      },
+      {
+        "lat": 25.985,
+        "lng": 79.455,
+        "worldX": 195.07,
+        "worldY": 1.06,
+        "worldZ": -5713.4
+      },
+      {
+        "lat": 26.055,
+        "lng": 79.6,
+        "worldX": 257.23,
+        "worldY": 1.03,
+        "worldZ": -5744.2
+      },
+      {
+        "lat": 26.125,
+        "lng": 79.745,
+        "worldX": 319.4,
+        "worldY": 1,
+        "worldZ": -5775
+      },
+      {
+        "lat": 26.18,
+        "lng": 79.8,
+        "worldX": 342.98,
+        "worldY": 0.99,
+        "worldZ": -5799.2
+      },
+      {
+        "lat": 26.235,
+        "lng": 79.855,
+        "worldX": 366.56,
+        "worldY": 0.97,
+        "worldZ": -5823.4
+      },
+      {
+        "lat": 26.3,
+        "lng": 79.99,
+        "worldX": 424.44,
+        "worldY": 0.97,
+        "worldZ": -5852
+      },
+      {
+        "lat": 26.365,
+        "lng": 80.125,
+        "worldX": 482.31,
+        "worldY": 0.95,
+        "worldZ": -5880.6
+      },
+      {
+        "lat": 26.4094,
+        "lng": 80.2381,
+        "worldX": 530.8,
+        "worldY": 0.95,
+        "worldZ": -5900.14
+      },
+      {
+        "lat": 26.4539,
+        "lng": 80.3511,
+        "worldX": 579.25,
+        "worldY": 0.94,
+        "worldZ": -5919.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VGLJ",
+      "name": "Virangana Lakshmibai Jhansi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4484,
+      "lng": 78.5567,
+      "elevationM": 284
+    },
+    {
+      "code": "CGN",
+      "name": "Chirgaon",
+      "distanceKm": 31,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.575,
+      "lng": 78.82,
+      "elevationM": 235
+    },
+    {
+      "code": "MTH",
+      "name": "Moth",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.72,
+      "lng": 78.945,
+      "elevationM": 195
+    },
+    {
+      "code": "AIT",
+      "name": "Ait Junction",
+      "distanceKm": 87,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.885,
+      "lng": 79.245,
+      "elevationM": 158
+    },
+    {
+      "code": "ORAI",
+      "name": "Orai",
+      "distanceKm": 114,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.985,
+      "lng": 79.455,
+      "elevationM": 142
+    },
+    {
+      "code": "KLP",
+      "name": "Kalpi",
+      "distanceKm": 148,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.125,
+      "lng": 79.745,
+      "elevationM": 134
+    },
+    {
+      "code": "PHN",
+      "name": "Pokhrayan",
+      "distanceKm": 166,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.235,
+      "lng": 79.855,
+      "elevationM": 130
+    },
+    {
+      "code": "BZM",
+      "name": "Bhimsen Junction",
+      "distanceKm": 188,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.365,
+      "lng": 80.125,
+      "elevationM": 127
+    },
+    {
+      "code": "CNB",
+      "name": "Kanpur Central",
+      "distanceKm": 220,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.4539,
+      "lng": 80.3511,
+      "elevationM": 126
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15065",
+      "name": "Gorakhpur–Panvel Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CNB",
+          "arr": "19:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 220,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15066",
+      "name": "Panvel–Gorakhpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CNB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 220,
+          "platform": 2
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "19:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12591",
+      "name": "Gorakhpur–Yesvantpur Raptisagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CNB",
+          "arr": "02:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 220,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12592",
+      "name": "Yesvantpur–Gorakhpur Raptisagar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CNB",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 220,
+          "platform": 2
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "03:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12589",
+      "name": "Gorakhpur–Secunderabad SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VGLJ",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CNB",
+          "arr": "03:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 220,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12590",
+      "name": "Secunderabad–Gorakhpur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CNB",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 220,
+          "platform": 4
+        },
+        {
+          "stationCode": "VGLJ",
+          "arr": "03:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "corridor": {
+    "id": "PNP-JIND-HSR",
+    "name": "Panipat Jn – Safidon – Jind Jn – Hansi – Hisar Jn Corridor",
+    "zones": [
+      "NR",
+      "NWR"
+    ],
+    "totalDistanceKm": 154,
+    "waypoints": [
+      {
+        "lat": 29.3909,
+        "lng": 76.9635,
+        "worldX": -873.09,
+        "worldY": 1.72,
+        "worldZ": -7212
+      },
+      {
+        "lat": 29.3956,
+        "lng": 76.864,
+        "worldX": -915.75,
+        "worldY": 1.72,
+        "worldZ": -7214.06
+      },
+      {
+        "lat": 29.4003,
+        "lng": 76.7645,
+        "worldX": -958.41,
+        "worldY": 1.71,
+        "worldZ": -7216.13
+      },
+      {
+        "lat": 29.405,
+        "lng": 76.665,
+        "worldX": -1001.07,
+        "worldY": 1.71,
+        "worldZ": -7218.2
+      },
+      {
+        "lat": 29.375,
+        "lng": 76.545,
+        "worldX": -1052.51,
+        "worldY": 1.71,
+        "worldZ": -7205
+      },
+      {
+        "lat": 29.345,
+        "lng": 76.425,
+        "worldX": -1103.96,
+        "worldY": 1.7,
+        "worldZ": -7191.8
+      },
+      {
+        "lat": 29.315,
+        "lng": 76.305,
+        "worldX": -1155.41,
+        "worldY": 1.7,
+        "worldZ": -7178.6
+      },
+      {
+        "lat": 29.245,
+        "lng": 76.1917,
+        "worldX": -1203.98,
+        "worldY": 1.67,
+        "worldZ": -7147.8
+      },
+      {
+        "lat": 29.175,
+        "lng": 76.0783,
+        "worldX": -1252.6,
+        "worldY": 1.65,
+        "worldZ": -7117
+      },
+      {
+        "lat": 29.105,
+        "lng": 75.965,
+        "worldX": -1301.17,
+        "worldY": 1.62,
+        "worldZ": -7086.2
+      },
+      {
+        "lat": 29.1217,
+        "lng": 75.8833,
+        "worldX": -1336.2,
+        "worldY": 1.62,
+        "worldZ": -7093.55
+      },
+      {
+        "lat": 29.1383,
+        "lng": 75.8017,
+        "worldX": -1371.18,
+        "worldY": 1.61,
+        "worldZ": -7100.85
+      },
+      {
+        "lat": 29.155,
+        "lng": 75.72,
+        "worldX": -1406.21,
+        "worldY": 1.61,
+        "worldZ": -7108.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PNP",
+      "name": "Panipat Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.3909,
+      "lng": 76.9635,
+      "elevationM": 229
+    },
+    {
+      "code": "SFDE",
+      "name": "Safidon",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.405,
+      "lng": 76.665,
+      "elevationM": 228
+    },
+    {
+      "code": "JIND",
+      "name": "Jind Junction",
+      "distanceKm": 72,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.315,
+      "lng": 76.305,
+      "elevationM": 227
+    },
+    {
+      "code": "HAN",
+      "name": "Hansi",
+      "distanceKm": 130,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.105,
+      "lng": 75.965,
+      "elevationM": 216
+    },
+    {
+      "code": "HSR",
+      "name": "Hisar Junction",
+      "distanceKm": 154,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 29.155,
+      "lng": 75.72,
+      "elevationM": 215
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14011",
+      "name": "Delhi–Hoshiarpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HSR",
+          "arr": "18:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14012",
+      "name": "Hoshiarpur–Delhi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNP",
+          "arr": "18:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14023",
+      "name": "Delhi–Kurukshetra DEMU Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PNP",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HSR",
+          "arr": "02:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14024",
+      "name": "Kurukshetra–Delhi DEMU Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "HSR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNP",
+          "arr": "02:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15715",
+      "name": "Kishanganj–Ajmer Garib Nawaz Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNP",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HSR",
+          "arr": "02:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15716",
+      "name": "Ajmer–Kishanganj Garib Nawaz Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HSR",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 4
+        },
+        {
+          "stationCode": "PNP",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,14 @@
 import { OrbitControls } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
-import { type ComponentRef, type MutableRefObject, useEffect, useMemo, useRef } from 'react';
+import {
+  type ComponentRef,
+  type MutableRefObject,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import * as THREE from 'three';
 import {
   BERTH_BAY_CENTERS_4,
@@ -10,21 +18,201 @@ import {
   type SeatSpec,
 } from '../engine/coachLayout';
 import { buildCorridorCurve, sampleRouteAtKm } from '../engine/routeMath';
-import type { Corridor, Station } from '../types/railway';
+import type { Corridor, Station, Waypoint } from '../types/railway';
 import { computeDeccanTerrainY } from './IndiaMap';
 import type { SeatCameraPose, TrainPose } from './TrainFleet';
 
 export type CameraMode = 'OVERVIEW' | 'FOLLOW' | 'CAB' | 'SEAT_POV' | 'STATION';
 
+export type DragInteractionMode = 'PAN' | 'LOOK_AROUND';
+
+export function isMapOrbitMode(cameraMode: CameraMode): boolean {
+  return cameraMode === 'OVERVIEW' || cameraMode === 'STATION' || cameraMode === 'FOLLOW';
+}
+
+export function toggleDragInteractionMode(mode: DragInteractionMode): DragInteractionMode {
+  return mode === 'PAN' ? 'LOOK_AROUND' : 'PAN';
+}
+
+export const DOUBLE_TAP_ROTATE_CONFIG = {
+  maxTapGapMs: 320,
+  maxTapSlopPx: 28,
+  dragActivatePx: 5,
+  suppressPostDragFocusMs: 180,
+} as const;
+
+export interface DoubleTapRotateState {
+  phase: 'IDLE' | 'FIRST_DOWN' | 'AWAITING_SECOND' | 'HOLD_SECOND' | 'ROTATING';
+  pointerId: number | null;
+  downX: number;
+  downY: number;
+  firstTapMoved: boolean;
+  lastTapUpMs: number;
+  lastTapX: number;
+  lastTapY: number;
+  draggedBeyondThreshold: boolean;
+  suppressFocusUntilMs: number;
+}
+
+export function createDoubleTapRotateState(): DoubleTapRotateState {
+  return {
+    phase: 'IDLE',
+    pointerId: null,
+    downX: 0,
+    downY: 0,
+    firstTapMoved: false,
+    lastTapUpMs: -Infinity,
+    lastTapX: 0,
+    lastTapY: 0,
+    draggedBeyondThreshold: false,
+    suppressFocusUntilMs: 0,
+  };
+}
+
+/**
+ * Capture-phase pointerdown handler for double-tap + hold-and-drag temporary Orbit rotation:
+ * arms temporary Rotate bindings on the second quick press in OVERVIEW / STATION / FOLLOW
+ * so OrbitControls enters Rotate synchronously on pointerdown.
+ */
+export function handleDoubleTapRotatePointerDown(
+  state: DoubleTapRotateState,
+  cameraMode: CameraMode,
+  pointerId: number,
+  button: number,
+  isPrimary: boolean,
+  clientX: number,
+  clientY: number,
+  nowMs: number
+): { activateTempRotate: boolean } {
+  if (!isMapOrbitMode(cameraMode) || !isPrimary || (button !== 0 && button !== -1)) {
+    return { activateTempRotate: false };
+  }
+
+  if (state.phase === 'AWAITING_SECOND') {
+    const dt = nowMs - state.lastTapUpMs;
+    const dx = clientX - state.lastTapX;
+    const dy = clientY - state.lastTapY;
+    const maxSlopSq = DOUBLE_TAP_ROTATE_CONFIG.maxTapSlopPx * DOUBLE_TAP_ROTATE_CONFIG.maxTapSlopPx;
+    if (dt >= 0 && dt <= DOUBLE_TAP_ROTATE_CONFIG.maxTapGapMs && dx * dx + dy * dy <= maxSlopSq) {
+      state.phase = 'HOLD_SECOND';
+      state.pointerId = pointerId;
+      state.downX = clientX;
+      state.downY = clientY;
+      state.draggedBeyondThreshold = false;
+      return { activateTempRotate: true };
+    }
+  }
+
+  state.phase = 'FIRST_DOWN';
+  state.pointerId = pointerId;
+  state.downX = clientX;
+  state.downY = clientY;
+  state.firstTapMoved = false;
+  return { activateTempRotate: false };
+}
+
+export function handleDoubleTapRotatePointerMove(
+  state: DoubleTapRotateState,
+  pointerId: number,
+  clientX: number,
+  clientY: number
+): { transitionedToRotating: boolean } {
+  if (state.pointerId !== pointerId) {
+    return { transitionedToRotating: false };
+  }
+
+  const dx = clientX - state.downX;
+  const dy = clientY - state.downY;
+  const thresholdSq =
+    DOUBLE_TAP_ROTATE_CONFIG.dragActivatePx * DOUBLE_TAP_ROTATE_CONFIG.dragActivatePx;
+
+  if (state.phase === 'FIRST_DOWN') {
+    if (dx * dx + dy * dy > thresholdSq) {
+      state.firstTapMoved = true;
+    }
+    return { transitionedToRotating: false };
+  }
+
+  if (
+    (state.phase === 'HOLD_SECOND' || state.phase === 'ROTATING') &&
+    !state.draggedBeyondThreshold &&
+    dx * dx + dy * dy > thresholdSq
+  ) {
+    state.draggedBeyondThreshold = true;
+    state.phase = 'ROTATING';
+    return { transitionedToRotating: true };
+  }
+
+  return { transitionedToRotating: false };
+}
+
+export function handleDoubleTapRotatePointerEnd(
+  state: DoubleTapRotateState,
+  pointerId: number,
+  clientX: number,
+  clientY: number,
+  nowMs: number,
+  cancelled = false
+): { restorePriorMode: boolean } {
+  if (state.pointerId !== pointerId) {
+    return { restorePriorMode: false };
+  }
+
+  state.pointerId = null;
+
+  if (state.phase === 'FIRST_DOWN') {
+    const dx = clientX - state.downX;
+    const dy = clientY - state.downY;
+    const maxSlopSq = DOUBLE_TAP_ROTATE_CONFIG.maxTapSlopPx * DOUBLE_TAP_ROTATE_CONFIG.maxTapSlopPx;
+    if (!cancelled && !state.firstTapMoved && dx * dx + dy * dy <= maxSlopSq) {
+      state.phase = 'AWAITING_SECOND';
+      state.lastTapUpMs = nowMs;
+      state.lastTapX = clientX;
+      state.lastTapY = clientY;
+    } else {
+      state.phase = 'IDLE';
+      state.lastTapUpMs = -Infinity;
+    }
+    return { restorePriorMode: false };
+  }
+
+  if (state.phase === 'HOLD_SECOND' || state.phase === 'ROTATING') {
+    if (state.draggedBeyondThreshold) {
+      state.suppressFocusUntilMs = nowMs + DOUBLE_TAP_ROTATE_CONFIG.suppressPostDragFocusMs;
+    }
+    state.phase = 'IDLE';
+    state.lastTapUpMs = -Infinity;
+    state.draggedBeyondThreshold = false;
+    return { restorePriorMode: true };
+  }
+
+  state.phase = 'IDLE';
+  return { restorePriorMode: false };
+}
+
+function applyOrbitConfigToControls(
+  controls: ComponentRef<typeof OrbitControls> | null,
+  cfg: ReturnType<typeof getOrbitControlsInteractionConfig>
+): void {
+  if (!controls) return;
+  controls.mouseButtons = cfg.mouseButtons;
+  controls.touches = cfg.touches;
+  controls.screenSpacePanning = cfg.screenSpacePanning;
+}
+
 export interface CameraFocusRequest {
   point: [number, number, number];
   seq: number;
+  preserveDistance?: boolean;
 }
 
 export interface CameraRigProps {
   corridor: Corridor;
   stations: Station[];
   cameraMode: CameraMode;
+  dragMode?: DragInteractionMode;
+  panIndiaOverview?: boolean;
+  secondaryHighlightWaypoints?: readonly Waypoint[];
   selectedTrainNumber: string | null;
   selectedStationCode: string | null;
   selectedCoachUnitIdx?: number | null;
@@ -35,16 +223,168 @@ export interface CameraRigProps {
   activeSeatPoseRef?: MutableRefObject<SeatCameraPose | null>;
 }
 
+export const PAN_INDIA_OVERVIEW_ANCHORS = {
+  target: [0, 0, -3960] as const,
+  position: [200, 10800, 4600] as const,
+} as const;
+
+export function computeOverviewCameraAnchors(
+  waypoints: readonly Waypoint[],
+  panIndiaOverview = false,
+  secondaryHighlightWaypoints?: readonly Waypoint[]
+): { target: THREE.Vector3; position: THREE.Vector3 } {
+  if (panIndiaOverview) {
+    return {
+      target: new THREE.Vector3(...PAN_INDIA_OVERVIEW_ANCHORS.target),
+      position: new THREE.Vector3(...PAN_INDIA_OVERVIEW_ANCHORS.position),
+    };
+  }
+  const box = new THREE.Box3();
+  for (const wp of waypoints) {
+    box.expandByPoint(new THREE.Vector3(wp.worldX, wp.worldY, wp.worldZ));
+  }
+  if (secondaryHighlightWaypoints) {
+    for (const wp of secondaryHighlightWaypoints) {
+      box.expandByPoint(new THREE.Vector3(wp.worldX, wp.worldY, wp.worldZ));
+    }
+  }
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const spanX = Math.max(60, size.x);
+  const spanZ = Math.max(60, size.z);
+  return {
+    target: center,
+    position: new THREE.Vector3(
+      center.x,
+      center.y + Math.max(spanX * 0.38, spanZ * 1.04),
+      center.z + Math.max(spanX * 0.56, spanZ * 0.95)
+    ),
+  };
+}
+
 export const CAMERA_ZOOM_BOUNDS = {
   minDistance: 0.72,
-  maxDistance: 14000,
+  maxDistance: 24000,
   maxPolarAngle: Math.PI * 0.485,
 } as const;
+
+export const CAMERA_CLIP_PLANES = {
+  closeNear: 0.025,
+  minMapNear: 0.05,
+  maxMapNear: 36,
+  far: 48000,
+} as const;
+
+/**
+ * Scales `camera.near` smoothly with map viewing distance/altitude while keeping
+ * tight close-up near planes in CAB, SEAT_POV, and Rake Explorer so 24-bit depth
+ * precision remains high across both platform close-ups and full-India overview.
+ */
+export function computeAdaptiveCameraNear(
+  cameraMode: CameraMode,
+  clearanceDistance: number,
+  rakeExplorerOpen = false
+): number {
+  if (rakeExplorerOpen || cameraMode === 'CAB' || cameraMode === 'SEAT_POV') {
+    return CAMERA_CLIP_PLANES.closeNear;
+  }
+  if (!Number.isFinite(clearanceDistance) || clearanceDistance <= 4) {
+    return CAMERA_CLIP_PLANES.minMapNear;
+  }
+  const scaled = clearanceDistance * 0.018;
+  return Math.min(
+    CAMERA_CLIP_PLANES.maxMapNear,
+    Math.max(CAMERA_CLIP_PLANES.minMapNear, scaled)
+  );
+}
 
 export const CAMERA_FLOOR_CLEARANCE = {
   targetOffset: 0.08,
   cameraOffset: 0.25,
 } as const;
+
+export const MAP_ORBIT_MOUSE_BUTTONS: {
+  LEFT: THREE.MOUSE;
+  MIDDLE: THREE.MOUSE;
+  RIGHT: THREE.MOUSE;
+} = {
+  LEFT: THREE.MOUSE.PAN,
+  MIDDLE: THREE.MOUSE.DOLLY,
+  RIGHT: THREE.MOUSE.ROTATE,
+};
+
+export const MAP_ORBIT_TOUCHES: {
+  ONE: THREE.TOUCH;
+  TWO: THREE.TOUCH;
+} = {
+  ONE: THREE.TOUCH.PAN,
+  TWO: THREE.TOUCH.DOLLY_ROTATE,
+};
+
+export const SEAT_POV_MOUSE_BUTTONS: {
+  LEFT: THREE.MOUSE;
+  MIDDLE: THREE.MOUSE;
+  RIGHT: THREE.MOUSE;
+} = {
+  LEFT: THREE.MOUSE.ROTATE,
+  MIDDLE: THREE.MOUSE.DOLLY,
+  RIGHT: THREE.MOUSE.PAN,
+};
+
+export const SEAT_POV_TOUCHES: {
+  ONE: THREE.TOUCH;
+  TWO: THREE.TOUCH;
+} = {
+  ONE: THREE.TOUCH.ROTATE,
+  TWO: THREE.TOUCH.DOLLY_PAN,
+};
+
+export const LOOK_AROUND_MOUSE_BUTTONS = SEAT_POV_MOUSE_BUTTONS;
+
+export const LOOK_AROUND_TOUCHES = SEAT_POV_TOUCHES;
+
+/**
+ * Returns zero-allocation OrbitControls interaction bindings per camera mode & drag toggle:
+ * - OVERVIEW / STATION / FOLLOW + 'PAN': Google Maps-style left-drag & 1-finger ground-plane pan
+ * - OVERVIEW / STATION / FOLLOW + 'LOOK_AROUND': left-drag & 1-finger orbit/look-around with screen-space right/2-finger pan
+ * - SEAT_POV: left-drag & 1-finger cabin look-around with screen-space pan (unaffected by dragMode)
+ * - CAB: OrbitControls disabled
+ */
+export function getOrbitControlsInteractionConfig(
+  cameraMode: CameraMode,
+  dragMode: DragInteractionMode = 'PAN'
+) {
+  if (cameraMode === 'SEAT_POV') {
+    return {
+      enabled: true,
+      mouseButtons: SEAT_POV_MOUSE_BUTTONS,
+      touches: SEAT_POV_TOUCHES,
+      screenSpacePanning: true,
+    };
+  }
+  if (cameraMode === 'CAB') {
+    return {
+      enabled: false,
+      mouseButtons: MAP_ORBIT_MOUSE_BUTTONS,
+      touches: MAP_ORBIT_TOUCHES,
+      screenSpacePanning: false,
+    };
+  }
+  if (dragMode === 'LOOK_AROUND') {
+    return {
+      enabled: true,
+      mouseButtons: LOOK_AROUND_MOUSE_BUTTONS,
+      touches: LOOK_AROUND_TOUCHES,
+      screenSpacePanning: true,
+    };
+  }
+  return {
+    enabled: true,
+    mouseButtons: MAP_ORBIT_MOUSE_BUTTONS,
+    touches: MAP_ORBIT_TOUCHES,
+    screenSpacePanning: false,
+  };
+}
 
 export const HORIZONTAL_RAKE_CAMERA = {
   sideDistanceZ: 1.56,
@@ -417,7 +757,8 @@ export function computeDoubleClickFocusState(
   currentTargetPos: THREE.Vector3,
   clickedPoint: THREE.Vector3,
   outCameraGoal: THREE.Vector3,
-  outTargetGoal: THREE.Vector3
+  outTargetGoal: THREE.Vector3,
+  preserveDistance = false
 ): void {
   outTargetGoal.copy(clickedPoint);
   outCameraGoal.subVectors(currentCameraPos, currentTargetPos);
@@ -428,7 +769,7 @@ export function computeDoubleClickFocusState(
     return;
   }
 
-  if (dist > 28) {
+  if (!preserveDistance && dist > 28) {
     const pulledDist = Math.min(24, Math.max(8, dist * 0.35));
     outCameraGoal.multiplyScalar(pulledDist / dist);
   }
@@ -457,6 +798,9 @@ export function CameraRig({
   corridor,
   stations,
   cameraMode,
+  dragMode = 'PAN',
+  panIndiaOverview = false,
+  secondaryHighlightWaypoints,
   selectedTrainNumber,
   selectedStationCode,
   selectedCoachUnitIdx = null,
@@ -466,30 +810,34 @@ export function CameraRig({
   trainPoseMapRef,
   activeSeatPoseRef,
 }: CameraRigProps) {
-  const { camera } = useThree();
+  const { camera, gl } = useThree();
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
   const isTransitioningRef = useRef(true);
   const isFocusingRef = useRef(false);
   const hasPrevFollowPosRef = useRef(false);
   const hasPrevSeatPosRef = useRef(false);
   const lastHandledFocusSeqRef = useRef(-1);
+  const [doubleTapRotateActive, setDoubleTapRotateActive] = useState(false);
+  const doubleTapStateRef = useRef<DoubleTapRotateState>(createDoubleTapRotateState());
+  const cameraModeRef = useRef(cameraMode);
+  cameraModeRef.current = cameraMode;
+  const dragModeRef = useRef(dragMode);
+  dragModeRef.current = dragMode;
+
+  const hasMountedOverviewRef = useRef(false);
 
   const curve = useMemo(() => buildCorridorCurve(corridor.waypoints), [corridor.waypoints]);
   const corridorFloorSamples = useMemo(() => buildCorridorFloorSamples(curve, 256), [curve]);
 
-  const overviewAnchors = useMemo(() => {
-    const box = new THREE.Box3();
-    for (const wp of corridor.waypoints) {
-      box.expandByPoint(new THREE.Vector3(wp.worldX, wp.worldY, wp.worldZ));
-    }
-    const center = box.getCenter(new THREE.Vector3());
-    const size = box.getSize(new THREE.Vector3());
-    const span = Math.max(60, size.x, size.z);
-    return {
-      target: center,
-      position: new THREE.Vector3(center.x, center.y + span * 0.38, center.z + span * 0.56),
-    };
-  }, [corridor.waypoints]);
+  const overviewAnchors = useMemo(
+    () =>
+      computeOverviewCameraAnchors(
+        corridor.waypoints,
+        panIndiaOverview,
+        secondaryHighlightWaypoints
+      ),
+    [corridor.waypoints, panIndiaOverview, secondaryHighlightWaypoints]
+  );
 
   const stationAnchors = useMemo(() => {
     const targetStation =
@@ -528,6 +876,12 @@ export function CameraRig({
     isFocusingRef.current = false;
     hasPrevFollowPosRef.current = false;
     hasPrevSeatPosRef.current = false;
+    if (!isMapOrbitMode(cameraMode)) {
+      doubleTapStateRef.current.phase = 'IDLE';
+      doubleTapStateRef.current.pointerId = null;
+      doubleTapStateRef.current.draggedBeyondThreshold = false;
+      setDoubleTapRotateActive(false);
+    }
   }, [
     cameraMode,
     selectedStationCode,
@@ -538,12 +892,91 @@ export function CameraRig({
     corridor.id,
   ]);
 
+  // Capture-phase listener for double-tap + hold-and-drag temporary Rotate anywhere on canvas
+  useEffect(() => {
+    const domElement = gl.domElement;
+    if (!domElement) return;
+    const doc = domElement.ownerDocument;
+
+    const onPointerDownCapture = (e: PointerEvent) => {
+      const mode = cameraModeRef.current;
+      const res = handleDoubleTapRotatePointerDown(
+        doubleTapStateRef.current,
+        mode,
+        e.pointerId,
+        e.button,
+        e.isPrimary,
+        e.clientX,
+        e.clientY,
+        performance.now()
+      );
+      if (res.activateTempRotate) {
+        isTransitioningRef.current = false;
+        isFocusingRef.current = false;
+        applyOrbitConfigToControls(
+          controlsRef.current,
+          getOrbitControlsInteractionConfig(mode, 'LOOK_AROUND')
+        );
+        setDoubleTapRotateActive(true);
+      }
+    };
+
+    const onPointerMoveCapture = (e: PointerEvent) => {
+      const res = handleDoubleTapRotatePointerMove(
+        doubleTapStateRef.current,
+        e.pointerId,
+        e.clientX,
+        e.clientY
+      );
+      if (res.transitionedToRotating) {
+        isTransitioningRef.current = false;
+        isFocusingRef.current = false;
+      }
+    };
+
+    const finishDrag = (e: PointerEvent, cancelled: boolean) => {
+      const res = handleDoubleTapRotatePointerEnd(
+        doubleTapStateRef.current,
+        e.pointerId,
+        e.clientX,
+        e.clientY,
+        performance.now(),
+        cancelled
+      );
+      if (res.restorePriorMode) {
+        applyOrbitConfigToControls(
+          controlsRef.current,
+          getOrbitControlsInteractionConfig(cameraModeRef.current, dragModeRef.current)
+        );
+        setDoubleTapRotateActive(false);
+      }
+    };
+
+    const onPointerUpCapture = (e: PointerEvent) => finishDrag(e, false);
+    const onPointerCancelCapture = (e: PointerEvent) => finishDrag(e, true);
+
+    domElement.addEventListener('pointerdown', onPointerDownCapture, { capture: true });
+    doc.addEventListener('pointermove', onPointerMoveCapture, { capture: true });
+    doc.addEventListener('pointerup', onPointerUpCapture, { capture: true });
+    doc.addEventListener('pointercancel', onPointerCancelCapture, { capture: true });
+
+    return () => {
+      domElement.removeEventListener('pointerdown', onPointerDownCapture, { capture: true });
+      doc.removeEventListener('pointermove', onPointerMoveCapture, { capture: true });
+      doc.removeEventListener('pointerup', onPointerUpCapture, { capture: true });
+      doc.removeEventListener('pointercancel', onPointerCancelCapture, { capture: true });
+    };
+  }, [gl]);
+
   // Trigger smooth one-shot focus onto a double-clicked 3D point (preserving user freedom immediately after)
   useEffect(() => {
     if (!focusRequest || focusRequest.seq === lastHandledFocusSeqRef.current) return;
     if (cameraMode === 'CAB') return;
 
     lastHandledFocusSeqRef.current = focusRequest.seq;
+    if (performance.now() < doubleTapStateRef.current.suppressFocusUntilMs) {
+      return;
+    }
     const controls = controlsRef.current;
     _focusClicked.set(focusRequest.point[0], focusRequest.point[1], focusRequest.point[2]);
 
@@ -553,16 +986,18 @@ export function CameraRig({
       currentTarget,
       _focusClicked,
       _focusCamGoal,
-      _focusTargetGoal
+      _focusTargetGoal,
+      Boolean(focusRequest.preserveDistance)
     );
 
     isTransitioningRef.current = false;
     isFocusingRef.current = true;
   }, [camera, cameraMode, focusRequest]);
 
-  // Initialize look target on first mount (snap down if returning from horizontal stage)
+  // Initialize look target on mount, and smoothly glide on subsequent overview target changes
   useEffect(() => {
-    if (camera.position.y > 500) {
+    if (!hasMountedOverviewRef.current) {
+      hasMountedOverviewRef.current = true;
       const pose = selectedTrainNumber ? trainPoseMapRef.current[selectedTrainNumber] : undefined;
       if ((cameraMode === 'FOLLOW' || cameraMode === 'CAB') && pose) {
         _lookTarget.copy(pose.position);
@@ -575,12 +1010,15 @@ export function CameraRig({
         _lookTarget.copy(overviewAnchors.target);
         camera.position.copy(overviewAnchors.position);
       }
+      isTransitioningRef.current = false;
+      if (controlsRef.current) {
+        controlsRef.current.target.copy(_lookTarget);
+        controlsRef.current.update();
+      }
+    } else if (cameraModeRef.current === 'OVERVIEW') {
+      isTransitioningRef.current = true;
     } else {
       _lookTarget.copy(overviewAnchors.target);
-    }
-    if (controlsRef.current) {
-      controlsRef.current.target.copy(_lookTarget);
-      controlsRef.current.update();
     }
   }, [overviewAnchors]);
 
@@ -588,11 +1026,33 @@ export function CameraRig({
     const delta = Math.min(rawDelta, 0.05);
     const controls = controlsRef.current;
 
+    if (camera instanceof THREE.PerspectiveCamera) {
+      let clearance = Math.max(
+        0,
+        camera.position.y -
+          sampleLocalFloorY(camera.position.x, camera.position.z, corridorFloorSamples)
+      );
+      if (controls) {
+        const targetDist = camera.position.distanceTo(controls.target);
+        if (targetDist < clearance) {
+          clearance = targetDist;
+        }
+      }
+      const desiredNear = computeAdaptiveCameraNear(cameraMode, clearance, false);
+      if (Math.abs(desiredNear - camera.near) / Math.max(1e-4, camera.near) > 0.12) {
+        camera.near = desiredNear;
+        camera.updateProjectionMatrix();
+      }
+    }
+
     const applyFocusAndFloorBounds = (lambdaCam: number, lambdaTarget: number) => {
       if (!controls) return;
       if (isFocusingRef.current) {
-        dampVector(camera.position, _focusCamGoal, lambdaCam, delta);
-        dampVector(controls.target, _focusTargetGoal, lambdaTarget, delta);
+        // Equal damping keeps camera and target moving in lockstep so double-tap focus
+        // does not pitch forward and then snap back mid-transition.
+        const focusLambda = Math.min(lambdaCam, lambdaTarget);
+        dampVector(camera.position, _focusCamGoal, focusLambda, delta);
+        dampVector(controls.target, _focusTargetGoal, focusLambda, delta);
         controls.update();
         if (
           controls.target.distanceToSquared(_focusTargetGoal) < 0.005 &&
@@ -608,7 +1068,8 @@ export function CameraRig({
         sampleLocalFloorY(camera.position.x, camera.position.z, corridorFloorSamples) +
         CAMERA_FLOOR_CLEARANCE.cameraOffset;
       if (clampCameraAboveFloor(camera.position, controls.target, floorTarget, floorCam)) {
-        controls.update();
+        // Keep aim aligned without firing a duplicate controls.update() against drei's priority -1 tick
+        camera.lookAt(controls.target);
       }
     };
 
@@ -786,29 +1247,35 @@ export function CameraRig({
     }
   });
 
-  const orbitEnabled = cameraMode !== 'CAB';
+  const handleOrbitStart = useCallback(() => {
+    isTransitioningRef.current = false;
+    isFocusingRef.current = false;
+  }, []);
+
+  const effectiveDragMode: DragInteractionMode =
+    doubleTapRotateActive && isMapOrbitMode(cameraMode) ? 'LOOK_AROUND' : dragMode;
+  const controlsInteraction = getOrbitControlsInteractionConfig(cameraMode, effectiveDragMode);
 
   return (
     <OrbitControls
       ref={controlsRef}
       makeDefault
-      enabled={orbitEnabled}
+      enabled={controlsInteraction.enabled}
       enableDamping
       dampingFactor={0.08}
       enableRotate
       enableZoom
       enablePan
-      screenSpacePanning
+      screenSpacePanning={controlsInteraction.screenSpacePanning}
+      mouseButtons={controlsInteraction.mouseButtons}
+      touches={controlsInteraction.touches}
       zoomToCursor
       zoomSpeed={1.15}
       panSpeed={0.95}
       minDistance={cameraMode === 'SEAT_POV' ? 0.25 : CAMERA_ZOOM_BOUNDS.minDistance}
       maxDistance={CAMERA_ZOOM_BOUNDS.maxDistance}
       maxPolarAngle={cameraMode === 'SEAT_POV' ? Math.PI * 0.56 : CAMERA_ZOOM_BOUNDS.maxPolarAngle}
-      onStart={() => {
-        isTransitioningRef.current = false;
-        isFocusingRef.current = false;
-      }}
+      onStart={handleOrbitStart}
     />
   );
 }

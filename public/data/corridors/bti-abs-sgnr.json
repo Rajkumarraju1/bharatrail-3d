@@ -1,0 +1,308 @@
+{
+  "corridor": {
+    "id": "BTI-ABS-SGNR",
+    "name": "Bathinda Jn – Malout – Abohar – Sri Ganganagar Corridor",
+    "zones": [
+      "NR",
+      "NWR"
+    ],
+    "totalDistanceKm": 127,
+    "waypoints": [
+      {
+        "lat": 30.211,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 1.55,
+        "worldZ": -7572.84
+      },
+      {
+        "lat": 30.209,
+        "lng": 74.8483,
+        "worldX": -1779.93,
+        "worldY": 1.54,
+        "worldZ": -7571.96
+      },
+      {
+        "lat": 30.207,
+        "lng": 74.7517,
+        "worldX": -1821.34,
+        "worldY": 1.51,
+        "worldZ": -7571.08
+      },
+      {
+        "lat": 30.205,
+        "lng": 74.655,
+        "worldX": -1862.8,
+        "worldY": 1.5,
+        "worldZ": -7570.2
+      },
+      {
+        "lat": 30.2017,
+        "lng": 74.605,
+        "worldX": -1884.24,
+        "worldY": 1.48,
+        "worldZ": -7568.75
+      },
+      {
+        "lat": 30.1983,
+        "lng": 74.555,
+        "worldX": -1905.67,
+        "worldY": 1.48,
+        "worldZ": -7567.25
+      },
+      {
+        "lat": 30.195,
+        "lng": 74.505,
+        "worldX": -1927.11,
+        "worldY": 1.46,
+        "worldZ": -7565.8
+      },
+      {
+        "lat": 30.1783,
+        "lng": 74.4017,
+        "worldX": -1971.4,
+        "worldY": 1.44,
+        "worldZ": -7558.45
+      },
+      {
+        "lat": 30.1617,
+        "lng": 74.2983,
+        "worldX": -2015.73,
+        "worldY": 1.42,
+        "worldZ": -7551.15
+      },
+      {
+        "lat": 30.145,
+        "lng": 74.195,
+        "worldX": -2060.01,
+        "worldY": 1.4,
+        "worldZ": -7543.8
+      },
+      {
+        "lat": 30.0646,
+        "lng": 74.0891,
+        "worldX": -2105.41,
+        "worldY": 1.37,
+        "worldZ": -7508.42
+      },
+      {
+        "lat": 29.9842,
+        "lng": 73.9831,
+        "worldX": -2150.86,
+        "worldY": 1.36,
+        "worldZ": -7473.05
+      },
+      {
+        "lat": 29.9038,
+        "lng": 73.8772,
+        "worldX": -2196.26,
+        "worldY": 1.33,
+        "worldZ": -7437.67
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BTIJ",
+      "name": "Bathinda Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.211,
+      "lng": 74.945,
+      "elevationM": 207
+    },
+    {
+      "code": "GID",
+      "name": "Giddarbaha",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.205,
+      "lng": 74.655,
+      "elevationM": 200
+    },
+    {
+      "code": "MLOT",
+      "name": "Malout",
+      "distanceKm": 45,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.195,
+      "lng": 74.505,
+      "elevationM": 195
+    },
+    {
+      "code": "ABS",
+      "name": "Abohar",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.145,
+      "lng": 74.195,
+      "elevationM": 186
+    },
+    {
+      "code": "SGNR",
+      "name": "Sri Ganganagar",
+      "distanceKm": 127,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.9038,
+      "lng": 73.8772,
+      "elevationM": 178
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12483",
+      "name": "Kochuveli–Amritsar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "17:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12484",
+      "name": "Amritsar–Kochuveli SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 2
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14717",
+      "name": "Bikaner–Haridwar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "01:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14718",
+      "name": "Haridwar–Bikaner Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 2
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "02:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22423",
+      "name": "Gorakhpur–Amritsar Jansadharan SF",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "02:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22424",
+      "name": "Amritsar–Gorakhpur Jansadharan SF",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 4
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "02:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

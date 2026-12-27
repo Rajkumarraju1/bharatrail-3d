@@ -1,0 +1,496 @@
+{
+  "corridor": {
+    "id": "TPJ-MDU",
+    "name": "Tiruchchirappalli – Madurai Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 160,
+    "waypoints": [
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      },
+      {
+        "lat": 10.7155,
+        "lng": 78.5545,
+        "worldX": -191,
+        "worldY": 0.93,
+        "worldZ": 1005.18
+      },
+      {
+        "lat": 10.6075,
+        "lng": 78.4255,
+        "worldX": -246.3,
+        "worldY": 1.29,
+        "worldZ": 1052.7
+      },
+      {
+        "lat": 10.5535,
+        "lng": 78.2995,
+        "worldX": -300.32,
+        "worldY": 1.59,
+        "worldZ": 1076.46
+      },
+      {
+        "lat": 10.4845,
+        "lng": 78.1725,
+        "worldX": -354.77,
+        "worldY": 1.84,
+        "worldZ": 1106.82
+      },
+      {
+        "lat": 10.4612,
+        "lng": 78.0815,
+        "worldX": -393.78,
+        "worldY": 1.98,
+        "worldZ": 1117.07
+      },
+      {
+        "lat": 10.3547,
+        "lng": 77.9776,
+        "worldX": -438.33,
+        "worldY": 2.1,
+        "worldZ": 1163.93
+      },
+      {
+        "lat": 10.1815,
+        "lng": 78.0098,
+        "worldX": -424.52,
+        "worldY": 1.84,
+        "worldZ": 1240.14
+      },
+      {
+        "lat": 10.0235,
+        "lng": 77.9615,
+        "worldX": -445.23,
+        "worldY": 1.26,
+        "worldZ": 1309.66
+      },
+      {
+        "lat": 9.9195,
+        "lng": 78.1101,
+        "worldX": -381.52,
+        "worldY": 1.03,
+        "worldZ": 1355.42
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TPJ",
+      "name": "Tiruchirappalli Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    },
+    {
+      "code": "KRG",
+      "name": "Kolatur",
+      "distanceKm": 19,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.7155,
+      "lng": 78.5545,
+      "elevationM": 124
+    },
+    {
+      "code": "MPA",
+      "name": "Manapparai",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.6075,
+      "lng": 78.4255,
+      "elevationM": 172
+    },
+    {
+      "code": "VYM",
+      "name": "Vaiyampatti",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.5535,
+      "lng": 78.2995,
+      "elevationM": 212
+    },
+    {
+      "code": "AYR",
+      "name": "Ayyalur",
+      "distanceKm": 69,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.4845,
+      "lng": 78.1725,
+      "elevationM": 245
+    },
+    {
+      "code": "VDM",
+      "name": "Vadamadura",
+      "distanceKm": 80,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.4612,
+      "lng": 78.0815,
+      "elevationM": 264
+    },
+    {
+      "code": "DG",
+      "name": "Dindigul Junction",
+      "distanceKm": 95,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.3547,
+      "lng": 77.9776,
+      "elevationM": 280
+    },
+    {
+      "code": "KQN",
+      "name": "Kodaikanal Road",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.1815,
+      "lng": 78.0098,
+      "elevationM": 245
+    },
+    {
+      "code": "SDN",
+      "name": "Sholavandan",
+      "distanceKm": 138,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.0235,
+      "lng": 77.9615,
+      "elevationM": 168
+    },
+    {
+      "code": "MDU",
+      "name": "Madurai Junction",
+      "distanceKm": 160,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9195,
+      "lng": 78.1101,
+      "elevationM": 138
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20731",
+      "name": "Tiruchirappalli–Madurai Vaigai Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "06:25",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DG",
+          "arr": "07:10",
+          "dep": "07:12",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "07:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 160,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20732",
+      "name": "Madurai–Tiruchirappalli Vaigai Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 160,
+          "platform": 2
+        },
+        {
+          "stationCode": "DG",
+          "arr": "17:45",
+          "dep": "17:47",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "18:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12072",
+      "name": "Tiruchirappalli–Madurai Pandian Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DG",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 3
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 160,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12074",
+      "name": "Madurai–Tiruchirappalli Pandian Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 160,
+          "platform": 4
+        },
+        {
+          "stationCode": "DG",
+          "arr": "00:36",
+          "dep": "00:38",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 4
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12687",
+      "name": "Tiruchirappalli–Madurai Cholan Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KRG",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 19,
+          "platform": 1
+        },
+        {
+          "stationCode": "MPA",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "VYM",
+          "arr": "00:25",
+          "dep": "00:27",
+          "haltMins": 2,
+          "distanceKm": 54,
+          "platform": 1
+        },
+        {
+          "stationCode": "AYR",
+          "arr": "00:36",
+          "dep": "00:38",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 1
+        },
+        {
+          "stationCode": "VDM",
+          "arr": "00:50",
+          "dep": "00:52",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 1
+        },
+        {
+          "stationCode": "DG",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 5
+        },
+        {
+          "stationCode": "KQN",
+          "arr": "01:18",
+          "dep": "01:20",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 1
+        },
+        {
+          "stationCode": "SDN",
+          "arr": "01:32",
+          "dep": "01:34",
+          "haltMins": 2,
+          "distanceKm": 138,
+          "platform": 1
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "01:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 160,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "12688",
+      "name": "Madurai–Tiruchirappalli Sethu Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 160,
+          "platform": 6
+        },
+        {
+          "stationCode": "SDN",
+          "arr": "23:49",
+          "dep": "23:51",
+          "haltMins": 2,
+          "distanceKm": 138,
+          "platform": 2
+        },
+        {
+          "stationCode": "KQN",
+          "arr": "00:03",
+          "dep": "00:05",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 2
+        },
+        {
+          "stationCode": "DG",
+          "arr": "00:20",
+          "dep": "00:22",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "VDM",
+          "arr": "00:33",
+          "dep": "00:35",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 2
+        },
+        {
+          "stationCode": "AYR",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 2
+        },
+        {
+          "stationCode": "VYM",
+          "arr": "01:03",
+          "dep": "01:05",
+          "haltMins": 2,
+          "distanceKm": 54,
+          "platform": 2
+        },
+        {
+          "stationCode": "MPA",
+          "arr": "01:16",
+          "dep": "01:18",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRG",
+          "arr": "01:30",
+          "dep": "01:32",
+          "haltMins": 2,
+          "distanceKm": 19,
+          "platform": 2
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "01:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

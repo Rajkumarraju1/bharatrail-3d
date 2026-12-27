@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "BLS-KGP-HWH",
+    "name": "Balasore – Kharagpur Jn – Santragachi Jn – Howrah Jn Corridor",
+    "zones": [
+      "SER"
+    ],
+    "totalDistanceKm": 232,
+    "waypoints": [
+      {
+        "lat": 21.4944,
+        "lng": 86.9154,
+        "worldX": 3393.51,
+        "worldY": 0.12,
+        "worldZ": -3737.54
+      },
+      {
+        "lat": 21.68,
+        "lng": 87.07,
+        "worldX": 3459.79,
+        "worldY": 0.14,
+        "worldZ": -3819.2
+      },
+      {
+        "lat": 21.7736,
+        "lng": 87.2116,
+        "worldX": 3520.5,
+        "worldY": 0.1,
+        "worldZ": -3860.38
+      },
+      {
+        "lat": 21.95,
+        "lng": 87.27,
+        "worldX": 3545.54,
+        "worldY": 0.16,
+        "worldZ": -3938
+      },
+      {
+        "lat": 22.08,
+        "lng": 87.34,
+        "worldX": 3575.55,
+        "worldY": 0.18,
+        "worldZ": -3995.2
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.4005,
+        "lng": 87.7429,
+        "worldX": 3748.28,
+        "worldY": 0.09,
+        "worldZ": -4136.22
+      },
+      {
+        "lat": 22.4161,
+        "lng": 87.8617,
+        "worldX": 3799.21,
+        "worldY": 0.08,
+        "worldZ": -4143.08
+      },
+      {
+        "lat": 22.583,
+        "lng": 88.282,
+        "worldX": 3979.41,
+        "worldY": 0.07,
+        "worldZ": -4216.52
+      },
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BLS",
+      "name": "Balasore",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.4944,
+      "lng": 86.9154,
+      "elevationM": 16
+    },
+    {
+      "code": "BSTA",
+      "name": "Basta",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.68,
+      "lng": 87.07,
+      "elevationM": 18
+    },
+    {
+      "code": "JER",
+      "name": "Jaleswar",
+      "distanceKm": 47,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.7736,
+      "lng": 87.2116,
+      "elevationM": 14
+    },
+    {
+      "code": "DNT",
+      "name": "Dantan",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.95,
+      "lng": 87.27,
+      "elevationM": 22
+    },
+    {
+      "code": "BLDA",
+      "name": "Belda",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.08,
+      "lng": 87.34,
+      "elevationM": 24
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 116,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "PKU",
+      "name": "Panskura Junction",
+      "distanceKm": 160,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.4005,
+      "lng": 87.7429,
+      "elevationM": 12
+    },
+    {
+      "code": "MCA",
+      "name": "Mecheda",
+      "distanceKm": 175,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.4161,
+      "lng": 87.8617,
+      "elevationM": 11
+    },
+    {
+      "code": "SRC",
+      "name": "Santragachi Junction",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.583,
+      "lng": 88.282,
+      "elevationM": 9
+    },
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 232,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18045",
+      "name": "Shalimar–Hyderabad East Coast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BLS",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "19:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 232,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18046",
+      "name": "Hyderabad–Shalimar East Coast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 232,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLS",
+          "arr": "19:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18409",
+      "name": "Shalimar–Puri Sri Jagannath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BLS",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "03:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 232,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18410",
+      "name": "Puri–Shalimar Sri Jagannath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 232,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLS",
+          "arr": "03:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22807",
+      "name": "Santragachi–MGR Chennai Central AC SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BLS",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "03:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 232,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22808",
+      "name": "MGR Chennai Central–Santragachi AC SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 232,
+          "platform": 4
+        },
+        {
+          "stationCode": "BLS",
+          "arr": "03:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

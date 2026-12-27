@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
+import hybMasRawDataset from '../../public/data/corridors/hyb-mas.json';
+import { buildJourneyTimelineStations } from '../components/JourneyTimeline';
+import { computeCorridorJourneyTimeline } from './routeMath';
+import { searchAllCorridorTrains, searchCorridors } from '../data/corridors';
+import {
+  clearRealTimetableCache,
+  loadRealTimetable,
+  type RealTrain,
+} from '../data/realTimetable';
+import {
+  applyTimetableOverride,
+  applyTrainModelTimetableOverride,
+  normalizeTrainNumber,
+  resolveOverriddenStops,
+  resolveStationDisplayName,
+} from '../data/timetableOverrides';
 import type { CorridorDataset } from '../types/railway';
 import {
   computeFleetTelemetry,
@@ -7,8 +23,21 @@ import {
   setTrainRunDayOffset,
 } from './telemetrySim';
 import {
+  buildRealTrainCorridorModel,
+  CITY_STATE_STATION_ALIASES,
+  formatClockTime,
   formatDurationMinutes,
+  formatJourneyDateDisplay,
+  formatRunningDaysBadge,
+  getLegDepartureStatus,
+  parseIsoDateToWeekday,
+  parseOriginDestinationQuery,
+  resolveCorridorStationFocus,
+  resolveStationQueryCodes,
   resolveTrainRunMetadata,
+  searchPanIndiaRoutes,
+  searchRealTimetableRoutes,
+  searchRealTrainsByQuery,
   searchTrainsBetweenStations,
   searchTrainsByQuery,
 } from './trainSearch';
@@ -78,14 +107,15 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
   });
 
   it('resolves live, yesterday-completed, and tomorrow-scheduled corridor positions in telemetrySim', () => {
-    const baseState = createSimulationState(dataset, 10, '2026-12-15T09:00:00.000Z');
-    const liveSnap = computeFleetTelemetry(dataset, baseState, '2026-12-15T09:00:00.000Z');
-    const liveMail = liveSnap.telemetryByTrain['12658']!;
-    expect(liveMail.currentKm).toBeGreaterThan(0);
-    expect(liveMail.currentKm).toBeLessThan(362);
+    const baseState = createSimulationState(dataset, '2026-12-15T03:30:00.000Z'); // 09:00 IST
+    const liveSnap = computeFleetTelemetry(dataset, baseState, '2026-12-15T03:30:00.000Z');
+    // At 09:00 IST, 12610 (08:05 -> 14:20) is actively running mid-corridor
+    const liveIntercity = liveSnap.telemetryByTrain['12610']!;
+    expect(liveIntercity.currentKm).toBeGreaterThan(0);
+    expect(liveIntercity.currentKm).toBeLessThan(362);
 
     const yestState = setTrainRunDayOffset(baseState, '12658', -1);
-    const yestSnap = computeFleetTelemetry(dataset, yestState, '2026-12-15T09:00:00.000Z');
+    const yestSnap = computeFleetTelemetry(dataset, yestState, '2026-12-15T03:30:00.000Z');
     expect(yestSnap.telemetryByTrain['12658']!.currentKm).toBe(362);
     expect(yestSnap.telemetryByTrain['12658']!.speedKmph).toBe(0);
     expect(yestSnap.nextStationByTrain['12658']!.currentStationCode).toBe('MAS');
@@ -97,5 +127,668 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     expect(tomSnap.telemetryByTrain['12658']!.speedKmph).toBe(0);
     expect(tomSnap.nextStationByTrain['12658']!.currentStationCode).toBe('SBC');
     expect(tomSnap.nextStationByTrain['12658']!.currentPlatform).toBe(3);
+  });
+
+  it('resolves city/state aliases including Bangalore/Bengaluru, Goa, and prevents Goa -> Goalpara false positives', () => {
+    expect(CITY_STATE_STATION_ALIASES.bangalore).toEqual(['SBC', 'YPR', 'SMVB', 'KJM', 'BNC']);
+    expect(CITY_STATE_STATION_ALIASES.bengaluru).toEqual(['SBC', 'YPR', 'SMVB', 'KJM', 'BNC']);
+    expect(CITY_STATE_STATION_ALIASES.goa).toEqual(['MAO', 'VSG', 'THVM', 'KRMI']);
+
+    expect(resolveStationQueryCodes('Bangalore')).toEqual(['SBC', 'YPR', 'SMVB', 'KJM']);
+    expect(resolveStationQueryCodes('Bengaluru')).toEqual(['SBC', 'YPR', 'SMVB', 'KJM']);
+    expect(resolveStationQueryCodes('Yesvantpur')).toEqual(['YPR']);
+    expect(resolveStationQueryCodes('Goa')).toEqual(['MAO', 'VSG', 'THVM', 'KRMI']);
+    expect(resolveStationQueryCodes('Mumbai')).toContain('CSMT');
+    expect(resolveStationQueryCodes('Delhi')).toContain('NDLS');
+    expect(resolveStationQueryCodes('Delhi')).not.toContain('DLI');
+    expect(resolveStationQueryCodes('Chennai')).toContain('MAS');
+    expect(resolveStationQueryCodes('Hyderabad')).toContain('HYB');
+    expect(resolveStationQueryCodes('Kolkata')).toContain('HWH');
+    expect(resolveStationQueryCodes('Pune')).toEqual(['PUNE']);
+    expect(resolveStationQueryCodes('Ahmedabad')).toEqual(['ADI']);
+    expect(resolveStationQueryCodes('Jaipur')).toContain('JP');
+    expect(resolveStationQueryCodes('Kochi')).toContain('ERS');
+    expect(resolveStationQueryCodes('Trivandrum')).toEqual(['TVC']);
+    expect(resolveStationQueryCodes('SBC — KSR Bengaluru City')).toEqual(['SBC']);
+
+    // Word-boundary + alias guard: "Goa" must never match "Goalpara" on NJP-NBQ-GHY
+    const goaCorridors = searchCorridors('Goa');
+    expect(goaCorridors.some((c) => c.id === 'NJP-NBQ-GHY')).toBe(false);
+    expect(goaCorridors.some((c) => c.id === 'GWL-BIX')).toBe(false);
+    expect(goaCorridors.some((c) => c.id === 'UBL-VSG')).toBe(true);
+    expect(goaCorridors.some((c) => c.id === 'KAWR-MAO-VSG')).toBe(true);
+
+    const goaTrains = searchAllCorridorTrains('Goa');
+    expect(goaTrains.some((t) => t.corridorId === 'NJP-NBQ-GHY')).toBe(false);
+    expect(goaTrains.some((t) => t.trainNumber === '12779')).toBe(true);
+    expect(goaTrains.some((t) => t.corridorId === 'UBL-VSG')).toBe(true);
+
+    // "Bangalore" alias finds Bengaluru corridors and trains instead of returning empty
+    expect(searchCorridors('Bangalore').some((c) => c.id === 'SBC-UBL')).toBe(true);
+    expect(searchAllCorridorTrains('Bangalore').some((t) => t.corridorId === 'SBC-MAS')).toBe(true);
+  });
+
+  it('finds direct YPR-VSG routes for Bengaluru/Bangalore/Yesvantpur -> Goa and falls back to 1-transfer for SBC -> Goa', () => {
+    // Direct journeys on #339 YPR-VSG take priority over 1-transfer fallbacks
+    for (const origin of ['Bengaluru', 'Bangalore', 'Yesvantpur']) {
+      const directRes = searchPanIndiaRoutes(origin, 'Goa');
+      expect(directRes.directMatches.length).toBeGreaterThan(0);
+      expect(directRes.directMatches[0]!.corridorId).toBe('YPR-VSG');
+      expect(directRes.directMatches[0]!.fromCode).toBe('YPR');
+      expect(['MAO', 'VSG']).toContain(directRes.directMatches[0]!.toCode);
+      expect(directRes.directMatches[0]!.direction).toBe('DOWN');
+      expect(directRes.transferMatches).toEqual([]);
+    }
+
+    // Reverse Goa -> Bengaluru / Yesvantpur also returns direct UP journeys on YPR-VSG
+    const goaToBlr = searchPanIndiaRoutes('Goa', 'Bengaluru');
+    expect(goaToBlr.directMatches.length).toBeGreaterThan(0);
+    expect(goaToBlr.directMatches[0]!.corridorId).toBe('YPR-VSG');
+    expect(goaToBlr.directMatches[0]!.direction).toBe('UP');
+
+    // Specific station without direct Goa train (SBC -> Goa) falls back to 1-transfer via UBL
+    const sbcToGoa = searchPanIndiaRoutes('SBC', 'Goa');
+    expect(sbcToGoa.directMatches).toEqual([]);
+    expect(sbcToGoa.transferMatches.length).toBeGreaterThan(0);
+
+    const topTransfer = sbcToGoa.transferMatches[0]!;
+    expect(topTransfer.transferCode).toBe('UBL');
+    expect(topTransfer.leg1.corridorId).toBe('SBC-UBL');
+    expect(topTransfer.leg1.fromCode).toBe('SBC');
+    expect(topTransfer.leg1.toCode).toBe('UBL');
+    expect(topTransfer.leg1.direction).toBe('DOWN');
+    expect(topTransfer.leg2.corridorId).toBe('UBL-VSG');
+    expect(topTransfer.leg2.fromCode).toBe('UBL');
+    expect(['MAO', 'VSG']).toContain(topTransfer.leg2.toCode);
+    expect(topTransfer.leg2.direction).toBe('DOWN');
+
+    // Single-input "Bengaluru to Goa" parsing matches cleanly
+    const parsedOd = parseOriginDestinationQuery('Bengaluru to Goa');
+    expect(parsedOd).toEqual({ fromQuery: 'Bengaluru', toQuery: 'Goa' });
+
+    // Direct pan-India lookups support both DOWN and UP across corridors
+    const blrToChennai = searchPanIndiaRoutes('Bangalore', 'Chennai');
+    expect(blrToChennai.directMatches.some((m) => m.corridorId === 'SBC-MAS' && m.direction === 'DOWN')).toBe(true);
+    expect(blrToChennai.transferMatches).toEqual([]);
+
+    const chennaiToBlr = searchPanIndiaRoutes('Chennai', 'Bengaluru');
+    expect(chennaiToBlr.directMatches.some((m) => m.corridorId === 'SBC-MAS' && m.direction === 'UP')).toBe(true);
+
+    const hydToPune = searchPanIndiaRoutes('Hyderabad', 'Pune');
+    expect(hydToPune.directMatches.some((m) => m.corridorId === 'HYB-PUNE' && m.direction === 'DOWN')).toBe(true);
+
+    const adiToJaipur = searchPanIndiaRoutes('Ahmedabad', 'Jaipur');
+    expect(adiToJaipur.directMatches.length).toBeGreaterThan(0);
+    expect(adiToJaipur.directMatches[0]!.direction).toBe('UP');
+
+    const kochiToTvc = searchPanIndiaRoutes('Kochi', 'Trivandrum');
+    expect(kochiToTvc.directMatches.some((m) => m.fromCode === 'ERS' && m.toCode === 'TVC')).toBe(true);
+
+    // Remaining quick-route chips + graceful empty state
+    const nelloreToChennai = searchPanIndiaRoutes('Nellore', 'Chennai');
+    expect(nelloreToChennai.directMatches.length).toBeGreaterThan(0);
+    expect(nelloreToChennai.directMatches[0]!.fromCode).toBe('NLR');
+
+    const delhiToMumbai = searchPanIndiaRoutes('Delhi', 'Mumbai');
+    expect(delhiToMumbai.directMatches.length).toBeGreaterThan(0);
+    expect(delhiToMumbai.directMatches[0]!.corridorId).toBe('NDLS-CSMT');
+
+    const unknownEmpty = searchPanIndiaRoutes('Atlantis', 'Goa');
+    expect(unknownEmpty.fromCodes).toEqual([]);
+    expect(unknownEmpty.directMatches).toEqual([]);
+    expect(unknownEmpty.transferMatches).toEqual([]);
+  });
+
+  it('filters direct and 1-transfer routes by journeyDate and optional runningDays metadata', () => {
+    expect(parseIsoDateToWeekday('2026-12-27')).toBe(0);
+    expect(parseIsoDateToWeekday('2026-12-28')).toBe(1);
+    expect(parseIsoDateToWeekday('2026-12-29')).toBe(2);
+    expect(parseIsoDateToWeekday('invalid-date')).toBeNull();
+    expect(formatJourneyDateDisplay('2026-12-27')).toBe('Sun, 27 Dec 2026');
+    expect(formatRunningDaysBadge(undefined, 0)).toBe('Daily');
+    expect(formatRunningDaysBadge([0, 3], 0)).toBe('Runs on Sun');
+
+    // Omitting journeyDate keeps all YPR->Goa direct legs visible even with restricted schedules.
+    const runningDaysByTrain: Record<string, readonly number[]> = {
+      '26655': [0, 3], // Sun & Wed only
+      '17313': [1, 4], // Mon & Thu only
+      '12777': [0], // SBC -> UBL overnight (21:15 Sun -> 05:05 Mon)
+      '20709': [1], // UBL -> VSG morning (06:15 Mon)
+      '20661': [3], // Wed only
+      '12079': [3], // Wed only
+      '12039': [3], // Wed only
+      '17311': [3], // Wed only
+    };
+
+    const allDatesResult = searchPanIndiaRoutes('YPR', 'Goa', { runningDaysByTrain });
+    const allDatesNumbers = new Set(allDatesResult.directMatches.map((m) => m.trainNumber));
+    expect(allDatesNumbers).toContain('26655');
+    expect(allDatesNumbers).toContain('17313');
+    expect(allDatesNumbers).toContain('17347');
+
+    const sundayDirect = searchPanIndiaRoutes('YPR', 'Goa', {
+      journeyDate: '2026-12-27',
+      runningDaysByTrain,
+    });
+    const sundayNumbers = sundayDirect.directMatches.map((m) => m.trainNumber);
+    expect(sundayNumbers).toContain('26655');
+    expect(sundayNumbers).toContain('17347'); // omitted runningDays => Daily
+    expect(sundayNumbers).not.toContain('17313');
+    const vbMatch = sundayDirect.directMatches.find((m) => m.trainNumber === '26655');
+    expect(formatRunningDaysBadge(vbMatch?.runningDays, parseIsoDateToWeekday('2026-12-27'))).toBe(
+      'Runs on Sun',
+    );
+    const dailyMatch = sundayDirect.directMatches.find((m) => m.trainNumber === '17347');
+    expect(
+      formatRunningDaysBadge(dailyMatch?.runningDays, parseIsoDateToWeekday('2026-12-27')),
+    ).toBe('Daily');
+
+    const mondayDirect = searchPanIndiaRoutes('YPR', 'Goa', {
+      journeyDate: '2026-12-28',
+      runningDaysByTrain,
+    });
+    const mondayNumbers = mondayDirect.directMatches.map((m) => m.trainNumber);
+    expect(mondayNumbers).not.toContain('26655');
+    expect(mondayNumbers).toContain('17313');
+    expect(mondayNumbers).toContain('17347');
+
+    // 1-transfer overnight rollover: 12777 departs SBC Sun 21:15, arrives UBL Mon 05:05;
+    // connects to 20709 departing UBL Mon 06:15 -> VSG.
+    const sundayTransfer = searchPanIndiaRoutes('SBC', 'Goa', {
+      journeyDate: '2026-12-27',
+      runningDaysByTrain,
+    });
+    expect(
+      sundayTransfer.transferMatches.some(
+        (t) =>
+          t.leg1.trainNumber === '12777' &&
+          t.leg2.trainNumber === '20709' &&
+          t.transferCode === 'UBL',
+      ),
+    ).toBe(true);
+
+    // On Monday, 12777 does not run so the 12777 -> 20709 connection is excluded.
+    const mondayTransfer = searchPanIndiaRoutes('SBC', 'Goa', {
+      journeyDate: '2026-12-28',
+      runningDaysByTrain,
+    });
+    expect(
+      mondayTransfer.transferMatches.some(
+        (t) => t.leg1.trainNumber === '12777' && t.leg2.trainNumber === '20709',
+      ),
+    ).toBe(false);
+  });
+
+  it('computes live IST departure status badges and sorts upcoming departures ahead on today', () => {
+    // At 17:20 IST (1040 mins) — defaults to 12h formatting, supports 24h mode:
+    expect(
+      getLegDepartureStatus(
+        {
+          fromCode: 'NLR',
+          departureTime: '18:10',
+          departureMinutes: 18 * 60 + 10,
+          durationMinutes: 160,
+        },
+        17 * 60 + 20,
+      ),
+    ).toEqual({
+      kind: 'UPCOMING',
+      hasDeparted: false,
+      label: 'Departs NLR at 6:10 PM',
+    });
+
+    expect(
+      getLegDepartureStatus(
+        {
+          fromCode: 'NLR',
+          departureTime: '18:10',
+          departureMinutes: 18 * 60 + 10,
+          durationMinutes: 160,
+        },
+        17 * 60 + 20,
+        '24h',
+      ),
+    ).toEqual({
+      kind: 'UPCOMING',
+      hasDeparted: false,
+      label: 'Departs NLR at 18:10',
+    });
+
+    expect(
+      getLegDepartureStatus(
+        {
+          fromCode: 'NLR',
+          departureTime: '16:30',
+          departureMinutes: 16 * 60 + 30,
+          durationMinutes: 160,
+        },
+        17 * 60 + 20,
+      ),
+    ).toEqual({
+      kind: 'EN_ROUTE',
+      hasDeparted: true,
+      label: 'Left NLR at 4:30 PM · En route',
+    });
+
+    expect(
+      getLegDepartureStatus(
+        {
+          fromCode: 'NLR',
+          departureTime: '09:00',
+          departureMinutes: 9 * 60,
+          durationMinutes: 150,
+        },
+        17 * 60 + 20,
+      ),
+    ).toEqual({
+      kind: 'DEPARTED',
+      hasDeparted: true,
+      label: 'Left NLR at 9:00 AM',
+    });
+
+    // Overnight train (23:10 -> 01:50 next day): upcoming at 17:20, en route at 23:30.
+    const overnightLeg = {
+      fromCode: 'YPR',
+      departureTime: '23:10',
+      departureMinutes: 23 * 60 + 10,
+      durationMinutes: 160,
+    };
+    expect(getLegDepartureStatus(overnightLeg, 17 * 60 + 20).kind).toBe('UPCOMING');
+    expect(getLegDepartureStatus(overnightLeg, 23 * 60 + 30, '12h')).toEqual({
+      kind: 'EN_ROUTE',
+      hasDeparted: true,
+      label: 'Left YPR at 11:10 PM · En route',
+    });
+    expect(getLegDepartureStatus(overnightLeg, 23 * 60 + 30, '24h')).toEqual({
+      kind: 'EN_ROUTE',
+      hasDeparted: true,
+      label: 'Left YPR at 23:10 · En route',
+    });
+
+    // Sorting on today's date puts upcoming departures (simTime < depTime) before departed ones.
+    // On YPR -> Goa (YPR-VSG), DOWN trains depart at 16:00 (26655), 23:10 (17313), 23:30 (17347).
+    // At 17:20 IST (1040 mins), 17313 & 17347 are upcoming while 26655 left at 16:00.
+    const todaySorted = searchPanIndiaRoutes('YPR', 'Goa', {
+      journeyDate: '2026-12-27',
+      todayIsoDate: '2026-12-27',
+      currentTimeMinutes: 17 * 60 + 20,
+    });
+    const firstDepartedIdx = todaySorted.directMatches.findIndex(
+      (m) => getLegDepartureStatus(m, 17 * 60 + 20).hasDeparted,
+    );
+    const lastUpcomingIdx = todaySorted.directMatches.reduce(
+      (acc, m, idx) => (!getLegDepartureStatus(m, 17 * 60 + 20).hasDeparted ? idx : acc),
+      -1,
+    );
+    expect(lastUpcomingIdx).toBeGreaterThanOrEqual(0);
+    expect(firstDepartedIdx).toBeGreaterThan(lastUpcomingIdx);
+
+    // Future date keeps chronological departure order (16:00 ahead of 23:10) unaffected by simTime.
+    const tomorrowSorted = searchPanIndiaRoutes('YPR', 'Goa', {
+      journeyDate: '2026-12-28',
+      todayIsoDate: '2026-12-27',
+      currentTimeMinutes: 17 * 60 + 20,
+    });
+    expect(tomorrowSorted.directMatches[0]!.trainNumber).toBe('26655');
+  });
+
+  it('searches mock real-timetable fixtures with aliases, weekday filtering, live status, and corridor mapping', async () => {
+    const mockRealTrains: RealTrain[] = [
+      {
+        number: '12712',
+        name: 'Pinakini SF Express',
+        type: 'IC',
+        stops: [
+          ['MAS', null, '14:10', 0, 0],
+          ['SPE', '15:18', '15:20', 84, 0],
+          ['GDR', '16:13', '16:15', 137, 0],
+          ['NLR', '16:43', '16:45', 175, 0],
+          ['OGL', '18:10', '18:12', 291, 0],
+          ['BZA', '20:45', null, 430, 0],
+        ],
+      },
+      {
+        number: '12077',
+        name: 'MGR Chennai Central - Vijayawada Jan Shatabdi Express',
+        type: 'JS',
+        runningDays: [0, 1, 3, 4, 5, 6], // Except Tuesday (2)
+        stops: [
+          ['MAS', null, '07:40', 0, 0],
+          ['GDR', '09:28', '09:30', 137, 0],
+          ['NLR', '09:58', '10:00', 175, 0],
+          ['OGL', '11:28', '11:30', 291, 0],
+          ['BZA', '14:10', null, 430, 0],
+        ],
+      },
+      {
+        number: '17309',
+        name: 'Yesvantpur - Vasco da Gama Express',
+        type: 'EXP',
+        runningDays: [0, 2, 4, 5],
+        stops: [
+          ['YPR', null, '14:30', 0, 0],
+          ['TK', '15:22', '15:24', 65, 0],
+          ['ASK', '16:45', '16:50', 161, 0],
+          ['DVG', '18:45', '18:47', 320, 0],
+          ['UBL', '21:15', '21:25', 463, 0],
+          ['DWR', '21:50', '21:52', 483, 0],
+          ['LD', '23:10', '23:12', 553, 0],
+          ['MAO', '02:40', '02:45', 668, 1],
+          ['VSG', '03:35', null, 695, 1],
+        ],
+      },
+      {
+        number: '17310',
+        name: 'Vasco da Gama - Yesvantpur Express',
+        type: 'EXP',
+        stops: [
+          ['VSG', null, '16:00', 0, 0],
+          ['MAO', '16:28', '16:33', 27, 0],
+          ['LD', '19:40', '19:42', 142, 0],
+          ['UBL', '21:15', '21:25', 232, 0],
+          ['YPR', '06:45', null, 695, 1],
+        ],
+      },
+    ];
+
+    // 1. Graceful fallback when realTrains.json is absent on disk
+    clearRealTimetableCache();
+    const loadedFallback = await loadRealTimetable();
+    expect(loadedFallback.source).toBe('fallback');
+    expect(loadedFallback.trains).toEqual([]);
+
+    // 2. Alias resolution + weekday filtering: Chennai -> Nellore on Tuesday (2026-12-29) excludes 12077
+    const tueChennaiNlr = searchRealTimetableRoutes(mockRealTrains, 'Chennai', 'Nellore', {
+      journeyDate: '2026-12-29',
+    });
+    expect(tueChennaiNlr.source).toBe('REAL_TIMETABLE');
+    expect(tueChennaiNlr.directMatches.map((m) => m.trainNumber)).toEqual(['12712']);
+
+    // 3. On Sunday (2026-12-27) at 11:00 IST (660 mins):
+    //    12077 (07:40 -> 09:58) has already departed ('Left MAS at 07:40')
+    //    12712 (14:10 -> 16:43) is upcoming ('Departs MAS at 14:10') and sorts first!
+    const sunChennaiNlr = searchRealTimetableRoutes(mockRealTrains, 'Chennai', 'Nellore', {
+      journeyDate: '2026-12-27',
+      todayIsoDate: '2026-12-27',
+      currentTimeMinutes: 11 * 60,
+    });
+    expect(sunChennaiNlr.directMatches.map((m) => m.trainNumber)).toEqual(['12712', '12077']);
+
+    const pinakini = sunChennaiNlr.directMatches[0]!;
+    const janShatabdi = sunChennaiNlr.directMatches[1]!;
+    expect(pinakini.category).toBe('Intercity');
+    expect(janShatabdi.category).toBe('Shatabdi');
+    expect(getLegDepartureStatus(pinakini, 11 * 60, '12h')).toEqual({
+      kind: 'UPCOMING',
+      hasDeparted: false,
+      label: 'Departs MAS at 2:10 PM',
+    });
+    expect(getLegDepartureStatus(pinakini, 11 * 60, '24h')).toEqual({
+      kind: 'UPCOMING',
+      hasDeparted: false,
+      label: 'Departs MAS at 14:10',
+    });
+    expect(getLegDepartureStatus(janShatabdi, 11 * 60, '12h')).toEqual({
+      kind: 'DEPARTED',
+      hasDeparted: true,
+      label: 'Left MAS at 7:40 AM',
+    });
+    expect(getLegDepartureStatus(janShatabdi, 11 * 60, '24h')).toEqual({
+      kind: 'DEPARTED',
+      hasDeparted: true,
+      label: 'Left MAS at 07:40',
+    });
+    expect(pinakini.corridorId).toBe('MAS-VSKP');
+
+    // 4. Bengaluru -> Goa maps 17309 directly onto corridor #339 YPR-VSG (DOWN)
+    const blrGoaReal = searchRealTimetableRoutes(mockRealTrains, 'Bengaluru', 'Goa', {
+      journeyDate: '2026-12-27',
+    });
+    const yprVsgMatch = blrGoaReal.directMatches[0]!;
+    expect(yprVsgMatch.trainNumber).toBe('17309');
+    expect(yprVsgMatch.corridorId).toBe('YPR-VSG');
+    expect(yprVsgMatch.direction).toBe('DOWN');
+    expect(yprVsgMatch.distanceKm).toBe(668);
+
+    const downModel = buildRealTrainCorridorModel(yprVsgMatch, yprVsgMatch.corridorDistanceKm);
+    expect(downModel.trainNumber).toBe('17309');
+    expect(downModel.name).toBe('Yesvantpur - Vasco da Gama Express');
+    expect(downModel.stops).toHaveLength(9);
+    expect(downModel.stops[0]!.distanceKm).toBe(0);
+    expect(downModel.stops[downModel.stops.length - 1]!.distanceKm).toBe(
+      yprVsgMatch.corridorDistanceKm,
+    );
+
+    // 5. Reverse Goa -> Bangalore maps 17310 onto YPR-VSG (UP) with descending chainage
+    const goaBlrReal = searchRealTimetableRoutes(mockRealTrains, 'Goa', 'Bangalore');
+    const upMatch = goaBlrReal.directMatches[0]!;
+    expect(upMatch.trainNumber).toBe('17310');
+    expect(upMatch.corridorId).toBe('YPR-VSG');
+    expect(upMatch.direction).toBe('UP');
+    const upModel = buildRealTrainCorridorModel(upMatch, upMatch.corridorDistanceKm);
+    expect(upModel.stops[0]!.distanceKm).toBeGreaterThan(
+      upModel.stops[upModel.stops.length - 1]!.distanceKm,
+    );
+
+    // 6. Direct Train # / Name query searches real trains
+    const queryHits = searchRealTrainsByQuery(mockRealTrains, 'Jan Shatabdi');
+    expect(queryHits.map((m) => m.trainNumber)).toEqual(['12077']);
+  });
+
+  it('formats 12h/24h clock strings and wrapped minute values across edge cases', () => {
+    expect(formatClockTime('00:02')).toBe('12:02 AM');
+    expect(formatClockTime('00:02', '12h')).toBe('12:02 AM');
+    expect(formatClockTime('00:02', '24h')).toBe('00:02');
+
+    expect(formatClockTime('12:00', '12h')).toBe('12:00 PM');
+    expect(formatClockTime('12:00', '24h')).toBe('12:00');
+
+    expect(formatClockTime('18:10', '12h')).toBe('6:10 PM');
+    expect(formatClockTime('18:10', '24h')).toBe('18:10');
+
+    expect(formatClockTime('23:59', '12h')).toBe('11:59 PM');
+    expect(formatClockTime('23:59', '24h')).toBe('23:59');
+
+    // Wrap minutes >= 1440 modulo 1440 cleanly
+    expect(formatClockTime(1442, '12h')).toBe('12:02 AM');
+    expect(formatClockTime(1442, '24h')).toBe('00:02');
+    expect(formatClockTime(18 * 60 + 10 + 1440, '12h')).toBe('6:10 PM');
+    expect(formatClockTime('--:--', '12h')).toBe('--:--');
+    expect(formatClockTime(null, '12h')).toBe('--:--');
+  });
+
+  it('applies verified static terminal overrides (12759 Charminar TBM/MS/MSB) and live delay-adjusted departure badges', () => {
+    // Raw static JSON entry has outdated MAS origin at 18:10
+    const outdatedStaticCharminar: RealTrain[] = [
+      {
+        number: '12759',
+        name: 'Charminar Express',
+        type: 'SF',
+        stops: [
+          ['MAS', null, '18:10', 0, 0],
+          ['SPE', '19:19', '19:20', 66, 0],
+          ['GDR', '20:40', '20:45', 143, 0],
+          ['NLR', '21:10', '21:11', 171, 0],
+          ['HYB', '08:00', null, 790, 1],
+        ],
+      },
+    ];
+
+    // Searching "Chennai -> Nellore" resolves MS (18:05) -> NLR (21:10), preserving origin TBM (17:30) and MSB (18:20)
+    const chennaiToNlr = searchRealTimetableRoutes(outdatedStaticCharminar, 'Chennai', 'Nellore');
+    expect(chennaiToNlr.directMatches).toHaveLength(1);
+    const charminar = chennaiToNlr.directMatches[0]!;
+    expect(charminar.trainNumber).toBe('12759');
+    expect(charminar.fromCode).toBe('MS');
+    expect(charminar.departureTime).toBe('18:05');
+    expect(charminar.toCode).toBe('NLR');
+    expect(charminar.arrivalTime).toBe('21:10');
+    expect(charminar.realStops.slice(0, 3)).toEqual([
+      ['TBM', null, '17:30', 0, 0],
+      ['MS', '18:00', '18:05', 25, 0],
+      ['MSB', '18:18', '18:20', 29, 0],
+    ]);
+
+    // Searching "TBM -> Nellore" starts directly from Tambaram at 17:30
+    const tbmToNlr = searchRealTimetableRoutes(outdatedStaticCharminar, 'TBM', 'NLR');
+    expect(tbmToNlr.directMatches[0]!.fromCode).toBe('TBM');
+    expect(tbmToNlr.directMatches[0]!.departureTime).toBe('17:30');
+
+    // buildRealTrainCorridorModel preserves TBM -> MS -> MSB -> ... -> HYB stops and monotonic distances
+    const model = buildRealTrainCorridorModel(charminar, charminar.corridorDistanceKm);
+    expect(model.stops.slice(0, 3).map((s) => s.stationCode)).toEqual(['TBM', 'MS', 'MSB']);
+    expect(model.stops[model.stops.length - 1]!.stationCode).toBe('HYB');
+
+    // Timeline filtering against mapped #4 HYB-MAS keeps TBM/MS/MSB and NEVER leaks MAS terminal
+    const hybMasCorridor = hybMasRawDataset as CorridorDataset;
+    const filteredStations = buildJourneyTimelineStations(model, hybMasCorridor.stations, true);
+    const filteredCodes = filteredStations.map((s) => s.code);
+    // Repeated calls to resolveOverriddenStops / applyTimetableOverride are idempotent (zero duplicate MS/MSB rows)
+    const doubleApplied = applyTimetableOverride(applyTimetableOverride(outdatedStaticCharminar[0]!));
+    expect(doubleApplied.stops.slice(0, 4).map((s) => s[0])).toEqual(['TBM', 'MS', 'MSB', 'SPE']);
+    const idempotentStops = resolveOverriddenStops('12759', doubleApplied.stops);
+    expect(new Set(idempotentStops.map((s) => s[0])).size).toBe(idempotentStops.length);
+    expect(new Set(filteredCodes).size).toBe(filteredCodes.length);
+
+    const timeline = computeCorridorJourneyTimeline(
+      model,
+      filteredStations,
+      0,
+      0,
+      17 * 60 + 35,
+    );
+    expect(timeline.slice(0, 3).map((s) => s.stationCode)).toEqual(['TBM', 'MS', 'MSB']);
+    expect(timeline.some((s) => s.stationCode === 'MAS')).toBe(false);
+
+    // Safe station-focus resolver: clicking non-corridor TBM/MS/MSB anchors on nearest shared corridor stop (SPE), NEVER HYB!
+    for (const nonCorridorStop of ['TBM', 'MS', 'MSB']) {
+      const focus = resolveCorridorStationFocus(nonCorridorStop, hybMasCorridor.stations, model.stops);
+      expect(focus.outsideCorridorMap).toBe(true);
+      expect(focus.focusStationCode).toBe('SPE');
+      expect(focus.focusStationCode).not.toBe('HYB');
+    }
+
+    // Valid corridor stop (NLR) focuses NLR cleanly without outsideCorridorMap warning
+    const nlrFocus = resolveCorridorStationFocus('NLR', hybMasCorridor.stations, model.stops);
+    expect(nlrFocus).toEqual({
+      focusStationCode: 'NLR',
+      outsideCorridorMap: false,
+      requestedCode: 'NLR',
+    });
+
+    // Live delay overlay adjusts departure status in 12h mode (e.g. "Left TBM at 5:35 PM · Delayed 11m")
+    const statusWithDelay = getLegDepartureStatus(
+      {
+        fromCode: 'TBM',
+        departureTime: '17:24',
+        departureMinutes: 17 * 60 + 24,
+        durationMinutes: 220,
+      },
+      18 * 60 + 10,
+      '12h',
+      { delayMinutes: 11, originCode: 'TBM' },
+    );
+    expect(statusWithDelay).toEqual({
+      kind: 'EN_ROUTE',
+      hasDeparted: true,
+      label: 'Left TBM at 5:35 PM · Delayed 11m',
+    });
+
+    // Real station display names & off-corridor stop focus (NYP, KVZ -> NLR anchor)
+    expect(resolveStationDisplayName('KVZ')).toBe('Kavali');
+    expect(resolveStationDisplayName('NYP')).toBe('Nayudupeta');
+    expect(
+      resolveStationDisplayName('BZA', null, {
+        BZA: { name: 'VIJAYAWADA JN' },
+      })
+    ).toBe('Vijayawada Jn');
+
+    const modelWithKvz = {
+      ...model,
+      stops: [
+        ...model.stops.slice(0, 4),
+        { stationCode: 'NYP', arr: '19:44', dep: '19:45', haltMins: 1, distanceKm: 89 },
+        ...model.stops.slice(4, 6),
+        { stationCode: 'KVZ', arr: '21:48', dep: '21:49', haltMins: 1, distanceKm: 207 },
+        ...model.stops.slice(6),
+      ],
+    };
+    const kvzStations = buildJourneyTimelineStations(
+      modelWithKvz,
+      hybMasCorridor.stations,
+      true,
+      {
+        KVZ: { name: 'KAVALI' },
+        NYP: { name: 'NAYADUPETA' },
+      }
+    );
+    expect(kvzStations.find((s) => s.code === 'KVZ')?.name).toBe('Kavali');
+    expect(kvzStations.find((s) => s.code === 'NYP')?.name).toBe('Nayudupeta');
+
+    const kvzFocus = resolveCorridorStationFocus('KVZ', hybMasCorridor.stations, modelWithKvz.stops);
+    expect(kvzFocus.outsideCorridorMap).toBe(true);
+    expect(kvzFocus.focusStationCode).toBe('NLR');
+    expect(kvzFocus.focusStationCode).not.toBe('HYB');
+  });
+
+  it('enforces 12759 override at the JourneyTimeline boundary even for corridor/live-merged train objects starting at MAS', () => {
+    const hybMasCorridor = hybMasRawDataset as CorridorDataset;
+    const rawCorridor12759 = hybMasCorridor.trains.find((t) => t.trainNumber === '12759')!;
+    expect(rawCorridor12759.stops[0]?.stationCode).toBe('MAS');
+
+    // Train number normalization handles spaces, prefixes, and suffixes
+    expect(normalizeTrainNumber(' 12759 ')).toBe('12759');
+    expect(normalizeTrainNumber('#12759-SPL')).toBe('12759');
+    expect(normalizeTrainNumber('T-12759 EXP')).toBe('12759');
+    expect(normalizeTrainNumber('012759')).toBe('12759');
+
+    // Even a prefixed/live-merged corridor 12759 object gets overridden to TBM -> MS -> MSB -> SPE ...
+    const prefixedCorridorTrain = {
+      ...rawCorridor12759,
+      trainNumber: ' #12759-SPL ',
+    };
+    const overriddenModel = applyTrainModelTimetableOverride(
+      prefixedCorridorTrain,
+      hybMasCorridor.stations,
+      {
+        trainNumber: '12759',
+        stops: [{ stationCode: 'GDR', platform: '3' }],
+      }
+    );
+
+    expect(overriddenModel.stops.slice(0, 4).map((s) => s.stationCode)).toEqual([
+      'TBM',
+      'MS',
+      'MSB',
+      'SPE',
+    ]);
+    expect(overriddenModel.stops.some((s) => s.stationCode === 'MAS')).toBe(false);
+    // TBM/MS/MSB never inherit MAS's PF 4 badge; corridor SPE keeps PF 2 and live GDR updates to PF 3
+    expect(overriddenModel.stops[0]?.platform).toBeUndefined();
+    expect(overriddenModel.stops[1]?.platform).toBeUndefined();
+    expect(overriddenModel.stops[2]?.platform).toBeUndefined();
+    expect(overriddenModel.stops.find((s) => s.stationCode === 'SPE')?.platform).toBe(2);
+    expect(overriddenModel.stops.find((s) => s.stationCode === 'GDR')?.platform).toBe(3);
+
+    // Passing +3 corridor stops (CLX, MRGA, NDKD) stay intact without re-injecting MAS
+    const timelineStations = buildJourneyTimelineStations(
+      prefixedCorridorTrain,
+      hybMasCorridor.stations,
+      false
+    );
+    expect(timelineStations.some((s) => s.code === 'MAS')).toBe(false);
+
+    const timeline = computeCorridorJourneyTimeline(
+      overriddenModel,
+      timelineStations,
+      overriddenModel.stops[0]!.distanceKm,
+      0,
+      17 * 60 + 25
+    );
+    expect(timeline[0]?.stationCode).toBe('TBM');
+    expect(timeline[0]?.scheduledDep).toBe('17:30');
+    expect(timeline.some((eta) => eta.stationCode === 'MAS')).toBe(false);
+    const passingCodes = timeline.filter((eta) => eta.isIntermediate).map((eta) => eta.stationCode);
+    expect(passingCodes).toEqual(['CLX', 'NDKD', 'MRGA']);
   });
 });

@@ -1,0 +1,534 @@
+{
+  "corridor": {
+    "id": "ST-BCT",
+    "name": "Surat – Mumbai Central Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 263,
+    "waypoints": [
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      },
+      {
+        "lat": 20.9467,
+        "lng": 72.9278,
+        "worldX": -2603.29,
+        "worldY": 0.09,
+        "worldZ": -3496.55
+      },
+      {
+        "lat": 20.6085,
+        "lng": 72.9342,
+        "worldX": -2600.55,
+        "worldY": 0.11,
+        "worldZ": -3347.74
+      },
+      {
+        "lat": 20.3717,
+        "lng": 72.9056,
+        "worldX": -2612.81,
+        "worldY": 0.2,
+        "worldZ": -3243.55
+      },
+      {
+        "lat": 20.1755,
+        "lng": 72.7655,
+        "worldX": -2672.87,
+        "worldY": 0.11,
+        "worldZ": -3157.22
+      },
+      {
+        "lat": 19.9904,
+        "lng": 72.7438,
+        "worldX": -2682.18,
+        "worldY": 0.09,
+        "worldZ": -3075.78
+      },
+      {
+        "lat": 19.6967,
+        "lng": 72.7755,
+        "worldX": -2668.59,
+        "worldY": 0.1,
+        "worldZ": -2946.55
+      },
+      {
+        "lat": 19.3812,
+        "lng": 72.8321,
+        "worldX": -2644.32,
+        "worldY": 0.08,
+        "worldZ": -2807.73
+      },
+      {
+        "lat": 19.2291,
+        "lng": 72.8573,
+        "worldX": -2633.52,
+        "worldY": 0.12,
+        "worldZ": -2740.8
+      },
+      {
+        "lat": 18.9696,
+        "lng": 72.8193,
+        "worldX": -2649.81,
+        "worldY": 0.08,
+        "worldZ": -2626.62
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    },
+    {
+      "code": "NVS",
+      "name": "Navsari",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.9467,
+      "lng": 72.9278,
+      "elevationM": 12
+    },
+    {
+      "code": "BL",
+      "name": "Valsad",
+      "distanceKm": 69,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.6085,
+      "lng": 72.9342,
+      "elevationM": 15
+    },
+    {
+      "code": "VAPI",
+      "name": "Vapi",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.3717,
+      "lng": 72.9056,
+      "elevationM": 27
+    },
+    {
+      "code": "DRD",
+      "name": "Dahanu Road",
+      "distanceKm": 143,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.9904,
+      "lng": 72.7438,
+      "elevationM": 12
+    },
+    {
+      "code": "PLG",
+      "name": "Palghar",
+      "distanceKm": 178,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.6967,
+      "lng": 72.7755,
+      "elevationM": 14
+    },
+    {
+      "code": "BSR",
+      "name": "Vasai Road",
+      "distanceKm": 213,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 19.3812,
+      "lng": 72.8321,
+      "elevationM": 11
+    },
+    {
+      "code": "BVI",
+      "name": "Borivali",
+      "distanceKm": 238,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.2291,
+      "lng": 72.8573,
+      "elevationM": 16
+    },
+    {
+      "code": "BCT",
+      "name": "Mumbai Central",
+      "distanceKm": 263,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 18.9696,
+      "lng": 72.8193,
+      "elevationM": 11
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20907",
+      "name": "Surat–Mumbai Central Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ST",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BL",
+          "arr": "06:58",
+          "dep": "07:00",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 1
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "07:18",
+          "dep": "07:20",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSR",
+          "arr": "08:28",
+          "dep": "08:30",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 1
+        },
+        {
+          "stationCode": "BCT",
+          "arr": "09:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20908",
+      "name": "Mumbai Central–Surat Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BCT",
+          "arr": null,
+          "dep": "17:00",
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSR",
+          "arr": "17:34",
+          "dep": "17:36",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 2
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "18:44",
+          "dep": "18:46",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "BL",
+          "arr": "19:04",
+          "dep": "19:06",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 2
+        },
+        {
+          "stationCode": "ST",
+          "arr": "19:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12921",
+      "name": "Surat–Mumbai Central Flying Ranee Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ST",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BL",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 3
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSR",
+          "arr": "01:48",
+          "dep": "01:50",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 3
+        },
+        {
+          "stationCode": "BCT",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12922",
+      "name": "Mumbai Central–Surat Flying Ranee Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BCT",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 4
+        },
+        {
+          "stationCode": "BSR",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 4
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "BL",
+          "arr": "01:18",
+          "dep": "01:20",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 4
+        },
+        {
+          "stationCode": "ST",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12935",
+      "name": "Surat–Mumbai Central Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ST",
+          "arr": null,
+          "dep": "22:35",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        },
+        {
+          "stationCode": "NVS",
+          "arr": "22:59",
+          "dep": "23:01",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 1
+        },
+        {
+          "stationCode": "BL",
+          "arr": "23:33",
+          "dep": "23:35",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 1
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "23:59",
+          "dep": "00:01",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "DRD",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 143,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLG",
+          "arr": "01:24",
+          "dep": "01:26",
+          "haltMins": 2,
+          "distanceKm": 178,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSR",
+          "arr": "01:56",
+          "dep": "01:58",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 1
+        },
+        {
+          "stationCode": "BVI",
+          "arr": "02:22",
+          "dep": "02:24",
+          "haltMins": 2,
+          "distanceKm": 238,
+          "platform": 1
+        },
+        {
+          "stationCode": "BCT",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "12936",
+      "name": "Mumbai Central–Surat Saurashtra Janata Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BCT",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 263,
+          "platform": 6
+        },
+        {
+          "stationCode": "BVI",
+          "arr": "22:44",
+          "dep": "22:46",
+          "haltMins": 2,
+          "distanceKm": 238,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSR",
+          "arr": "23:08",
+          "dep": "23:10",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLG",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 178,
+          "platform": 2
+        },
+        {
+          "stationCode": "DRD",
+          "arr": "00:16",
+          "dep": "00:18",
+          "haltMins": 2,
+          "distanceKm": 143,
+          "platform": 2
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "BL",
+          "arr": "01:28",
+          "dep": "01:30",
+          "haltMins": 2,
+          "distanceKm": 69,
+          "platform": 2
+        },
+        {
+          "stationCode": "NVS",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 2
+        },
+        {
+          "stationCode": "ST",
+          "arr": "02:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "corridor": {
+    "id": "ADI-GIMB-BHUJ",
+    "name": "Ahmedabad Jn – Gandhidham Jn – Bhuj Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 358,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 22.9925,
+        "lng": 72.3785,
+        "worldX": -2838.79,
+        "worldY": 0.31,
+        "worldZ": -4396.7
+      },
+      {
+        "lat": 23.1229,
+        "lng": 72.0545,
+        "worldX": -2977.69,
+        "worldY": 0.21,
+        "worldZ": -4454.08
+      },
+      {
+        "lat": 23.105,
+        "lng": 71.75,
+        "worldX": -3108.24,
+        "worldY": 0.27,
+        "worldZ": -4446.2
+      },
+      {
+        "lat": 22.9965,
+        "lng": 71.4665,
+        "worldX": -3229.78,
+        "worldY": 0.55,
+        "worldZ": -4398.46
+      },
+      {
+        "lat": 23.0125,
+        "lng": 71.1825,
+        "worldX": -3351.54,
+        "worldY": 0.33,
+        "worldZ": -4405.5
+      },
+      {
+        "lat": 23.0897,
+        "lng": 70.7525,
+        "worldX": -3535.89,
+        "worldY": 0.14,
+        "worldZ": -4439.47
+      },
+      {
+        "lat": 23.3016,
+        "lng": 70.506,
+        "worldX": -3641.57,
+        "worldY": 0.16,
+        "worldZ": -4532.7
+      },
+      {
+        "lat": 23.2952,
+        "lng": 70.3418,
+        "worldX": -3711.97,
+        "worldY": 0.32,
+        "worldZ": -4529.89
+      },
+      {
+        "lat": 23.0753,
+        "lng": 70.1337,
+        "worldX": -3801.19,
+        "worldY": 0.2,
+        "worldZ": -4433.13
+      },
+      {
+        "lat": 23.118,
+        "lng": 70.018,
+        "worldX": -3850.79,
+        "worldY": 0.39,
+        "worldZ": -4451.92
+      },
+      {
+        "lat": 23.2535,
+        "lng": 69.671,
+        "worldX": -3999.56,
+        "worldY": 0.82,
+        "worldZ": -4511.54
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "SAU",
+      "name": "Sanand",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.9925,
+      "lng": 72.3785,
+      "elevationM": 41
+    },
+    {
+      "code": "VG",
+      "name": "Viramgam Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1229,
+      "lng": 72.0545,
+      "elevationM": 28
+    },
+    {
+      "code": "BJA",
+      "name": "Bajana",
+      "distanceKm": 101,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.105,
+      "lng": 71.75,
+      "elevationM": 36
+    },
+    {
+      "code": "DRHG",
+      "name": "Dhrangadhra Junction",
+      "distanceKm": 129,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.9965,
+      "lng": 71.4665,
+      "elevationM": 74
+    },
+    {
+      "code": "HVD",
+      "name": "Halvad",
+      "distanceKm": 159,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.0125,
+      "lng": 71.1825,
+      "elevationM": 44
+    },
+    {
+      "code": "MALB",
+      "name": "Maliya Miyana Junction",
+      "distanceKm": 202,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.0897,
+      "lng": 70.7525,
+      "elevationM": 18
+    },
+    {
+      "code": "SIOB",
+      "name": "Samakhiali Junction",
+      "distanceKm": 238,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.3016,
+      "lng": 70.506,
+      "elevationM": 22
+    },
+    {
+      "code": "BCOB",
+      "name": "Bhachau",
+      "distanceKm": 264,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.2952,
+      "lng": 70.3418,
+      "elevationM": 42
+    },
+    {
+      "code": "GIMB",
+      "name": "Gandhidham Junction",
+      "distanceKm": 300,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.0753,
+      "lng": 70.1337,
+      "elevationM": 27
+    },
+    {
+      "code": "AJE",
+      "name": "Anjar",
+      "distanceKm": 317,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.118,
+      "lng": 70.018,
+      "elevationM": 52
+    },
+    {
+      "code": "BHUJ",
+      "name": "Bhuj",
+      "distanceKm": 358,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.2535,
+      "lng": 69.671,
+      "elevationM": 110
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14321",
+      "name": "Bareilly–Bhuj Ala Hazrat Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHUJ",
+          "arr": "21:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14322",
+      "name": "Bhuj–Bareilly Ala Hazrat Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BHUJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "21:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22903",
+      "name": "Bandra Terminus–Bhuj AC SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHUJ",
+          "arr": "05:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22904",
+      "name": "Bhuj–Bandra Terminus AC SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BHUJ",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "05:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11091",
+      "name": "Bhuj–Pune Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BHUJ",
+          "arr": "06:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "11092",
+      "name": "Pune–Bhuj Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BHUJ",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 358,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "06:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

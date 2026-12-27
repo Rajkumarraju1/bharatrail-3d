@@ -1,0 +1,274 @@
+{
+  "corridor": {
+    "id": "BKSC-MHQ-DHN",
+    "name": "Bokaro Steel City – Mahuda Jn – Dhanbad Jn Corridor",
+    "zones": [
+      "SER",
+      "ECR"
+    ],
+    "totalDistanceKm": 64,
+    "waypoints": [
+      {
+        "lat": 23.646,
+        "lng": 86.096,
+        "worldX": 3042.22,
+        "worldY": 1.61,
+        "worldZ": -4684.24
+      },
+      {
+        "lat": 23.6658,
+        "lng": 86.1318,
+        "worldX": 3057.57,
+        "worldY": 1.6,
+        "worldZ": -4692.95
+      },
+      {
+        "lat": 23.6856,
+        "lng": 86.1676,
+        "worldX": 3072.91,
+        "worldY": 1.58,
+        "worldZ": -4701.66
+      },
+      {
+        "lat": 23.7054,
+        "lng": 86.2034,
+        "worldX": 3088.26,
+        "worldY": 1.57,
+        "worldZ": -4710.38
+      },
+      {
+        "lat": 23.7252,
+        "lng": 86.2392,
+        "worldX": 3103.61,
+        "worldY": 1.55,
+        "worldZ": -4719.09
+      },
+      {
+        "lat": 23.745,
+        "lng": 86.275,
+        "worldX": 3118.96,
+        "worldY": 1.54,
+        "worldZ": -4727.8
+      },
+      {
+        "lat": 23.7543,
+        "lng": 86.3056,
+        "worldX": 3132.08,
+        "worldY": 1.57,
+        "worldZ": -4731.89
+      },
+      {
+        "lat": 23.7636,
+        "lng": 86.3362,
+        "worldX": 3145.2,
+        "worldY": 1.6,
+        "worldZ": -4735.98
+      },
+      {
+        "lat": 23.773,
+        "lng": 86.3669,
+        "worldX": 3158.36,
+        "worldY": 1.64,
+        "worldZ": -4740.12
+      },
+      {
+        "lat": 23.7823,
+        "lng": 86.3975,
+        "worldX": 3171.48,
+        "worldY": 1.67,
+        "worldZ": -4744.21
+      },
+      {
+        "lat": 23.7916,
+        "lng": 86.4281,
+        "worldX": 3184.6,
+        "worldY": 1.71,
+        "worldZ": -4748.3
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BKSC",
+      "name": "Bokaro Steel City",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.646,
+      "lng": 86.096,
+      "elevationM": 215
+    },
+    {
+      "code": "MHQ",
+      "name": "Mahuda Junction",
+      "distanceKm": 38,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.745,
+      "lng": 86.275,
+      "elevationM": 205
+    },
+    {
+      "code": "DHN",
+      "name": "Dhanbad Junction",
+      "distanceKm": 64,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.7916,
+      "lng": 86.4281,
+      "elevationM": 228
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13303",
+      "name": "Dhanbad–Ranchi Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BKSC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHN",
+          "arr": "17:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 64,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13304",
+      "name": "Ranchi–Dhanbad Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DHN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 64,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKSC",
+          "arr": "17:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18603",
+      "name": "Ranchi–Bhagalpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKSC",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHN",
+          "arr": "01:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 64,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18604",
+      "name": "Bhagalpur–Ranchi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHN",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 64,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKSC",
+          "arr": "01:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12817",
+      "name": "Hatia–Anand Vihar Jharkhand SJ Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKSC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHN",
+          "arr": "01:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 64,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12818",
+      "name": "Anand Vihar–Hatia Jharkhand SJ Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHN",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 64,
+          "platform": 4
+        },
+        {
+          "stationCode": "BKSC",
+          "arr": "01:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

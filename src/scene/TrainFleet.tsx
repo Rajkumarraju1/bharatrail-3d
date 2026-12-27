@@ -10,6 +10,11 @@ import {
 } from 'react';
 import * as THREE from 'three';
 import {
+  DEFAULT_BERTH_FOULING_MARGIN_KM,
+  computeStationBerthLimits,
+  resolveStationViewThroatExclusions,
+} from '../engine/platformConflict';
+import {
   buildCorridorCurve,
   computeTrainTrackOffset,
   kmToProgress,
@@ -18,6 +23,7 @@ import {
   COACH_BODY_UNSCALED_LEN,
   COACH_LONGITUDINAL_SCALE,
   COACH_SCENE_HALF_LEN,
+  COACH_SCENE_LENGTH_WU,
   type CabinFurnitureKind,
   type CoachClassType,
   type CoachShellVariant,
@@ -38,6 +44,7 @@ import type {
   TrainCategory,
   TrainTelemetry,
 } from '../types/railway';
+import type { CameraMode } from './CameraRig';
 
 export interface TrainPose {
   position: THREE.Vector3;
@@ -78,13 +85,284 @@ export function shouldRenderTrainBadge(tier: TrainBadgeLodTier, isSelected: bool
   return true;
 }
 
+export const MIN_BADGE_SEPARATION_WU = 2.8;
+export const COMPACT_BADGE_SEPARATION_WU = 5.8;
+
+export type DeclutteredBadgeMode = 'NORMAL' | 'COMPACT' | 'HIDDEN';
+
+export interface DeclutteredBadgeDecision {
+  hiddenMask: number;
+  compactMask: number;
+}
+
+/**
+ * Determines which corridor trains should visibly render in the 3D scene as an integer bitmask:
+ * - Selected, non-HALTED (running/delayed), and mid-corridor trains are always visible.
+ * - At corridor termini (0 or totalDistanceKm), hides completed/excess idle HALTED rakes so only
+ *   at most one active/imminent rake per track side (ODD/EVEN) occupies a terminus unless selected.
+ */
+export function computeTerminalTrainVisibilityMask(
+  trains: readonly Train[],
+  telemetryByTrain: Record<string, TrainTelemetry | undefined>,
+  stations: readonly Station[],
+  assignedPlatformsByTrain: Record<string, Record<string, number>> | undefined,
+  totalDistanceKm: number,
+  selectedTrainNumber: string | null
+): number {
+  let mask = 0;
+  const startTerminal = stations[0];
+  const endTerminal = stations[stations.length - 1];
+  const terminalToleranceKm = 0.35;
+
+  // Group non-selected HALTED trains parked at START / END termini by track side (ODD vs EVEN)
+  const startOdd: number[] = [];
+  const startEven: number[] = [];
+  const endOdd: number[] = [];
+  const endEven: number[] = [];
+
+  for (let i = 0; i < trains.length && i < 30; i++) {
+    const train = trains[i]!;
+    const tel = telemetryByTrain[train.trainNumber];
+    const isSelected = train.trainNumber === selectedTrainNumber;
+    const km = tel?.currentKm ?? train.stops[0]?.distanceKm ?? 0;
+    const status = tel?.status ?? 'HALTED';
+
+    const atStart = km <= terminalToleranceKm;
+    const atEnd = km >= totalDistanceKm - terminalToleranceKm;
+
+    if (isSelected || status !== 'HALTED' || (!atStart && !atEnd)) {
+      mask |= 1 << i;
+      continue;
+    }
+
+    const isCompletedAtDest =
+      (train.direction === 'DOWN' && atEnd) || (train.direction === 'UP' && atStart);
+    // Hide already-completed rakes stabled at termini off-corridor unless explicitly selected
+    if (isCompletedAtDest) {
+      continue;
+    }
+
+    const termCode = atStart ? startTerminal?.code : endTerminal?.code;
+    const stopPf = termCode ? train.stops.find((s) => s.stationCode === termCode)?.platform : undefined;
+    const pf =
+      (termCode ? assignedPlatformsByTrain?.[train.trainNumber]?.[termCode] : undefined) ??
+      stopPf ??
+      (train.direction === 'DOWN' ? 1 : 2);
+    const isOdd = pf % 2 === 1;
+
+    if (atStart) {
+      (isOdd ? startOdd : startEven).push(i);
+    } else {
+      (isOdd ? endOdd : endEven).push(i);
+    }
+  }
+
+  // Keep at most 1 pre-departure active rake per track side (ODD/EVEN) at each terminus,
+  // avoiding slot contention if the selected train already occupies that terminus/side.
+  const selIdx = selectedTrainNumber
+    ? trains.findIndex((t) => t.trainNumber === selectedTrainNumber)
+    : -1;
+  let selStartOdd = false;
+  let selStartEven = false;
+  let selEndOdd = false;
+  let selEndEven = false;
+  if (selIdx >= 0) {
+    const selTrain = trains[selIdx]!;
+    const selKm = telemetryByTrain[selTrain.trainNumber]?.currentKm ?? selTrain.stops[0]?.distanceKm ?? 0;
+    const selAtStart = selKm <= terminalToleranceKm;
+    const selAtEnd = selKm >= totalDistanceKm - terminalToleranceKm;
+    if (selAtStart || selAtEnd) {
+      const termCode = selAtStart ? startTerminal?.code : endTerminal?.code;
+      const stopPf = termCode
+        ? selTrain.stops.find((s) => s.stationCode === termCode)?.platform
+        : undefined;
+      const pf =
+        (termCode ? assignedPlatformsByTrain?.[selTrain.trainNumber]?.[termCode] : undefined) ??
+        stopPf ??
+        (selTrain.direction === 'DOWN' ? 1 : 2);
+      if (selAtStart) {
+        if (pf % 2 === 1) selStartOdd = true;
+        else selStartEven = true;
+      } else {
+        if (pf % 2 === 1) selEndOdd = true;
+        else selEndEven = true;
+      }
+    }
+  }
+
+  const pickFirst = (indices: number[], alreadyOccupiedBySelected: boolean) => {
+    if (alreadyOccupiedBySelected || indices.length === 0) return;
+    // Prefer higher-priority scheduled category or first listed active slot
+    mask |= 1 << indices[0]!;
+  };
+
+  pickFirst(startOdd, selStartOdd);
+  pickFirst(startEven, selStartEven);
+  pickFirst(endOdd, selEndOdd);
+  pickFirst(endEven, selEndEven);
+
+  return mask;
+}
+
+const _declutterIndices: number[] = [];
+const _acceptedX: number[] = [];
+const _acceptedZ: number[] = [];
+
+/**
+ * Declutters overlapping HTML train badges at close station/turnout proximity with zero heap
+ * allocations: selected and active RUNNING trains take priority, nearby parallel badges compact
+ * into number-only chips, and overlapping unselected badges within MIN_BADGE_SEPARATION_WU hide.
+ */
+export function computeDeclutteredTrainBadges(
+  trains: readonly Train[],
+  poseMap: Record<string, TrainPose | undefined>,
+  telemetryByTrain: Record<string, TrainTelemetry | undefined>,
+  visibleTrainMask: number,
+  badgeLodTier: TrainBadgeLodTier,
+  selectedTrainNumber: string | null
+): DeclutteredBadgeDecision {
+  let hiddenMask = 0;
+  let compactMask = 0;
+
+  if (badgeLodTier === 'HIDDEN') {
+    for (let i = 0; i < trains.length && i < 30; i++) {
+      hiddenMask |= 1 << i;
+    }
+    return { hiddenMask, compactMask };
+  }
+
+  _declutterIndices.length = 0;
+  _acceptedX.length = 0;
+  _acceptedZ.length = 0;
+
+  for (let i = 0; i < trains.length && i < 30; i++) {
+    const train = trains[i]!;
+    const isVisible = (visibleTrainMask & (1 << i)) !== 0;
+    const isSelected = train.trainNumber === selectedTrainNumber;
+    if (!isVisible || !shouldRenderTrainBadge(badgeLodTier, isSelected)) {
+      hiddenMask |= 1 << i;
+      continue;
+    }
+    _declutterIndices.push(i);
+  }
+
+  // Sort in-place: selected first -> RUNNING -> HALTED -> trainIdx
+  _declutterIndices.sort((a, b) => {
+    const ta = trains[a]!;
+    const tb = trains[b]!;
+    const aSel = ta.trainNumber === selectedTrainNumber ? 0 : 1;
+    const bSel = tb.trainNumber === selectedTrainNumber ? 0 : 1;
+    if (aSel !== bSel) return aSel - bSel;
+    const aRun = telemetryByTrain[ta.trainNumber]?.status === 'RUNNING' ? 0 : 1;
+    const bRun = telemetryByTrain[tb.trainNumber]?.status === 'RUNNING' ? 0 : 1;
+    if (aRun !== bRun) return aRun - bRun;
+    return a - b;
+  });
+
+  const minSepSq = MIN_BADGE_SEPARATION_WU * MIN_BADGE_SEPARATION_WU;
+  const compactSepSq = COMPACT_BADGE_SEPARATION_WU * COMPACT_BADGE_SEPARATION_WU;
+
+  for (let k = 0; k < _declutterIndices.length; k++) {
+    const idx = _declutterIndices[k]!;
+    const train = trains[idx]!;
+    const isSelected = train.trainNumber === selectedTrainNumber;
+    const pose = poseMap[train.trainNumber];
+    const px = pose?.position.x ?? 0;
+    const pz = pose?.position.z ?? 0;
+
+    let minDistSq = Infinity;
+    for (let j = 0; j < _acceptedX.length; j++) {
+      const dx = px - _acceptedX[j]!;
+      const dz = pz - _acceptedZ[j]!;
+      const dSq = dx * dx + dz * dz;
+      if (dSq < minDistSq) minDistSq = dSq;
+    }
+
+    if (!isSelected && minDistSq < minSepSq) {
+      hiddenMask |= 1 << idx;
+      continue;
+    }
+
+    if (!isSelected && minDistSq < compactSepSq) {
+      compactMask |= 1 << idx;
+    }
+
+    _acceptedX.push(px);
+    _acceptedZ.push(pz);
+  }
+
+  return { hiddenMask, compactMask };
+}
+
+const _projVec = new THREE.Vector3();
+const _camFwd = new THREE.Vector3();
+const _toPose = new THREE.Vector3();
+
+/**
+ * Returns a bitmask of trains whose `<Html>` badge would render off-screen, behind the camera,
+ * too close to a viewport edge (clipping half the pill), or far outside a zoomed-in STATION frame.
+ * Zero heap allocations per call.
+ */
+export function computeOffscreenTrainBadgeMask(
+  trains: readonly Train[],
+  poseMap: Record<string, TrainPose>,
+  visibleMask: number,
+  camera: THREE.Camera,
+  cameraMode: CameraMode = 'OVERVIEW'
+): number {
+  let offscreenMask = 0;
+  camera.getWorldDirection(_camFwd);
+  const maxNdcX = cameraMode === 'STATION' ? 0.84 : 0.96;
+  const maxNdcY = cameraMode === 'STATION' ? 0.88 : 0.96;
+  const maxStationRadiusSq = 55 * 55;
+
+  for (let i = 0; i < trains.length && i < 30; i++) {
+    if ((visibleMask & (1 << i)) === 0) continue;
+    const train = trains[i]!;
+    const pose = poseMap[train.trainNumber];
+    if (!pose) continue;
+
+    _toPose.subVectors(pose.position, camera.position);
+    if (_toPose.dot(_camFwd) <= 0.5) {
+      offscreenMask |= 1 << i;
+      continue;
+    }
+
+    if (cameraMode === 'STATION' && _toPose.lengthSq() > maxStationRadiusSq) {
+      offscreenMask |= 1 << i;
+      continue;
+    }
+
+    _projVec.copy(pose.position);
+    _projVec.y += 0.6;
+    _projVec.project(camera);
+    if (
+      !Number.isFinite(_projVec.x) ||
+      !Number.isFinite(_projVec.y) ||
+      Math.abs(_projVec.x) > maxNdcX ||
+      Math.abs(_projVec.y) > maxNdcY ||
+      _projVec.z < -1 ||
+      _projVec.z > 1
+    ) {
+      offscreenMask |= 1 << i;
+    }
+  }
+
+  return offscreenMask;
+}
+
 const _corridorBoundPt = new THREE.Vector3();
+
+// Placeholder hook for upcoming "Are you inside?" toggle to reveal train km/h badges
+const SHOW_ONBOARD_SPEED_IN_BADGES = false;
 
 export interface TrainFleetProps {
   corridor: Corridor;
   stations: Station[];
   trains: Train[];
   telemetryByTrain: Record<string, TrainTelemetry>;
+  assignedPlatformsByTrain?: Record<string, Record<string, number>>;
+  cameraMode?: CameraMode;
   simSpeed?: number;
   selectedTrainNumber: string | null;
   selectedCoachUnitIdx?: number | null;
@@ -122,6 +400,10 @@ export interface TrainConsistSpec {
 
 export const CAR_SPACING_KM = 0.23;
 export const LOCO_COACH_SPACING_KM = CAR_SPACING_KM * (0.5 + 0.5 * LOCOMOTIVE_TO_COACH_LENGTH_RATIO);
+export const MIN_INTER_CAR_GAP_WU = 0.07;
+export const MIN_COACH_WORLD_SPACING_WU = COACH_SCENE_LENGTH_WU + MIN_INTER_CAR_GAP_WU;
+export const MIN_LOCO_COACH_WORLD_SPACING_WU =
+  LOCOMOTIVE_SCENE_HALF_LEN + COACH_SCENE_HALF_LEN + MIN_INTER_CAR_GAP_WU;
 export const BOGIE_HALF_SPAN_KM = 0.072;
 export const LOCO_BOGIE_HALF_SPAN_KM = 0.050;
 export const TRAIN_RAIL_ELEVATION = 0.14;
@@ -340,7 +622,8 @@ function computeSamplePointInto(
   totalDistanceKm: number,
   outPos: THREE.Vector3,
   outTan: THREE.Vector3,
-  outLat: THREE.Vector3
+  outLat: THREE.Vector3,
+  platformOverridesByStation?: Record<string, number>
 ): void {
   const u = kmToProgress(km, totalDistanceKm);
   curve.getPointAt(u, outPos);
@@ -353,7 +636,13 @@ function computeSamplePointInto(
     outLat.normalize();
   }
 
-  const offset = computeTrainTrackOffset(train, stations, km, totalDistanceKm);
+  const offset = computeTrainTrackOffset(
+    train,
+    stations,
+    km,
+    totalDistanceKm,
+    platformOverridesByStation
+  );
   outPos.addScaledVector(outLat, offset);
   outPos.y += TRAIN_RAIL_ELEVATION;
 
@@ -376,14 +665,25 @@ export function computeTrackPoseInto(
   outPos: THREE.Vector3,
   outTan: THREE.Vector3,
   outLat: THREE.Vector3,
-  halfSpanKm: number = BOGIE_HALF_SPAN_KM
+  halfSpanKm: number = BOGIE_HALF_SPAN_KM,
+  platformOverridesByStation?: Record<string, number>
 ): void {
   const dirSign = train.direction === 'DOWN' ? 1 : -1;
   const clampedKm = Math.min(totalDistanceKm, Math.max(0, km));
   const kmFront = Math.min(totalDistanceKm, Math.max(0, clampedKm + dirSign * halfSpanKm));
   const kmRear = Math.min(totalDistanceKm, Math.max(0, clampedKm - dirSign * halfSpanKm));
 
-  computeSamplePointInto(curve, train, stations, kmFront, totalDistanceKm, _frontPos, outTan, outLat);
+  computeSamplePointInto(
+    curve,
+    train,
+    stations,
+    kmFront,
+    totalDistanceKm,
+    _frontPos,
+    outTan,
+    outLat,
+    platformOverridesByStation
+  );
   computeSamplePointInto(
     curve,
     train,
@@ -392,7 +692,8 @@ export function computeTrackPoseInto(
     totalDistanceKm,
     _rearPos,
     _aheadTan,
-    _aheadLat
+    _aheadLat,
+    platformOverridesByStation
   );
 
   outPos.addVectors(_frontPos, _rearPos).multiplyScalar(0.5);
@@ -420,26 +721,32 @@ export function advanceCoupledUnitKm(
   prevPos: THREE.Vector3,
   carSpacingKm: number,
   worldCarSpacing: number,
-  totalDistanceKm: number
+  totalDistanceKm: number,
+  platformOverridesByStation?: Record<string, number>
 ): number {
   const dirSign = train.direction === 'DOWN' ? 1 : -1;
-  const trialKm = Math.min(totalDistanceKm, Math.max(0, prevKm - dirSign * carSpacingKm));
-  computeSamplePointInto(
-    curve,
-    train,
-    stations,
-    trialKm,
-    totalDistanceKm,
-    _aheadPos,
-    _aheadTan,
-    _aheadLat
-  );
-  const dist = _aheadPos.distanceTo(prevPos);
-  if (dist <= 1e-4) {
-    return trialKm;
+  let kmStep = carSpacingKm;
+  for (let iter = 0; iter < 2; iter++) {
+    const trialKm = Math.min(totalDistanceKm, Math.max(0, prevKm - dirSign * kmStep));
+    computeSamplePointInto(
+      curve,
+      train,
+      stations,
+      trialKm,
+      totalDistanceKm,
+      _aheadPos,
+      _aheadTan,
+      _aheadLat,
+      platformOverridesByStation
+    );
+    const dist = _aheadPos.distanceTo(prevPos);
+    if (dist <= 1e-4) {
+      return trialKm;
+    }
+    const ratio = Math.min(1.45, Math.max(0.55, worldCarSpacing / dist));
+    kmStep = Math.min(carSpacingKm * 1.45, Math.max(carSpacingKm * 0.55, kmStep * ratio));
   }
-  const ratio = Math.min(1.45, Math.max(0.55, worldCarSpacing / dist));
-  return Math.min(totalDistanceKm, Math.max(0, prevKm - dirSign * carSpacingKm * ratio));
+  return Math.min(totalDistanceKm, Math.max(0, prevKm - dirSign * kmStep));
 }
 
 export function clampFrameDelta(rawDelta: number, maxStep = 0.05): number {
@@ -503,7 +810,8 @@ export function mapConsistLeadKm(
 ): number {
   const consistLengthKm = Math.max(0, totalUnits - 1) * carSpacingKm;
   const halfConsistKm = consistLengthKm * 0.5;
-  const endMarginKm = 0.28;
+  const endMarginKm =
+    totalDistanceKm >= 120 ? 0.28 : Math.max(0.06, Math.min(0.28, totalDistanceKm * 0.0015));
   const minCenterKm = Math.min(totalDistanceKm * 0.5, halfConsistKm + endMarginKm);
   const maxCenterKm = Math.max(
     totalDistanceKm * 0.5,
@@ -527,6 +835,328 @@ export function mapConsistLeadKm(
 
   const dirSign = direction === 'DOWN' ? 1 : -1;
   return centerKm + dirSign * halfConsistKm;
+}
+
+/**
+ * Computes minimum world-space center-to-center spacing between adjacent coupled units so
+ * compressed wu/km corridors never cause coach bodies to overlap or crush gangways/doors.
+ */
+export function computeCoupledWorldSpacing(
+  carSpacingKm: number,
+  wuPerKm: number,
+  isLocoToCoachGap: boolean
+): number {
+  const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+  const minWorldSpacing = isLocoToCoachGap
+    ? MIN_LOCO_COACH_WORLD_SPACING_WU
+    : MIN_COACH_WORLD_SPACING_WU;
+  return Math.max(carSpacingKm * safeWuPerKm, minWorldSpacing);
+}
+
+/**
+ * Computes the dynamic Z-span length needed for an inter-car gangway collar between two
+ * adjacent car end-wall centers so it embeds cleanly into both walls with zero visible gap
+ * across corridor projection scales and S-curves.
+ */
+export function computeGangwaySpanLength(
+  rearWallPos: THREE.Vector3,
+  frontWallPos: THREE.Vector3,
+  embedMarginWu = 0.056
+): number {
+  return Math.max(0.068, rearWallPos.distanceTo(frontWallPos) + embedMarginWu);
+}
+
+/**
+ * Computes the maximum consist units (`>= 3`, `<= spec.totalUnits`) that stay strictly inside
+ * flat platform limits clear of switch throat fouling points on compressed short corridors
+ * without altering protected inter-car spacing rules.
+ */
+export function computeStationBerthUnitLimit(
+  stations: readonly Station[],
+  totalDistanceKm: number,
+  wuPerKm: number,
+  spec: Pick<TrainConsistSpec, 'totalUnits' | 'isEmu' | 'carSpacingKm'>,
+  foulingMarginKm: number = DEFAULT_BERTH_FOULING_MARGIN_KM
+): number {
+  const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+  let minBerthKm = Infinity;
+  for (const station of stations) {
+    if (station.platforms <= 2) continue;
+    const berth = computeStationBerthLimits(station, totalDistanceKm, stations, foulingMarginKm);
+    if (berth.berthLengthKm < minBerthKm) {
+      minBerthKm = berth.berthLengthKm;
+    }
+  }
+  if (!Number.isFinite(minBerthKm)) return spec.totalUnits;
+
+  const minBerthWu = minBerthKm * safeWuPerKm;
+  const unitWorldSpacing = Math.max(spec.carSpacingKm * safeWuPerKm, MIN_COACH_WORLD_SPACING_WU);
+  const locoWorldSpacing = spec.isEmu
+    ? unitWorldSpacing
+    : Math.max(LOCO_COACH_SPACING_KM * safeWuPerKm, MIN_LOCO_COACH_WORLD_SPACING_WU);
+  const leadHalf = spec.isEmu ? COACH_SCENE_HALF_LEN : LOCOMOTIVE_SCENE_HALF_LEN;
+  const tailHalf = COACH_SCENE_HALF_LEN;
+  const fullConsistSpanWu =
+    leadHalf + tailHalf + locoWorldSpacing + Math.max(0, spec.totalUnits - 2) * unitWorldSpacing;
+
+  if (fullConsistSpanWu <= minBerthWu + 0.35) {
+    return spec.totalUnits;
+  }
+
+  const endReserveWu = 0.16;
+  const availableCenterSpanWu = Math.max(0, minBerthWu - leadHalf - tailHalf - endReserveWu);
+  if (availableCenterSpanWu < locoWorldSpacing) return Math.min(2, spec.totalUnits);
+  const extraUnits = Math.floor((availableCenterSpanWu - locoWorldSpacing) / unitWorldSpacing);
+  return Math.max(3, Math.min(spec.totalUnits, 2 + extraUnits));
+}
+
+/** Builds a smooth lofted Vande Bharat aerodynamic nose hull matching LHB coach section behind the cab. */
+function buildLoftedEmuNoseGeometry(): {
+  noseGeo: THREE.BufferGeometry;
+  stripeGeo: THREE.BufferGeometry;
+  windshieldGeo: THREE.BufferGeometry;
+} {
+  const Z_BACK = -0.202;
+  const Z_CAB_START = 0.020;
+  const Z_TIP = 0.228;
+  const ROOF_SEGS = 8;
+
+  // Profile cross-section parameters at normalized nose coordinate u in [0, 1]
+  const evalSection = (u: number, pad = 0) => {
+    const wScale = u <= 0 ? 1 : Math.pow(Math.max(0, 1 - Math.pow(u, 2.25)), 0.44);
+    const floorY = 0.050 + (u <= 0 ? 0 : 0.018 * Math.pow(u, 2.4));
+    const crownY = 0.270 - (u <= 0 ? 0 : 0.174 * Math.pow(u, 1.42));
+    const hScale = Math.max(0.05, (crownY - floorY) / 0.220);
+
+    const skirtBotX = 0.092 * wScale + pad;
+    const wallX = 0.1035 * wScale + pad;
+    const eaveX = 0.091 * wScale + pad;
+
+    const ySkirt = floorY + 0.018 * hScale;
+    const yCantrail = floorY + 0.168 * hScale;
+    const yEaves = floorY + 0.194 * hScale;
+
+    // 16 CCW XY vertices around perimeter starting at bottom-center (0, floorY)
+    const pts: Array<[number, number]> = [
+      [0, floorY],
+      [skirtBotX, floorY],
+      [wallX, ySkirt],
+      [wallX, yCantrail],
+      [eaveX, yEaves],
+    ];
+    for (let r = 1; r < ROOF_SEGS; r++) {
+      const frac = 1 - (2 * r) / ROOF_SEGS; // +1 -> -1
+      const rx = eaveX * frac;
+      const ry = yEaves + (crownY - yEaves) * (1 - frac * frac);
+      pts.push([rx, ry]);
+    }
+    pts.push([-eaveX, yEaves], [-wallX, yCantrail], [-wallX, ySkirt], [-skirtBotX, floorY]);
+    return { pts, wScale, floorY, ySkirt, yCantrail, yEaves, crownY, wallX, eaveX };
+  };
+
+  const zValues = [
+    Z_BACK,
+    -0.090,
+    Z_CAB_START,
+    0.048,
+    0.076,
+    0.104,
+    0.132,
+    0.158,
+    0.180,
+    0.198,
+    0.212,
+    0.221,
+    0.226,
+  ];
+  const rings = zValues.map((z) => {
+    const u = z <= Z_CAB_START ? 0 : Math.min(0.99, (z - Z_CAB_START) / (Z_TIP - Z_CAB_START));
+    return { z, sec: evalSection(u) };
+  });
+
+  const positions: number[] = [];
+  const pushTri = (
+    ax: number,
+    ay: number,
+    az: number,
+    bx: number,
+    by: number,
+    bz: number,
+    cx: number,
+    cy: number,
+    cz: number
+  ) => {
+    positions.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+  };
+
+  const ringCount = rings[0]!.sec.pts.length;
+  for (let i = 0; i < rings.length - 1; i++) {
+    const r0 = rings[i]!;
+    const r1 = rings[i + 1]!;
+    for (let k = 0; k < ringCount; k++) {
+      const kNext = (k + 1) % ringCount;
+      const [ax, ay] = r0.sec.pts[k]!;
+      const [bx, by] = r0.sec.pts[kNext]!;
+      const [cx, cy] = r1.sec.pts[kNext]!;
+      const [dx, dy] = r1.sec.pts[k]!;
+      pushTri(ax, ay, r0.z, bx, by, r0.z, cx, cy, r1.z);
+      pushTri(ax, ay, r0.z, cx, cy, r1.z, dx, dy, r1.z);
+    }
+  }
+
+  // Rear bulkhead cap at Z_BACK (facing -Z toward trailing coach)
+  const backRing = rings[0]!;
+  const backCenterY = (backRing.sec.floorY + backRing.sec.crownY) * 0.5;
+  for (let k = 0; k < ringCount; k++) {
+    const kNext = (k + 1) % ringCount;
+    const [ax, ay] = backRing.sec.pts[k]!;
+    const [bx, by] = backRing.sec.pts[kNext]!;
+    pushTri(0, backCenterY, backRing.z, bx, by, backRing.z, ax, ay, backRing.z);
+  }
+
+  // Rounded front bullet nose cap closing smoothly at Z_TIP
+  const frontRing = rings[rings.length - 1]!;
+  const noseTipY = (frontRing.sec.floorY + frontRing.sec.crownY) * 0.5 + 0.002;
+  for (let k = 0; k < ringCount; k++) {
+    const kNext = (k + 1) % ringCount;
+    const [ax, ay] = frontRing.sec.pts[k]!;
+    const [bx, by] = frontRing.sec.pts[kNext]!;
+    pushTri(ax, ay, frontRing.z, bx, by, frontRing.z, 0, noseTipY, Z_TIP);
+  }
+
+  const noseGeo = new THREE.BufferGeometry();
+  noseGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  noseGeo.computeVertexNormals();
+  finalizeGeometry(noseGeo, 'emuNoseGeo');
+
+  // Helper to build a closed 4-corner wrap band hugging a Z slice sequence
+  const buildWrapRibbon = (
+    sliceZs: number[],
+    evalQuad: (z: number, u: number) => Array<[number, number]>,
+    label: string
+  ): THREE.BufferGeometry => {
+    const rPos: number[] = [];
+    const quads = sliceZs.map((z) => {
+      const u = z <= Z_CAB_START ? 0 : Math.min(0.99, (z - Z_CAB_START) / (Z_TIP - Z_CAB_START));
+      return { z, pts: evalQuad(z, u) };
+    });
+    for (let i = 0; i < quads.length - 1; i++) {
+      const q0 = quads[i]!;
+      const q1 = quads[i + 1]!;
+      for (let k = 0; k < 4; k++) {
+        const kn = (k + 1) % 4;
+        const [ax, ay] = q0.pts[k]!;
+        const [bx, by] = q0.pts[kn]!;
+        const [cx, cy] = q1.pts[kn]!;
+        const [dx, dy] = q1.pts[k]!;
+        rPos.push(ax, ay, q0.z, bx, by, q0.z, cx, cy, q1.z);
+        rPos.push(ax, ay, q0.z, cx, cy, q1.z, dx, dy, q1.z);
+      }
+    }
+    const qFirst = quads[0]!;
+    const [f0x, f0y] = qFirst.pts[0]!;
+    const [f1x, f1y] = qFirst.pts[1]!;
+    const [f2x, f2y] = qFirst.pts[2]!;
+    const [f3x, f3y] = qFirst.pts[3]!;
+    rPos.push(f0x, f0y, qFirst.z, f2x, f2y, qFirst.z, f1x, f1y, qFirst.z);
+    rPos.push(f0x, f0y, qFirst.z, f3x, f3y, qFirst.z, f2x, f2y, qFirst.z);
+    const qLast = quads[quads.length - 1]!;
+    const [l0x, l0y] = qLast.pts[0]!;
+    const [l1x, l1y] = qLast.pts[1]!;
+    const [l2x, l2y] = qLast.pts[2]!;
+    const [l3x, l3y] = qLast.pts[3]!;
+    rPos.push(l0x, l0y, qLast.z, l1x, l1y, qLast.z, l2x, l2y, qLast.z);
+    rPos.push(l0x, l0y, qLast.z, l2x, l2y, qLast.z, l3x, l3y, qLast.z);
+
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(rPos, 3));
+    g.computeVertexNormals();
+    return finalizeGeometry(g, label);
+  };
+
+  const stripeParts: THREE.BufferGeometry[] = [];
+  // Royal-blue waist beltline wrapping flush around both flanks and nose V-apron
+  const waistZs = [Z_BACK, -0.08, Z_CAB_START, 0.075, 0.130, 0.178, 0.212, 0.226];
+  stripeParts.push(
+    buildWrapRibbon(
+      waistZs,
+      (z, u) => {
+        const s = evalSection(u, 0.0018);
+        const noseSweep = u > 0.35 ? Math.pow((u - 0.35) / 0.65, 1.3) * 0.024 : 0;
+        const yBot = Math.max(s.floorY + 0.003, 0.098 - noseSweep);
+        const yTop = Math.min(s.crownY - 0.004, yBot + (z > 0.19 ? 0.014 : 0.016));
+        return [
+          [-s.wallX, yBot],
+          [s.wallX, yBot],
+          [s.wallX, yTop],
+          [-s.wallX, yTop],
+        ];
+      },
+      'emuWaistBandGeo'
+    )
+  );
+  // Cantrail pinstripe matching adjacent coaches (y 0.220..0.228 along body & upper cab eaves)
+  stripeParts.push(
+    buildWrapRibbon(
+      [Z_BACK, -0.08, Z_CAB_START, 0.055],
+      (_z, u) => {
+        const s = evalSection(u, 0.0015);
+        const halfW = s.wallX * 0.96;
+        const yBot = 0.220 - u * 0.012;
+        return [
+          [-halfW, yBot],
+          [halfW, yBot],
+          [halfW, yBot + 0.008],
+          [-halfW, yBot + 0.008],
+        ];
+      },
+      'emuCantrailPinGeo'
+    )
+  );
+  const stripeGeo = mergeAndDispose(stripeParts, 'emuNoseStripeGeo');
+
+  // Swept wrap-around cockpit visor + flush side saloon/cab glass ribbon matching passenger coaches
+  const windParts: THREE.BufferGeometry[] = [];
+  // Swept front cockpit windshield hugging the upper sloped nose rake
+  windParts.push(
+    buildWrapRibbon(
+      [0.068, 0.092, 0.118, 0.144, 0.166],
+      (_z, u) => {
+        const s = evalSection(u, 0);
+        const visorHalfW = s.eaveX * 0.80;
+        const topSurfY = s.crownY + 0.002;
+        const botSurfY = Math.max(s.floorY + 0.02, topSurfY - 0.028);
+        return [
+          [-visorHalfW, botSurfY],
+          [visorHalfW, botSurfY],
+          [visorHalfW * 0.88, topSurfY],
+          [-visorHalfW * 0.88, topSurfY],
+        ];
+      },
+      'emuVisorGlassGeo'
+    )
+  );
+  // Side cab & passenger window ribbon matching adjacent coach window band [0.149..0.199]
+  windParts.push(
+    buildWrapRibbon(
+      [-0.186, -0.08, Z_CAB_START, 0.048, 0.072],
+      (_z, u) => {
+        const s = evalSection(u, 0.0012);
+        const yBot = 0.149 * (u <= 0 ? 1 : 0.99);
+        const yTop = Math.min(s.yCantrail - 0.006, 0.199);
+        return [
+          [-s.wallX, yBot],
+          [s.wallX, yBot],
+          [s.wallX, yTop],
+          [-s.wallX, yTop],
+        ];
+      },
+      'emuSideGlassGeo'
+    )
+  );
+  const windshieldGeo = mergeAndDispose(windParts, 'emuWindshieldGeo');
+
+  return { noseGeo, stripeGeo, windshieldGeo };
 }
 
 export function createTrainFleetAssets() {
@@ -837,51 +1467,12 @@ export function createTrainFleetAssets() {
   }
   const locoGlassGeo = mergeAndDispose(glassParts, 'locoGlassGeo');
 
-  // Broad-gauge Vande Bharat aerodynamic driving car nose (width 0.210, crown 0.271)
-  const noseShape = new THREE.Shape();
-  noseShape.moveTo(-0.204, 0.05);
-  noseShape.lineTo(0.148, 0.05);
-  noseShape.quadraticCurveTo(0.22, 0.054, 0.224, 0.098);
-  noseShape.quadraticCurveTo(0.178, 0.224, 0.08, 0.271);
-  noseShape.lineTo(-0.204, 0.271);
-  noseShape.closePath();
-  const emuNoseGeo = new THREE.ExtrudeGeometry(noseShape, {
-    depth: 0.204,
-    bevelEnabled: true,
-    bevelThickness: 0.003,
-    bevelSize: 0.002,
-    bevelSegments: 2,
-  });
-  emuNoseGeo.translate(0, 0, -0.102);
-  emuNoseGeo.rotateY(-Math.PI / 2);
-  finalizeGeometry(emuNoseGeo, 'emuNoseGeo');
-
-  // Conforming curved royal-blue aero band hugging the Vande Bharat nose cone
-  const aeroShape = new THREE.Shape();
-  aeroShape.moveTo(-0.204, 0.088);
-  aeroShape.lineTo(0.204, 0.088);
-  aeroShape.quadraticCurveTo(0.226, 0.094, 0.223, 0.11);
-  aeroShape.quadraticCurveTo(0.198, 0.122, 0.158, 0.122);
-  aeroShape.lineTo(-0.204, 0.122);
-  aeroShape.closePath();
-  const emuNoseStripeGeo = new THREE.ExtrudeGeometry(aeroShape, {
-    depth: 0.208,
-    bevelEnabled: true,
-    bevelThickness: 0.002,
-    bevelSize: 0.001,
-    bevelSegments: 2,
-  });
-  emuNoseStripeGeo.translate(0, 0, -0.104);
-  emuNoseStripeGeo.rotateY(-Math.PI / 2);
-  finalizeGeometry(emuNoseStripeGeo, 'emuNoseStripeGeo');
-
-  // Swept aerodynamic cockpit windshield + wrap-around dark glass visor on Vande Bharat nose
-  const emuWindFront = new THREE.BoxGeometry(0.152, 0.018, 0.09);
-  emuWindFront.rotateX(0.86);
-  emuWindFront.translate(0, 0.204, 0.164);
-  const emuCabSides = new THREE.BoxGeometry(0.211, 0.046, 0.28);
-  emuCabSides.translate(0, 0.174, -0.052);
-  const emuWindshieldGeo = mergeAndDispose([emuWindFront, emuCabSides], 'emuWindshieldGeo');
+  // Broad-gauge Vande Bharat aerodynamic driving car nose (lofted cross-section matching coach crown)
+  const {
+    noseGeo: emuNoseGeo,
+    stripeGeo: emuNoseStripeGeo,
+    windshieldGeo: emuWindshieldGeo,
+  } = buildLoftedEmuNoseGeometry();
 
   // Helper building tier-accurate LHB shell, frosted toilet + saloon windows, dark window frames,
   // security bars (non-AC), end vestibule plug doors, grab rails, boarding steps & curtain drapes
@@ -1228,12 +1819,60 @@ export function createTrainFleetAssets() {
   hvacRear.translate(0, 0, -0.142);
   const roofGeo = mergeAndDispose([roofArch, hvacFront, hvacRear], 'roofGeo');
 
-  // Origin-centered dark vestibule / gangway collar positioned dynamically between coupled cars
-  const gangwayOuter = new THREE.BoxGeometry(0.116, 0.172, 0.060);
-  gangwayOuter.translate(0, 0.15, 0);
-  const gangwayRib = new THREE.BoxGeometry(0.124, 0.178, 0.011);
-  gangwayRib.translate(0, 0.15, 0);
-  const gangwayGeo = mergeAndDispose([gangwayOuter, gangwayRib], 'gangwayGeo');
+  // Normalized Z-unit ([-0.5, +0.5] after COACH_LONGITUDINAL_SCALE) full-height arched vestibule bellows:
+  // widened accordion ribs span between coupled end walls, flush with underframe (0.050) and upper roof arch.
+  const gangwaySleeveShape = new THREE.Shape();
+  gangwaySleeveShape.moveTo(-0.072, 0.050);
+  gangwaySleeveShape.lineTo(0.072, 0.050);
+  gangwaySleeveShape.lineTo(0.072, 0.244);
+  gangwaySleeveShape.quadraticCurveTo(0, 0.282, -0.072, 0.244);
+  gangwaySleeveShape.closePath();
+  const unitDepthPreScale = 1 / COACH_LONGITUDINAL_SCALE;
+  const gangwayOuter = new THREE.ExtrudeGeometry(gangwaySleeveShape, {
+    depth: unitDepthPreScale,
+    bevelEnabled: false,
+  });
+  gangwayOuter.translate(0, 0, -unitDepthPreScale * 0.5);
+
+  const gangwayRibShape = new THREE.Shape();
+  gangwayRibShape.moveTo(-0.078, 0.050);
+  gangwayRibShape.lineTo(0.078, 0.050);
+  gangwayRibShape.lineTo(0.078, 0.246);
+  gangwayRibShape.quadraticCurveTo(0, 0.288, -0.078, 0.246);
+  gangwayRibShape.closePath();
+  const ribDepthPreScale = 0.07 / COACH_LONGITUDINAL_SCALE;
+  const gangwayRibParts: THREE.BufferGeometry[] = [gangwayOuter];
+  for (const ribZNorm of [-0.32, -0.16, 0, 0.16, 0.32]) {
+    const rib = new THREE.ExtrudeGeometry(gangwayRibShape, {
+      depth: ribDepthPreScale,
+      bevelEnabled: false,
+    });
+    rib.translate(0, 0, (ribZNorm - 0.035) / COACH_LONGITUDINAL_SCALE);
+    gangwayRibParts.push(rib);
+  }
+  const gangwayGeo = mergeAndDispose(gangwayRibParts, 'gangwayGeo');
+
+  // Normalized Z-unit ([-0.5, +0.5] after COACH_LONGITUDINAL_SCALE) articulated CBC drawbar coupler,
+  // central knuckle collar, and twin air-brake jumper hoses bridging locomotive rear to first coach.
+  const locoCouplerParts: THREE.BufferGeometry[] = [];
+  const drawbarBar = new THREE.BoxGeometry(0.022, 0.016, unitDepthPreScale);
+  drawbarBar.translate(0, 0.056, 0);
+  const knuckleCollar = new THREE.BoxGeometry(0.036, 0.022, 0.28 / COACH_LONGITUDINAL_SCALE);
+  knuckleCollar.translate(0, 0.056, 0);
+  locoCouplerParts.push(drawbarBar, knuckleCollar);
+  for (const xHose of [-0.026, 0.026] as const) {
+    const airHoseBar = new THREE.CylinderGeometry(0.004, 0.004, unitDepthPreScale, 8);
+    airHoseBar.rotateX(Math.PI / 2);
+    airHoseBar.translate(xHose, 0.046, 0);
+    locoCouplerParts.push(airHoseBar);
+  }
+  for (const xBufRod of [-0.052, 0.052] as const) {
+    const bufTie = new THREE.CylinderGeometry(0.0045, 0.0045, unitDepthPreScale, 8);
+    bufTie.rotateX(Math.PI / 2);
+    bufTie.translate(xBufRod, 0.058, 0);
+    locoCouplerParts.push(bufTie);
+  }
+  const locoCouplerGeo = mergeAndDispose(locoCouplerParts, 'locoCouplerGeo');
 
   // Compact single-arm Faiveley pantograph seated on 0.270 roof crown meeting 0.50 OHE wire (0.14 + 0.36; gap ~1/3 train height)
   const pantoParts: THREE.BufferGeometry[] = [];
@@ -1338,15 +1977,17 @@ export function createTrainFleetAssets() {
   const locoMarkerGeo = mergeAndDispose(markerParts, 'locoMarkerGeo');
 
   // Vande Bharat streamlined nose twin projector headlights + upper brow marker
-  const emuHlLeft = new THREE.BoxGeometry(0.028, 0.014, 0.012);
-  emuHlLeft.rotateY(0.18);
-  emuHlLeft.translate(-0.058, 0.132, 0.206);
-  const emuHlRight = new THREE.BoxGeometry(0.028, 0.014, 0.012);
-  emuHlRight.rotateY(-0.18);
-  emuHlRight.translate(0.058, 0.132, 0.206);
-  const emuHlTop = new THREE.BoxGeometry(0.036, 0.01, 0.01);
+  const emuHlLeft = new THREE.BoxGeometry(0.026, 0.013, 0.012);
+  emuHlLeft.rotateY(0.42);
+  emuHlLeft.rotateX(0.22);
+  emuHlLeft.translate(-0.040, 0.112, 0.202);
+  const emuHlRight = new THREE.BoxGeometry(0.026, 0.013, 0.012);
+  emuHlRight.rotateY(-0.42);
+  emuHlRight.rotateX(0.22);
+  emuHlRight.translate(0.040, 0.112, 0.202);
+  const emuHlTop = new THREE.BoxGeometry(0.032, 0.009, 0.01);
   emuHlTop.rotateX(0.45);
-  emuHlTop.translate(0, 0.252, 0.112);
+  emuHlTop.translate(0, 0.246, 0.072);
   const emuHeadlightGeo = mergeAndDispose([emuHlLeft, emuHlRight, emuHlTop], 'emuHeadlightGeo');
 
   const hitBoxGeo = finalizeGeometry(
@@ -2288,6 +2929,7 @@ export function createTrainFleetAssets() {
     stripeGeo,
     roofGeo,
     gangwayGeo,
+    locoCouplerGeo,
     pantographGeo,
     headlightGeo,
     emuHeadlightGeo,
@@ -2402,9 +3044,9 @@ export function createTrainFleetAssets() {
     metalness: 0.2,
   });
   const gangwayMat = new THREE.MeshStandardMaterial({
-    color: '#0b1120',
-    roughness: 0.92,
-    metalness: 0.06,
+    color: '#263244',
+    roughness: 0.76,
+    metalness: 0.14,
   });
   const pantoMat = new THREE.MeshStandardMaterial({
     color: '#e2e8f0',
@@ -2503,6 +3145,7 @@ export function createTrainFleetAssets() {
       stripeGeo,
       roofGeo,
       gangwayGeo,
+      locoCouplerGeo,
       pantographGeo,
       headlightGeo,
       emuHeadlightGeo,
@@ -2586,6 +3229,7 @@ export interface UnitRenderSlot {
   stripeSlot: number | null;
   roofSlot: number | null;
   gangwaySlot: number | null;
+  locoCouplerSlot: number | null;
   pantoSlot: number | null;
   headlightSlot: number | null;
   emuHeadlightSlot: number | null;
@@ -2638,6 +3282,7 @@ export interface ConsistRenderLayout {
     stripeCount: number;
     roofCount: number;
     gangwayCount: number;
+    locoCouplerCount: number;
     pantoCount: number;
     headlightCount: number;
     emuHeadlightCount: number;
@@ -2713,6 +3358,7 @@ export function buildConsistRenderLayout(trains: Train[]): ConsistRenderLayout {
   let stripeCount = 0;
   let roofCount = 0;
   let gangwayCount = 0;
+  let locoCouplerCount = 0;
   let pantoCount = 0;
   let headlightCount = 0;
   let emuHeadlightCount = 0;
@@ -2730,6 +3376,7 @@ export function buildConsistRenderLayout(trains: Train[]): ConsistRenderLayout {
       const isCoach = !isEmuNose && !isLoco;
       const hasPanto = spec.pantographUnits.includes(u);
       const hasGangway = !isLast && !isLoco;
+      const hasLocoCoupler = isLoco && spec.totalUnits > 1;
       const unitSpacingKm = u === 1 && !spec.isEmu ? LOCO_COACH_SPACING_KM : spec.carSpacingKm;
       const unitMeta = unitSpecs[u];
       const furnitureKind: CabinFurnitureKind = isCoach
@@ -2797,6 +3444,7 @@ export function buildConsistRenderLayout(trains: Train[]): ConsistRenderLayout {
         stripeSlot: isCoach ? stripeCount++ : null,
         roofSlot: isCoach ? roofCount++ : null,
         gangwaySlot: hasGangway ? gangwayCount++ : null,
+        locoCouplerSlot: hasLocoCoupler ? locoCouplerCount++ : null,
         pantoSlot: hasPanto ? pantoCount++ : null,
         headlightSlot: isLoco ? headlightCount++ : null,
         emuHeadlightSlot: spec.isEmu && isFirst ? emuHeadlightCount++ : null,
@@ -2851,6 +3499,7 @@ export function buildConsistRenderLayout(trains: Train[]): ConsistRenderLayout {
       stripeCount,
       roofCount,
       gangwayCount,
+      locoCouplerCount,
       pantoCount,
       headlightCount,
       emuHeadlightCount,
@@ -3005,6 +3654,8 @@ export function TrainFleet({
   stations,
   trains,
   telemetryByTrain,
+  assignedPlatformsByTrain,
+  cameraMode = 'OVERVIEW',
   simSpeed = 1,
   selectedTrainNumber,
   selectedCoachUnitIdx = null,
@@ -3061,12 +3712,17 @@ export function TrainFleet({
   const stripeMeshRef = useRef<THREE.InstancedMesh>(null);
   const roofMeshRef = useRef<THREE.InstancedMesh>(null);
   const gangwayMeshRef = useRef<THREE.InstancedMesh>(null);
+  const locoCouplerMeshRef = useRef<THREE.InstancedMesh>(null);
   const pantoMeshRef = useRef<THREE.InstancedMesh>(null);
   const headlightMeshRef = useRef<THREE.InstancedMesh>(null);
   const emuHeadlightMeshRef = useRef<THREE.InstancedMesh>(null);
 
   const telemetryRef = useRef(telemetryByTrain);
   telemetryRef.current = telemetryByTrain;
+  const assignedPlatformsRef = useRef(assignedPlatformsByTrain);
+  assignedPlatformsRef.current = assignedPlatformsByTrain;
+  const cameraModeRef = useRef(cameraMode);
+  cameraModeRef.current = cameraMode;
   const simSpeedRef = useRef(simSpeed);
   simSpeedRef.current = simSpeed;
   const selectedTrainRef = useRef(selectedTrainNumber);
@@ -3078,6 +3734,35 @@ export function TrainFleet({
   const smoothKmByTrainRef = useRef<Record<string, number>>({});
   const badgeLodTierRef = useRef<TrainBadgeLodTier>('SELECTED_ONLY');
   const [badgeLodTier, setBadgeLodTier] = useState<TrainBadgeLodTier>('SELECTED_ONLY');
+  const badgeDeclutterRef = useRef<DeclutteredBadgeDecision>({ hiddenMask: 0, compactMask: 0 });
+  const [badgeDeclutter, setBadgeDeclutter] = useState<DeclutteredBadgeDecision>({
+    hiddenMask: 0,
+    compactMask: 0,
+  });
+  const offscreenBadgeMaskRef = useRef(0);
+  const [offscreenBadgeMask, setOffscreenBadgeMask] = useState(0);
+
+  const visibleTrainMask = useMemo(
+    () =>
+      computeTerminalTrainVisibilityMask(
+        trains,
+        telemetryByTrain,
+        stations,
+        assignedPlatformsByTrain,
+        corridor.totalDistanceKm,
+        selectedTrainNumber
+      ),
+    [
+      assignedPlatformsByTrain,
+      corridor.totalDistanceKm,
+      selectedTrainNumber,
+      stations,
+      telemetryByTrain,
+      trains,
+    ]
+  );
+  const visibleTrainMaskRef = useRef(visibleTrainMask);
+  visibleTrainMaskRef.current = visibleTrainMask;
 
   const corridorBounds = useMemo(() => {
     const box = new THREE.Box3();
@@ -3157,6 +3842,46 @@ export function TrainFleet({
   // Precompute flat InstancedMesh slot layout for all trains and their category consists
   const consistLayout = useMemo(() => buildConsistRenderLayout(trains), [trains]);
 
+  const berthUnitsByTrain = useMemo(() => {
+    const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+    return consistLayout.specsByTrain.map((spec) =>
+      computeStationBerthUnitLimit(stations, corridor.totalDistanceKm, safeWuPerKm, spec)
+    );
+  }, [consistLayout.specsByTrain, corridor.totalDistanceKm, stations, wuPerKm]);
+  const berthUnitsByTrainRef = useRef(berthUnitsByTrain);
+  berthUnitsByTrainRef.current = berthUnitsByTrain;
+
+  const stationThroatExclusions = useMemo(() => {
+    const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+    const consistLenKmByTrain: Record<string, number> = {};
+    trains.forEach((train, trainIdx) => {
+      const spec = consistLayout.specsByTrain[trainIdx]!;
+      const activeUnits = berthUnitsByTrain[trainIdx] ?? spec.totalUnits;
+      const unitSpacingKm =
+        computeCoupledWorldSpacing(spec.carSpacingKm, safeWuPerKm, false) / safeWuPerKm;
+      consistLenKmByTrain[train.trainNumber] = Math.max(0, activeUnits - 1) * unitSpacingKm;
+    });
+    return resolveStationViewThroatExclusions(
+      stations,
+      trains,
+      telemetryByTrain,
+      assignedPlatformsByTrain,
+      corridor.totalDistanceKm,
+      consistLenKmByTrain
+    );
+  }, [
+    assignedPlatformsByTrain,
+    berthUnitsByTrain,
+    consistLayout.specsByTrain,
+    corridor.totalDistanceKm,
+    stations,
+    telemetryByTrain,
+    trains,
+    wuPerKm,
+  ]);
+  const stationThroatExclusionsRef = useRef(stationThroatExclusions);
+  stationThroatExclusionsRef.current = stationThroatExclusions;
+
   // Apply per-instance livery colors once whenever fleet layout changes
   useLayoutEffect(() => {
     applyConsistInstanceColors(consistLayout.slots, {
@@ -3195,15 +3920,25 @@ export function TrainFleet({
         };
       }
       const spec = consistLayout.specsByTrain[trainIdx]!;
+      const activeUnits = berthUnitsByTrain[trainIdx] ?? spec.totalUnits;
       const fallbackKm = train.stops[0]?.distanceKm ?? 0;
-      const rawKm = telemetryRef.current[train.trainNumber]?.currentKm ?? fallbackKm;
-      const leadKm = mapConsistLeadKm(
+      const throatHold = stationThroatExclusionsRef.current.holdsByTrain[train.trainNumber];
+      const rawKm = throatHold
+        ? throatHold.heldRawKm
+        : (telemetryRef.current[train.trainNumber]?.currentKm ?? fallbackKm);
+      let leadKm = mapConsistLeadKm(
         rawKm,
-        spec.totalUnits,
+        activeUnits,
         spec.carSpacingKm,
         train.direction,
         corridor.totalDistanceKm
       );
+      if (throatHold?.maxLeadKm !== undefined) {
+        leadKm = Math.min(leadKm, throatHold.maxLeadKm);
+      }
+      if (throatHold?.minLeadKm !== undefined) {
+        leadKm = Math.max(leadKm, throatHold.minLeadKm);
+      }
       const pose = trainPoseMapRef.current[train.trainNumber]!;
       computeTrackPoseInto(
         curve,
@@ -3214,7 +3949,9 @@ export function TrainFleet({
         pose.position,
         pose.tangent,
         pose.lateral,
-        spec.isEmu ? BOGIE_HALF_SPAN_KM : LOCO_BOGIE_HALF_SPAN_KM
+        spec.isEmu ? BOGIE_HALF_SPAN_KM : LOCO_BOGIE_HALF_SPAN_KM,
+        stationThroatExclusionsRef.current.stickyPlatformByTrain[train.trainNumber] ??
+          assignedPlatformsRef.current?.[train.trainNumber]
       );
     });
   }, [consistLayout, corridor.totalDistanceKm, curve, stations, trainPoseMapRef, trains]);
@@ -3229,6 +3966,33 @@ export function TrainFleet({
     if (nextLodTier !== badgeLodTierRef.current) {
       badgeLodTierRef.current = nextLodTier;
       setBadgeLodTier(nextLodTier);
+    }
+    const visibleMask = visibleTrainMaskRef.current;
+    const declutter = computeDeclutteredTrainBadges(
+      trains,
+      trainPoseMapRef.current,
+      telemetryRef.current,
+      visibleMask,
+      nextLodTier,
+      selectedTrainRef.current
+    );
+    if (
+      declutter.hiddenMask !== badgeDeclutterRef.current.hiddenMask ||
+      declutter.compactMask !== badgeDeclutterRef.current.compactMask
+    ) {
+      badgeDeclutterRef.current = declutter;
+      setBadgeDeclutter(declutter);
+    }
+    const nextOffscreenMask = computeOffscreenTrainBadgeMask(
+      trains,
+      trainPoseMapRef.current,
+      visibleMask,
+      rootState.camera,
+      cameraModeRef.current
+    );
+    if (nextOffscreenMask !== offscreenBadgeMaskRef.current) {
+      offscreenBadgeMaskRef.current = nextOffscreenMask;
+      setOffscreenBadgeMask(nextOffscreenMask);
     }
     const currentTelemetry = telemetryRef.current;
     const activeSimSpeed = simSpeedRef.current;
@@ -3285,48 +4049,81 @@ export function TrainFleet({
     let seatBadgesUpdatedThisFrame = false;
     const roofMesh = roofMeshRef.current;
     const gangwayMesh = gangwayMeshRef.current;
+    const locoCouplerMesh = locoCouplerMeshRef.current;
     const pantoMesh = pantoMeshRef.current;
     const headlightMesh = headlightMeshRef.current;
     const emuHeadlightMesh = emuHeadlightMeshRef.current;
 
     let curUnitKm = 0;
     let prevGangwaySlot: number | null = null;
+    let prevLocoCouplerSlot: number | null = null;
 
     for (const slot of consistLayout.slots) {
       const train = trains[slot.trainIdx];
       const spec = consistLayout.specsByTrain[slot.trainIdx];
       if (!train || !spec) continue;
 
+      const activeUnits = berthUnitsByTrainRef.current[slot.trainIdx] ?? spec.totalUnits;
+      const isUnitWithinBerth = slot.unitIdx < activeUnits;
+      const isTrainVisible =
+        isUnitWithinBerth && (slot.trainIdx >= 30 || (visibleMask & (1 << slot.trainIdx)) !== 0);
+      const exclusions = stationThroatExclusionsRef.current;
+      const trainPlatformOverrides =
+        exclusions.stickyPlatformByTrain[train.trainNumber] ??
+        assignedPlatformsRef.current?.[train.trainNumber];
+      const throatHold = exclusions.holdsByTrain[train.trainNumber];
       if (slot.unitIdx === 0) {
         const tel = currentTelemetry[train.trainNumber];
-        const targetKm = tel?.currentKm ?? train.stops[0]?.distanceKm ?? 0;
-        const smoothRawKm = advanceSmoothRenderKm(
-          smoothKmMap[train.trainNumber],
-          targetKm,
-          tel?.speedKmph ?? 0,
-          train.direction,
-          activeSimSpeed,
-          dtSec,
-          corridor.totalDistanceKm
-        );
+        const targetKm = throatHold
+          ? throatHold.heldRawKm
+          : (tel?.currentKm ?? train.stops[0]?.distanceKm ?? 0);
+        const smoothRawKm = throatHold
+          ? throatHold.heldRawKm
+          : advanceSmoothRenderKm(
+              smoothKmMap[train.trainNumber],
+              targetKm,
+              tel?.speedKmph ?? 0,
+              train.direction,
+              activeSimSpeed,
+              dtSec,
+              corridor.totalDistanceKm
+            );
         smoothKmMap[train.trainNumber] = smoothRawKm;
+        const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+        const leadSpacingKm =
+          computeCoupledWorldSpacing(spec.carSpacingKm, safeWuPerKm, false) / safeWuPerKm;
         curUnitKm = mapConsistLeadKm(
           smoothRawKm,
-          spec.totalUnits,
-          spec.carSpacingKm,
+          activeUnits,
+          leadSpacingKm,
           train.direction,
           corridor.totalDistanceKm
         );
+        if (throatHold?.maxLeadKm !== undefined) {
+          curUnitKm = Math.min(curUnitKm, throatHold.maxLeadKm);
+        }
+        if (throatHold?.minLeadKm !== undefined) {
+          curUnitKm = Math.max(curUnitKm, throatHold.minLeadKm);
+        }
       } else {
+        const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+        const isLocoToCoachGap = slot.unitIdx === 1 && !spec.isEmu;
+        const worldCarSpacing = computeCoupledWorldSpacing(
+          slot.carSpacingKm,
+          safeWuPerKm,
+          isLocoToCoachGap
+        );
+        const spacingKm = worldCarSpacing / safeWuPerKm;
         curUnitKm = advanceCoupledUnitKm(
           curve,
           train,
           stations,
           curUnitKm,
           _prevPos,
-          slot.carSpacingKm,
-          slot.carSpacingKm * wuPerKm,
-          corridor.totalDistanceKm
+          spacingKm,
+          worldCarSpacing,
+          corridor.totalDistanceKm,
+          trainPlatformOverrides
         );
       }
 
@@ -3339,7 +4136,8 @@ export function TrainFleet({
         _pos,
         _tan,
         _lat,
-        slot.locoSlot !== null ? LOCO_BOGIE_HALF_SPAN_KM : BOGIE_HALF_SPAN_KM
+        slot.locoSlot !== null ? LOCO_BOGIE_HALF_SPAN_KM : BOGIE_HALF_SPAN_KM,
+        trainPlatformOverrides
       );
 
       if (slot.unitIdx === 0) {
@@ -3359,18 +4157,38 @@ export function TrainFleet({
       } else if (prevGangwaySlot !== null && gangwayMesh) {
         const prevHalfLen =
           slot.unitIdx === 1 && !spec.isEmu ? LOCOMOTIVE_SCENE_HALF_LEN : COACH_SCENE_HALF_LEN;
-        _gRear.copy(_prevPos).addScaledVector(_prevTan, -(prevHalfLen - 0.002));
-        _gFront.copy(_pos).addScaledVector(_tan, COACH_SCENE_HALF_LEN - 0.002);
+        _gRear.copy(_prevPos).addScaledVector(_prevTan, -prevHalfLen);
+        _gFront.copy(_pos).addScaledVector(_tan, COACH_SCENE_HALF_LEN);
+        const gangwaySpanLen = computeGangwaySpanLength(_gRear, _gFront);
         _gPos.addVectors(_gRear, _gFront).multiplyScalar(0.5);
         _dummy.position.copy(_gPos);
         _dummy.lookAt(_gRear);
+        _dummy.scale.set(1, 1, gangwaySpanLen);
         _dummy.updateMatrix();
-        gangwayMesh.setMatrixAt(prevGangwaySlot, _dummy.matrix);
+        const showGangway = isTrainVisible && slot.unitIdx < activeUnits;
+        gangwayMesh.setMatrixAt(prevGangwaySlot, showGangway ? _dummy.matrix : _hiddenMatrix);
+        _dummy.scale.set(1, 1, 1);
+      } else if (prevLocoCouplerSlot !== null && locoCouplerMesh) {
+        _gRear.copy(_prevPos).addScaledVector(_prevTan, -LOCOMOTIVE_SCENE_HALF_LEN);
+        _gFront.copy(_pos).addScaledVector(_tan, COACH_SCENE_HALF_LEN);
+        const couplerSpanLen = computeGangwaySpanLength(_gRear, _gFront);
+        _gPos.addVectors(_gRear, _gFront).multiplyScalar(0.5);
+        _dummy.position.copy(_gPos);
+        _dummy.lookAt(_gRear);
+        _dummy.scale.set(1, 1, couplerSpanLen);
+        _dummy.updateMatrix();
+        const showCoupler = isTrainVisible && slot.unitIdx < activeUnits;
+        locoCouplerMesh.setMatrixAt(
+          prevLocoCouplerSlot,
+          showCoupler ? _dummy.matrix : _hiddenMatrix
+        );
+        _dummy.scale.set(1, 1, 1);
       }
 
       _prevPos.copy(_pos);
       _prevTan.copy(_tan);
       prevGangwaySlot = slot.gangwaySlot;
+      prevLocoCouplerSlot = slot.locoCouplerSlot;
 
       _dummy.position.copy(_pos);
       if (slot.reverseNose) {
@@ -3381,80 +4199,82 @@ export function TrainFleet({
       _dummy.lookAt(_look);
       _dummy.updateMatrix();
 
-      if (slot.bogieSlot !== null && bogieMesh) bogieMesh.setMatrixAt(slot.bogieSlot, _dummy.matrix);
+      const unitMatrix = isTrainVisible ? _dummy.matrix : _hiddenMatrix;
+      if (slot.bogieSlot !== null && bogieMesh) bogieMesh.setMatrixAt(slot.bogieSlot, unitMatrix);
       if (slot.locoBogieSlot !== null && locoBogieMesh) {
-        locoBogieMesh.setMatrixAt(slot.locoBogieSlot, _dummy.matrix);
+        locoBogieMesh.setMatrixAt(slot.locoBogieSlot, unitMatrix);
       }
-      if (slot.locoSlot !== null && locoMesh) locoMesh.setMatrixAt(slot.locoSlot, _dummy.matrix);
+      if (slot.locoSlot !== null && locoMesh) locoMesh.setMatrixAt(slot.locoSlot, unitMatrix);
       if (slot.locoRoofSlot !== null && locoRoofMesh) {
-        locoRoofMesh.setMatrixAt(slot.locoRoofSlot, _dummy.matrix);
+        locoRoofMesh.setMatrixAt(slot.locoRoofSlot, unitMatrix);
       }
       if (slot.locoGlassSlot !== null && locoGlassMesh) {
-        locoGlassMesh.setMatrixAt(slot.locoGlassSlot, _dummy.matrix);
+        locoGlassMesh.setMatrixAt(slot.locoGlassSlot, unitMatrix);
       }
       if (slot.locoStripeSlot !== null && locoStripeMesh) {
-        locoStripeMesh.setMatrixAt(slot.locoStripeSlot, _dummy.matrix);
+        locoStripeMesh.setMatrixAt(slot.locoStripeSlot, unitMatrix);
       }
       if (slot.locoHardwareSlot !== null && locoHardwareMesh) {
-        locoHardwareMesh.setMatrixAt(slot.locoHardwareSlot, _dummy.matrix);
+        locoHardwareMesh.setMatrixAt(slot.locoHardwareSlot, unitMatrix);
       }
       if (slot.locoMarkerSlot !== null && locoMarkerMesh) {
-        locoMarkerMesh.setMatrixAt(slot.locoMarkerSlot, _dummy.matrix);
+        locoMarkerMesh.setMatrixAt(slot.locoMarkerSlot, unitMatrix);
       }
-      if (slot.emuNoseSlot !== null && emuMesh) emuMesh.setMatrixAt(slot.emuNoseSlot, _dummy.matrix);
+      if (slot.emuNoseSlot !== null && emuMesh) emuMesh.setMatrixAt(slot.emuNoseSlot, unitMatrix);
       if (slot.emuNoseStripeSlot !== null && emuStripeMesh) {
-        emuStripeMesh.setMatrixAt(slot.emuNoseStripeSlot, _dummy.matrix);
+        emuStripeMesh.setMatrixAt(slot.emuNoseStripeSlot, unitMatrix);
       }
       if (slot.emuWindshieldSlot !== null && emuWindshieldMesh) {
-        emuWindshieldMesh.setMatrixAt(slot.emuWindshieldSlot, _dummy.matrix);
+        emuWindshieldMesh.setMatrixAt(slot.emuWindshieldSlot, unitMatrix);
       }
-      if (slot.coachSlot !== null && coachMesh) coachMesh.setMatrixAt(slot.coachSlot, _dummy.matrix);
+      if (slot.coachSlot !== null && coachMesh) coachMesh.setMatrixAt(slot.coachSlot, unitMatrix);
       if (slot.coachWindowSlot !== null && coachWindowMesh) {
-        coachWindowMesh.setMatrixAt(slot.coachWindowSlot, _dummy.matrix);
+        coachWindowMesh.setMatrixAt(slot.coachWindowSlot, unitMatrix);
       }
       if (slot.coachFrameSlot !== null && coachFrameMesh) {
-        coachFrameMesh.setMatrixAt(slot.coachFrameSlot, _dummy.matrix);
+        coachFrameMesh.setMatrixAt(slot.coachFrameSlot, unitMatrix);
       }
       const allowInterior =
-        slot.coachSlSlot !== null ||
-        (train.trainNumber === selTrainNo && slot.unitIdx === selCoachIdx);
+        isTrainVisible &&
+        (slot.coachSlSlot !== null ||
+          (train.trainNumber === selTrainNo && slot.unitIdx === selCoachIdx));
       const interiorMatrix = allowInterior ? _dummy.matrix : _hiddenMatrix;
 
       if (slot.coachCurtainSlot !== null && coachCurtainMesh) {
         coachCurtainMesh.setMatrixAt(slot.coachCurtainSlot, interiorMatrix);
       }
       if (slot.coach1aSlot !== null && coach1aMesh) {
-        coach1aMesh.setMatrixAt(slot.coach1aSlot, _dummy.matrix);
+        coach1aMesh.setMatrixAt(slot.coach1aSlot, unitMatrix);
       }
       if (slot.coach1aWindowSlot !== null && coach1aWindowMesh) {
-        coach1aWindowMesh.setMatrixAt(slot.coach1aWindowSlot, _dummy.matrix);
+        coach1aWindowMesh.setMatrixAt(slot.coach1aWindowSlot, unitMatrix);
       }
       if (slot.coach1aFrameSlot !== null && coach1aFrameMesh) {
-        coach1aFrameMesh.setMatrixAt(slot.coach1aFrameSlot, _dummy.matrix);
+        coach1aFrameMesh.setMatrixAt(slot.coach1aFrameSlot, unitMatrix);
       }
       if (slot.coach1aCurtainSlot !== null && coach1aCurtainMesh) {
         coach1aCurtainMesh.setMatrixAt(slot.coach1aCurtainSlot, interiorMatrix);
       }
       if (slot.coachSlSlot !== null && coachSlMesh) {
-        coachSlMesh.setMatrixAt(slot.coachSlSlot, _dummy.matrix);
+        coachSlMesh.setMatrixAt(slot.coachSlSlot, unitMatrix);
       }
       if (slot.coachSlWindowSlot !== null && coachSlWindowMesh) {
-        coachSlWindowMesh.setMatrixAt(slot.coachSlWindowSlot, _dummy.matrix);
+        coachSlWindowMesh.setMatrixAt(slot.coachSlWindowSlot, unitMatrix);
       }
       if (slot.coachSlFrameSlot !== null && coachSlFrameMesh) {
-        coachSlFrameMesh.setMatrixAt(slot.coachSlFrameSlot, _dummy.matrix);
+        coachSlFrameMesh.setMatrixAt(slot.coachSlFrameSlot, unitMatrix);
       }
       if (slot.emuWindowSlot !== null && emuWindowMesh) {
-        emuWindowMesh.setMatrixAt(slot.emuWindowSlot, _dummy.matrix);
+        emuWindowMesh.setMatrixAt(slot.emuWindowSlot, unitMatrix);
       }
       if (slot.emuFrameSlot !== null && emuFrameMesh) {
-        emuFrameMesh.setMatrixAt(slot.emuFrameSlot, _dummy.matrix);
+        emuFrameMesh.setMatrixAt(slot.emuFrameSlot, unitMatrix);
       }
       if (slot.coachSkirtSlot !== null && coachSkirtMesh) {
-        coachSkirtMesh.setMatrixAt(slot.coachSkirtSlot, _dummy.matrix);
+        coachSkirtMesh.setMatrixAt(slot.coachSkirtSlot, unitMatrix);
       }
       if (slot.coachBoardSlot !== null && coachBoardMesh) {
-        coachBoardMesh.setMatrixAt(slot.coachBoardSlot, _dummy.matrix);
+        coachBoardMesh.setMatrixAt(slot.coachBoardSlot, unitMatrix);
       }
       if (slot.cabinSlot !== null && cabinMesh) {
         cabinMesh.setMatrixAt(slot.cabinSlot, interiorMatrix);
@@ -3554,15 +4374,15 @@ export function TrainFleet({
         seatUpdatedThisFrame = true;
       }
       if (slot.stripeSlot !== null && stripeMesh) {
-        stripeMesh.setMatrixAt(slot.stripeSlot, _dummy.matrix);
+        stripeMesh.setMatrixAt(slot.stripeSlot, unitMatrix);
       }
-      if (slot.roofSlot !== null && roofMesh) roofMesh.setMatrixAt(slot.roofSlot, _dummy.matrix);
-      if (slot.pantoSlot !== null && pantoMesh) pantoMesh.setMatrixAt(slot.pantoSlot, _dummy.matrix);
+      if (slot.roofSlot !== null && roofMesh) roofMesh.setMatrixAt(slot.roofSlot, unitMatrix);
+      if (slot.pantoSlot !== null && pantoMesh) pantoMesh.setMatrixAt(slot.pantoSlot, unitMatrix);
       if (slot.headlightSlot !== null && headlightMesh) {
-        headlightMesh.setMatrixAt(slot.headlightSlot, _dummy.matrix);
+        headlightMesh.setMatrixAt(slot.headlightSlot, unitMatrix);
       }
       if (slot.emuHeadlightSlot !== null && emuHeadlightMesh) {
-        emuHeadlightMesh.setMatrixAt(slot.emuHeadlightSlot, _dummy.matrix);
+        emuHeadlightMesh.setMatrixAt(slot.emuHeadlightSlot, unitMatrix);
       }
     }
 
@@ -3617,6 +4437,7 @@ export function TrainFleet({
     if (stripeMesh) stripeMesh.instanceMatrix.needsUpdate = true;
     if (roofMesh) roofMesh.instanceMatrix.needsUpdate = true;
     if (gangwayMesh) gangwayMesh.instanceMatrix.needsUpdate = true;
+    if (locoCouplerMesh) locoCouplerMesh.instanceMatrix.needsUpdate = true;
     if (pantoMesh) pantoMesh.instanceMatrix.needsUpdate = true;
     if (headlightMesh) headlightMesh.instanceMatrix.needsUpdate = true;
     if (emuHeadlightMesh) emuHeadlightMesh.instanceMatrix.needsUpdate = true;
@@ -4042,6 +4863,18 @@ export function TrainFleet({
           frustumCulled={false}
         />
       )}
+      {counts.locoCouplerCount > 0 && (
+        <instancedMesh
+          key={`loco-couplers-${counts.locoCouplerCount}`}
+          ref={locoCouplerMeshRef}
+          args={[
+            shared.geometries.locoCouplerGeo,
+            shared.materials.locoTrimMat,
+            counts.locoCouplerCount,
+          ]}
+          frustumCulled={false}
+        />
+      )}
       {counts.pantoCount > 0 && (
         <instancedMesh
           key={`pantos-${counts.pantoCount}`}
@@ -4075,25 +4908,37 @@ export function TrainFleet({
         />
       )}
 
-      {/* Lightweight clickable hitboxes, selection rings, and train HUD badges */}
-      {trains.map((train) => {
+      {/* Lightweight clickable hitboxes, selection rings, and decluttered train HUD badges */}
+      {trains.map((train, trainIdx) => {
+        const isTrainVisible = trainIdx >= 30 || (visibleTrainMask & (1 << trainIdx)) !== 0;
         const isSelected = selectedTrainNumber === train.trainNumber;
         const telemetry = telemetryByTrain[train.trainNumber];
+        const isBadgeHiddenByCluster =
+          trainIdx < 30 && (badgeDeclutter.hiddenMask & (1 << trainIdx)) !== 0;
+        const isBadgeOffscreen =
+          trainIdx < 30 && (offscreenBadgeMask & (1 << trainIdx)) !== 0;
+        const isBadgeCompacted =
+          trainIdx < 30 && (badgeDeclutter.compactMask & (1 << trainIdx)) !== 0;
+        const effectiveCompactBadge = badgeLodTier !== 'FULL' || isBadgeCompacted;
 
         return (
           <group
             key={train.trainNumber}
+            visible={isTrainVisible}
             ref={(el) => {
               leadGroupRefs.current[train.trainNumber] = el;
             }}
             onClick={(e) => {
+              if (!isTrainVisible) return;
               e.stopPropagation();
               onSelectTrain(train.trainNumber);
             }}
           >
-            <mesh geometry={shared.geometries.hitBoxGeo} material={shared.materials.hitBoxMat} />
+            {isTrainVisible && (
+              <mesh geometry={shared.geometries.hitBoxGeo} material={shared.materials.hitBoxMat} />
+            )}
 
-            {isSelected && (
+            {isTrainVisible && isSelected && (
               <mesh
                 geometry={shared.geometries.selectionRingGeo}
                 material={shared.materials.selectionRingMat}
@@ -4102,38 +4947,42 @@ export function TrainFleet({
               />
             )}
 
-            {showTrainLabels && shouldRenderTrainBadge(badgeLodTier, isSelected) && (
-              <Html position={[0, 0.6, 0]} center zIndexRange={[20, 0]}>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectTrain(train.trainNumber);
-                  }}
-                  className={`pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border shadow-md transition-colors ${
-                    badgeLodTier === 'FULL'
-                      ? 'px-2 py-0.5 text-[10px] font-medium'
-                      : 'px-1.5 py-0.5 text-[9px] font-semibold'
-                  } ${
-                    isSelected
-                      ? 'border-sky-400 bg-sky-950/95 text-sky-100'
-                      : 'border-slate-700 bg-slate-950/85 text-slate-200 hover:border-sky-400'
-                  }`}
-                >
-                  <span className="font-mono font-bold text-sky-300">{train.trainNumber}</span>
-                  {badgeLodTier === 'FULL' && (
-                    <>
-                      <span>{train.name}</span>
-                      {telemetry && (
-                        <span className="font-mono text-[9px] text-emerald-400">
-                          {Math.round(telemetry.speedKmph)} km/h
-                        </span>
-                      )}
-                    </>
-                  )}
-                </button>
-              </Html>
-            )}
+            {isTrainVisible &&
+              showTrainLabels &&
+              !isBadgeHiddenByCluster &&
+              !isBadgeOffscreen &&
+              shouldRenderTrainBadge(badgeLodTier, isSelected) && (
+                <Html position={[0, 0.6, 0]} center zIndexRange={isSelected ? [30, 0] : [20, 0]}>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectTrain(train.trainNumber);
+                    }}
+                    className={`pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border shadow-md transition-colors ${
+                      !effectiveCompactBadge
+                        ? 'px-2 py-0.5 text-[10px] font-medium'
+                        : 'px-1.5 py-0.5 text-[9px] font-semibold'
+                    } ${
+                      isSelected
+                        ? 'border-sky-400 bg-sky-950/95 text-sky-100'
+                        : 'border-slate-700 bg-slate-950/85 text-slate-200 hover:border-sky-400'
+                    }`}
+                  >
+                    <span className="font-mono font-bold text-sky-300">{train.trainNumber}</span>
+                    {!effectiveCompactBadge && (
+                      <>
+                        <span>{train.name}</span>
+                        {SHOW_ONBOARD_SPEED_IN_BADGES && telemetry && (
+                          <span className="font-mono text-[9px] text-emerald-400">
+                            {Math.round(telemetry.speedKmph)} km/h
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </button>
+                </Html>
+              )}
           </group>
         );
       })}

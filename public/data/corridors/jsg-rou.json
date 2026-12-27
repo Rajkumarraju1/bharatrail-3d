@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "JSG-ROU",
+    "name": "Jharsuguda Jn – Rajgangpur – Rourkela Jn Corridor",
+    "zones": [
+      "SER"
+    ],
+    "totalDistanceKm": 101,
+    "waypoints": [
+      {
+        "lat": 21.8559,
+        "lng": 84.0273,
+        "worldX": 2155.32,
+        "worldY": 1.65,
+        "worldZ": -3896.6
+      },
+      {
+        "lat": 21.8956,
+        "lng": 84.0932,
+        "worldX": 2183.57,
+        "worldY": 1.69,
+        "worldZ": -3914.06
+      },
+      {
+        "lat": 21.9353,
+        "lng": 84.1591,
+        "worldX": 2211.82,
+        "worldY": 1.74,
+        "worldZ": -3931.53
+      },
+      {
+        "lat": 21.975,
+        "lng": 84.225,
+        "worldX": 2240.08,
+        "worldY": 1.78,
+        "worldZ": -3949
+      },
+      {
+        "lat": 22.0227,
+        "lng": 84.345,
+        "worldX": 2291.52,
+        "worldY": 1.79,
+        "worldZ": -3969.99
+      },
+      {
+        "lat": 22.0703,
+        "lng": 84.465,
+        "worldX": 2342.97,
+        "worldY": 1.81,
+        "worldZ": -3990.93
+      },
+      {
+        "lat": 22.118,
+        "lng": 84.585,
+        "worldX": 2394.42,
+        "worldY": 1.81,
+        "worldZ": -4011.92
+      },
+      {
+        "lat": 22.1437,
+        "lng": 84.6383,
+        "worldX": 2417.27,
+        "worldY": 1.78,
+        "worldZ": -4023.23
+      },
+      {
+        "lat": 22.1693,
+        "lng": 84.6917,
+        "worldX": 2440.16,
+        "worldY": 1.75,
+        "worldZ": -4034.49
+      },
+      {
+        "lat": 22.195,
+        "lng": 84.745,
+        "worldX": 2463.01,
+        "worldY": 1.71,
+        "worldZ": -4045.8
+      },
+      {
+        "lat": 22.206,
+        "lng": 84.7843,
+        "worldX": 2479.86,
+        "worldY": 1.69,
+        "worldZ": -4050.64
+      },
+      {
+        "lat": 22.2169,
+        "lng": 84.8235,
+        "worldX": 2496.67,
+        "worldY": 1.67,
+        "worldZ": -4055.44
+      },
+      {
+        "lat": 22.2279,
+        "lng": 84.8628,
+        "worldX": 2513.52,
+        "worldY": 1.64,
+        "worldZ": -4060.28
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JSG",
+      "name": "Jharsuguda Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8559,
+      "lng": 84.0273,
+      "elevationM": 220
+    },
+    {
+      "code": "BGP",
+      "name": "Bagdehi",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.975,
+      "lng": 84.225,
+      "elevationM": 238
+    },
+    {
+      "code": "GP",
+      "name": "Rajgangpur",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.118,
+      "lng": 84.585,
+      "elevationM": 242
+    },
+    {
+      "code": "KXN",
+      "name": "Kalunga",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.195,
+      "lng": 84.745,
+      "elevationM": 228
+    },
+    {
+      "code": "ROU",
+      "name": "Rourkela Junction",
+      "distanceKm": 101,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.2279,
+      "lng": 84.8628,
+      "elevationM": 219
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18109",
+      "name": "Tatanagar–Itwari Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROU",
+          "arr": "17:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18110",
+      "name": "Itwari–Tatanagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "17:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18117",
+      "name": "Rourkela–Gunupur Rajya Rani Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROU",
+          "arr": "01:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18118",
+      "name": "Gunupur–Rourkela Rajya Rani Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "01:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22861",
+      "name": "Howrah–Kantabanji Ispat SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ROU",
+          "arr": "01:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22862",
+      "name": "Kantabanji–Howrah Ispat SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ROU",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 4
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "01:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -20,7 +20,10 @@ export interface StationBoardOverlayProps {
   clockMinsByTrain?: Record<string, number>;
   evaluatedSignals?: EvaluatedSignalsByDirection;
   selectedTrainNumber: string | null;
+  hasLiveApiKey?: boolean;
+  feedSyncing?: boolean;
   onSelectStation: (stationCode: string) => void;
+  onSyncStation?: (stationCode: string) => void;
   onFocusTrain: (trainNumber: string) => void;
   onOpenRakeExplorer: (trainNumber: string) => void;
   onClose: () => void;
@@ -86,7 +89,10 @@ export function StationBoardOverlay({
   clockMinsByTrain,
   evaluatedSignals,
   selectedTrainNumber,
+  hasLiveApiKey = false,
+  feedSyncing = false,
   onSelectStation,
+  onSyncStation,
   onFocusTrain,
   onOpenRakeExplorer,
   onClose,
@@ -98,6 +104,8 @@ export function StationBoardOverlay({
     () => stations.filter((s) => isMajorCorridorHub(s)),
     [stations]
   );
+  const originCode = stations[0]?.code ?? 'START';
+  const destCode = stations[stations.length - 1]?.code ?? 'END';
 
   const allEntries = useMemo(
     () =>
@@ -142,7 +150,9 @@ export function StationBoardOverlay({
             )}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[10px] text-slate-400">
-            <span>Km {station.distanceKm} from SBC</span>
+            <span>
+              Km {station.distanceKm} from {originCode}
+            </span>
             <span className="text-slate-600">·</span>
             <span className="text-sky-300">{station.platforms} Platforms</span>
             <span className="text-slate-600">·</span>
@@ -150,14 +160,27 @@ export function StationBoardOverlay({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close Station Board"
-          className="rounded-lg border border-slate-700 bg-slate-900/90 px-2 py-1 font-mono text-xs text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
-        >
-          ×
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {hasLiveApiKey && onSyncStation && (
+            <button
+              type="button"
+              onClick={() => onSyncStation(station.code)}
+              disabled={feedSyncing}
+              title={`On-demand live sync for ${station.code} (15-min cache)`}
+              className="rounded-lg border border-sky-500/45 bg-sky-500/15 px-2 py-1 font-mono text-[10px] font-semibold text-sky-200 transition-colors hover:bg-sky-500/25 disabled:opacity-50"
+            >
+              {feedSyncing ? 'Syncing…' : 'Sync'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Station Board"
+            className="rounded-lg border border-slate-700 bg-slate-900/90 px-2 py-1 font-mono text-xs text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
+          >
+            ×
+          </button>
+        </div>
       </div>
 
       {/* Quick Major Junction Switcher + Direction Filter */}
@@ -219,26 +242,26 @@ export function StationBoardOverlay({
           <button
             type="button"
             onClick={() => setBoardFilter('DOWN')}
-            title="DOWN corridor trains toward MAS"
+            title={`DOWN corridor trains toward ${destCode}`}
             className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
               boardFilter === 'DOWN'
                 ? 'bg-sky-500 text-slate-950'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            DOWN · → MAS
+            DOWN · → {destCode}
           </button>
           <button
             type="button"
             onClick={() => setBoardFilter('UP')}
-            title="UP corridor trains toward SBC"
+            title={`UP corridor trains toward ${originCode}`}
             className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
               boardFilter === 'UP'
                 ? 'bg-sky-500 text-slate-950'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            UP · → SBC
+            UP · → {originCode}
           </button>
         </div>
       </div>
@@ -339,8 +362,13 @@ export function StationBoardOverlay({
                         {entry.dwellRole}
                       </span>
                     )}
-                    <span className="text-slate-600">·</span>
-                    <span className="text-slate-200">{entry.speedKmph} km/h</span>
+                    {/* Speed hidden until upcoming "Are you inside?" on-board telemetry toggle */}
+                    {false && (
+                      <>
+                        <span className="text-slate-600">·</span>
+                        <span className="text-slate-200">{entry.speedKmph} km/h</span>
+                      </>
+                    )}
                     <span className="text-slate-600">·</span>
                     <span>{entry.train.category}</span>
                   </div>

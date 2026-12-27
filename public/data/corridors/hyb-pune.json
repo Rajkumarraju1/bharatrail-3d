@@ -1,0 +1,314 @@
+{
+  "corridor": {
+    "id": "HYB-PUNE",
+    "name": "Hyderabad – Pune Corridor",
+    "zones": [
+      "SCR",
+      "CR"
+    ],
+    "totalDistanceKm": 597,
+    "waypoints": [
+      {
+        "lat": 17.392,
+        "lng": 78.4673,
+        "worldX": -228.38,
+        "worldY": 3.86,
+        "worldZ": -1932.48
+      },
+      {
+        "lat": 17.338,
+        "lng": 77.9044,
+        "worldX": -469.71,
+        "worldY": 4.79,
+        "worldZ": -1908.72
+      },
+      {
+        "lat": 17.246,
+        "lng": 77.575,
+        "worldX": -610.93,
+        "worldY": 3.39,
+        "worldZ": -1868.24
+      },
+      {
+        "lat": 17.14,
+        "lng": 77.26,
+        "worldX": -745.98,
+        "worldY": 3.23,
+        "worldZ": -1821.6
+      },
+      {
+        "lat": 17.0501,
+        "lng": 76.9938,
+        "worldX": -860.1,
+        "worldY": 3.12,
+        "worldZ": -1782.04
+      },
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      },
+      {
+        "lat": 17.49,
+        "lng": 76.38,
+        "worldX": -1123.25,
+        "worldY": 3.42,
+        "worldZ": -1975.6
+      },
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      },
+      {
+        "lat": 18.0819,
+        "lng": 75.4244,
+        "worldX": -1532.94,
+        "worldY": 3.76,
+        "worldZ": -2236.04
+      },
+      {
+        "lat": 18.2994,
+        "lng": 74.7695,
+        "worldX": -1813.71,
+        "worldY": 3.86,
+        "worldZ": -2331.74
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 18.495,
+        "lng": 74.22,
+        "worldX": -2049.3,
+        "worldY": 4.04,
+        "worldZ": -2417.8
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HYB",
+      "name": "Hyderabad Deccan",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 8,
+      "lat": 17.392,
+      "lng": 78.4673,
+      "elevationM": 515
+    },
+    {
+      "code": "VKB",
+      "name": "Vikarabad Junction",
+      "distanceKm": 72,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.338,
+      "lng": 77.9044,
+      "elevationM": 638
+    },
+    {
+      "code": "TDU",
+      "name": "Tandur",
+      "distanceKm": 113,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.246,
+      "lng": 77.575,
+      "elevationM": 452
+    },
+    {
+      "code": "WADI",
+      "name": "Wadi Junction",
+      "distanceKm": 184,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.0501,
+      "lng": 76.9938,
+      "elevationM": 416
+    },
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi",
+      "distanceKm": 221,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    },
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 334,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 457
+    },
+    {
+      "code": "KWV",
+      "name": "Kurduwadi Junction",
+      "distanceKm": 413,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.0819,
+      "lng": 75.4244,
+      "elevationM": 502
+    },
+    {
+      "code": "BGVN",
+      "name": "Bhigwan",
+      "distanceKm": 468,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2994,
+      "lng": 74.7695,
+      "elevationM": 515
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 522,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 597,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20105",
+      "name": "Pune–Hyderabad Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 597, "platform": 1 },
+        { "stationCode": "DD", "arr": "06:18", "dep": "06:20", "haltMins": 2, "distanceKm": 522, "platform": 1 },
+        { "stationCode": "KWV", "arr": "07:32", "dep": "07:34", "haltMins": 2, "distanceKm": 413, "platform": 1 },
+        { "stationCode": "SUR", "arr": "08:25", "dep": "08:30", "haltMins": 5, "distanceKm": 334, "platform": 1 },
+        { "stationCode": "KLBG", "arr": "09:42", "dep": "09:44", "haltMins": 2, "distanceKm": 221, "platform": 1 },
+        { "stationCode": "WADI", "arr": "10:18", "dep": "10:20", "haltMins": 2, "distanceKm": 184, "platform": 1 },
+        { "stationCode": "VKB", "arr": "11:48", "dep": "11:50", "haltMins": 2, "distanceKm": 72, "platform": 1 },
+        { "stationCode": "HYB", "arr": "12:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20106",
+      "name": "Hyderabad–Pune Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "14:00", "haltMins": 0, "distanceKm": 0, "platform": 2 },
+        { "stationCode": "VKB", "arr": "14:52", "dep": "14:54", "haltMins": 2, "distanceKm": 72, "platform": 2 },
+        { "stationCode": "WADI", "arr": "16:18", "dep": "16:20", "haltMins": 2, "distanceKm": 184, "platform": 2 },
+        { "stationCode": "KLBG", "arr": "16:52", "dep": "16:54", "haltMins": 2, "distanceKm": 221, "platform": 2 },
+        { "stationCode": "SUR", "arr": "18:10", "dep": "18:15", "haltMins": 5, "distanceKm": 334, "platform": 2 },
+        { "stationCode": "KWV", "arr": "19:08", "dep": "19:10", "haltMins": 2, "distanceKm": 413, "platform": 2 },
+        { "stationCode": "DD", "arr": "20:20", "dep": "20:22", "haltMins": 2, "distanceKm": 522, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "21:15", "dep": null, "haltMins": 0, "distanceKm": 597, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12025",
+      "name": "Pune–Hyderabad Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 597, "platform": 3 },
+        { "stationCode": "DD", "arr": "06:52", "dep": "06:54", "haltMins": 2, "distanceKm": 522, "platform": 3 },
+        { "stationCode": "SUR", "arr": "09:05", "dep": "09:10", "haltMins": 5, "distanceKm": 334, "platform": 3 },
+        { "stationCode": "KLBG", "arr": "10:28", "dep": "10:30", "haltMins": 2, "distanceKm": 221, "platform": 3 },
+        { "stationCode": "WADI", "arr": "11:05", "dep": "11:08", "haltMins": 3, "distanceKm": 184, "platform": 3 },
+        { "stationCode": "VKB", "arr": "12:48", "dep": "12:50", "haltMins": 2, "distanceKm": 72, "platform": 3 },
+        { "stationCode": "HYB", "arr": "14:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "17014",
+      "name": "Hyderabad–Pune Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "13:00", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "VKB", "arr": "14:02", "dep": "14:04", "haltMins": 2, "distanceKm": 72, "platform": 4 },
+        { "stationCode": "TDU", "arr": "14:40", "dep": "14:42", "haltMins": 2, "distanceKm": 113, "platform": 1 },
+        { "stationCode": "WADI", "arr": "15:52", "dep": "15:55", "haltMins": 3, "distanceKm": 184, "platform": 4 },
+        { "stationCode": "KLBG", "arr": "16:32", "dep": "16:34", "haltMins": 2, "distanceKm": 221, "platform": 4 },
+        { "stationCode": "SUR", "arr": "18:15", "dep": "18:20", "haltMins": 5, "distanceKm": 334, "platform": 4 },
+        { "stationCode": "KWV", "arr": "19:28", "dep": "19:30", "haltMins": 2, "distanceKm": 413, "platform": 3 },
+        { "stationCode": "DD", "arr": "21:10", "dep": "21:12", "haltMins": 2, "distanceKm": 522, "platform": 4 },
+        { "stationCode": "PUNE", "arr": "22:30", "dep": null, "haltMins": 0, "distanceKm": 597, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12702",
+      "name": "Hussainsagar Superfast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "18:35", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "VKB", "arr": "19:38", "dep": "19:40", "haltMins": 2, "distanceKm": 72, "platform": 1 },
+        { "stationCode": "TDU", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 113, "platform": 2 },
+        { "stationCode": "WADI", "arr": "21:35", "dep": "21:40", "haltMins": 5, "distanceKm": 184, "platform": 5 },
+        { "stationCode": "KLBG", "arr": "22:18", "dep": "22:20", "haltMins": 2, "distanceKm": 221, "platform": 1 },
+        { "stationCode": "SUR", "arr": "23:55", "dep": "00:05", "haltMins": 10, "distanceKm": 334, "platform": 5 },
+        { "stationCode": "KWV", "arr": "01:12", "dep": "01:15", "haltMins": 3, "distanceKm": 413, "platform": 4 },
+        { "stationCode": "BGVN", "arr": "02:02", "dep": "02:04", "haltMins": 2, "distanceKm": 468, "platform": 1 },
+        { "stationCode": "DD", "arr": "02:50", "dep": "02:52", "haltMins": 2, "distanceKm": 522, "platform": 5 },
+        { "stationCode": "PUNE", "arr": "04:20", "dep": null, "haltMins": 0, "distanceKm": 597, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12701",
+      "name": "Hussainsagar Superfast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "18:50", "haltMins": 0, "distanceKm": 597, "platform": 6 },
+        { "stationCode": "DD", "arr": "19:58", "dep": "20:00", "haltMins": 2, "distanceKm": 522, "platform": 6 },
+        { "stationCode": "BGVN", "arr": "20:42", "dep": "20:44", "haltMins": 2, "distanceKm": 468, "platform": 2 },
+        { "stationCode": "KWV", "arr": "21:35", "dep": "21:38", "haltMins": 3, "distanceKm": 413, "platform": 1 },
+        { "stationCode": "SUR", "arr": "22:48", "dep": "22:55", "haltMins": 7, "distanceKm": 334, "platform": 6 },
+        { "stationCode": "KLBG", "arr": "00:28", "dep": "00:30", "haltMins": 2, "distanceKm": 221, "platform": 2 },
+        { "stationCode": "WADI", "arr": "01:08", "dep": "01:12", "haltMins": 4, "distanceKm": 184, "platform": 1 },
+        { "stationCode": "TDU", "arr": "02:28", "dep": "02:30", "haltMins": 2, "distanceKm": 113, "platform": 3 },
+        { "stationCode": "VKB", "arr": "03:08", "dep": "03:10", "haltMins": 2, "distanceKm": 72, "platform": 2 },
+        { "stationCode": "HYB", "arr": "04:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

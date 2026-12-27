@@ -1,0 +1,337 @@
+{
+  "corridor": {
+    "id": "PNVL-ST-BRC",
+    "name": "Panvel Jn – Vapi – Surat – Vadodara Jn Corridor",
+    "zones": [
+      "CR",
+      "WR"
+    ],
+    "totalDistanceKm": 400,
+    "waypoints": [
+      {
+        "lat": 18.9894,
+        "lng": 73.1175,
+        "worldX": -2521.96,
+        "worldY": 0.1,
+        "worldZ": -2635.34
+      },
+      {
+        "lat": 19.3812,
+        "lng": 72.8321,
+        "worldX": -2644.32,
+        "worldY": 0.08,
+        "worldZ": -2807.73
+      },
+      {
+        "lat": 19.6967,
+        "lng": 72.7755,
+        "worldX": -2668.59,
+        "worldY": 0.1,
+        "worldZ": -2946.55
+      },
+      {
+        "lat": 19.9904,
+        "lng": 72.7438,
+        "worldX": -2682.18,
+        "worldY": 0.09,
+        "worldZ": -3075.78
+      },
+      {
+        "lat": 20.3717,
+        "lng": 72.9056,
+        "worldX": -2612.81,
+        "worldY": 0.2,
+        "worldZ": -3243.55
+      },
+      {
+        "lat": 20.6085,
+        "lng": 72.9342,
+        "worldX": -2600.55,
+        "worldY": 0.11,
+        "worldZ": -3347.74
+      },
+      {
+        "lat": 20.9467,
+        "lng": 72.9278,
+        "worldX": -2603.29,
+        "worldY": 0.09,
+        "worldZ": -3496.55
+      },
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      },
+      {
+        "lat": 21.7051,
+        "lng": 72.9959,
+        "worldX": -2574.09,
+        "worldY": 0.11,
+        "worldZ": -3830.24
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PNVL",
+      "name": "Panvel Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.9894,
+      "lng": 73.1175,
+      "elevationM": 14
+    },
+    {
+      "code": "BSR",
+      "name": "Vasai Road",
+      "distanceKm": 60,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 19.3812,
+      "lng": 72.8321,
+      "elevationM": 11
+    },
+    {
+      "code": "PLG",
+      "name": "Palghar",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.6967,
+      "lng": 72.7755,
+      "elevationM": 14
+    },
+    {
+      "code": "DRD",
+      "name": "Dahanu Road",
+      "distanceKm": 130,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.9904,
+      "lng": 72.7438,
+      "elevationM": 12
+    },
+    {
+      "code": "VAPI",
+      "name": "Vapi",
+      "distanceKm": 178,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.3717,
+      "lng": 72.9056,
+      "elevationM": 27
+    },
+    {
+      "code": "BL",
+      "name": "Valsad",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.6085,
+      "lng": 72.9342,
+      "elevationM": 15
+    },
+    {
+      "code": "NVS",
+      "name": "Navsari",
+      "distanceKm": 244,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.9467,
+      "lng": 72.9278,
+      "elevationM": 12
+    },
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 273,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    },
+    {
+      "code": "BH",
+      "name": "Bharuch Junction",
+      "distanceKm": 332,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.7051,
+      "lng": 72.9959,
+      "elevationM": 15
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 400,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16337",
+      "name": "Okha–Ernakulam Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "22:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 400,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16338",
+      "name": "Ernakulam–Okha Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 400,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "22:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12431",
+      "name": "Thiruvananthapuram Central–Hazrat Nizamuddin Rajdhani Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "06:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 400,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12432",
+      "name": "Hazrat Nizamuddin–Thiruvananthapuram Central Rajdhani Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 400,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "06:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22653",
+      "name": "Thiruvananthapuram Central–Hazrat Nizamuddin SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "06:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 400,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22654",
+      "name": "Hazrat Nizamuddin–Thiruvananthapuram Central SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 400,
+          "platform": 4
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "06:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

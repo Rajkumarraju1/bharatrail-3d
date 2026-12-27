@@ -1,0 +1,424 @@
+{
+  "corridor": {
+    "id": "NDLS-CSMT",
+    "name": "New Delhi – Mumbai Corridor",
+    "zones": [
+      "NR",
+      "WCR",
+      "WR",
+      "CR"
+    ],
+    "totalDistanceKm": 1384,
+    "waypoints": [
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      },
+      {
+        "lat": 28.1449,
+        "lng": 77.3316,
+        "worldX": -715.28,
+        "worldY": 1.47,
+        "worldZ": -6663.76
+      },
+      {
+        "lat": 27.4765,
+        "lng": 77.6746,
+        "worldX": -568.23,
+        "worldY": 1.3,
+        "worldZ": -6369.66
+      },
+      {
+        "lat": 27.2248,
+        "lng": 77.5038,
+        "worldX": -641.46,
+        "worldY": 1.33,
+        "worldZ": -6258.91
+      },
+      {
+        "lat": 26.4718,
+        "lng": 76.7318,
+        "worldX": -972.43,
+        "worldY": 2.03,
+        "worldZ": -5927.59
+      },
+      {
+        "lat": 26.0173,
+        "lng": 76.3563,
+        "worldX": -1133.41,
+        "worldY": 2.01,
+        "worldZ": -5727.61
+      },
+      {
+        "lat": 25.2237,
+        "lng": 75.8819,
+        "worldX": -1336.8,
+        "worldY": 1.9,
+        "worldZ": -5378.43
+      },
+      {
+        "lat": 23.4573,
+        "lng": 75.4178,
+        "worldX": -1535.77,
+        "worldY": 3.49,
+        "worldZ": -4601.21
+      },
+      {
+        "lat": 23.3413,
+        "lng": 75.0493,
+        "worldX": -1693.76,
+        "worldY": 3.7,
+        "worldZ": -4550.17
+      },
+      {
+        "lat": 22.9058,
+        "lng": 74.5396,
+        "worldX": -1912.28,
+        "worldY": 2.23,
+        "worldZ": -4358.55
+      },
+      {
+        "lat": 22.7712,
+        "lng": 73.6212,
+        "worldX": -2306.01,
+        "worldY": 0.89,
+        "worldZ": -4299.33
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 21.7051,
+        "lng": 72.9959,
+        "worldX": -2574.09,
+        "worldY": 0.11,
+        "worldZ": -3830.24
+      },
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      },
+      {
+        "lat": 20.3717,
+        "lng": 72.9056,
+        "worldX": -2612.81,
+        "worldY": 0.2,
+        "worldZ": -3243.55
+      },
+      {
+        "lat": 19.3812,
+        "lng": 72.8321,
+        "worldX": -2644.32,
+        "worldY": 0.08,
+        "worldZ": -2807.73
+      },
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    },
+    {
+      "code": "PWL",
+      "name": "Palwal",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 28.1449,
+      "lng": 77.3316,
+      "elevationM": 196
+    },
+    {
+      "code": "MTJ",
+      "name": "Mathura Junction",
+      "distanceKm": 141,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 27.4765,
+      "lng": 77.6746,
+      "elevationM": 174
+    },
+    {
+      "code": "BTE",
+      "name": "Bharatpur Junction",
+      "distanceKm": 175,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.2248,
+      "lng": 77.5038,
+      "elevationM": 177
+    },
+    {
+      "code": "GGC",
+      "name": "Gangapur City",
+      "distanceKm": 294,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.4718,
+      "lng": 76.7318,
+      "elevationM": 271
+    },
+    {
+      "code": "SWM",
+      "name": "Sawai Madhopur Junction",
+      "distanceKm": 358,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.0173,
+      "lng": 76.3563,
+      "elevationM": 268
+    },
+    {
+      "code": "KOTA",
+      "name": "Kota Junction",
+      "distanceKm": 466,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.2237,
+      "lng": 75.8819,
+      "elevationM": 253
+    },
+    {
+      "code": "NAD",
+      "name": "Nagda Junction",
+      "distanceKm": 691,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.4573,
+      "lng": 75.4178,
+      "elevationM": 465
+    },
+    {
+      "code": "RTM",
+      "name": "Ratlam Junction",
+      "distanceKm": 732,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.3413,
+      "lng": 75.0493,
+      "elevationM": 493
+    },
+    {
+      "code": "MGN",
+      "name": "Meghnagar",
+      "distanceKm": 812,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9058,
+      "lng": 74.5396,
+      "elevationM": 298
+    },
+    {
+      "code": "GDA",
+      "name": "Godhra Junction",
+      "distanceKm": 920,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7712,
+      "lng": 73.6212,
+      "elevationM": 118
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 992,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "BH",
+      "name": "Bharuch Junction",
+      "distanceKm": 1062,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.7051,
+      "lng": 72.9959,
+      "elevationM": 15
+    },
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 1121,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    },
+    {
+      "code": "VAPI",
+      "name": "Vapi",
+      "distanceKm": 1216,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.3717,
+      "lng": 72.9056,
+      "elevationM": 27
+    },
+    {
+      "code": "BSR",
+      "name": "Vasai Road",
+      "distanceKm": 1332,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 19.3812,
+      "lng": 72.8321,
+      "elevationM": 11
+    },
+    {
+      "code": "CSMT",
+      "name": "Chhatrapati Shivaji Maharaj Terminus",
+      "distanceKm": 1384,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22917",
+      "name": "New Delhi–Mumbai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "06:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "MTJ", "arr": "07:45", "dep": "07:47", "haltMins": 2, "distanceKm": 141, "platform": 1 },
+        { "stationCode": "KOTA", "arr": "11:02", "dep": "11:07", "haltMins": 5, "distanceKm": 466, "platform": 1 },
+        { "stationCode": "RTM", "arr": "13:52", "dep": "13:55", "haltMins": 3, "distanceKm": 732, "platform": 1 },
+        { "stationCode": "BRC", "arr": "16:28", "dep": "16:33", "haltMins": 5, "distanceKm": 992, "platform": 1 },
+        { "stationCode": "ST", "arr": "17:42", "dep": "17:45", "haltMins": 3, "distanceKm": 1121, "platform": 1 },
+        { "stationCode": "CSMT", "arr": "20:05", "dep": null, "haltMins": 0, "distanceKm": 1384, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22918",
+      "name": "Mumbai–New Delhi Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 1384, "platform": 2 },
+        { "stationCode": "ST", "arr": "08:32", "dep": "08:35", "haltMins": 3, "distanceKm": 1121, "platform": 2 },
+        { "stationCode": "BRC", "arr": "09:45", "dep": "09:50", "haltMins": 5, "distanceKm": 992, "platform": 2 },
+        { "stationCode": "RTM", "arr": "12:25", "dep": "12:28", "haltMins": 3, "distanceKm": 732, "platform": 2 },
+        { "stationCode": "KOTA", "arr": "15:10", "dep": "15:15", "haltMins": 5, "distanceKm": 466, "platform": 2 },
+        { "stationCode": "MTJ", "arr": "18:22", "dep": "18:24", "haltMins": 2, "distanceKm": 141, "platform": 2 },
+        { "stationCode": "NDLS", "arr": "20:10", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12952",
+      "name": "New Delhi–Mumbai Rajdhani",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "16:55", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "KOTA", "arr": "21:30", "dep": "21:40", "haltMins": 10, "distanceKm": 466, "platform": 3 },
+        { "stationCode": "NAD", "arr": "00:08", "dep": "00:10", "haltMins": 2, "distanceKm": 691, "platform": 1 },
+        { "stationCode": "RTM", "arr": "00:42", "dep": "00:45", "haltMins": 3, "distanceKm": 732, "platform": 3 },
+        { "stationCode": "BRC", "arr": "03:45", "dep": "03:55", "haltMins": 10, "distanceKm": 992, "platform": 3 },
+        { "stationCode": "ST", "arr": "05:12", "dep": "05:17", "haltMins": 5, "distanceKm": 1121, "platform": 3 },
+        { "stationCode": "CSMT", "arr": "08:35", "dep": null, "haltMins": 0, "distanceKm": 1384, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12951",
+      "name": "Mumbai–New Delhi Rajdhani",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "17:00", "haltMins": 0, "distanceKm": 1384, "platform": 4 },
+        { "stationCode": "ST", "arr": "19:45", "dep": "19:50", "haltMins": 5, "distanceKm": 1121, "platform": 4 },
+        { "stationCode": "BRC", "arr": "21:08", "dep": "21:18", "haltMins": 10, "distanceKm": 992, "platform": 4 },
+        { "stationCode": "RTM", "arr": "00:25", "dep": "00:28", "haltMins": 3, "distanceKm": 732, "platform": 4 },
+        { "stationCode": "NAD", "arr": "01:02", "dep": "01:04", "haltMins": 2, "distanceKm": 691, "platform": 2 },
+        { "stationCode": "KOTA", "arr": "03:20", "dep": "03:30", "haltMins": 10, "distanceKm": 466, "platform": 4 },
+        { "stationCode": "NDLS", "arr": "08:32", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12926",
+      "name": "New Delhi–Mumbai Paschim Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "16:35", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "PWL", "arr": "17:32", "dep": "17:34", "haltMins": 2, "distanceKm": 58, "platform": 1 },
+        { "stationCode": "MTJ", "arr": "18:55", "dep": "19:00", "haltMins": 5, "distanceKm": 141, "platform": 3 },
+        { "stationCode": "BTE", "arr": "19:34", "dep": "19:36", "haltMins": 2, "distanceKm": 175, "platform": 1 },
+        { "stationCode": "GGC", "arr": "21:18", "dep": "21:20", "haltMins": 2, "distanceKm": 294, "platform": 1 },
+        { "stationCode": "SWM", "arr": "22:18", "dep": "22:22", "haltMins": 4, "distanceKm": 358, "platform": 1 },
+        { "stationCode": "KOTA", "arr": "23:55", "dep": "00:05", "haltMins": 10, "distanceKm": 466, "platform": 5 },
+        { "stationCode": "NAD", "arr": "02:55", "dep": "02:58", "haltMins": 3, "distanceKm": 691, "platform": 3 },
+        { "stationCode": "RTM", "arr": "03:40", "dep": "03:45", "haltMins": 5, "distanceKm": 732, "platform": 5 },
+        { "stationCode": "MGN", "arr": "04:55", "dep": "04:57", "haltMins": 2, "distanceKm": 812, "platform": 1 },
+        { "stationCode": "GDA", "arr": "06:32", "dep": "06:35", "haltMins": 3, "distanceKm": 920, "platform": 1 },
+        { "stationCode": "BRC", "arr": "07:45", "dep": "07:55", "haltMins": 10, "distanceKm": 992, "platform": 5 },
+        { "stationCode": "BH", "arr": "08:52", "dep": "08:54", "haltMins": 2, "distanceKm": 1062, "platform": 1 },
+        { "stationCode": "ST", "arr": "09:50", "dep": "09:55", "haltMins": 5, "distanceKm": 1121, "platform": 1 },
+        { "stationCode": "VAPI", "arr": "11:18", "dep": "11:20", "haltMins": 2, "distanceKm": 1216, "platform": 1 },
+        { "stationCode": "BSR", "arr": "13:18", "dep": "13:22", "haltMins": 4, "distanceKm": 1332, "platform": 1 },
+        { "stationCode": "CSMT", "arr": "14:40", "dep": null, "haltMins": 0, "distanceKm": 1384, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12904",
+      "name": "Mumbai–New Delhi Golden Temple Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "18:45", "haltMins": 0, "distanceKm": 1384, "platform": 6 },
+        { "stationCode": "BSR", "arr": "19:42", "dep": "19:45", "haltMins": 3, "distanceKm": 1332, "platform": 2 },
+        { "stationCode": "VAPI", "arr": "21:18", "dep": "21:20", "haltMins": 2, "distanceKm": 1216, "platform": 2 },
+        { "stationCode": "ST", "arr": "22:45", "dep": "22:50", "haltMins": 5, "distanceKm": 1121, "platform": 2 },
+        { "stationCode": "BH", "arr": "23:42", "dep": "23:44", "haltMins": 2, "distanceKm": 1062, "platform": 2 },
+        { "stationCode": "BRC", "arr": "00:55", "dep": "01:05", "haltMins": 10, "distanceKm": 992, "platform": 6 },
+        { "stationCode": "GDA", "arr": "02:18", "dep": "02:20", "haltMins": 2, "distanceKm": 920, "platform": 2 },
+        { "stationCode": "MGN", "arr": "03:48", "dep": "03:50", "haltMins": 2, "distanceKm": 812, "platform": 2 },
+        { "stationCode": "RTM", "arr": "05:05", "dep": "05:15", "haltMins": 10, "distanceKm": 732, "platform": 6 },
+        { "stationCode": "NAD", "arr": "05:55", "dep": "05:58", "haltMins": 3, "distanceKm": 691, "platform": 4 },
+        { "stationCode": "KOTA", "arr": "09:20", "dep": "09:30", "haltMins": 10, "distanceKm": 466, "platform": 6 },
+        { "stationCode": "SWM", "arr": "10:55", "dep": "10:58", "haltMins": 3, "distanceKm": 358, "platform": 2 },
+        { "stationCode": "GGC", "arr": "11:52", "dep": "11:54", "haltMins": 2, "distanceKm": 294, "platform": 2 },
+        { "stationCode": "BTE", "arr": "13:32", "dep": "13:35", "haltMins": 3, "distanceKm": 175, "platform": 2 },
+        { "stationCode": "MTJ", "arr": "14:22", "dep": "14:27", "haltMins": 5, "distanceKm": 141, "platform": 4 },
+        { "stationCode": "PWL", "arr": "15:48", "dep": "15:50", "haltMins": 2, "distanceKm": 58, "platform": 2 },
+        { "stationCode": "NDLS", "arr": "17:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

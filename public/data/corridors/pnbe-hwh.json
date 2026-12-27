@@ -1,0 +1,314 @@
+{
+  "corridor": {
+    "id": "PNBE-HWH",
+    "name": "Patna – Howrah Corridor",
+    "zones": [
+      "ECR",
+      "ER"
+    ],
+    "totalDistanceKm": 532,
+    "waypoints": [
+      {
+        "lat": 25.6033,
+        "lng": 85.1376,
+        "worldX": 2631.33,
+        "worldY": 0.4,
+        "worldZ": -5545.45
+      },
+      {
+        "lat": 25.4578,
+        "lng": 85.5345,
+        "worldX": 2801.49,
+        "worldY": 0.38,
+        "worldZ": -5481.43
+      },
+      {
+        "lat": 25.3944,
+        "lng": 85.9154,
+        "worldX": 2964.79,
+        "worldY": 0.34,
+        "worldZ": -5453.54
+      },
+      {
+        "lat": 25.1743,
+        "lng": 86.1035,
+        "worldX": 3045.43,
+        "worldY": 0.37,
+        "worldZ": -5356.69
+      },
+      {
+        "lat": 24.7731,
+        "lng": 86.3826,
+        "worldX": 3165.09,
+        "worldY": 1.1,
+        "worldZ": -5180.16
+      },
+      {
+        "lat": 24.5137,
+        "lng": 86.6479,
+        "worldX": 3278.83,
+        "worldY": 1.93,
+        "worldZ": -5066.03
+      },
+      {
+        "lat": 24.2587,
+        "lng": 86.6531,
+        "worldX": 3281.06,
+        "worldY": 1.71,
+        "worldZ": -4953.83
+      },
+      {
+        "lat": 23.6915,
+        "lng": 86.9765,
+        "worldX": 3419.71,
+        "worldY": 0.82,
+        "worldZ": -4704.26
+      },
+      {
+        "lat": 23.4926,
+        "lng": 87.3119,
+        "worldX": 3563.5,
+        "worldY": 0.49,
+        "worldZ": -4616.74
+      },
+      {
+        "lat": 23.2512,
+        "lng": 87.87,
+        "worldX": 3802.77,
+        "worldY": 0.24,
+        "worldZ": -4510.53
+      },
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PNBE",
+      "name": "Patna Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.6033,
+      "lng": 85.1376,
+      "elevationM": 53
+    },
+    {
+      "code": "BKP",
+      "name": "Bakhtiyarpur Junction",
+      "distanceKm": 46,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.4578,
+      "lng": 85.5345,
+      "elevationM": 51
+    },
+    {
+      "code": "MKA",
+      "name": "Mokama Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.3944,
+      "lng": 85.9154,
+      "elevationM": 45
+    },
+    {
+      "code": "KIUL",
+      "name": "Kiul Junction",
+      "distanceKm": 123,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.1743,
+      "lng": 86.1035,
+      "elevationM": 49
+    },
+    {
+      "code": "JAJ",
+      "name": "Jhajha",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.7731,
+      "lng": 86.3826,
+      "elevationM": 147
+    },
+    {
+      "code": "JSME",
+      "name": "Jasidih Junction",
+      "distanceKm": 221,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.5137,
+      "lng": 86.6479,
+      "elevationM": 257
+    },
+    {
+      "code": "MDP",
+      "name": "Madhupur Junction",
+      "distanceKm": 250,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.2587,
+      "lng": 86.6531,
+      "elevationM": 228
+    },
+    {
+      "code": "ASN",
+      "name": "Asansol Junction",
+      "distanceKm": 332,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.6915,
+      "lng": 86.9765,
+      "elevationM": 109
+    },
+    {
+      "code": "DGR",
+      "name": "Durgapur",
+      "distanceKm": 374,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 23.4926,
+      "lng": 87.3119,
+      "elevationM": 65
+    },
+    {
+      "code": "BWN",
+      "name": "Barddhaman Junction",
+      "distanceKm": 438,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.2512,
+      "lng": 87.87,
+      "elevationM": 32
+    },
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 532,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22347",
+      "name": "Patna–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PNBE", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "MKA", "arr": "07:02", "dep": "07:04", "haltMins": 2, "distanceKm": 89, "platform": 1 },
+        { "stationCode": "JAJ", "arr": "08:10", "dep": "08:13", "haltMins": 3, "distanceKm": 177, "platform": 1 },
+        { "stationCode": "JSME", "arr": "08:48", "dep": "08:50", "haltMins": 2, "distanceKm": 221, "platform": 1 },
+        { "stationCode": "ASN", "arr": "10:08", "dep": "10:12", "haltMins": 4, "distanceKm": 332, "platform": 1 },
+        { "stationCode": "DGR", "arr": "10:42", "dep": "10:44", "haltMins": 2, "distanceKm": 374, "platform": 1 },
+        { "stationCode": "HWH", "arr": "12:35", "dep": null, "haltMins": 0, "distanceKm": 532, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22348",
+      "name": "Howrah–Patna Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "15:50", "haltMins": 0, "distanceKm": 532, "platform": 2 },
+        { "stationCode": "DGR", "arr": "17:32", "dep": "17:34", "haltMins": 2, "distanceKm": 374, "platform": 2 },
+        { "stationCode": "ASN", "arr": "18:05", "dep": "18:09", "haltMins": 4, "distanceKm": 332, "platform": 2 },
+        { "stationCode": "JSME", "arr": "19:26", "dep": "19:28", "haltMins": 2, "distanceKm": 221, "platform": 2 },
+        { "stationCode": "JAJ", "arr": "20:05", "dep": "20:08", "haltMins": 3, "distanceKm": 177, "platform": 2 },
+        { "stationCode": "MKA", "arr": "21:14", "dep": "21:16", "haltMins": 2, "distanceKm": 89, "platform": 2 },
+        { "stationCode": "PNBE", "arr": "22:25", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12024",
+      "name": "Patna–Howrah Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "PNBE", "arr": null, "dep": "19:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "MKA", "arr": "20:10", "dep": "20:12", "haltMins": 2, "distanceKm": 89, "platform": 3 },
+        { "stationCode": "KIUL", "arr": "20:42", "dep": "20:45", "haltMins": 3, "distanceKm": 123, "platform": 1 },
+        { "stationCode": "JAJ", "arr": "21:35", "dep": "21:40", "haltMins": 5, "distanceKm": 177, "platform": 3 },
+        { "stationCode": "JSME", "arr": "22:18", "dep": "22:21", "haltMins": 3, "distanceKm": 221, "platform": 3 },
+        { "stationCode": "ASN", "arr": "23:45", "dep": "23:52", "haltMins": 7, "distanceKm": 332, "platform": 3 },
+        { "stationCode": "DGR", "arr": "00:26", "dep": "00:29", "haltMins": 3, "distanceKm": 374, "platform": 3 },
+        { "stationCode": "BWN", "arr": "01:22", "dep": "01:25", "haltMins": 3, "distanceKm": 438, "platform": 1 },
+        { "stationCode": "HWH", "arr": "02:35", "dep": null, "haltMins": 0, "distanceKm": 532, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12304",
+      "name": "Howrah–Patna Poorva Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "18:30", "haltMins": 0, "distanceKm": 532, "platform": 4 },
+        { "stationCode": "BWN", "arr": "19:50", "dep": "19:53", "haltMins": 3, "distanceKm": 438, "platform": 2 },
+        { "stationCode": "DGR", "arr": "20:52", "dep": "20:55", "haltMins": 3, "distanceKm": 374, "platform": 4 },
+        { "stationCode": "ASN", "arr": "21:45", "dep": "21:52", "haltMins": 7, "distanceKm": 332, "platform": 4 },
+        { "stationCode": "MDP", "arr": "23:05", "dep": "23:08", "haltMins": 3, "distanceKm": 250, "platform": 1 },
+        { "stationCode": "JSME", "arr": "23:38", "dep": "23:42", "haltMins": 4, "distanceKm": 221, "platform": 4 },
+        { "stationCode": "JAJ", "arr": "00:22", "dep": "00:25", "haltMins": 3, "distanceKm": 177, "platform": 4 },
+        { "stationCode": "KIUL", "arr": "01:15", "dep": "01:20", "haltMins": 5, "distanceKm": 123, "platform": 2 },
+        { "stationCode": "MKA", "arr": "01:55", "dep": "01:57", "haltMins": 2, "distanceKm": 89, "platform": 4 },
+        { "stationCode": "BKP", "arr": "02:32", "dep": "02:34", "haltMins": 2, "distanceKm": 46, "platform": 1 },
+        { "stationCode": "PNBE", "arr": "03:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12352",
+      "name": "Patna–Howrah Rajendra Nagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PNBE", "arr": null, "dep": "21:10", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BKP", "arr": "21:55", "dep": "21:57", "haltMins": 2, "distanceKm": 46, "platform": 2 },
+        { "stationCode": "MKA", "arr": "22:40", "dep": "22:42", "haltMins": 2, "distanceKm": 89, "platform": 5 },
+        { "stationCode": "KIUL", "arr": "23:25", "dep": "23:30", "haltMins": 5, "distanceKm": 123, "platform": 3 },
+        { "stationCode": "JAJ", "arr": "00:20", "dep": "00:25", "haltMins": 5, "distanceKm": 177, "platform": 5 },
+        { "stationCode": "JSME", "arr": "01:08", "dep": "01:12", "haltMins": 4, "distanceKm": 221, "platform": 5 },
+        { "stationCode": "MDP", "arr": "01:42", "dep": "01:45", "haltMins": 3, "distanceKm": 250, "platform": 2 },
+        { "stationCode": "ASN", "arr": "03:02", "dep": "03:10", "haltMins": 8, "distanceKm": 332, "platform": 5 },
+        { "stationCode": "DGR", "arr": "03:50", "dep": "03:53", "haltMins": 3, "distanceKm": 374, "platform": 5 },
+        { "stationCode": "BWN", "arr": "04:50", "dep": "04:54", "haltMins": 4, "distanceKm": 438, "platform": 3 },
+        { "stationCode": "HWH", "arr": "06:15", "dep": null, "haltMins": 0, "distanceKm": 532, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12351",
+      "name": "Howrah–Patna Rajendra Nagar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "20:35", "haltMins": 0, "distanceKm": 532, "platform": 6 },
+        { "stationCode": "BWN", "arr": "22:02", "dep": "22:06", "haltMins": 4, "distanceKm": 438, "platform": 4 },
+        { "stationCode": "DGR", "arr": "23:05", "dep": "23:08", "haltMins": 3, "distanceKm": 374, "platform": 6 },
+        { "stationCode": "ASN", "arr": "23:48", "dep": "23:55", "haltMins": 7, "distanceKm": 332, "platform": 6 },
+        { "stationCode": "MDP", "arr": "01:12", "dep": "01:15", "haltMins": 3, "distanceKm": 250, "platform": 3 },
+        { "stationCode": "JSME", "arr": "01:46", "dep": "01:50", "haltMins": 4, "distanceKm": 221, "platform": 6 },
+        { "stationCode": "JAJ", "arr": "02:32", "dep": "02:37", "haltMins": 5, "distanceKm": 177, "platform": 6 },
+        { "stationCode": "KIUL", "arr": "03:28", "dep": "03:33", "haltMins": 5, "distanceKm": 123, "platform": 4 },
+        { "stationCode": "MKA", "arr": "04:10", "dep": "04:12", "haltMins": 2, "distanceKm": 89, "platform": 6 },
+        { "stationCode": "BKP", "arr": "04:48", "dep": "04:50", "haltMins": 2, "distanceKm": 46, "platform": 3 },
+        { "stationCode": "PNBE", "arr": "05:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

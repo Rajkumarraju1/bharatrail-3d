@@ -1,0 +1,312 @@
+{
+  "corridor": {
+    "id": "HWH-PURI",
+    "name": "Howrah – Puri Corridor",
+    "zones": [
+      "SER",
+      "ECoR"
+    ],
+    "totalDistanceKm": 500,
+    "waypoints": [
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      },
+      {
+        "lat": 22.4161,
+        "lng": 87.8617,
+        "worldX": 3799.21,
+        "worldY": 0.08,
+        "worldZ": -4143.08
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 21.7736,
+        "lng": 87.2116,
+        "worldX": 3520.5,
+        "worldY": 0.1,
+        "worldZ": -3860.38
+      },
+      {
+        "lat": 21.4944,
+        "lng": 86.9154,
+        "worldX": 3393.51,
+        "worldY": 0.12,
+        "worldZ": -3737.54
+      },
+      {
+        "lat": 21.2882,
+        "lng": 86.6915,
+        "worldX": 3297.52,
+        "worldY": 0.15,
+        "worldZ": -3646.81
+      },
+      {
+        "lat": 21.0558,
+        "lng": 86.4941,
+        "worldX": 3212.89,
+        "worldY": 0.17,
+        "worldZ": -3544.55
+      },
+      {
+        "lat": 20.9462,
+        "lng": 86.1211,
+        "worldX": 3052.98,
+        "worldY": 0.22,
+        "worldZ": -3496.33
+      },
+      {
+        "lat": 20.4644,
+        "lng": 85.8998,
+        "worldX": 2958.1,
+        "worldY": 0.27,
+        "worldZ": -3284.34
+      },
+      {
+        "lat": 20.2665,
+        "lng": 85.8436,
+        "worldX": 2934.01,
+        "worldY": 0.34,
+        "worldZ": -3197.26
+      },
+      {
+        "lat": 19.8077,
+        "lng": 85.8254,
+        "worldX": 2926.2,
+        "worldY": 0.08,
+        "worldZ": -2995.39
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    },
+    {
+      "code": "MCA",
+      "name": "Mecheda",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.4161,
+      "lng": 87.8617,
+      "elevationM": 11
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 116,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "JER",
+      "name": "Jaleswar",
+      "distanceKm": 185,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.7736,
+      "lng": 87.2116,
+      "elevationM": 14
+    },
+    {
+      "code": "BLS",
+      "name": "Balasore",
+      "distanceKm": 232,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 21.4944,
+      "lng": 86.9154,
+      "elevationM": 16
+    },
+    {
+      "code": "SORO",
+      "name": "Soro",
+      "distanceKm": 265,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.2882,
+      "lng": 86.6915,
+      "elevationM": 20
+    },
+    {
+      "code": "BHC",
+      "name": "Bhadrak",
+      "distanceKm": 294,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 21.0558,
+      "lng": 86.4941,
+      "elevationM": 23
+    },
+    {
+      "code": "JJKR",
+      "name": "Jajpur Keonjhar Road",
+      "distanceKm": 338,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.9462,
+      "lng": 86.1211,
+      "elevationM": 29
+    },
+    {
+      "code": "CTC",
+      "name": "Cuttack Junction",
+      "distanceKm": 409,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.4644,
+      "lng": 85.8998,
+      "elevationM": 36
+    },
+    {
+      "code": "BBS",
+      "name": "Bhubaneswar",
+      "distanceKm": 437,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2665,
+      "lng": 85.8436,
+      "elevationM": 45
+    },
+    {
+      "code": "PURI",
+      "name": "Puri",
+      "distanceKm": 500,
+      "isJunction": false,
+      "platforms": 8,
+      "lat": 19.8077,
+      "lng": 85.8254,
+      "elevationM": 11
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22895",
+      "name": "Howrah–Puri Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "06:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KGP", "arr": "07:28", "dep": "07:30", "haltMins": 2, "distanceKm": 116, "platform": 1 },
+        { "stationCode": "BLS", "arr": "08:50", "dep": "08:52", "haltMins": 2, "distanceKm": 232, "platform": 1 },
+        { "stationCode": "BHC", "arr": "09:38", "dep": "09:40", "haltMins": 2, "distanceKm": 294, "platform": 1 },
+        { "stationCode": "CTC", "arr": "11:02", "dep": "11:05", "haltMins": 3, "distanceKm": 409, "platform": 1 },
+        { "stationCode": "BBS", "arr": "11:32", "dep": "11:37", "haltMins": 5, "distanceKm": 437, "platform": 1 },
+        { "stationCode": "PURI", "arr": "12:35", "dep": null, "haltMins": 0, "distanceKm": 500, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22896",
+      "name": "Puri–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PURI", "arr": null, "dep": "13:50", "haltMins": 0, "distanceKm": 500, "platform": 2 },
+        { "stationCode": "BBS", "arr": "14:45", "dep": "14:50", "haltMins": 5, "distanceKm": 437, "platform": 2 },
+        { "stationCode": "CTC", "arr": "15:18", "dep": "15:21", "haltMins": 3, "distanceKm": 409, "platform": 2 },
+        { "stationCode": "BHC", "arr": "16:45", "dep": "16:47", "haltMins": 2, "distanceKm": 294, "platform": 2 },
+        { "stationCode": "BLS", "arr": "17:32", "dep": "17:34", "haltMins": 2, "distanceKm": 232, "platform": 2 },
+        { "stationCode": "KGP", "arr": "18:55", "dep": "18:57", "haltMins": 2, "distanceKm": 116, "platform": 2 },
+        { "stationCode": "HWH", "arr": "20:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12073",
+      "name": "Howrah–Puri Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "13:25", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "KGP", "arr": "14:55", "dep": "14:58", "haltMins": 3, "distanceKm": 116, "platform": 3 },
+        { "stationCode": "BLS", "arr": "16:28", "dep": "16:30", "haltMins": 2, "distanceKm": 232, "platform": 3 },
+        { "stationCode": "SORO", "arr": "16:58", "dep": "17:00", "haltMins": 2, "distanceKm": 265, "platform": 1 },
+        { "stationCode": "BHC", "arr": "17:28", "dep": "17:30", "haltMins": 2, "distanceKm": 294, "platform": 3 },
+        { "stationCode": "JJKR", "arr": "18:05", "dep": "18:07", "haltMins": 2, "distanceKm": 338, "platform": 1 },
+        { "stationCode": "CTC", "arr": "19:08", "dep": "19:11", "haltMins": 3, "distanceKm": 409, "platform": 3 },
+        { "stationCode": "BBS", "arr": "19:40", "dep": "19:45", "haltMins": 5, "distanceKm": 437, "platform": 3 },
+        { "stationCode": "PURI", "arr": "20:55", "dep": null, "haltMins": 0, "distanceKm": 500, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12822",
+      "name": "Puri–Howrah Dhauli Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PURI", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 500, "platform": 4 },
+        { "stationCode": "BBS", "arr": "07:05", "dep": "07:10", "haltMins": 5, "distanceKm": 437, "platform": 4 },
+        { "stationCode": "CTC", "arr": "07:42", "dep": "07:45", "haltMins": 3, "distanceKm": 409, "platform": 4 },
+        { "stationCode": "BHC", "arr": "09:28", "dep": "09:30", "haltMins": 2, "distanceKm": 294, "platform": 4 },
+        { "stationCode": "BLS", "arr": "10:25", "dep": "10:27", "haltMins": 2, "distanceKm": 232, "platform": 4 },
+        { "stationCode": "JER", "arr": "11:08", "dep": "11:10", "haltMins": 2, "distanceKm": 185, "platform": 1 },
+        { "stationCode": "KGP", "arr": "12:15", "dep": "12:20", "haltMins": 5, "distanceKm": 116, "platform": 4 },
+        { "stationCode": "MCA", "arr": "13:12", "dep": "13:14", "haltMins": 2, "distanceKm": 59, "platform": 1 },
+        { "stationCode": "HWH", "arr": "14:25", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12837",
+      "name": "Howrah–Puri Overnight SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "22:35", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "MCA", "arr": "23:28", "dep": "23:30", "haltMins": 2, "distanceKm": 59, "platform": 2 },
+        { "stationCode": "KGP", "arr": "00:25", "dep": "00:30", "haltMins": 5, "distanceKm": 116, "platform": 5 },
+        { "stationCode": "JER", "arr": "01:28", "dep": "01:30", "haltMins": 2, "distanceKm": 185, "platform": 2 },
+        { "stationCode": "BLS", "arr": "02:12", "dep": "02:15", "haltMins": 3, "distanceKm": 232, "platform": 5 },
+        { "stationCode": "SORO", "arr": "02:45", "dep": "02:47", "haltMins": 2, "distanceKm": 265, "platform": 2 },
+        { "stationCode": "BHC", "arr": "03:18", "dep": "03:20", "haltMins": 2, "distanceKm": 294, "platform": 5 },
+        { "stationCode": "JJKR", "arr": "03:58", "dep": "04:00", "haltMins": 2, "distanceKm": 338, "platform": 2 },
+        { "stationCode": "CTC", "arr": "05:05", "dep": "05:10", "haltMins": 5, "distanceKm": 409, "platform": 5 },
+        { "stationCode": "BBS", "arr": "05:40", "dep": "05:45", "haltMins": 5, "distanceKm": 437, "platform": 5 },
+        { "stationCode": "PURI", "arr": "07:05", "dep": null, "haltMins": 0, "distanceKm": 500, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12838",
+      "name": "Puri–Howrah Overnight SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PURI", "arr": null, "dep": "20:15", "haltMins": 0, "distanceKm": 500, "platform": 6 },
+        { "stationCode": "BBS", "arr": "21:25", "dep": "21:30", "haltMins": 5, "distanceKm": 437, "platform": 6 },
+        { "stationCode": "CTC", "arr": "22:02", "dep": "22:07", "haltMins": 5, "distanceKm": 409, "platform": 6 },
+        { "stationCode": "JJKR", "arr": "23:10", "dep": "23:12", "haltMins": 2, "distanceKm": 338, "platform": 3 },
+        { "stationCode": "BHC", "arr": "23:55", "dep": "23:57", "haltMins": 2, "distanceKm": 294, "platform": 6 },
+        { "stationCode": "SORO", "arr": "00:25", "dep": "00:27", "haltMins": 2, "distanceKm": 265, "platform": 3 },
+        { "stationCode": "BLS", "arr": "01:02", "dep": "01:05", "haltMins": 3, "distanceKm": 232, "platform": 6 },
+        { "stationCode": "JER", "arr": "01:45", "dep": "01:47", "haltMins": 2, "distanceKm": 185, "platform": 3 },
+        { "stationCode": "KGP", "arr": "02:55", "dep": "03:00", "haltMins": 5, "distanceKm": 116, "platform": 6 },
+        { "stationCode": "MCA", "arr": "03:52", "dep": "03:54", "haltMins": 2, "distanceKm": 59, "platform": 3 },
+        { "stationCode": "HWH", "arr": "05:00", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

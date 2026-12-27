@@ -1,0 +1,293 @@
+{
+  "corridor": {
+    "id": "PGT-SRR-TCR",
+    "name": "Palakkad Jn – Shoranur Jn – Thrissur Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 77,
+    "waypoints": [
+      {
+        "lat": 10.8056,
+        "lng": 76.6431,
+        "worldX": -1010.46,
+        "worldY": 0.7,
+        "worldZ": 965.54
+      },
+      {
+        "lat": 10.7893,
+        "lng": 76.5386,
+        "worldX": -1055.26,
+        "worldY": 0.59,
+        "worldZ": 972.71
+      },
+      {
+        "lat": 10.773,
+        "lng": 76.434,
+        "worldX": -1100.1,
+        "worldY": 0.48,
+        "worldZ": 979.88
+      },
+      {
+        "lat": 10.7725,
+        "lng": 76.406,
+        "worldX": -1112.11,
+        "worldY": 0.45,
+        "worldZ": 980.1
+      },
+      {
+        "lat": 10.772,
+        "lng": 76.378,
+        "worldX": -1124.11,
+        "worldY": 0.41,
+        "worldZ": 980.32
+      },
+      {
+        "lat": 10.7668,
+        "lng": 76.3246,
+        "worldX": -1147.01,
+        "worldY": 0.37,
+        "worldZ": 982.61
+      },
+      {
+        "lat": 10.7616,
+        "lng": 76.2711,
+        "worldX": -1169.94,
+        "worldY": 0.32,
+        "worldZ": 984.9
+      },
+      {
+        "lat": 10.7123,
+        "lng": 76.258,
+        "worldX": -1175.56,
+        "worldY": 0.28,
+        "worldZ": 1006.59
+      },
+      {
+        "lat": 10.663,
+        "lng": 76.245,
+        "worldX": -1181.13,
+        "worldY": 0.24,
+        "worldZ": 1028.28
+      },
+      {
+        "lat": 10.5886,
+        "lng": 76.2266,
+        "worldX": -1189.02,
+        "worldY": 0.19,
+        "worldZ": 1061.02
+      },
+      {
+        "lat": 10.5142,
+        "lng": 76.2082,
+        "worldX": -1196.91,
+        "worldY": 0.14,
+        "worldZ": 1093.75
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PGT",
+      "name": "Palakkad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.8056,
+      "lng": 76.6431,
+      "elevationM": 94
+    },
+    {
+      "code": "LDY",
+      "name": "Lakkidi",
+      "distanceKm": 24,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.773,
+      "lng": 76.434,
+      "elevationM": 64
+    },
+    {
+      "code": "SRR",
+      "name": "Shoranur Junction",
+      "distanceKm": 44,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7616,
+      "lng": 76.2711,
+      "elevationM": 42
+    },
+    {
+      "code": "WKI",
+      "name": "Wadakkanchery",
+      "distanceKm": 60,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.663,
+      "lng": 76.245,
+      "elevationM": 32
+    },
+    {
+      "code": "TCR",
+      "name": "Thrissur",
+      "distanceKm": 77,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 10.5142,
+      "lng": 76.2082,
+      "elevationM": 18
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16347",
+      "name": "Thiruvananthapuram–Mangaluru Central Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TCR",
+          "arr": "07:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 77,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16348",
+      "name": "Mangaluru Central–Thiruvananthapuram Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TCR",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 77,
+          "platform": 2
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "17:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56651",
+      "name": "Coimbatore–Kannur Fast Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TCR",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 77,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56652",
+      "name": "Kannur–Coimbatore Fast Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TCR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 77,
+          "platform": 2
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "01:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "66603",
+      "name": "Coimbatore–Shoranur MEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PGT",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TCR",
+          "arr": "01:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 77,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "66604",
+      "name": "Shoranur–Coimbatore MEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TCR",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 77,
+          "platform": 4
+        },
+        {
+          "stationCode": "PGT",
+          "arr": "01:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

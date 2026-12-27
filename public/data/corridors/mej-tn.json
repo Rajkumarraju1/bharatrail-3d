@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "MEJ-TN",
+    "name": "Vanchi Maniyachchi Jn – Tuticorin Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 39,
+    "waypoints": [
+      {
+        "lat": 8.855,
+        "lng": 77.785,
+        "worldX": -520.9,
+        "worldY": 0.57,
+        "worldZ": 1823.8
+      },
+      {
+        "lat": 8.8496,
+        "lng": 77.8206,
+        "worldX": -505.64,
+        "worldY": 0.49,
+        "worldZ": 1826.18
+      },
+      {
+        "lat": 8.8442,
+        "lng": 77.8562,
+        "worldX": -490.37,
+        "worldY": 0.4,
+        "worldZ": 1828.55
+      },
+      {
+        "lat": 8.8388,
+        "lng": 77.8918,
+        "worldX": -475.11,
+        "worldY": 0.33,
+        "worldZ": 1830.93
+      },
+      {
+        "lat": 8.8334,
+        "lng": 77.9274,
+        "worldX": -459.85,
+        "worldY": 0.25,
+        "worldZ": 1833.3
+      },
+      {
+        "lat": 8.828,
+        "lng": 77.963,
+        "worldX": -444.59,
+        "worldY": 0.16,
+        "worldZ": 1835.68
+      },
+      {
+        "lat": 8.8228,
+        "lng": 77.9984,
+        "worldX": -429.41,
+        "worldY": 0.14,
+        "worldZ": 1837.97
+      },
+      {
+        "lat": 8.8176,
+        "lng": 78.0338,
+        "worldX": -414.23,
+        "worldY": 0.12,
+        "worldZ": 1840.26
+      },
+      {
+        "lat": 8.8124,
+        "lng": 78.0692,
+        "worldX": -399.06,
+        "worldY": 0.1,
+        "worldZ": 1842.54
+      },
+      {
+        "lat": 8.8072,
+        "lng": 78.1046,
+        "worldX": -383.88,
+        "worldY": 0.08,
+        "worldZ": 1844.83
+      },
+      {
+        "lat": 8.802,
+        "lng": 78.14,
+        "worldX": -368.7,
+        "worldY": 0.06,
+        "worldZ": 1847.12
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MEJ",
+      "name": "Vanchi Maniyachchi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 8.855,
+      "lng": 77.785,
+      "elevationM": 76
+    },
+    {
+      "code": "MVN",
+      "name": "Milavittan",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.828,
+      "lng": 77.963,
+      "elevationM": 22
+    },
+    {
+      "code": "TN",
+      "name": "Tuticorin",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 8.802,
+      "lng": 78.14,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "56725",
+      "name": "Tirunelveli–Tuticorin Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MEJ",
+          "arr": null,
+          "dep": "18:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TN",
+          "arr": "19:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 39,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56726",
+      "name": "Tuticorin–Tirunelveli Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TN",
+          "arr": null,
+          "dep": "11:00",
+          "haltMins": 0,
+          "distanceKm": 39,
+          "platform": 2
+        },
+        {
+          "stationCode": "MEJ",
+          "arr": "11:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16235",
+      "name": "Tuticorin–Mysuru Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MEJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TN",
+          "arr": "00:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 39,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16236",
+      "name": "Mysuru–Tuticorin Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TN",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 39,
+          "platform": 2
+        },
+        {
+          "stationCode": "MEJ",
+          "arr": "00:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16129",
+      "name": "Chennai Egmore–Tuticorin Link Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MEJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TN",
+          "arr": "01:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 39,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16130",
+      "name": "Tuticorin–Chennai Egmore Link Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TN",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 39,
+          "platform": 4
+        },
+        {
+          "stationCode": "MEJ",
+          "arr": "01:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

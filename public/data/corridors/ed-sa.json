@@ -1,0 +1,470 @@
+{
+  "corridor": {
+    "id": "ED-SA",
+    "name": "Erode – Salem Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 62,
+    "waypoints": [
+      {
+        "lat": 11.3282,
+        "lng": 77.7267,
+        "worldX": -545.89,
+        "worldY": 1.28,
+        "worldZ": 735.59
+      },
+      {
+        "lat": 11.3512,
+        "lng": 77.7525,
+        "worldX": -534.83,
+        "worldY": 1.32,
+        "worldZ": 725.47
+      },
+      {
+        "lat": 11.4112,
+        "lng": 77.8105,
+        "worldX": -509.97,
+        "worldY": 1.54,
+        "worldZ": 699.07
+      },
+      {
+        "lat": 11.4735,
+        "lng": 77.8742,
+        "worldX": -482.66,
+        "worldY": 1.84,
+        "worldZ": 671.66
+      },
+      {
+        "lat": 11.5032,
+        "lng": 77.9215,
+        "worldX": -462.38,
+        "worldY": 1.91,
+        "worldZ": 658.59
+      },
+      {
+        "lat": 11.5295,
+        "lng": 77.9652,
+        "worldX": -443.64,
+        "worldY": 1.98,
+        "worldZ": 647.02
+      },
+      {
+        "lat": 11.5642,
+        "lng": 78.0065,
+        "worldX": -425.94,
+        "worldY": 2.02,
+        "worldZ": 631.75
+      },
+      {
+        "lat": 11.5992,
+        "lng": 78.0468,
+        "worldX": -408.66,
+        "worldY": 2.05,
+        "worldZ": 616.35
+      },
+      {
+        "lat": 11.635,
+        "lng": 78.081,
+        "worldX": -394,
+        "worldY": 2.07,
+        "worldZ": 600.6
+      },
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ED",
+      "name": "Erode Jn",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 11.3282,
+      "lng": 77.7267,
+      "elevationM": 171
+    },
+    {
+      "code": "CV",
+      "name": "Cauvery",
+      "distanceKm": 10.5,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.3512,
+      "lng": 77.7525,
+      "elevationM": 176
+    },
+    {
+      "code": "ANU",
+      "name": "Anangur",
+      "distanceKm": 15.2,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.4112,
+      "lng": 77.8105,
+      "elevationM": 205
+    },
+    {
+      "code": "SGE",
+      "name": "Sankari Durg",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.4735,
+      "lng": 77.8742,
+      "elevationM": 246
+    },
+    {
+      "code": "MVPM",
+      "name": "Mavelipalaiyam",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5032,
+      "lng": 77.9215,
+      "elevationM": 255
+    },
+    {
+      "code": "DC",
+      "name": "Magudanchavadi",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5295,
+      "lng": 77.9652,
+      "elevationM": 264
+    },
+    {
+      "code": "KKPM",
+      "name": "Kakapalyam",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5642,
+      "lng": 78.0065,
+      "elevationM": 270
+    },
+    {
+      "code": "VRPD",
+      "name": "Virapandy Road",
+      "distanceKm": 44,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5992,
+      "lng": 78.0468,
+      "elevationM": 274
+    },
+    {
+      "code": "SA",
+      "name": "Salem Jn",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20723",
+      "name": "Erode–Salem Shevaroy Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "06:35",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGE",
+          "arr": "06:51",
+          "dep": "06:53",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "07:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20724",
+      "name": "Salem–Erode Shevaroy Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "17:25",
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "SGE",
+          "arr": "17:52",
+          "dep": "17:54",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 2
+        },
+        {
+          "stationCode": "ED",
+          "arr": "18:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12057",
+      "name": "Erode–Salem Yercaud Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SGE",
+          "arr": "00:25",
+          "dep": "00:27",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12058",
+      "name": "Salem–Erode Yercaud Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 4
+        },
+        {
+          "stationCode": "SGE",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 2
+        },
+        {
+          "stationCode": "ED",
+          "arr": "01:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12683",
+      "name": "Erode–Salem Mettur Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "CV",
+          "arr": "00:04",
+          "dep": "00:06",
+          "haltMins": 2,
+          "distanceKm": 10.5,
+          "platform": 1
+        },
+        {
+          "stationCode": "ANU",
+          "arr": "00:11",
+          "dep": "00:13",
+          "haltMins": 2,
+          "distanceKm": 15.2,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGE",
+          "arr": "00:18",
+          "dep": "00:20",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 1
+        },
+        {
+          "stationCode": "MVPM",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 1
+        },
+        {
+          "stationCode": "DC",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 1
+        },
+        {
+          "stationCode": "KKPM",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 38,
+          "platform": 1
+        },
+        {
+          "stationCode": "VRPD",
+          "arr": "00:59",
+          "dep": "01:01",
+          "haltMins": 2,
+          "distanceKm": 44,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "16862",
+      "name": "Salem–Erode Cheran Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 62,
+          "platform": 6
+        },
+        {
+          "stationCode": "VRPD",
+          "arr": "00:14",
+          "dep": "00:16",
+          "haltMins": 2,
+          "distanceKm": 44,
+          "platform": 2
+        },
+        {
+          "stationCode": "KKPM",
+          "arr": "00:21",
+          "dep": "00:23",
+          "haltMins": 2,
+          "distanceKm": 38,
+          "platform": 2
+        },
+        {
+          "stationCode": "DC",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 2
+        },
+        {
+          "stationCode": "MVPM",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 2
+        },
+        {
+          "stationCode": "SGE",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 2
+        },
+        {
+          "stationCode": "ANU",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 15.2,
+          "platform": 2
+        },
+        {
+          "stationCode": "CV",
+          "arr": "01:05",
+          "dep": "01:07",
+          "haltMins": 2,
+          "distanceKm": 10.5,
+          "platform": 2
+        },
+        {
+          "stationCode": "ED",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

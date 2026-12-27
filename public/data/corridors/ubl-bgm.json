@@ -1,0 +1,502 @@
+{
+  "corridor": {
+    "id": "UBL-BGM",
+    "name": "Hubballi – Belagavi Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 142,
+    "waypoints": [
+      {
+        "lat": 15.3458,
+        "lng": 75.1494,
+        "worldX": -1650.84,
+        "worldY": 4.81,
+        "worldZ": -1032.15
+      },
+      {
+        "lat": 15.4525,
+        "lng": 75.0068,
+        "worldX": -1711.98,
+        "worldY": 5.47,
+        "worldZ": -1079.1
+      },
+      {
+        "lat": 15.432,
+        "lng": 74.888,
+        "worldX": -1762.91,
+        "worldY": 5.21,
+        "worldZ": -1070.08
+      },
+      {
+        "lat": 15.448,
+        "lng": 74.795,
+        "worldX": -1802.78,
+        "worldY": 4.91,
+        "worldZ": -1077.12
+      },
+      {
+        "lat": 15.4318,
+        "lng": 74.7422,
+        "worldX": -1825.42,
+        "worldY": 4.76,
+        "worldZ": -1069.99
+      },
+      {
+        "lat": 15.4415,
+        "lng": 74.6395,
+        "worldX": -1869.45,
+        "worldY": 4.95,
+        "worldZ": -1074.26
+      },
+      {
+        "lat": 15.4694,
+        "lng": 74.5186,
+        "worldX": -1921.28,
+        "worldY": 4.89,
+        "worldZ": -1086.54
+      },
+      {
+        "lat": 15.6368,
+        "lng": 74.5082,
+        "worldX": -1925.74,
+        "worldY": 5.17,
+        "worldZ": -1160.19
+      },
+      {
+        "lat": 15.745,
+        "lng": 74.502,
+        "worldX": -1928.4,
+        "worldY": 5.42,
+        "worldZ": -1207.8
+      },
+      {
+        "lat": 15.8497,
+        "lng": 74.5138,
+        "worldX": -1923.34,
+        "worldY": 5.66,
+        "worldZ": -1253.87
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UBL",
+      "name": "SSS Hubballi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 15.3458,
+      "lng": 75.1494,
+      "elevationM": 641
+    },
+    {
+      "code": "DWR",
+      "name": "Dharwad",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4525,
+      "lng": 75.0068,
+      "elevationM": 730
+    },
+    {
+      "code": "MGD",
+      "name": "Mugad",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.432,
+      "lng": 74.888,
+      "elevationM": 695
+    },
+    {
+      "code": "KBI",
+      "name": "Kambarganvi",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.448,
+      "lng": 74.795,
+      "elevationM": 655
+    },
+    {
+      "code": "LWR",
+      "name": "Alnavar Junction",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 15.4318,
+      "lng": 74.7422,
+      "elevationM": 635
+    },
+    {
+      "code": "TVG",
+      "name": "Tavargatti",
+      "distanceKm": 76,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4415,
+      "lng": 74.6395,
+      "elevationM": 660
+    },
+    {
+      "code": "LD",
+      "name": "Londa Junction",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.4694,
+      "lng": 74.5186,
+      "elevationM": 652
+    },
+    {
+      "code": "KNP",
+      "name": "Khanapur",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6368,
+      "lng": 74.5082,
+      "elevationM": 690
+    },
+    {
+      "code": "BGM",
+      "name": "Belagavi",
+      "distanceKm": 142,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 15.8497,
+      "lng": 74.5138,
+      "elevationM": 755
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20691",
+      "name": "Hubballi–Belagavi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LWR",
+          "arr": "07:03",
+          "dep": "07:05",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "LD",
+          "arr": "07:29",
+          "dep": "07:31",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 1
+        },
+        {
+          "stationCode": "BGM",
+          "arr": "08:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 142,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20692",
+      "name": "Belagavi–Hubballi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BGM",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 142,
+          "platform": 2
+        },
+        {
+          "stationCode": "LD",
+          "arr": "16:57",
+          "dep": "16:59",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 2
+        },
+        {
+          "stationCode": "LWR",
+          "arr": "17:23",
+          "dep": "17:25",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12093",
+      "name": "Hubballi–Belagavi Malaprabha Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "LWR",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 3
+        },
+        {
+          "stationCode": "LD",
+          "arr": "00:50",
+          "dep": "00:52",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 3
+        },
+        {
+          "stationCode": "BGM",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 142,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12094",
+      "name": "Belagavi–Hubballi Malaprabha Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BGM",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 142,
+          "platform": 4
+        },
+        {
+          "stationCode": "LD",
+          "arr": "00:21",
+          "dep": "00:23",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 1
+        },
+        {
+          "stationCode": "LWR",
+          "arr": "00:49",
+          "dep": "00:51",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17331",
+      "name": "Hubballi–Belagavi Sahyadri Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "DWR",
+          "arr": "23:05",
+          "dep": "23:07",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 1
+        },
+        {
+          "stationCode": "MGD",
+          "arr": "23:23",
+          "dep": "23:25",
+          "haltMins": 2,
+          "distanceKm": 36,
+          "platform": 1
+        },
+        {
+          "stationCode": "KBI",
+          "arr": "23:38",
+          "dep": "23:40",
+          "haltMins": 2,
+          "distanceKm": 49,
+          "platform": 1
+        },
+        {
+          "stationCode": "LWR",
+          "arr": "23:54",
+          "dep": "23:57",
+          "haltMins": 3,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "TVG",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 76,
+          "platform": 1
+        },
+        {
+          "stationCode": "LD",
+          "arr": "00:30",
+          "dep": "00:33",
+          "haltMins": 3,
+          "distanceKm": 91,
+          "platform": 4
+        },
+        {
+          "stationCode": "KNP",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 115,
+          "platform": 1
+        },
+        {
+          "stationCode": "BGM",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 142,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17332",
+      "name": "Belagavi–Hubballi Kittur Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BGM",
+          "arr": null,
+          "dep": "22:29",
+          "haltMins": 0,
+          "distanceKm": 142,
+          "platform": 2
+        },
+        {
+          "stationCode": "KNP",
+          "arr": "22:56",
+          "dep": "22:58",
+          "haltMins": 2,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "LD",
+          "arr": "23:23",
+          "dep": "23:26",
+          "haltMins": 3,
+          "distanceKm": 91,
+          "platform": 2
+        },
+        {
+          "stationCode": "TVG",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 76,
+          "platform": 2
+        },
+        {
+          "stationCode": "LWR",
+          "arr": "23:59",
+          "dep": "00:02",
+          "haltMins": 3,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "KBI",
+          "arr": "00:15",
+          "dep": "00:17",
+          "haltMins": 2,
+          "distanceKm": 49,
+          "platform": 2
+        },
+        {
+          "stationCode": "MGD",
+          "arr": "00:30",
+          "dep": "00:32",
+          "haltMins": 2,
+          "distanceKm": 36,
+          "platform": 2
+        },
+        {
+          "stationCode": "DWR",
+          "arr": "00:50",
+          "dep": "00:52",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 2
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

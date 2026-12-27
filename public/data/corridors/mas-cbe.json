@@ -1,0 +1,412 @@
+{
+  "corridor": {
+    "id": "MAS-CBE",
+    "name": "Chennai – Coimbatore Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 497,
+    "waypoints": [
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      },
+      {
+        "lat": 13.092,
+        "lng": 80.252,
+        "worldX": 536.76,
+        "worldY": 0.06,
+        "worldZ": -40.48
+      },
+      {
+        "lat": 13.105,
+        "lng": 80.218,
+        "worldX": 522.19,
+        "worldY": 0.08,
+        "worldZ": -46.2
+      },
+      {
+        "lat": 13.118,
+        "lng": 80.1014,
+        "worldX": 472.2,
+        "worldY": 0.19,
+        "worldZ": -51.92
+      },
+      {
+        "lat": 13.1332,
+        "lng": 79.9102,
+        "worldX": 390.22,
+        "worldY": 0.34,
+        "worldZ": -58.61
+      },
+      {
+        "lat": 13.118,
+        "lng": 79.795,
+        "worldX": 340.83,
+        "worldY": 0.49,
+        "worldZ": -51.92
+      },
+      {
+        "lat": 13.0816,
+        "lng": 79.671,
+        "worldX": 287.67,
+        "worldY": 0.67,
+        "worldZ": -35.9
+      },
+      {
+        "lat": 13.018,
+        "lng": 79.512,
+        "worldX": 219.51,
+        "worldY": 1.01,
+        "worldZ": -7.92
+      },
+      {
+        "lat": 12.9532,
+        "lng": 79.3545,
+        "worldX": 151.98,
+        "worldY": 1.31,
+        "worldZ": 20.59
+      },
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      },
+      {
+        "lat": 12.912,
+        "lng": 78.898,
+        "worldX": -43.73,
+        "worldY": 1.99,
+        "worldZ": 38.72
+      },
+      {
+        "lat": 12.7918,
+        "lng": 78.7164,
+        "worldX": -121.59,
+        "worldY": 2.36,
+        "worldZ": 91.61
+      },
+      {
+        "lat": 12.6815,
+        "lng": 78.6188,
+        "worldX": -163.43,
+        "worldY": 2.74,
+        "worldZ": 140.14
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.345,
+        "lng": 78.485,
+        "worldX": -220.79,
+        "worldY": 3.03,
+        "worldZ": 288.2
+      },
+      {
+        "lat": 12.1172,
+        "lng": 78.3958,
+        "worldX": -259.03,
+        "worldY": 2.98,
+        "worldZ": 388.43
+      },
+      {
+        "lat": 11.89,
+        "lng": 78.25,
+        "worldX": -321.54,
+        "worldY": 2.56,
+        "worldZ": 488.4
+      },
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      },
+      {
+        "lat": 11.4735,
+        "lng": 77.8742,
+        "worldX": -482.66,
+        "worldY": 1.84,
+        "worldZ": 671.66
+      },
+      {
+        "lat": 11.3282,
+        "lng": 77.7267,
+        "worldX": -545.89,
+        "worldY": 1.28,
+        "worldZ": 735.59
+      },
+      {
+        "lat": 11.215,
+        "lng": 77.535,
+        "worldX": -628.08,
+        "worldY": 1.74,
+        "worldZ": 785.4
+      },
+      {
+        "lat": 11.1085,
+        "lng": 77.3411,
+        "worldX": -711.21,
+        "worldY": 2.21,
+        "worldZ": 832.26
+      },
+      {
+        "lat": 11.045,
+        "lng": 77.14,
+        "worldX": -797.42,
+        "worldY": 2.66,
+        "worldZ": 860.2
+      },
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    },
+    {
+      "code": "AVD",
+      "name": "Avadi",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.118,
+      "lng": 80.1014,
+      "elevationM": 25
+    },
+    {
+      "code": "TRL",
+      "name": "Tiruvallur",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.1332,
+      "lng": 79.9102,
+      "elevationM": 45
+    },
+    {
+      "code": "AJJ",
+      "name": "Arakkonam Jn",
+      "distanceKm": 69,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.0816,
+      "lng": 79.671,
+      "elevationM": 89
+    },
+    {
+      "code": "KPD",
+      "name": "Katpadi Jn",
+      "distanceKm": 130,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    },
+    {
+      "code": "AB",
+      "name": "Ambur",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.7918,
+      "lng": 78.7164,
+      "elevationM": 315
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Jn",
+      "distanceKm": 214,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "MAP",
+      "name": "Morappur",
+      "distanceKm": 268,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.1172,
+      "lng": 78.3958,
+      "elevationM": 398
+    },
+    {
+      "code": "SA",
+      "name": "Salem Jn",
+      "distanceKm": 334,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    },
+    {
+      "code": "SGE",
+      "name": "Sankari Durg",
+      "distanceKm": 376,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.4735,
+      "lng": 77.8742,
+      "elevationM": 246
+    },
+    {
+      "code": "ED",
+      "name": "Erode Jn",
+      "distanceKm": 396,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 11.3282,
+      "lng": 77.7267,
+      "elevationM": 171
+    },
+    {
+      "code": "TUP",
+      "name": "Tiruppur",
+      "distanceKm": 446,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 11.1085,
+      "lng": 77.3411,
+      "elevationM": 295
+    },
+    {
+      "code": "CBE",
+      "name": "Coimbatore Jn",
+      "distanceKm": 497,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12673",
+      "name": "Cheran Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "22:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "AJJ", "arr": "22:53", "dep": "22:55", "haltMins": 2, "distanceKm": 69, "platform": 1 },
+        { "stationCode": "KPD", "arr": "23:43", "dep": "23:45", "haltMins": 2, "distanceKm": 130, "platform": 1 },
+        { "stationCode": "JTJ", "arr": "00:58", "dep": "01:00", "haltMins": 2, "distanceKm": 214, "platform": 1 },
+        { "stationCode": "SA", "arr": "02:37", "dep": "02:40", "haltMins": 3, "distanceKm": 334, "platform": 1 },
+        { "stationCode": "ED", "arr": "03:35", "dep": "03:40", "haltMins": 5, "distanceKm": 396, "platform": 1 },
+        { "stationCode": "TUP", "arr": "04:23", "dep": "04:25", "haltMins": 2, "distanceKm": 446, "platform": 1 },
+        { "stationCode": "CBE", "arr": "05:35", "dep": null, "haltMins": 0, "distanceKm": 497, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "12674",
+      "name": "Cheran Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "CBE", "arr": null, "dep": "22:50", "haltMins": 0, "distanceKm": 497, "platform": 2 },
+        { "stationCode": "TUP", "arr": "23:33", "dep": "23:35", "haltMins": 2, "distanceKm": 446, "platform": 2 },
+        { "stationCode": "ED", "arr": "00:18", "dep": "00:23", "haltMins": 5, "distanceKm": 396, "platform": 2 },
+        { "stationCode": "SA", "arr": "01:17", "dep": "01:20", "haltMins": 3, "distanceKm": 334, "platform": 2 },
+        { "stationCode": "JTJ", "arr": "02:58", "dep": "03:00", "haltMins": 2, "distanceKm": 214, "platform": 2 },
+        { "stationCode": "KPD", "arr": "04:08", "dep": "04:10", "haltMins": 2, "distanceKm": 130, "platform": 2 },
+        { "stationCode": "AJJ", "arr": "04:58", "dep": "05:00", "haltMins": 2, "distanceKm": 69, "platform": 2 },
+        { "stationCode": "AVD", "arr": "05:38", "dep": "05:40", "haltMins": 2, "distanceKm": 21, "platform": 2 },
+        { "stationCode": "MAS", "arr": "06:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    },
+    {
+      "trainNumber": "12675",
+      "name": "Kovai Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "06:10", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "AJJ", "arr": "07:03", "dep": "07:05", "haltMins": 2, "distanceKm": 69, "platform": 3 },
+        { "stationCode": "KPD", "arr": "07:53", "dep": "07:55", "haltMins": 2, "distanceKm": 130, "platform": 3 },
+        { "stationCode": "JTJ", "arr": "09:08", "dep": "09:10", "haltMins": 2, "distanceKm": 214, "platform": 3 },
+        { "stationCode": "SA", "arr": "10:47", "dep": "10:50", "haltMins": 3, "distanceKm": 334, "platform": 3 },
+        { "stationCode": "ED", "arr": "11:45", "dep": "11:50", "haltMins": 5, "distanceKm": 396, "platform": 3 },
+        { "stationCode": "TUP", "arr": "12:33", "dep": "12:35", "haltMins": 2, "distanceKm": 446, "platform": 3 },
+        { "stationCode": "CBE", "arr": "13:45", "dep": null, "haltMins": 0, "distanceKm": 497, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12676",
+      "name": "Kovai Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "CBE", "arr": null, "dep": "15:15", "haltMins": 0, "distanceKm": 497, "platform": 4 },
+        { "stationCode": "TUP", "arr": "15:58", "dep": "16:00", "haltMins": 2, "distanceKm": 446, "platform": 4 },
+        { "stationCode": "ED", "arr": "16:43", "dep": "16:48", "haltMins": 5, "distanceKm": 396, "platform": 4 },
+        { "stationCode": "SA", "arr": "17:42", "dep": "17:45", "haltMins": 3, "distanceKm": 334, "platform": 4 },
+        { "stationCode": "JTJ", "arr": "19:23", "dep": "19:25", "haltMins": 2, "distanceKm": 214, "platform": 4 },
+        { "stationCode": "KPD", "arr": "20:33", "dep": "20:35", "haltMins": 2, "distanceKm": 130, "platform": 4 },
+        { "stationCode": "AJJ", "arr": "21:23", "dep": "21:25", "haltMins": 2, "distanceKm": 69, "platform": 4 },
+        { "stationCode": "MAS", "arr": "22:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12243",
+      "name": "Chennai–Coimbatore Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "07:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KPD", "arr": "08:43", "dep": "08:45", "haltMins": 2, "distanceKm": 130, "platform": 1 },
+        { "stationCode": "SA", "arr": "11:13", "dep": "11:15", "haltMins": 2, "distanceKm": 334, "platform": 1 },
+        { "stationCode": "ED", "arr": "12:03", "dep": "12:06", "haltMins": 3, "distanceKm": 396, "platform": 1 },
+        { "stationCode": "TUP", "arr": "12:43", "dep": "12:45", "haltMins": 2, "distanceKm": 446, "platform": 1 },
+        { "stationCode": "CBE", "arr": "13:55", "dep": null, "haltMins": 0, "distanceKm": 497, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "20643",
+      "name": "Chennai–Coimbatore Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "14:25", "haltMins": 0, "distanceKm": 0, "platform": 2 },
+        { "stationCode": "SA", "arr": "17:58", "dep": "18:00", "haltMins": 2, "distanceKm": 334, "platform": 2 },
+        { "stationCode": "ED", "arr": "18:52", "dep": "18:55", "haltMins": 3, "distanceKm": 396, "platform": 2 },
+        { "stationCode": "TUP", "arr": "19:33", "dep": "19:35", "haltMins": 2, "distanceKm": 446, "platform": 2 },
+        { "stationCode": "CBE", "arr": "20:20", "dep": null, "haltMins": 0, "distanceKm": 497, "platform": 6 }
+      ]
+    }
+  ]
+}

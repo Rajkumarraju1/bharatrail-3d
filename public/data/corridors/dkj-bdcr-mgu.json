@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "DKJ-BDCR-MGU",
+    "name": "Dornakal Jn – Bhadrachalam Road – Manuguru Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 102,
+    "waypoints": [
+      {
+        "lat": 17.445,
+        "lng": 80.152,
+        "worldX": 493.89,
+        "worldY": 1.17,
+        "worldZ": -1955.8
+      },
+      {
+        "lat": 17.475,
+        "lng": 80.2173,
+        "worldX": 521.88,
+        "worldY": 1.13,
+        "worldZ": -1969
+      },
+      {
+        "lat": 17.505,
+        "lng": 80.2827,
+        "worldX": 549.92,
+        "worldY": 1.08,
+        "worldZ": -1982.2
+      },
+      {
+        "lat": 17.535,
+        "lng": 80.348,
+        "worldX": 577.92,
+        "worldY": 1.03,
+        "worldZ": -1995.4
+      },
+      {
+        "lat": 17.5403,
+        "lng": 80.4383,
+        "worldX": 616.63,
+        "worldY": 0.97,
+        "worldZ": -1997.73
+      },
+      {
+        "lat": 17.5457,
+        "lng": 80.5287,
+        "worldX": 655.39,
+        "worldY": 0.91,
+        "worldZ": -2000.11
+      },
+      {
+        "lat": 17.551,
+        "lng": 80.619,
+        "worldX": 694.1,
+        "worldY": 0.84,
+        "worldZ": -2002.44
+      },
+      {
+        "lat": 17.6193,
+        "lng": 80.6687,
+        "worldX": 715.41,
+        "worldY": 0.78,
+        "worldZ": -2032.49
+      },
+      {
+        "lat": 17.6877,
+        "lng": 80.7183,
+        "worldX": 736.67,
+        "worldY": 0.72,
+        "worldZ": -2062.59
+      },
+      {
+        "lat": 17.756,
+        "lng": 80.768,
+        "worldX": 757.98,
+        "worldY": 0.66,
+        "worldZ": -2092.64
+      },
+      {
+        "lat": 17.8147,
+        "lng": 80.786,
+        "worldX": 765.7,
+        "worldY": 0.63,
+        "worldZ": -2118.47
+      },
+      {
+        "lat": 17.8733,
+        "lng": 80.804,
+        "worldX": 773.42,
+        "worldY": 0.6,
+        "worldZ": -2144.25
+      },
+      {
+        "lat": 17.932,
+        "lng": 80.822,
+        "worldX": 781.13,
+        "worldY": 0.57,
+        "worldZ": -2170.08
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "DKJ",
+      "name": "Dornakal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.445,
+      "lng": 80.152,
+      "elevationM": 156
+    },
+    {
+      "code": "KRA",
+      "name": "Karepalli Junction",
+      "distanceKm": 25,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 17.535,
+      "lng": 80.348,
+      "elevationM": 138
+    },
+    {
+      "code": "BDCR",
+      "name": "Bhadrachalam Road",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 17.551,
+      "lng": 80.619,
+      "elevationM": 112
+    },
+    {
+      "code": "ASPM",
+      "name": "Aswapuram",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.756,
+      "lng": 80.768,
+      "elevationM": 88
+    },
+    {
+      "code": "MGU",
+      "name": "Manuguru",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.932,
+      "lng": 80.822,
+      "elevationM": 76
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12745",
+      "name": "Secunderabad–Manuguru SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DKJ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MGU",
+          "arr": "07:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12746",
+      "name": "Manuguru–Secunderabad SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MGU",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 2
+        },
+        {
+          "stationCode": "DKJ",
+          "arr": "18:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17025",
+      "name": "Kacheguda–Manuguru Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DKJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MGU",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17026",
+      "name": "Manuguru–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MGU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 2
+        },
+        {
+          "stationCode": "DKJ",
+          "arr": "01:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57263",
+      "name": "Dornakal–Manuguru Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DKJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MGU",
+          "arr": "01:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "57264",
+      "name": "Manuguru–Dornakal Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MGU",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 102,
+          "platform": 4
+        },
+        {
+          "stationCode": "DKJ",
+          "arr": "02:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

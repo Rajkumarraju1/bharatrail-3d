@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "ADI-BRC-ST-VAPI",
+    "name": "Ahmedabad – Vadodara – Surat – Vapi Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 328,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 22.6955,
+        "lng": 72.8615,
+        "worldX": -2631.72,
+        "worldY": 0.27,
+        "worldZ": -4266.02
+      },
+      {
+        "lat": 22.556,
+        "lng": 72.9636,
+        "worldX": -2587.94,
+        "worldY": 0.29,
+        "worldZ": -4204.64
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 21.7051,
+        "lng": 72.9959,
+        "worldX": -2574.09,
+        "worldY": 0.11,
+        "worldZ": -3830.24
+      },
+      {
+        "lat": 21.6264,
+        "lng": 73.0152,
+        "worldX": -2565.82,
+        "worldY": 0.12,
+        "worldZ": -3795.62
+      },
+      {
+        "lat": 21.3925,
+        "lng": 72.9185,
+        "worldX": -2607.28,
+        "worldY": 0.11,
+        "worldZ": -3692.7
+      },
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      },
+      {
+        "lat": 20.9467,
+        "lng": 72.9278,
+        "worldX": -2603.29,
+        "worldY": 0.09,
+        "worldZ": -3496.55
+      },
+      {
+        "lat": 20.6085,
+        "lng": 72.9342,
+        "worldX": -2600.55,
+        "worldY": 0.11,
+        "worldZ": -3347.74
+      },
+      {
+        "lat": 20.3717,
+        "lng": 72.9056,
+        "worldX": -2612.81,
+        "worldY": 0.2,
+        "worldZ": -3243.55
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "ND",
+      "name": "Nadiad Junction",
+      "distanceKm": 46,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 22.6955,
+      "lng": 72.8615,
+      "elevationM": 36
+    },
+    {
+      "code": "ANND",
+      "name": "Anand Junction",
+      "distanceKm": 64,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.556,
+      "lng": 72.9636,
+      "elevationM": 39
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 100,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "BH",
+      "name": "Bharuch Junction",
+      "distanceKm": 170,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.7051,
+      "lng": 72.9959,
+      "elevationM": 15
+    },
+    {
+      "code": "AKV",
+      "name": "Ankleshwar Junction",
+      "distanceKm": 185,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 21.6264,
+      "lng": 73.0152,
+      "elevationM": 16
+    },
+    {
+      "code": "KIM",
+      "name": "Kim",
+      "distanceKm": 207,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.3925,
+      "lng": 72.9185,
+      "elevationM": 15
+    },
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 229,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    },
+    {
+      "code": "NVS",
+      "name": "Navsari",
+      "distanceKm": 258,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.9467,
+      "lng": 72.9278,
+      "elevationM": 12
+    },
+    {
+      "code": "BL",
+      "name": "Valsad",
+      "distanceKm": 297,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 20.6085,
+      "lng": 72.9342,
+      "elevationM": 15
+    },
+    {
+      "code": "VAPI",
+      "name": "Vapi",
+      "distanceKm": 328,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.3717,
+      "lng": 72.9056,
+      "elevationM": 27
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22929",
+      "name": "Dahanu Road–Vadodara SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "20:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 328,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22930",
+      "name": "Vadodara–Dahanu Road SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VAPI",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 328,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "21:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12927",
+      "name": "Dadar–Ekta Nagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "04:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 328,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12928",
+      "name": "Ekta Nagar–Dadar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VAPI",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 328,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "04:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22925",
+      "name": "Bandra Terminus–Amritsar Paschim SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VAPI",
+          "arr": "05:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 328,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22926",
+      "name": "Amritsar–Bandra Terminus Paschim SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "VAPI",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 328,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "05:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

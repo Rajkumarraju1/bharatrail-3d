@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "SC-NLDA-MRG",
+    "name": "Secunderabad Jn – Nalgonda – Miryalaguda Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 148,
+    "waypoints": [
+      {
+        "lat": 17.4344,
+        "lng": 78.5013,
+        "worldX": -213.8,
+        "worldY": 4.02,
+        "worldZ": -1951.14
+      },
+      {
+        "lat": 17.4512,
+        "lng": 78.6497,
+        "worldX": -150.18,
+        "worldY": 3.73,
+        "worldZ": -1958.53
+      },
+      {
+        "lat": 17.468,
+        "lng": 78.798,
+        "worldX": -86.6,
+        "worldY": 3.44,
+        "worldZ": -1965.92
+      },
+      {
+        "lat": 17.422,
+        "lng": 78.89,
+        "worldX": -47.16,
+        "worldY": 3.11,
+        "worldZ": -1945.68
+      },
+      {
+        "lat": 17.376,
+        "lng": 78.982,
+        "worldX": -7.72,
+        "worldY": 2.79,
+        "worldZ": -1925.44
+      },
+      {
+        "lat": 17.3298,
+        "lng": 79.0489,
+        "worldX": 20.96,
+        "worldY": 2.68,
+        "worldZ": -1905.11
+      },
+      {
+        "lat": 17.2836,
+        "lng": 79.1157,
+        "worldX": 49.6,
+        "worldY": 2.56,
+        "worldZ": -1884.78
+      },
+      {
+        "lat": 17.169,
+        "lng": 79.1914,
+        "worldX": 82.06,
+        "worldY": 2.29,
+        "worldZ": -1834.36
+      },
+      {
+        "lat": 17.0544,
+        "lng": 79.2671,
+        "worldX": 114.51,
+        "worldY": 2,
+        "worldZ": -1783.94
+      },
+      {
+        "lat": 16.9635,
+        "lng": 79.4168,
+        "worldX": 178.69,
+        "worldY": 1.52,
+        "worldZ": -1743.94
+      },
+      {
+        "lat": 16.8726,
+        "lng": 79.5665,
+        "worldX": 242.87,
+        "worldY": 1.03,
+        "worldZ": -1703.94
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SC",
+      "name": "Secunderabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 17.4344,
+      "lng": 78.5013,
+      "elevationM": 536
+    },
+    {
+      "code": "BN",
+      "name": "Bibinagar",
+      "distanceKm": 33,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 17.468,
+      "lng": 78.798,
+      "elevationM": 458
+    },
+    {
+      "code": "VLP",
+      "name": "Valigonda",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.376,
+      "lng": 78.982,
+      "elevationM": 372
+    },
+    {
+      "code": "RMNP",
+      "name": "Ramannapet",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.2836,
+      "lng": 79.1157,
+      "elevationM": 342
+    },
+    {
+      "code": "NLDA",
+      "name": "Nalgonda",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 17.0544,
+      "lng": 79.2671,
+      "elevationM": 267
+    },
+    {
+      "code": "MRGA",
+      "name": "Miryalaguda",
+      "distanceKm": 148,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.8726,
+      "lng": 79.5665,
+      "elevationM": 138
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17015",
+      "name": "Bhubaneswar–Secunderabad Visakha Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRGA",
+          "arr": "08:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17016",
+      "name": "Secunderabad–Bhubaneswar Visakha Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MRGA",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 2
+        },
+        {
+          "stationCode": "SC",
+          "arr": "18:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17645",
+      "name": "Secunderabad–Repalle Delta SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRGA",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17646",
+      "name": "Repalle–Secunderabad Delta SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MRGA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 2
+        },
+        {
+          "stationCode": "SC",
+          "arr": "02:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "77671",
+      "name": "Secunderabad–Miryalaguda DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MRGA",
+          "arr": "02:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "77672",
+      "name": "Miryalaguda–Secunderabad DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MRGA",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 4
+        },
+        {
+          "stationCode": "SC",
+          "arr": "02:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

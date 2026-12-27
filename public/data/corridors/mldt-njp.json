@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "MLDT-NJP",
+    "name": "Malda Town – Barsoi Jn – Kishanganj – New Jalpaiguri Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 233,
+    "waypoints": [
+      {
+        "lat": 25.0029,
+        "lng": 88.1332,
+        "worldX": 3915.61,
+        "worldY": 0.21,
+        "worldZ": -5281.28
+      },
+      {
+        "lat": 25.15,
+        "lng": 88.11,
+        "worldX": 3905.66,
+        "worldY": 0.22,
+        "worldZ": -5346
+      },
+      {
+        "lat": 25.27,
+        "lng": 88.01,
+        "worldX": 3862.79,
+        "worldY": 0.23,
+        "worldZ": -5398.8
+      },
+      {
+        "lat": 25.43,
+        "lng": 87.89,
+        "worldX": 3811.35,
+        "worldY": 0.25,
+        "worldZ": -5469.2
+      },
+      {
+        "lat": 25.6391,
+        "lng": 87.8614,
+        "worldX": 3799.08,
+        "worldY": 0.26,
+        "worldZ": -5561.2
+      },
+      {
+        "lat": 25.88,
+        "lng": 87.85,
+        "worldX": 3794.2,
+        "worldY": 0.33,
+        "worldZ": -5667.2
+      },
+      {
+        "lat": 26.098,
+        "lng": 87.9465,
+        "worldX": 3835.57,
+        "worldY": 0.41,
+        "worldZ": -5763.12
+      },
+      {
+        "lat": 26.255,
+        "lng": 88.128,
+        "worldX": 3913.38,
+        "worldY": 0.57,
+        "worldZ": -5832.2
+      },
+      {
+        "lat": 26.47,
+        "lng": 88.29,
+        "worldX": 3982.84,
+        "worldY": 0.72,
+        "worldZ": -5926.8
+      },
+      {
+        "lat": 26.6836,
+        "lng": 88.4437,
+        "worldX": 4048.73,
+        "worldY": 0.89,
+        "worldZ": -6020.78
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MLDT",
+      "name": "Malda Town",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 25.0029,
+      "lng": 88.1332,
+      "elevationM": 28
+    },
+    {
+      "code": "EKL",
+      "name": "Eklakhi Junction",
+      "distanceKm": 19,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 25.15,
+      "lng": 88.11,
+      "elevationM": 29
+    },
+    {
+      "code": "SM",
+      "name": "Samsi",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.27,
+      "lng": 88.01,
+      "elevationM": 31
+    },
+    {
+      "code": "HCS",
+      "name": "Harishchandrapur",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.43,
+      "lng": 87.89,
+      "elevationM": 33
+    },
+    {
+      "code": "BOE",
+      "name": "Barsoi Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.6391,
+      "lng": 87.8614,
+      "elevationM": 35
+    },
+    {
+      "code": "DLK",
+      "name": "Dalkhola",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.88,
+      "lng": 87.85,
+      "elevationM": 44
+    },
+    {
+      "code": "KNE",
+      "name": "Kishanganj",
+      "distanceKm": 146,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.098,
+      "lng": 87.9465,
+      "elevationM": 55
+    },
+    {
+      "code": "AUB",
+      "name": "Aluabari Road Junction",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.255,
+      "lng": 88.128,
+      "elevationM": 76
+    },
+    {
+      "code": "CHT",
+      "name": "Chatter Hat",
+      "distanceKm": 204,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.47,
+      "lng": 88.29,
+      "elevationM": 96
+    },
+    {
+      "code": "NJP",
+      "name": "New Jalpaiguri",
+      "distanceKm": 233,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.6836,
+      "lng": 88.4437,
+      "elevationM": 118
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13147",
+      "name": "Sealdah–Bamanhat Uttar Banga Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MLDT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "19:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 233,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13148",
+      "name": "Bamanhat–Sealdah Uttar Banga Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 233,
+          "platform": 2
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "19:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13149",
+      "name": "Sealdah–Alipurduar Kanchan Kanya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MLDT",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "03:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 233,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13150",
+      "name": "Alipurduar–Sealdah Kanchan Kanya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 233,
+          "platform": 2
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "03:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12343",
+      "name": "Sealdah–Haldibari Darjeeling Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MLDT",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "03:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 233,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12344",
+      "name": "Haldibari–Sealdah Darjeeling Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 233,
+          "platform": 4
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "03:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

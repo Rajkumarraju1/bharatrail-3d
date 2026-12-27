@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "TEN-TCN",
+    "name": "Tirunelveli Jn – Nazareth – Tiruchendur Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 61,
+    "waypoints": [
+      {
+        "lat": 8.728,
+        "lng": 77.709,
+        "worldX": -553.48,
+        "worldY": 0.36,
+        "worldZ": 1879.68
+      },
+      {
+        "lat": 8.7003,
+        "lng": 77.7377,
+        "worldX": -541.18,
+        "worldY": 0.32,
+        "worldZ": 1891.87
+      },
+      {
+        "lat": 8.6727,
+        "lng": 77.7663,
+        "worldX": -528.92,
+        "worldY": 0.29,
+        "worldZ": 1904.01
+      },
+      {
+        "lat": 8.645,
+        "lng": 77.795,
+        "worldX": -516.61,
+        "worldY": 0.26,
+        "worldZ": 1916.2
+      },
+      {
+        "lat": 8.6333,
+        "lng": 77.815,
+        "worldX": -508.04,
+        "worldY": 0.24,
+        "worldZ": 1921.35
+      },
+      {
+        "lat": 8.6217,
+        "lng": 77.835,
+        "worldX": -499.46,
+        "worldY": 0.22,
+        "worldZ": 1926.45
+      },
+      {
+        "lat": 8.61,
+        "lng": 77.855,
+        "worldX": -490.89,
+        "worldY": 0.21,
+        "worldZ": 1931.6
+      },
+      {
+        "lat": 8.5723,
+        "lng": 77.8703,
+        "worldX": -484.33,
+        "worldY": 0.17,
+        "worldZ": 1948.19
+      },
+      {
+        "lat": 8.5347,
+        "lng": 77.8857,
+        "worldX": -477.73,
+        "worldY": 0.14,
+        "worldZ": 1964.73
+      },
+      {
+        "lat": 8.497,
+        "lng": 77.901,
+        "worldX": -471.17,
+        "worldY": 0.1,
+        "worldZ": 1981.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TEN",
+      "name": "Tirunelveli Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 8.728,
+      "lng": 77.709,
+      "elevationM": 48
+    },
+    {
+      "code": "SDNR",
+      "name": "Seydunganallur",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.645,
+      "lng": 77.795,
+      "elevationM": 34
+    },
+    {
+      "code": "NZT",
+      "name": "Nazareth",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.61,
+      "lng": 77.855,
+      "elevationM": 28
+    },
+    {
+      "code": "TCN",
+      "name": "Tiruchendur",
+      "distanceKm": 61,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 8.497,
+      "lng": 77.901,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "56709",
+      "name": "Tirunelveli–Tiruchendur Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TCN",
+          "arr": "07:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 61,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56710",
+      "name": "Tiruchendur–Tirunelveli Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TCN",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 61,
+          "platform": 2
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "18:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56711",
+      "name": "Tirunelveli–Tiruchendur Morning Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TCN",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 61,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56712",
+      "name": "Tiruchendur–Tirunelveli Morning Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TCN",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 61,
+          "platform": 2
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "06673",
+      "name": "Tirunelveli–Tiruchendur Express Special",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TCN",
+          "arr": "01:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 61,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "06674",
+      "name": "Tiruchendur–Tirunelveli Express Special",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TCN",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 61,
+          "platform": 4
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

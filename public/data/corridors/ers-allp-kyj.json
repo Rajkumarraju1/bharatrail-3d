@@ -1,0 +1,317 @@
+{
+  "corridor": {
+    "id": "ERS-ALLP-KYJ",
+    "name": "Ernakulam Jn – Alappuzha – Kayamkulam Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 100,
+    "waypoints": [
+      {
+        "lat": 9.9693,
+        "lng": 76.2907,
+        "worldX": -1161.54,
+        "worldY": 0.04,
+        "worldZ": 1333.51
+      },
+      {
+        "lat": 9.8727,
+        "lng": 76.3114,
+        "worldX": -1152.66,
+        "worldY": 0.06,
+        "worldZ": 1376.01
+      },
+      {
+        "lat": 9.776,
+        "lng": 76.332,
+        "worldX": -1143.83,
+        "worldY": 0.07,
+        "worldZ": 1418.56
+      },
+      {
+        "lat": 9.7305,
+        "lng": 76.342,
+        "worldX": -1139.55,
+        "worldY": 0.07,
+        "worldZ": 1438.58
+      },
+      {
+        "lat": 9.685,
+        "lng": 76.352,
+        "worldX": -1135.26,
+        "worldY": 0.07,
+        "worldZ": 1458.6
+      },
+      {
+        "lat": 9.5885,
+        "lng": 76.3685,
+        "worldX": -1128.18,
+        "worldY": 0.07,
+        "worldZ": 1501.06
+      },
+      {
+        "lat": 9.492,
+        "lng": 76.385,
+        "worldX": -1121.11,
+        "worldY": 0.07,
+        "worldZ": 1543.52
+      },
+      {
+        "lat": 9.4365,
+        "lng": 76.3985,
+        "worldX": -1115.32,
+        "worldY": 0.07,
+        "worldZ": 1567.94
+      },
+      {
+        "lat": 9.381,
+        "lng": 76.412,
+        "worldX": -1109.53,
+        "worldY": 0.07,
+        "worldZ": 1592.36
+      },
+      {
+        "lat": 9.331,
+        "lng": 76.435,
+        "worldX": -1099.67,
+        "worldY": 0.08,
+        "worldZ": 1614.36
+      },
+      {
+        "lat": 9.281,
+        "lng": 76.458,
+        "worldX": -1089.81,
+        "worldY": 0.08,
+        "worldZ": 1636.36
+      },
+      {
+        "lat": 9.2261,
+        "lng": 76.4823,
+        "worldX": -1079.4,
+        "worldY": 0.07,
+        "worldZ": 1660.52
+      },
+      {
+        "lat": 9.1712,
+        "lng": 76.5067,
+        "worldX": -1068.93,
+        "worldY": 0.06,
+        "worldZ": 1684.67
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ERS",
+      "name": "Ernakulam Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9693,
+      "lng": 76.2907,
+      "elevationM": 5
+    },
+    {
+      "code": "TUR",
+      "name": "Thuravur",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.776,
+      "lng": 76.332,
+      "elevationM": 10
+    },
+    {
+      "code": "SRTL",
+      "name": "Cherthala",
+      "distanceKm": 40,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.685,
+      "lng": 76.352,
+      "elevationM": 10
+    },
+    {
+      "code": "ALLP",
+      "name": "Alappuzha",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 9.492,
+      "lng": 76.385,
+      "elevationM": 10
+    },
+    {
+      "code": "AMPA",
+      "name": "Ambalapuzha",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.381,
+      "lng": 76.412,
+      "elevationM": 10
+    },
+    {
+      "code": "KYJ",
+      "name": "Kayamkulam Junction",
+      "distanceKm": 100,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 9.1712,
+      "lng": 76.5067,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16309",
+      "name": "Ernakulam–Kayamkulam Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "07:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 100,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16310",
+      "name": "Kayamkulam–Ernakulam Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 100,
+          "platform": 2
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "18:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16311",
+      "name": "Sri Ganganagar–Kochuveli Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "01:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 100,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16312",
+      "name": "Kochuveli–Sri Ganganagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 100,
+          "platform": 2
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "01:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16315",
+      "name": "Mysuru–Kochuveli Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "01:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 100,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16316",
+      "name": "Kochuveli–Mysuru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 100,
+          "platform": 4
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "02:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "corridor": {
+    "id": "SIKR-JJN-LHU",
+    "name": "Sikar – Nawalgarh – Jhunjhunu – Chirawa – Loharu Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 122,
+    "waypoints": [
+      {
+        "lat": 27.61,
+        "lng": 75.15,
+        "worldX": -1650.58,
+        "worldY": 3.2,
+        "worldZ": -6428.4
+      },
+      {
+        "lat": 27.66,
+        "lng": 75.145,
+        "worldX": -1652.73,
+        "worldY": 3.12,
+        "worldZ": -6450.4
+      },
+      {
+        "lat": 27.71,
+        "lng": 75.14,
+        "worldX": -1654.87,
+        "worldY": 3.04,
+        "worldZ": -6472.4
+      },
+      {
+        "lat": 27.7775,
+        "lng": 75.2075,
+        "worldX": -1625.93,
+        "worldY": 2.94,
+        "worldZ": -6502.1
+      },
+      {
+        "lat": 27.845,
+        "lng": 75.275,
+        "worldX": -1596.99,
+        "worldY": 2.84,
+        "worldZ": -6531.8
+      },
+      {
+        "lat": 27.895,
+        "lng": 75.305,
+        "worldX": -1584.13,
+        "worldY": 2.77,
+        "worldZ": -6553.8
+      },
+      {
+        "lat": 27.945,
+        "lng": 75.335,
+        "worldX": -1571.27,
+        "worldY": 2.69,
+        "worldZ": -6575.8
+      },
+      {
+        "lat": 28.035,
+        "lng": 75.365,
+        "worldX": -1558.41,
+        "worldY": 2.56,
+        "worldZ": -6615.4
+      },
+      {
+        "lat": 28.125,
+        "lng": 75.395,
+        "worldX": -1545.55,
+        "worldY": 2.42,
+        "worldZ": -6655
+      },
+      {
+        "lat": 28.185,
+        "lng": 75.52,
+        "worldX": -1491.96,
+        "worldY": 2.32,
+        "worldZ": -6681.4
+      },
+      {
+        "lat": 28.245,
+        "lng": 75.645,
+        "worldX": -1438.37,
+        "worldY": 2.21,
+        "worldZ": -6707.8
+      },
+      {
+        "lat": 28.28,
+        "lng": 75.69,
+        "worldX": -1419.07,
+        "worldY": 2.14,
+        "worldZ": -6723.2
+      },
+      {
+        "lat": 28.315,
+        "lng": 75.735,
+        "worldX": -1399.78,
+        "worldY": 2.06,
+        "worldZ": -6738.6
+      },
+      {
+        "lat": 28.37,
+        "lng": 75.775,
+        "worldX": -1382.63,
+        "worldY": 2.02,
+        "worldZ": -6762.8
+      },
+      {
+        "lat": 28.425,
+        "lng": 75.815,
+        "worldX": -1365.48,
+        "worldY": 1.96,
+        "worldZ": -6787
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SIKR",
+      "name": "Sikar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.61,
+      "lng": 75.15,
+      "elevationM": 427
+    },
+    {
+      "code": "RSHD",
+      "name": "Rashidpura Khori",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.71,
+      "lng": 75.14,
+      "elevationM": 405
+    },
+    {
+      "code": "NWH",
+      "name": "Nawalgarh",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.845,
+      "lng": 75.275,
+      "elevationM": 379
+    },
+    {
+      "code": "DUND",
+      "name": "Dundlod Mukundgarh",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.945,
+      "lng": 75.335,
+      "elevationM": 358
+    },
+    {
+      "code": "JJN",
+      "name": "Jhunjhunu",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.125,
+      "lng": 75.395,
+      "elevationM": 323
+    },
+    {
+      "code": "CRWA",
+      "name": "Chirawa",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.245,
+      "lng": 75.645,
+      "elevationM": 294
+    },
+    {
+      "code": "SRGH",
+      "name": "Surajgarh",
+      "distanceKm": 107,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.315,
+      "lng": 75.735,
+      "elevationM": 275
+    },
+    {
+      "code": "LHU",
+      "name": "Loharu Junction",
+      "distanceKm": 122,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 28.425,
+      "lng": 75.815,
+      "elevationM": 262
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14805",
+      "name": "Yesvantpur–Barmer AC Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SIKR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LHU",
+          "arr": "17:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14806",
+      "name": "Barmer–Yesvantpur AC Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LHU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIKR",
+          "arr": "18:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14813",
+      "name": "Jodhpur–Bhopal Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SIKR",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LHU",
+          "arr": "01:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14814",
+      "name": "Bhopal–Jodhpur Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LHU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIKR",
+          "arr": "01:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14823",
+      "name": "Jodhpur–Rewari Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SIKR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "LHU",
+          "arr": "02:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14824",
+      "name": "Rewari–Jodhpur Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LHU",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 4
+        },
+        {
+          "stationCode": "SIKR",
+          "arr": "02:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

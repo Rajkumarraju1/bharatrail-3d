@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "MDU-TEN",
+    "name": "Madurai Jn – Virudhunagar Jn – Tirunelveli Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 157,
+    "waypoints": [
+      {
+        "lat": 9.9195,
+        "lng": 78.1101,
+        "worldX": -381.52,
+        "worldY": 1.03,
+        "worldZ": 1355.42
+      },
+      {
+        "lat": 9.7523,
+        "lng": 78.0306,
+        "worldX": -415.6,
+        "worldY": 0.9,
+        "worldZ": 1428.99
+      },
+      {
+        "lat": 9.585,
+        "lng": 77.951,
+        "worldX": -449.73,
+        "worldY": 0.77,
+        "worldZ": 1502.6
+      },
+      {
+        "lat": 9.475,
+        "lng": 77.936,
+        "worldX": -456.16,
+        "worldY": 0.7,
+        "worldZ": 1551
+      },
+      {
+        "lat": 9.365,
+        "lng": 77.921,
+        "worldX": -462.59,
+        "worldY": 0.63,
+        "worldZ": 1599.4
+      },
+      {
+        "lat": 9.2675,
+        "lng": 77.8945,
+        "worldX": -473.95,
+        "worldY": 0.71,
+        "worldZ": 1642.3
+      },
+      {
+        "lat": 9.17,
+        "lng": 77.868,
+        "worldX": -485.31,
+        "worldY": 0.79,
+        "worldZ": 1685.2
+      },
+      {
+        "lat": 9.0125,
+        "lng": 77.8265,
+        "worldX": -503.11,
+        "worldY": 0.68,
+        "worldZ": 1754.5
+      },
+      {
+        "lat": 8.855,
+        "lng": 77.785,
+        "worldX": -520.9,
+        "worldY": 0.57,
+        "worldZ": 1823.8
+      },
+      {
+        "lat": 8.7915,
+        "lng": 77.747,
+        "worldX": -537.19,
+        "worldY": 0.46,
+        "worldZ": 1851.74
+      },
+      {
+        "lat": 8.728,
+        "lng": 77.709,
+        "worldX": -553.48,
+        "worldY": 0.36,
+        "worldZ": 1879.68
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MDU",
+      "name": "Madurai Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9195,
+      "lng": 78.1101,
+      "elevationM": 138
+    },
+    {
+      "code": "VPT",
+      "name": "Virudhunagar Junction",
+      "distanceKm": 43,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 9.585,
+      "lng": 77.951,
+      "elevationM": 102
+    },
+    {
+      "code": "SRT",
+      "name": "Satur",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.365,
+      "lng": 77.921,
+      "elevationM": 84
+    },
+    {
+      "code": "CVP",
+      "name": "Kovilpatti",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.17,
+      "lng": 77.868,
+      "elevationM": 106
+    },
+    {
+      "code": "MEJ",
+      "name": "Vanchi Maniyachchi Junction",
+      "distanceKm": 128,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 8.855,
+      "lng": 77.785,
+      "elevationM": 76
+    },
+    {
+      "code": "TEN",
+      "name": "Tirunelveli Junction",
+      "distanceKm": 157,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 8.728,
+      "lng": 77.709,
+      "elevationM": 48
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20665",
+      "name": "Chennai Egmore–Tirunelveli Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "08:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20666",
+      "name": "Tirunelveli–Chennai Egmore Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 2
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "18:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20635",
+      "name": "Chennai Egmore–Kollam Anantapuri SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "02:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20636",
+      "name": "Kollam–Chennai Egmore Anantapuri SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 2
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16321",
+      "name": "Nagercoil–Coimbatore Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "02:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16322",
+      "name": "Coimbatore–Nagercoil Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 4
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "03:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

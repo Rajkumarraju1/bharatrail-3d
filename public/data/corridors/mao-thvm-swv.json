@@ -1,0 +1,293 @@
+{
+  "corridor": {
+    "id": "MAO-THVM-SWV",
+    "name": "Madgaon Jn – Karmali – Thivim – Sawantwadi Road Corridor",
+    "zones": [
+      "KR"
+    ],
+    "totalDistanceKm": 84,
+    "waypoints": [
+      {
+        "lat": 15.2683,
+        "lng": 73.9693,
+        "worldX": -2156.78,
+        "worldY": 0.16,
+        "worldZ": -998.05
+      },
+      {
+        "lat": 15.3166,
+        "lng": 73.9506,
+        "worldX": -2164.79,
+        "worldY": 0.16,
+        "worldZ": -1019.3
+      },
+      {
+        "lat": 15.365,
+        "lng": 73.932,
+        "worldX": -2172.77,
+        "worldY": 0.15,
+        "worldZ": -1040.6
+      },
+      {
+        "lat": 15.4273,
+        "lng": 73.9313,
+        "worldX": -2173.07,
+        "worldY": 0.14,
+        "worldZ": -1068.01
+      },
+      {
+        "lat": 15.4895,
+        "lng": 73.9305,
+        "worldX": -2173.41,
+        "worldY": 0.14,
+        "worldZ": -1095.38
+      },
+      {
+        "lat": 15.5545,
+        "lng": 73.8895,
+        "worldX": -2190.99,
+        "worldY": 0.16,
+        "worldZ": -1123.98
+      },
+      {
+        "lat": 15.6195,
+        "lng": 73.8485,
+        "worldX": -2208.57,
+        "worldY": 0.18,
+        "worldZ": -1152.58
+      },
+      {
+        "lat": 15.6707,
+        "lng": 73.8272,
+        "worldX": -2217.7,
+        "worldY": 0.2,
+        "worldZ": -1175.11
+      },
+      {
+        "lat": 15.722,
+        "lng": 73.806,
+        "worldX": -2226.79,
+        "worldY": 0.21,
+        "worldZ": -1197.68
+      },
+      {
+        "lat": 15.8107,
+        "lng": 73.8208,
+        "worldX": -2220.44,
+        "worldY": 0.21,
+        "worldZ": -1236.71
+      },
+      {
+        "lat": 15.8995,
+        "lng": 73.8355,
+        "worldX": -2214.14,
+        "worldY": 0.21,
+        "worldZ": -1275.78
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAO",
+      "name": "Madgaon Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 15.2683,
+      "lng": 73.9693,
+      "elevationM": 21
+    },
+    {
+      "code": "KRMI",
+      "name": "Karmali",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.4895,
+      "lng": 73.9305,
+      "elevationM": 18
+    },
+    {
+      "code": "THVM",
+      "name": "Thivim",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.6195,
+      "lng": 73.8485,
+      "elevationM": 24
+    },
+    {
+      "code": "PERN",
+      "name": "Pernem",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.722,
+      "lng": 73.806,
+      "elevationM": 28
+    },
+    {
+      "code": "SWV",
+      "name": "Sawantwadi Road",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8995,
+      "lng": 73.8355,
+      "elevationM": 28
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "10111",
+      "name": "CSMT Mumbai–Madgaon Konkan Kanya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAO",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "07:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "10112",
+      "name": "Madgaon–CSMT Mumbai Konkan Kanya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SWV",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAO",
+          "arr": "17:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "10115",
+      "name": "Bandra Terminus–Madgaon Superfast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAO",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "10116",
+      "name": "Madgaon–Bandra Terminus Superfast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SWV",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAO",
+          "arr": "01:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "50105",
+      "name": "Diva–Sawantwadi Road Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MAO",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "01:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "50106",
+      "name": "Sawantwadi Road–Diva Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SWV",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 3
+        },
+        {
+          "stationCode": "MAO",
+          "arr": "01:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

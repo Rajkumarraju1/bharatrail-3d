@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "LKU-TPU",
+    "name": "Lalkuan Jn – Sitarganj – Khatima – Tanakpur Corridor",
+    "zones": [
+      "NER"
+    ],
+    "totalDistanceKm": 108,
+    "waypoints": [
+      {
+        "lat": 29.075,
+        "lng": 79.515,
+        "worldX": 220.79,
+        "worldY": 1.92,
+        "worldZ": -7073
+      },
+      {
+        "lat": 29.0333,
+        "lng": 79.5783,
+        "worldX": 247.93,
+        "worldY": 1.83,
+        "worldZ": -7054.65
+      },
+      {
+        "lat": 28.9917,
+        "lng": 79.6417,
+        "worldX": 275.11,
+        "worldY": 1.74,
+        "worldZ": -7036.35
+      },
+      {
+        "lat": 28.95,
+        "lng": 79.705,
+        "worldX": 302.25,
+        "worldY": 1.65,
+        "worldZ": -7018
+      },
+      {
+        "lat": 28.94,
+        "lng": 79.7933,
+        "worldX": 340.11,
+        "worldY": 1.61,
+        "worldZ": -7013.6
+      },
+      {
+        "lat": 28.93,
+        "lng": 79.8817,
+        "worldX": 378,
+        "worldY": 1.57,
+        "worldZ": -7009.2
+      },
+      {
+        "lat": 28.92,
+        "lng": 79.97,
+        "worldX": 415.86,
+        "worldY": 1.53,
+        "worldZ": -7004.8
+      },
+      {
+        "lat": 28.9483,
+        "lng": 80.005,
+        "worldX": 430.87,
+        "worldY": 1.6,
+        "worldZ": -7017.25
+      },
+      {
+        "lat": 28.9767,
+        "lng": 80.04,
+        "worldX": 445.87,
+        "worldY": 1.69,
+        "worldZ": -7029.75
+      },
+      {
+        "lat": 29.005,
+        "lng": 80.075,
+        "worldX": 460.88,
+        "worldY": 1.76,
+        "worldZ": -7042.2
+      },
+      {
+        "lat": 29.0273,
+        "lng": 80.0867,
+        "worldX": 465.89,
+        "worldY": 1.81,
+        "worldZ": -7052.01
+      },
+      {
+        "lat": 29.0497,
+        "lng": 80.0983,
+        "worldX": 470.87,
+        "worldY": 1.86,
+        "worldZ": -7061.87
+      },
+      {
+        "lat": 29.072,
+        "lng": 80.11,
+        "worldX": 475.88,
+        "worldY": 1.91,
+        "worldZ": -7071.68
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LKU",
+      "name": "Lalkuan Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.075,
+      "lng": 79.515,
+      "elevationM": 256
+    },
+    {
+      "code": "STG",
+      "name": "Sitarganj",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.95,
+      "lng": 79.705,
+      "elevationM": 220
+    },
+    {
+      "code": "KHMA",
+      "name": "Khatima",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.92,
+      "lng": 79.97,
+      "elevationM": 204
+    },
+    {
+      "code": "BNBS",
+      "name": "Banbasa",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.005,
+      "lng": 80.075,
+      "elevationM": 235
+    },
+    {
+      "code": "TPU",
+      "name": "Tanakpur",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.072,
+      "lng": 80.11,
+      "elevationM": 255
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15091",
+      "name": "Daurai–Tanakpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPU",
+          "arr": "17:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15092",
+      "name": "Tanakpur–Daurai Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 2
+        },
+        {
+          "stationCode": "LKU",
+          "arr": "17:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15075",
+      "name": "Shaktinagar–Tanakpur Triveni Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKU",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPU",
+          "arr": "01:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15076",
+      "name": "Tanakpur–Shaktinagar Triveni Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 2
+        },
+        {
+          "stationCode": "LKU",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15061",
+      "name": "Kasganj–Tanakpur Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LKU",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TPU",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15062",
+      "name": "Tanakpur–Kasganj Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TPU",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 3
+        },
+        {
+          "stationCode": "LKU",
+          "arr": "02:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

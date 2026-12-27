@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "JU-MTD-BKN",
+    "name": "Jodhpur Jn – Merta Road Jn – Bikaner Jn Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 279,
+    "waypoints": [
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      },
+      {
+        "lat": 26.3847,
+        "lng": 73.5398,
+        "worldX": -2340.91,
+        "worldY": 2.01,
+        "worldZ": -5889.27
+      },
+      {
+        "lat": 26.6472,
+        "lng": 73.7294,
+        "worldX": -2259.63,
+        "worldY": 2.21,
+        "worldZ": -6004.77
+      },
+      {
+        "lat": 26.7161,
+        "lng": 73.9242,
+        "worldX": -2176.11,
+        "worldY": 2.38,
+        "worldZ": -6035.08
+      },
+      {
+        "lat": 26.81,
+        "lng": 73.94,
+        "worldX": -2169.34,
+        "worldY": 2.35,
+        "worldZ": -6076.4
+      },
+      {
+        "lat": 26.92,
+        "lng": 73.84,
+        "worldX": -2212.21,
+        "worldY": 2.32,
+        "worldZ": -6124.8
+      },
+      {
+        "lat": 27.2025,
+        "lng": 73.7365,
+        "worldX": -2256.58,
+        "worldY": 2.27,
+        "worldZ": -6249.1
+      },
+      {
+        "lat": 27.5585,
+        "lng": 73.4725,
+        "worldX": -2369.77,
+        "worldY": 2.11,
+        "worldZ": -6405.74
+      },
+      {
+        "lat": 27.7925,
+        "lng": 73.3415,
+        "worldX": -2425.93,
+        "worldY": 1.99,
+        "worldZ": -6508.7
+      },
+      {
+        "lat": 28.0159,
+        "lng": 73.3185,
+        "worldX": -2435.79,
+        "worldY": 1.78,
+        "worldZ": -6607
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    },
+    {
+      "code": "PPR",
+      "name": "Pipar Road Junction",
+      "distanceKm": 41,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.3847,
+      "lng": 73.5398,
+      "elevationM": 268
+    },
+    {
+      "code": "GOTN",
+      "name": "Gotan",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.6472,
+      "lng": 73.7294,
+      "elevationM": 294
+    },
+    {
+      "code": "MTD",
+      "name": "Merta Road Junction",
+      "distanceKm": 105,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.7161,
+      "lng": 73.9242,
+      "elevationM": 318
+    },
+    {
+      "code": "KJW",
+      "name": "Khajwana",
+      "distanceKm": 131,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.92,
+      "lng": 73.84,
+      "elevationM": 310
+    },
+    {
+      "code": "NGO",
+      "name": "Nagaur",
+      "distanceKm": 163,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 27.2025,
+      "lng": 73.7365,
+      "elevationM": 302
+    },
+    {
+      "code": "NOK",
+      "name": "Nokha",
+      "distanceKm": 215,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.5585,
+      "lng": 73.4725,
+      "elevationM": 282
+    },
+    {
+      "code": "DSO",
+      "name": "Deshnoke",
+      "distanceKm": 247,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.7925,
+      "lng": 73.3415,
+      "elevationM": 265
+    },
+    {
+      "code": "BKN",
+      "name": "Bikaner Junction",
+      "distanceKm": 279,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.0159,
+      "lng": 73.3185,
+      "elevationM": 237
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14887",
+      "name": "Rishikesh–Barmer Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "20:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14888",
+      "name": "Barmer–Rishikesh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "20:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22463",
+      "name": "Delhi Sarai Rohilla–Bikaner Rajasthan Sampark Kranti SF",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "03:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22464",
+      "name": "Bikaner–Delhi Sarai Rohilla Rajasthan Sampark Kranti SF",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "04:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20471",
+      "name": "Lalgarh–Puri SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "04:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20472",
+      "name": "Puri–Lalgarh SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 4
+        },
+        {
+          "stationCode": "JU",
+          "arr": "04:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "corridor": {
+    "id": "MAQ-CLT",
+    "name": "Mangaluru Central – Kozhikode Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 221,
+    "waypoints": [
+      {
+        "lat": 12.8632,
+        "lng": 74.843,
+        "worldX": -1782.2,
+        "worldY": 0.1,
+        "worldZ": 60.19
+      },
+      {
+        "lat": 12.71,
+        "lng": 74.918,
+        "worldX": -1750.05,
+        "worldY": 0.1,
+        "worldZ": 127.6
+      },
+      {
+        "lat": 12.5015,
+        "lng": 75.015,
+        "worldX": -1708.46,
+        "worldY": 0.12,
+        "worldZ": 219.34
+      },
+      {
+        "lat": 12.3135,
+        "lng": 75.118,
+        "worldX": -1664.3,
+        "worldY": 0.14,
+        "worldZ": 302.06
+      },
+      {
+        "lat": 12.1045,
+        "lng": 75.235,
+        "worldX": -1614.14,
+        "worldY": 0.12,
+        "worldZ": 394.02
+      },
+      {
+        "lat": 11.8745,
+        "lng": 75.3745,
+        "worldX": -1554.33,
+        "worldY": 0.15,
+        "worldZ": 495.22
+      },
+      {
+        "lat": 11.7495,
+        "lng": 75.4925,
+        "worldX": -1503.75,
+        "worldY": 0.12,
+        "worldZ": 550.22
+      },
+      {
+        "lat": 11.5945,
+        "lng": 75.5925,
+        "worldX": -1460.87,
+        "worldY": 0.1,
+        "worldZ": 618.42
+      },
+      {
+        "lat": 11.4415,
+        "lng": 75.71,
+        "worldX": -1410.5,
+        "worldY": 0.09,
+        "worldZ": 685.74
+      },
+      {
+        "lat": 11.2478,
+        "lng": 75.812,
+        "worldX": -1366.77,
+        "worldY": 0.09,
+        "worldZ": 770.97
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAQ",
+      "name": "Mangaluru Central",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.8632,
+      "lng": 74.843,
+      "elevationM": 14
+    },
+    {
+      "code": "MJS",
+      "name": "Manjeshwar",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.71,
+      "lng": 74.918,
+      "elevationM": 14
+    },
+    {
+      "code": "KGQ",
+      "name": "Kasaragod",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.5015,
+      "lng": 75.015,
+      "elevationM": 16
+    },
+    {
+      "code": "KZE",
+      "name": "Kanhangad",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.3135,
+      "lng": 75.118,
+      "elevationM": 18
+    },
+    {
+      "code": "PAY",
+      "name": "Payyanur",
+      "distanceKm": 101,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.1045,
+      "lng": 75.235,
+      "elevationM": 16
+    },
+    {
+      "code": "CAN",
+      "name": "Kannur",
+      "distanceKm": 134,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.8745,
+      "lng": 75.3745,
+      "elevationM": 20
+    },
+    {
+      "code": "TLY",
+      "name": "Thalassery",
+      "distanceKm": 159,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.7495,
+      "lng": 75.4925,
+      "elevationM": 16
+    },
+    {
+      "code": "BDJ",
+      "name": "Vadakara",
+      "distanceKm": 184,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5945,
+      "lng": 75.5925,
+      "elevationM": 14
+    },
+    {
+      "code": "CLT",
+      "name": "Kozhikode",
+      "distanceKm": 221,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.2478,
+      "lng": 75.812,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20713",
+      "name": "Mangaluru–Kozhikode Malabar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MAQ",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CAN",
+          "arr": "07:35",
+          "dep": "07:37",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "08:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20714",
+      "name": "Kozhikode–Mangaluru Malabar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 2
+        },
+        {
+          "stationCode": "CAN",
+          "arr": "17:16",
+          "dep": "17:18",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAQ",
+          "arr": "18:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12045",
+      "name": "Mangaluru–Kozhikode Parasuram Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MAQ",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CAN",
+          "arr": "00:16",
+          "dep": "00:18",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 3
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "01:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12046",
+      "name": "Kozhikode–Mangaluru Parasuram Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "22:50",
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 4
+        },
+        {
+          "stationCode": "CAN",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 4
+        },
+        {
+          "stationCode": "MAQ",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "16605",
+      "name": "Mangaluru–Kozhikode Ernad Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAQ",
+          "arr": null,
+          "dep": "22:07",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "MJS",
+          "arr": "22:28",
+          "dep": "22:30",
+          "haltMins": 2,
+          "distanceKm": 25,
+          "platform": 1
+        },
+        {
+          "stationCode": "KGQ",
+          "arr": "22:50",
+          "dep": "22:52",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 1
+        },
+        {
+          "stationCode": "KZE",
+          "arr": "23:14",
+          "dep": "23:16",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 1
+        },
+        {
+          "stationCode": "PAY",
+          "arr": "23:38",
+          "dep": "23:40",
+          "haltMins": 2,
+          "distanceKm": 101,
+          "platform": 1
+        },
+        {
+          "stationCode": "CAN",
+          "arr": "00:10",
+          "dep": "00:13",
+          "haltMins": 3,
+          "distanceKm": 134,
+          "platform": 1
+        },
+        {
+          "stationCode": "TLY",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 159,
+          "platform": 1
+        },
+        {
+          "stationCode": "BDJ",
+          "arr": "01:00",
+          "dep": "01:02",
+          "haltMins": 2,
+          "distanceKm": 184,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "01:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "16606",
+      "name": "Kozhikode–Mangaluru Maveli Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "21:50",
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 6
+        },
+        {
+          "stationCode": "BDJ",
+          "arr": "22:22",
+          "dep": "22:24",
+          "haltMins": 2,
+          "distanceKm": 184,
+          "platform": 2
+        },
+        {
+          "stationCode": "TLY",
+          "arr": "22:46",
+          "dep": "22:48",
+          "haltMins": 2,
+          "distanceKm": 159,
+          "platform": 2
+        },
+        {
+          "stationCode": "CAN",
+          "arr": "23:10",
+          "dep": "23:14",
+          "haltMins": 4,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "PAY",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 101,
+          "platform": 2
+        },
+        {
+          "stationCode": "KZE",
+          "arr": "00:10",
+          "dep": "00:12",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 2
+        },
+        {
+          "stationCode": "KGQ",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 50,
+          "platform": 2
+        },
+        {
+          "stationCode": "MJS",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 25,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAQ",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

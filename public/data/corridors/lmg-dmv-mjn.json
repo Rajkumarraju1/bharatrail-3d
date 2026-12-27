@@ -1,0 +1,370 @@
+{
+  "corridor": {
+    "id": "LMG-DMV-MJN",
+    "name": "Lumding – Dimapur – Dibrugarh – Bogibeel – Murkongselek Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 435,
+    "waypoints": [
+      {
+        "lat": 25.7524,
+        "lng": 93.1731,
+        "worldX": 6076.33,
+        "worldY": 1.03,
+        "worldZ": -5611.06
+      },
+      {
+        "lat": 25.84,
+        "lng": 93.43,
+        "worldX": 6186.47,
+        "worldY": 1.4,
+        "worldZ": -5649.6
+      },
+      {
+        "lat": 25.91,
+        "lng": 93.72,
+        "worldX": 6310.8,
+        "worldY": 1.09,
+        "worldZ": -5680.4
+      },
+      {
+        "lat": 26.01,
+        "lng": 93.78,
+        "worldX": 6336.52,
+        "worldY": 1.03,
+        "worldZ": -5724.4
+      },
+      {
+        "lat": 26.2,
+        "lng": 93.87,
+        "worldX": 6375.11,
+        "worldY": 0.89,
+        "worldZ": -5808
+      },
+      {
+        "lat": 26.46,
+        "lng": 94,
+        "worldX": 6430.84,
+        "worldY": 0.73,
+        "worldZ": -5922.4
+      },
+      {
+        "lat": 26.66,
+        "lng": 94.32,
+        "worldX": 6568.03,
+        "worldY": 0.9,
+        "worldZ": -6010.4
+      },
+      {
+        "lat": 26.95,
+        "lng": 94.74,
+        "worldX": 6748.1,
+        "worldY": 0.77,
+        "worldZ": -6138
+      },
+      {
+        "lat": 27.18,
+        "lng": 94.92,
+        "worldX": 6825.27,
+        "worldY": 0.79,
+        "worldZ": -6239.2
+      },
+      {
+        "lat": 27.47,
+        "lng": 94.94,
+        "worldX": 6833.84,
+        "worldY": 0.81,
+        "worldZ": -6366.8
+      },
+      {
+        "lat": 27.72,
+        "lng": 95.1,
+        "worldX": 6902.44,
+        "worldY": 1.01,
+        "worldZ": -6476.8
+      },
+      {
+        "lat": 27.83,
+        "lng": 95.18,
+        "worldX": 6936.74,
+        "worldY": 1.14,
+        "worldZ": -6525.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LMG",
+      "name": "Lumding Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7524,
+      "lng": 93.1731,
+      "elevationM": 138
+    },
+    {
+      "code": "DPU",
+      "name": "Diphu",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.84,
+      "lng": 93.43,
+      "elevationM": 186
+    },
+    {
+      "code": "DMV",
+      "name": "Dimapur",
+      "distanceKm": 69,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 25.91,
+      "lng": 93.72,
+      "elevationM": 145
+    },
+    {
+      "code": "BXJ",
+      "name": "Bokajan",
+      "distanceKm": 87,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.01,
+      "lng": 93.78,
+      "elevationM": 138
+    },
+    {
+      "code": "SZR",
+      "name": "Sarupathar",
+      "distanceKm": 114,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.2,
+      "lng": 93.87,
+      "elevationM": 118
+    },
+    {
+      "code": "FKG",
+      "name": "Furkating Junction",
+      "distanceKm": 139,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.46,
+      "lng": 94,
+      "elevationM": 98
+    },
+    {
+      "code": "MXN",
+      "name": "Mariani Junction",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.66,
+      "lng": 94.32,
+      "elevationM": 120
+    },
+    {
+      "code": "SLGR",
+      "name": "Simaluguri Junction",
+      "distanceKm": 231,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.95,
+      "lng": 94.74,
+      "elevationM": 102
+    },
+    {
+      "code": "MRHT",
+      "name": "Moranhat",
+      "distanceKm": 271,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.18,
+      "lng": 94.92,
+      "elevationM": 105
+    },
+    {
+      "code": "DBRG",
+      "name": "Dibrugarh",
+      "distanceKm": 325,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.47,
+      "lng": 94.94,
+      "elevationM": 108
+    },
+    {
+      "code": "JNA",
+      "name": "Jonai",
+      "distanceKm": 385,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.72,
+      "lng": 95.1,
+      "elevationM": 135
+    },
+    {
+      "code": "MZS",
+      "name": "Murkongselek",
+      "distanceKm": 435,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 27.83,
+      "lng": 95.18,
+      "elevationM": 152
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15917",
+      "name": "Rangiya–Murkongselek Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LMG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MZS",
+          "arr": "22:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 435,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15918",
+      "name": "Murkongselek–Rangiya Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MZS",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 435,
+          "platform": 2
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "22:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15925",
+      "name": "Deoghar–Dibrugarh Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LMG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MZS",
+          "arr": "06:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 435,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15926",
+      "name": "Dibrugarh–Deoghar Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MZS",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 435,
+          "platform": 2
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "06:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15927",
+      "name": "Rangiya–New Tinsukia Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LMG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MZS",
+          "arr": "07:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 435,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15928",
+      "name": "New Tinsukia–Rangiya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MZS",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 435,
+          "platform": 3
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "07:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

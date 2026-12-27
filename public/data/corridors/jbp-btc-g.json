@@ -1,0 +1,376 @@
+{
+  "corridor": {
+    "id": "JBP-BTC-G",
+    "name": "Jabalpur – Nainpur Jn – Balaghat Jn – Gondia Jn Corridor",
+    "zones": [
+      "SECR",
+      "WCR"
+    ],
+    "totalDistanceKm": 235,
+    "waypoints": [
+      {
+        "lat": 23.1656,
+        "lng": 79.951,
+        "worldX": 407.72,
+        "worldY": 3.09,
+        "worldZ": -4472.86
+      },
+      {
+        "lat": 23.0718,
+        "lng": 79.9345,
+        "worldX": 400.64,
+        "worldY": 3.14,
+        "worldZ": -4431.59
+      },
+      {
+        "lat": 22.978,
+        "lng": 79.918,
+        "worldX": 393.57,
+        "worldY": 3.19,
+        "worldZ": -4390.32
+      },
+      {
+        "lat": 22.9115,
+        "lng": 79.9465,
+        "worldX": 405.79,
+        "worldY": 3.35,
+        "worldZ": -4361.06
+      },
+      {
+        "lat": 22.845,
+        "lng": 79.975,
+        "worldX": 418,
+        "worldY": 3.51,
+        "worldZ": -4331.8
+      },
+      {
+        "lat": 22.7535,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 3.73,
+        "worldZ": -4291.54
+      },
+      {
+        "lat": 22.662,
+        "lng": 79.998,
+        "worldX": 427.87,
+        "worldY": 3.94,
+        "worldZ": -4251.28
+      },
+      {
+        "lat": 22.547,
+        "lng": 80.053,
+        "worldX": 451.45,
+        "worldY": 3.65,
+        "worldZ": -4200.68
+      },
+      {
+        "lat": 22.432,
+        "lng": 80.108,
+        "worldX": 475.02,
+        "worldY": 3.36,
+        "worldZ": -4150.08
+      },
+      {
+        "lat": 22.287,
+        "lng": 80.1365,
+        "worldX": 487.24,
+        "worldY": 3.09,
+        "worldZ": -4086.28
+      },
+      {
+        "lat": 22.142,
+        "lng": 80.165,
+        "worldX": 499.46,
+        "worldY": 2.81,
+        "worldZ": -4022.48
+      },
+      {
+        "lat": 21.977,
+        "lng": 80.1755,
+        "worldX": 503.96,
+        "worldY": 2.51,
+        "worldZ": -3949.88
+      },
+      {
+        "lat": 21.812,
+        "lng": 80.186,
+        "worldX": 508.47,
+        "worldY": 2.21,
+        "worldZ": -3877.28
+      },
+      {
+        "lat": 21.7235,
+        "lng": 80.1885,
+        "worldX": 509.54,
+        "worldY": 2.24,
+        "worldZ": -3838.34
+      },
+      {
+        "lat": 21.635,
+        "lng": 80.191,
+        "worldX": 510.61,
+        "worldY": 2.27,
+        "worldZ": -3799.4
+      },
+      {
+        "lat": 21.545,
+        "lng": 80.1936,
+        "worldX": 511.72,
+        "worldY": 2.3,
+        "worldZ": -3759.8
+      },
+      {
+        "lat": 21.4549,
+        "lng": 80.1961,
+        "worldX": 512.8,
+        "worldY": 2.34,
+        "worldZ": -3720.16
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JBP",
+      "name": "Jabalpur",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1656,
+      "lng": 79.951,
+      "elevationM": 412
+    },
+    {
+      "code": "BUQ",
+      "name": "Bargi",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.978,
+      "lng": 79.918,
+      "elevationM": 425
+    },
+    {
+      "code": "SKR",
+      "name": "Sukri Mangela",
+      "distanceKm": 51,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.845,
+      "lng": 79.975,
+      "elevationM": 468
+    },
+    {
+      "code": "GNJ",
+      "name": "Ghunsore",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.662,
+      "lng": 79.998,
+      "elevationM": 525
+    },
+    {
+      "code": "NIR",
+      "name": "Nainpur Junction",
+      "distanceKm": 117,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.432,
+      "lng": 80.108,
+      "elevationM": 448
+    },
+    {
+      "code": "LMI",
+      "name": "Lamta",
+      "distanceKm": 155,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.142,
+      "lng": 80.165,
+      "elevationM": 375
+    },
+    {
+      "code": "BTC",
+      "name": "Balaghat Junction",
+      "distanceKm": 193,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.812,
+      "lng": 80.186,
+      "elevationM": 295
+    },
+    {
+      "code": "BRD",
+      "name": "Birsola",
+      "distanceKm": 214,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.635,
+      "lng": 80.191,
+      "elevationM": 302
+    },
+    {
+      "code": "G",
+      "name": "Gondia Junction",
+      "distanceKm": 235,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.4549,
+      "lng": 80.1961,
+      "elevationM": 312
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "11701",
+      "name": "Raipur–Jabalpur Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "G",
+          "arr": "19:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 235,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11702",
+      "name": "Jabalpur–Raipur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "G",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 235,
+          "platform": 2
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "19:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22173",
+      "name": "Chandafort–Jabalpur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "G",
+          "arr": "03:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 235,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22174",
+      "name": "Jabalpur–Chandafort SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "G",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 235,
+          "platform": 2
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "03:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "08255",
+      "name": "Gondia–Jabalpur Express Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "G",
+          "arr": "03:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 235,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "08256",
+      "name": "Jabalpur–Gondia Express Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "G",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 235,
+          "platform": 4
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "03:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "corridor": {
+    "id": "YNK-Kolar-BWT",
+    "name": "Yelahanka Jn – Chikkaballapur – Kolar – Bangarapet Jn Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 152,
+    "waypoints": [
+      {
+        "lat": 13.1007,
+        "lng": 77.5963,
+        "worldX": -601.8,
+        "worldY": 6.73,
+        "worldZ": -44.31
+      },
+      {
+        "lat": 13.1738,
+        "lng": 77.6542,
+        "worldX": -576.98,
+        "worldY": 6.7,
+        "worldZ": -76.47
+      },
+      {
+        "lat": 13.247,
+        "lng": 77.712,
+        "worldX": -552.2,
+        "worldY": 6.66,
+        "worldZ": -108.68
+      },
+      {
+        "lat": 13.341,
+        "lng": 77.72,
+        "worldX": -548.77,
+        "worldY": 6.75,
+        "worldZ": -150.04
+      },
+      {
+        "lat": 13.435,
+        "lng": 77.728,
+        "worldX": -545.34,
+        "worldY": 6.84,
+        "worldZ": -191.4
+      },
+      {
+        "lat": 13.412,
+        "lng": 77.795,
+        "worldX": -516.61,
+        "worldY": 6.71,
+        "worldZ": -181.28
+      },
+      {
+        "lat": 13.389,
+        "lng": 77.862,
+        "worldX": -487.89,
+        "worldY": 6.58,
+        "worldZ": -171.16
+      },
+      {
+        "lat": 13.3955,
+        "lng": 77.9585,
+        "worldX": -446.51,
+        "worldY": 6.54,
+        "worldZ": -174.02
+      },
+      {
+        "lat": 13.402,
+        "lng": 78.055,
+        "worldX": -405.14,
+        "worldY": 6.49,
+        "worldZ": -176.88
+      },
+      {
+        "lat": 13.37,
+        "lng": 78.135,
+        "worldX": -370.85,
+        "worldY": 6.34,
+        "worldZ": -162.8
+      },
+      {
+        "lat": 13.338,
+        "lng": 78.215,
+        "worldX": -336.55,
+        "worldY": 6.19,
+        "worldZ": -148.72
+      },
+      {
+        "lat": 13.237,
+        "lng": 78.172,
+        "worldX": -354.98,
+        "worldY": 6.26,
+        "worldZ": -104.28
+      },
+      {
+        "lat": 13.136,
+        "lng": 78.129,
+        "worldX": -373.42,
+        "worldY": 6.34,
+        "worldZ": -59.84
+      },
+      {
+        "lat": 13.0633,
+        "lng": 78.1548,
+        "worldX": -362.36,
+        "worldY": 6.34,
+        "worldZ": -27.85
+      },
+      {
+        "lat": 12.9906,
+        "lng": 78.1806,
+        "worldX": -351.3,
+        "worldY": 6.34,
+        "worldZ": 4.14
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "YNK",
+      "name": "Yelahanka Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.1007,
+      "lng": 77.5963,
+      "elevationM": 898
+    },
+    {
+      "code": "DHL",
+      "name": "Devanahalli",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.247,
+      "lng": 77.712,
+      "elevationM": 888
+    },
+    {
+      "code": "CBP",
+      "name": "Chikkaballapur",
+      "distanceKm": 46,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 13.435,
+      "lng": 77.728,
+      "elevationM": 912
+    },
+    {
+      "code": "IDT",
+      "name": "Sidlaghatta",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.389,
+      "lng": 77.862,
+      "elevationM": 878
+    },
+    {
+      "code": "CMY",
+      "name": "Chintamani",
+      "distanceKm": 87,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.402,
+      "lng": 78.055,
+      "elevationM": 865
+    },
+    {
+      "code": "SVS",
+      "name": "Srinivasapur",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.338,
+      "lng": 78.215,
+      "elevationM": 825
+    },
+    {
+      "code": "KQZ",
+      "name": "Kolar",
+      "distanceKm": 133,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 13.136,
+      "lng": 78.129,
+      "elevationM": 845
+    },
+    {
+      "code": "BWT",
+      "name": "Bangarapet Junction",
+      "distanceKm": 152,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.9906,
+      "lng": 78.1806,
+      "elevationM": 845
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "76551",
+      "name": "KSR Bengaluru–Kolar–Bangarapet DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "YNK",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "08:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "76552",
+      "name": "Bangarapet–Kolar–KSR Bengaluru DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BWT",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 2
+        },
+        {
+          "stationCode": "YNK",
+          "arr": "18:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "06531",
+      "name": "Bengaluru Cantt–Kolar MEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "YNK",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "06532",
+      "name": "Kolar–Bengaluru Cantt MEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BWT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 2
+        },
+        {
+          "stationCode": "YNK",
+          "arr": "02:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56513",
+      "name": "Kolar–Bangarapet Passenger",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YNK",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BWT",
+          "arr": "02:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56514",
+      "name": "Bangarapet–Kolar Passenger",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BWT",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 152,
+          "platform": 4
+        },
+        {
+          "stationCode": "YNK",
+          "arr": "02:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

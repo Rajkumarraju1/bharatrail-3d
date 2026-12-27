@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "KGP-MDN-ADRA",
+    "name": "Kharagpur Jn – Midnapore – Bankura – Adra Jn Corridor",
+    "zones": [
+      "SER"
+    ],
+    "totalDistanceKm": 167,
+    "waypoints": [
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.43,
+        "lng": 87.32,
+        "worldX": 3566.97,
+        "worldY": 0.32,
+        "worldZ": -4149.2
+      },
+      {
+        "lat": 22.71,
+        "lng": 87.35,
+        "worldX": 3579.84,
+        "worldY": 0.4,
+        "worldZ": -4272.4
+      },
+      {
+        "lat": 22.86,
+        "lng": 87.35,
+        "worldX": 3579.84,
+        "worldY": 0.43,
+        "worldZ": -4338.4
+      },
+      {
+        "lat": 23.07,
+        "lng": 87.32,
+        "worldX": 3566.97,
+        "worldY": 0.48,
+        "worldZ": -4430.8
+      },
+      {
+        "lat": 23.16,
+        "lng": 87.22,
+        "worldX": 3524.1,
+        "worldY": 0.57,
+        "worldZ": -4470.4
+      },
+      {
+        "lat": 23.23,
+        "lng": 87.07,
+        "worldX": 3459.79,
+        "worldY": 0.63,
+        "worldZ": -4501.2
+      },
+      {
+        "lat": 23.31,
+        "lng": 86.96,
+        "worldX": 3412.63,
+        "worldY": 0.84,
+        "worldZ": -4536.4
+      },
+      {
+        "lat": 23.4,
+        "lng": 86.82,
+        "worldX": 3352.61,
+        "worldY": 1.03,
+        "worldZ": -4576
+      },
+      {
+        "lat": 23.495,
+        "lng": 86.685,
+        "worldX": 3294.73,
+        "worldY": 1.19,
+        "worldZ": -4617.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "MDN",
+      "name": "Midnapore",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.43,
+      "lng": 87.32,
+      "elevationM": 42
+    },
+    {
+      "code": "CKH",
+      "name": "Chandrakona Road",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.71,
+      "lng": 87.35,
+      "elevationM": 54
+    },
+    {
+      "code": "GBT",
+      "name": "Garhbeta",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.86,
+      "lng": 87.35,
+      "elevationM": 58
+    },
+    {
+      "code": "VNR",
+      "name": "Bishnupur",
+      "distanceKm": 87,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.07,
+      "lng": 87.32,
+      "elevationM": 64
+    },
+    {
+      "code": "OND",
+      "name": "Ondagram",
+      "distanceKm": 103,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.16,
+      "lng": 87.22,
+      "elevationM": 76
+    },
+    {
+      "code": "BQA",
+      "name": "Bankura Junction",
+      "distanceKm": 119,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.23,
+      "lng": 87.07,
+      "elevationM": 84
+    },
+    {
+      "code": "CHNA",
+      "name": "Chhatna",
+      "distanceKm": 135,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.31,
+      "lng": 86.96,
+      "elevationM": 112
+    },
+    {
+      "code": "JHPI",
+      "name": "Jhantipahari",
+      "distanceKm": 151,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.4,
+      "lng": 86.82,
+      "elevationM": 138
+    },
+    {
+      "code": "ADRA",
+      "name": "Adra Junction",
+      "distanceKm": 167,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.495,
+      "lng": 86.685,
+      "elevationM": 158
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18003",
+      "name": "Howrah–Adra Shiromani Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KGP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "18:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 167,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18004",
+      "name": "Adra–Howrah Shiromani Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 167,
+          "platform": 2
+        },
+        {
+          "stationCode": "KGP",
+          "arr": "18:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18011",
+      "name": "Howrah–Chakradharpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "02:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 167,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18012",
+      "name": "Chakradharpur–Howrah Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 167,
+          "platform": 2
+        },
+        {
+          "stationCode": "KGP",
+          "arr": "02:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18027",
+      "name": "Kharagpur–Asansol MEMU Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KGP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "02:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 167,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18028",
+      "name": "Asansol–Kharagpur MEMU Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 167,
+          "platform": 4
+        },
+        {
+          "stationCode": "KGP",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

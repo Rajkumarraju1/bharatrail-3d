@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "KZJ-RDM-SKZR",
+    "name": "Kazipet Jn – Ramagundam – Sirpur Kagaznagar Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 186,
+    "waypoints": [
+      {
+        "lat": 17.9718,
+        "lng": 79.5082,
+        "worldX": 217.88,
+        "worldY": 2.14,
+        "worldZ": -2187.59
+      },
+      {
+        "lat": 18.179,
+        "lng": 79.492,
+        "worldX": 210.93,
+        "worldY": 2.05,
+        "worldZ": -2278.76
+      },
+      {
+        "lat": 18.288,
+        "lng": 79.472,
+        "worldX": 202.36,
+        "worldY": 1.95,
+        "worldZ": -2326.72
+      },
+      {
+        "lat": 18.426,
+        "lng": 79.418,
+        "worldX": 179.21,
+        "worldY": 1.84,
+        "worldZ": -2387.44
+      },
+      {
+        "lat": 18.6177,
+        "lng": 79.3736,
+        "worldX": 160.17,
+        "worldY": 1.52,
+        "worldZ": -2471.79
+      },
+      {
+        "lat": 18.758,
+        "lng": 79.452,
+        "worldX": 193.78,
+        "worldY": 1.41,
+        "worldZ": -2533.52
+      },
+      {
+        "lat": 18.8762,
+        "lng": 79.4426,
+        "worldX": 189.75,
+        "worldY": 1.1,
+        "worldZ": -2585.53
+      },
+      {
+        "lat": 19.071,
+        "lng": 79.493,
+        "worldX": 211.36,
+        "worldY": 1.39,
+        "worldZ": -2671.24
+      },
+      {
+        "lat": 19.242,
+        "lng": 79.476,
+        "worldX": 204.07,
+        "worldY": 1.47,
+        "worldZ": -2746.48
+      },
+      {
+        "lat": 19.3422,
+        "lng": 79.4796,
+        "worldX": 205.62,
+        "worldY": 1.26,
+        "worldZ": -2790.57
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KZJ",
+      "name": "Kazipet Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.9718,
+      "lng": 79.5082,
+      "elevationM": 285
+    },
+    {
+      "code": "OPL",
+      "name": "Uppal",
+      "distanceKm": 24,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.179,
+      "lng": 79.492,
+      "elevationM": 274
+    },
+    {
+      "code": "JMKT",
+      "name": "Jamikunta",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.288,
+      "lng": 79.472,
+      "elevationM": 260
+    },
+    {
+      "code": "PTKP",
+      "name": "Potkapalli",
+      "distanceKm": 57,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.426,
+      "lng": 79.418,
+      "elevationM": 245
+    },
+    {
+      "code": "PDPL",
+      "name": "Peddapalli Junction",
+      "distanceKm": 75,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.6177,
+      "lng": 79.3736,
+      "elevationM": 203
+    },
+    {
+      "code": "RDM",
+      "name": "Ramagundam",
+      "distanceKm": 94,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.758,
+      "lng": 79.452,
+      "elevationM": 188
+    },
+    {
+      "code": "MCI",
+      "name": "Mancherial",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.8762,
+      "lng": 79.4426,
+      "elevationM": 147
+    },
+    {
+      "code": "BPA",
+      "name": "Bellampalli",
+      "distanceKm": 131,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.071,
+      "lng": 79.493,
+      "elevationM": 185
+    },
+    {
+      "code": "ASAF",
+      "name": "Asifabad Road",
+      "distanceKm": 164,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.242,
+      "lng": 79.476,
+      "elevationM": 196
+    },
+    {
+      "code": "SKZR",
+      "name": "Sirpur Kagaznagar",
+      "distanceKm": 186,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.3422,
+      "lng": 79.4796,
+      "elevationM": 168
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17007",
+      "name": "Secunderabad–Darbhanga Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KZJ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SKZR",
+          "arr": "09:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17008",
+      "name": "Darbhanga–Secunderabad Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SKZR",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 2
+        },
+        {
+          "stationCode": "KZJ",
+          "arr": "19:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12771",
+      "name": "Secunderabad–Raipur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KZJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SKZR",
+          "arr": "03:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12772",
+      "name": "Raipur–Secunderabad SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SKZR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 2
+        },
+        {
+          "stationCode": "KZJ",
+          "arr": "03:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57121",
+      "name": "Kazipet–Balharshah Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KZJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SKZR",
+          "arr": "03:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "57122",
+      "name": "Balharshah–Kazipet Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SKZR",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 4
+        },
+        {
+          "stationCode": "KZJ",
+          "arr": "03:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

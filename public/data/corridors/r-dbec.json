@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "R-DBEC",
+    "name": "Raipur Jn – Kendri – Abhanpur Jn – Dhamtari Corridor",
+    "zones": [
+      "SECR"
+    ],
+    "totalDistanceKm": 78,
+    "waypoints": [
+      {
+        "lat": 21.2571,
+        "lng": 81.6295,
+        "worldX": 1127.33,
+        "worldY": 2.23,
+        "worldZ": -3633.12
+      },
+      {
+        "lat": 21.2081,
+        "lng": 81.638,
+        "worldX": 1130.97,
+        "worldY": 2.23,
+        "worldZ": -3611.56
+      },
+      {
+        "lat": 21.159,
+        "lng": 81.6465,
+        "worldX": 1134.61,
+        "worldY": 2.23,
+        "worldZ": -3589.96
+      },
+      {
+        "lat": 21.11,
+        "lng": 81.655,
+        "worldX": 1138.26,
+        "worldY": 2.22,
+        "worldZ": -3568.4
+      },
+      {
+        "lat": 21.07,
+        "lng": 81.6483,
+        "worldX": 1135.39,
+        "worldY": 2.23,
+        "worldZ": -3550.8
+      },
+      {
+        "lat": 21.03,
+        "lng": 81.6417,
+        "worldX": 1132.56,
+        "worldY": 2.25,
+        "worldZ": -3533.2
+      },
+      {
+        "lat": 20.99,
+        "lng": 81.635,
+        "worldX": 1129.68,
+        "worldY": 2.27,
+        "worldZ": -3515.6
+      },
+      {
+        "lat": 20.9367,
+        "lng": 81.624,
+        "worldX": 1124.97,
+        "worldY": 2.28,
+        "worldZ": -3492.15
+      },
+      {
+        "lat": 20.8833,
+        "lng": 81.613,
+        "worldX": 1120.25,
+        "worldY": 2.29,
+        "worldZ": -3468.65
+      },
+      {
+        "lat": 20.83,
+        "lng": 81.602,
+        "worldX": 1115.54,
+        "worldY": 2.31,
+        "worldZ": -3445.2
+      },
+      {
+        "lat": 20.7893,
+        "lng": 81.5853,
+        "worldX": 1108.38,
+        "worldY": 2.33,
+        "worldZ": -3427.29
+      },
+      {
+        "lat": 20.7487,
+        "lng": 81.5687,
+        "worldX": 1101.26,
+        "worldY": 2.35,
+        "worldZ": -3409.43
+      },
+      {
+        "lat": 20.708,
+        "lng": 81.552,
+        "worldX": 1094.1,
+        "worldY": 2.37,
+        "worldZ": -3391.52
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "R",
+      "name": "Raipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.2571,
+      "lng": 81.6295,
+      "elevationM": 298
+    },
+    {
+      "code": "KEND",
+      "name": "Kendri (Atal Nagar)",
+      "distanceKm": 19,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.11,
+      "lng": 81.655,
+      "elevationM": 296
+    },
+    {
+      "code": "AVP",
+      "name": "Abhanpur Junction",
+      "distanceKm": 37,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 20.99,
+      "lng": 81.635,
+      "elevationM": 302
+    },
+    {
+      "code": "KRDH",
+      "name": "Kurud",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.83,
+      "lng": 81.602,
+      "elevationM": 308
+    },
+    {
+      "code": "DBEC",
+      "name": "Dhamtari East Chord",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.708,
+      "lng": 81.552,
+      "elevationM": 316
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "08721",
+      "name": "Raipur–Dongargarh MEMU Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "R",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DBEC",
+          "arr": "17:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "08722",
+      "name": "Dongargarh–Raipur MEMU Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DBEC",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "R",
+          "arr": "17:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "08717",
+      "name": "Raipur–Abhanpur Express Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "R",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DBEC",
+          "arr": "01:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "08718",
+      "name": "Abhanpur–Raipur Express Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DBEC",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "R",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "08711",
+      "name": "Raipur–Kendri Dhamtari MEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "R",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DBEC",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "08712",
+      "name": "Kendri Dhamtari–Raipur MEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DBEC",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 3
+        },
+        {
+          "stationCode": "R",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

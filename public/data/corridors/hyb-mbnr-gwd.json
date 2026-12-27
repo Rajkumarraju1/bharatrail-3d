@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "HYB-MBNR-GWD",
+    "name": "Hyderabad Deccan – Mahbubnagar – Gadwal Jn Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 188,
+    "waypoints": [
+      {
+        "lat": 17.392,
+        "lng": 78.4673,
+        "worldX": -228.38,
+        "worldY": 3.86,
+        "worldZ": -1932.48
+      },
+      {
+        "lat": 17.345,
+        "lng": 78.432,
+        "worldX": -243.51,
+        "worldY": 3.88,
+        "worldZ": -1911.8
+      },
+      {
+        "lat": 17.246,
+        "lng": 78.396,
+        "worldX": -258.95,
+        "worldY": 4.14,
+        "worldZ": -1868.24
+      },
+      {
+        "lat": 17.072,
+        "lng": 78.204,
+        "worldX": -341.26,
+        "worldY": 4.2,
+        "worldZ": -1791.68
+      },
+      {
+        "lat": 16.942,
+        "lng": 78.184,
+        "worldX": -349.84,
+        "worldY": 4.39,
+        "worldZ": -1734.48
+      },
+      {
+        "lat": 16.774,
+        "lng": 78.144,
+        "worldX": -366.99,
+        "worldY": 3.96,
+        "worldZ": -1660.56
+      },
+      {
+        "lat": 16.7375,
+        "lng": 77.9882,
+        "worldX": -433.78,
+        "worldY": 3.73,
+        "worldZ": -1644.5
+      },
+      {
+        "lat": 16.612,
+        "lng": 77.848,
+        "worldX": -493.89,
+        "worldY": 3.24,
+        "worldZ": -1589.28
+      },
+      {
+        "lat": 16.462,
+        "lng": 77.855,
+        "worldX": -490.89,
+        "worldY": 2.86,
+        "worldZ": -1523.28
+      },
+      {
+        "lat": 16.2367,
+        "lng": 77.807,
+        "worldX": -511.47,
+        "worldY": 2.44,
+        "worldZ": -1424.15
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HYB",
+      "name": "Hyderabad Deccan",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.392,
+      "lng": 78.4673,
+      "elevationM": 515
+    },
+    {
+      "code": "UMDA",
+      "name": "Umdanagar",
+      "distanceKm": 24,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.246,
+      "lng": 78.396,
+      "elevationM": 552
+    },
+    {
+      "code": "SHNR",
+      "name": "Shadnagar",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.072,
+      "lng": 78.204,
+      "elevationM": 560
+    },
+    {
+      "code": "BABR",
+      "name": "Balanagar",
+      "distanceKm": 76,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.942,
+      "lng": 78.184,
+      "elevationM": 585
+    },
+    {
+      "code": "JDCL",
+      "name": "Jadcherla",
+      "distanceKm": 94,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.774,
+      "lng": 78.144,
+      "elevationM": 528
+    },
+    {
+      "code": "MBNR",
+      "name": "Mahbubnagar",
+      "distanceKm": 113,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 16.7375,
+      "lng": 77.9882,
+      "elevationM": 498
+    },
+    {
+      "code": "DKC",
+      "name": "Devarkadra",
+      "distanceKm": 138,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 16.612,
+      "lng": 77.848,
+      "elevationM": 432
+    },
+    {
+      "code": "WPR",
+      "name": "Wanaparthy Road",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.462,
+      "lng": 77.855,
+      "elevationM": 382
+    },
+    {
+      "code": "GWD",
+      "name": "Gadwal Junction",
+      "distanceKm": 188,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 16.2367,
+      "lng": 77.807,
+      "elevationM": 326
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17027",
+      "name": "Secunderabad–Kurnool City Hundri Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "HYB",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GWD",
+          "arr": "09:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 188,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17028",
+      "name": "Kurnool City–Secunderabad Hundri Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GWD",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 188,
+          "platform": 2
+        },
+        {
+          "stationCode": "HYB",
+          "arr": "19:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17649",
+      "name": "Kacheguda–Guntakal Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HYB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GWD",
+          "arr": "03:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 188,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17650",
+      "name": "Guntakal–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GWD",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 188,
+          "platform": 2
+        },
+        {
+          "stationCode": "HYB",
+          "arr": "03:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17623",
+      "name": "Kacheguda–Raichur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HYB",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GWD",
+          "arr": "03:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 188,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17624",
+      "name": "Raichur–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GWD",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 188,
+          "platform": 4
+        },
+        {
+          "stationCode": "HYB",
+          "arr": "03:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "corridor": {
+    "id": "MAS-NDLS",
+    "name": "Chennai – New Delhi Corridor",
+    "zones": [
+      "SR",
+      "SCR",
+      "CR",
+      "WCR",
+      "NCR",
+      "NR"
+    ],
+    "totalDistanceKm": 2182,
+    "waypoints": [
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      },
+      {
+        "lat": 13.7024,
+        "lng": 80.0205,
+        "worldX": 437.51,
+        "worldY": 0.09,
+        "worldZ": -309.06
+      },
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 14.4426,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 0.14,
+        "worldZ": -634.74
+      },
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 17.2473,
+        "lng": 80.1514,
+        "worldX": 493.63,
+        "worldY": 0.8,
+        "worldZ": -1868.81
+      },
+      {
+        "lat": 17.9689,
+        "lng": 79.6079,
+        "worldX": 260.62,
+        "worldY": 1.99,
+        "worldZ": -2186.32
+      },
+      {
+        "lat": 19.8398,
+        "lng": 79.3547,
+        "worldX": 152.07,
+        "worldY": 1.36,
+        "worldZ": -3009.51
+      },
+      {
+        "lat": 21.1517,
+        "lng": 79.0887,
+        "worldX": 38.03,
+        "worldY": 2.32,
+        "worldZ": -3586.75
+      },
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      },
+      {
+        "lat": 23.2291,
+        "lng": 77.4384,
+        "worldX": -669.49,
+        "worldY": 3.74,
+        "worldZ": -4500.8
+      },
+      {
+        "lat": 24.1753,
+        "lng": 78.1872,
+        "worldX": -348.47,
+        "worldY": 3.09,
+        "worldZ": -4917.13
+      },
+      {
+        "lat": 25.4484,
+        "lng": 78.5547,
+        "worldX": -190.91,
+        "worldY": 1.88,
+        "worldZ": -5477.3
+      },
+      {
+        "lat": 26.2156,
+        "lng": 78.1823,
+        "worldX": -350.57,
+        "worldY": 1.58,
+        "worldZ": -5814.86
+      },
+      {
+        "lat": 27.1583,
+        "lng": 77.9896,
+        "worldX": -433.18,
+        "worldY": 1.27,
+        "worldZ": -6229.65
+      },
+      {
+        "lat": 27.4765,
+        "lng": 77.6746,
+        "worldX": -568.23,
+        "worldY": 1.3,
+        "worldZ": -6369.66
+      },
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    },
+    {
+      "code": "SPE",
+      "name": "Sullurpeta",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.7024,
+      "lng": 80.0205,
+      "elevationM": 12
+    },
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 137,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "NLR",
+      "name": "Nellore",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4426,
+      "lng": 79.9865,
+      "elevationM": 19
+    },
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 293,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "KMT",
+      "name": "Khammam",
+      "distanceKm": 529,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.2473,
+      "lng": 80.1514,
+      "elevationM": 107
+    },
+    {
+      "code": "WL",
+      "name": "Warangal",
+      "distanceKm": 638,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.9689,
+      "lng": 79.6079,
+      "elevationM": 266
+    },
+    {
+      "code": "BPQ",
+      "name": "Balharshah Junction",
+      "distanceKm": 879,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 19.8398,
+      "lng": 79.3547,
+      "elevationM": 181
+    },
+    {
+      "code": "NGP",
+      "name": "Nagpur Junction",
+      "distanceKm": 1088,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.1517,
+      "lng": 79.0887,
+      "elevationM": 310
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 1385,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    },
+    {
+      "code": "RKMP",
+      "name": "Rani Kamalapati",
+      "distanceKm": 1476,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.2291,
+      "lng": 77.4384,
+      "elevationM": 499
+    },
+    {
+      "code": "BINA",
+      "name": "Bina Junction",
+      "distanceKm": 1620,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.1753,
+      "lng": 78.1872,
+      "elevationM": 412
+    },
+    {
+      "code": "VGLJ",
+      "name": "Virangana Lakshmibai Jhansi",
+      "distanceKm": 1772,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4484,
+      "lng": 78.5547,
+      "elevationM": 251
+    },
+    {
+      "code": "GWL",
+      "name": "Gwalior Junction",
+      "distanceKm": 1869,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.2156,
+      "lng": 78.1823,
+      "elevationM": 211
+    },
+    {
+      "code": "AGC",
+      "name": "Agra Cantt",
+      "distanceKm": 1987,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1583,
+      "lng": 77.9896,
+      "elevationM": 169
+    },
+    {
+      "code": "MTJ",
+      "name": "Mathura Junction",
+      "distanceKm": 2041,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 27.4765,
+      "lng": 77.6746,
+      "elevationM": 174
+    },
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 2182,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22615",
+      "name": "Chennai–New Delhi Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "BZA", "arr": "10:15", "dep": "10:20", "haltMins": 5, "distanceKm": 431, "platform": 1 },
+        { "stationCode": "WL", "arr": "12:12", "dep": "12:14", "haltMins": 2, "distanceKm": 638, "platform": 1 },
+        { "stationCode": "NGP", "arr": "16:25", "dep": "16:30", "haltMins": 5, "distanceKm": 1088, "platform": 1 },
+        { "stationCode": "RKMP", "arr": "20:05", "dep": "20:10", "haltMins": 5, "distanceKm": 1476, "platform": 1 },
+        { "stationCode": "VGLJ", "arr": "22:35", "dep": "22:38", "haltMins": 3, "distanceKm": 1772, "platform": 1 },
+        { "stationCode": "AGC", "arr": "00:35", "dep": "00:38", "haltMins": 3, "distanceKm": 1987, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "02:35", "dep": null, "haltMins": 0, "distanceKm": 2182, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22616",
+      "name": "New Delhi–Chennai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "05:50", "haltMins": 0, "distanceKm": 2182, "platform": 2 },
+        { "stationCode": "AGC", "arr": "07:42", "dep": "07:45", "haltMins": 3, "distanceKm": 1987, "platform": 2 },
+        { "stationCode": "VGLJ", "arr": "09:42", "dep": "09:45", "haltMins": 3, "distanceKm": 1772, "platform": 2 },
+        { "stationCode": "RKMP", "arr": "12:12", "dep": "12:17", "haltMins": 5, "distanceKm": 1476, "platform": 2 },
+        { "stationCode": "NGP", "arr": "15:52", "dep": "15:57", "haltMins": 5, "distanceKm": 1088, "platform": 2 },
+        { "stationCode": "WL", "arr": "20:08", "dep": "20:10", "haltMins": 2, "distanceKm": 638, "platform": 2 },
+        { "stationCode": "BZA", "arr": "22:02", "dep": "22:07", "haltMins": 5, "distanceKm": 431, "platform": 2 },
+        { "stationCode": "MAS", "arr": "02:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12433",
+      "name": "Chennai–New Delhi Rajdhani",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "06:05", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "GDR", "arr": "07:42", "dep": "07:44", "haltMins": 2, "distanceKm": 137, "platform": 1 },
+        { "stationCode": "BZA", "arr": "11:25", "dep": "11:35", "haltMins": 10, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "WL", "arr": "13:52", "dep": "13:55", "haltMins": 3, "distanceKm": 638, "platform": 3 },
+        { "stationCode": "BPQ", "arr": "17:15", "dep": "17:20", "haltMins": 5, "distanceKm": 879, "platform": 1 },
+        { "stationCode": "NGP", "arr": "20:05", "dep": "20:15", "haltMins": 10, "distanceKm": 1088, "platform": 3 },
+        { "stationCode": "RKMP", "arr": "00:55", "dep": "01:05", "haltMins": 10, "distanceKm": 1476, "platform": 3 },
+        { "stationCode": "VGLJ", "arr": "04:20", "dep": "04:28", "haltMins": 8, "distanceKm": 1772, "platform": 3 },
+        { "stationCode": "GWL", "arr": "05:38", "dep": "05:40", "haltMins": 2, "distanceKm": 1869, "platform": 1 },
+        { "stationCode": "AGC", "arr": "07:05", "dep": "07:08", "haltMins": 3, "distanceKm": 1987, "platform": 3 },
+        { "stationCode": "NDLS", "arr": "10:30", "dep": null, "haltMins": 0, "distanceKm": 2182, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12434",
+      "name": "New Delhi–Chennai Rajdhani",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "15:35", "haltMins": 0, "distanceKm": 2182, "platform": 4 },
+        { "stationCode": "AGC", "arr": "18:10", "dep": "18:13", "haltMins": 3, "distanceKm": 1987, "platform": 4 },
+        { "stationCode": "GWL", "arr": "19:35", "dep": "19:37", "haltMins": 2, "distanceKm": 1869, "platform": 2 },
+        { "stationCode": "VGLJ", "arr": "20:52", "dep": "21:00", "haltMins": 8, "distanceKm": 1772, "platform": 4 },
+        { "stationCode": "RKMP", "arr": "00:15", "dep": "00:25", "haltMins": 10, "distanceKm": 1476, "platform": 4 },
+        { "stationCode": "NGP", "arr": "05:10", "dep": "05:20", "haltMins": 10, "distanceKm": 1088, "platform": 4 },
+        { "stationCode": "BPQ", "arr": "08:02", "dep": "08:07", "haltMins": 5, "distanceKm": 879, "platform": 2 },
+        { "stationCode": "WL", "arr": "11:22", "dep": "11:25", "haltMins": 3, "distanceKm": 638, "platform": 4 },
+        { "stationCode": "BZA", "arr": "13:55", "dep": "14:05", "haltMins": 10, "distanceKm": 431, "platform": 4 },
+        { "stationCode": "GDR", "arr": "17:48", "dep": "17:50", "haltMins": 2, "distanceKm": 137, "platform": 2 },
+        { "stationCode": "MAS", "arr": "20:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12621",
+      "name": "Chennai–New Delhi Tamil Nadu Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "22:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "SPE", "arr": "23:10", "dep": "23:12", "haltMins": 2, "distanceKm": 83, "platform": 1 },
+        { "stationCode": "GDR", "arr": "23:55", "dep": "23:58", "haltMins": 3, "distanceKm": 137, "platform": 3 },
+        { "stationCode": "NLR", "arr": "00:28", "dep": "00:30", "haltMins": 2, "distanceKm": 176, "platform": 1 },
+        { "stationCode": "OGL", "arr": "01:52", "dep": "01:54", "haltMins": 2, "distanceKm": 293, "platform": 1 },
+        { "stationCode": "BZA", "arr": "03:45", "dep": "03:55", "haltMins": 10, "distanceKm": 431, "platform": 5 },
+        { "stationCode": "KMT", "arr": "05:08", "dep": "05:10", "haltMins": 2, "distanceKm": 529, "platform": 1 },
+        { "stationCode": "WL", "arr": "06:35", "dep": "06:40", "haltMins": 5, "distanceKm": 638, "platform": 2 },
+        { "stationCode": "BPQ", "arr": "10:15", "dep": "10:25", "haltMins": 10, "distanceKm": 879, "platform": 3 },
+        { "stationCode": "NGP", "arr": "13:55", "dep": "14:05", "haltMins": 10, "distanceKm": 1088, "platform": 5 },
+        { "stationCode": "ET", "arr": "18:20", "dep": "18:30", "haltMins": 10, "distanceKm": 1385, "platform": 1 },
+        { "stationCode": "RKMP", "arr": "19:45", "dep": "19:50", "haltMins": 5, "distanceKm": 1476, "platform": 5 },
+        { "stationCode": "BINA", "arr": "21:55", "dep": "22:00", "haltMins": 5, "distanceKm": 1620, "platform": 1 },
+        { "stationCode": "VGLJ", "arr": "00:15", "dep": "00:25", "haltMins": 10, "distanceKm": 1772, "platform": 5 },
+        { "stationCode": "GWL", "arr": "01:42", "dep": "01:45", "haltMins": 3, "distanceKm": 1869, "platform": 3 },
+        { "stationCode": "AGC", "arr": "03:25", "dep": "03:30", "haltMins": 5, "distanceKm": 1987, "platform": 5 },
+        { "stationCode": "MTJ", "arr": "04:18", "dep": "04:20", "haltMins": 2, "distanceKm": 2041, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "06:35", "dep": null, "haltMins": 0, "distanceKm": 2182, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12616",
+      "name": "New Delhi–Chennai Grand Trunk Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "16:10", "haltMins": 0, "distanceKm": 2182, "platform": 6 },
+        { "stationCode": "MTJ", "arr": "18:02", "dep": "18:05", "haltMins": 3, "distanceKm": 2041, "platform": 2 },
+        { "stationCode": "AGC", "arr": "18:55", "dep": "19:00", "haltMins": 5, "distanceKm": 1987, "platform": 6 },
+        { "stationCode": "GWL", "arr": "20:32", "dep": "20:35", "haltMins": 3, "distanceKm": 1869, "platform": 4 },
+        { "stationCode": "VGLJ", "arr": "22:02", "dep": "22:12", "haltMins": 10, "distanceKm": 1772, "platform": 6 },
+        { "stationCode": "BINA", "arr": "00:25", "dep": "00:30", "haltMins": 5, "distanceKm": 1620, "platform": 2 },
+        { "stationCode": "RKMP", "arr": "02:35", "dep": "02:40", "haltMins": 5, "distanceKm": 1476, "platform": 1 },
+        { "stationCode": "ET", "arr": "04:05", "dep": "04:15", "haltMins": 10, "distanceKm": 1385, "platform": 2 },
+        { "stationCode": "NGP", "arr": "08:35", "dep": "08:45", "haltMins": 10, "distanceKm": 1088, "platform": 6 },
+        { "stationCode": "BPQ", "arr": "11:55", "dep": "12:05", "haltMins": 10, "distanceKm": 879, "platform": 4 },
+        { "stationCode": "WL", "arr": "15:28", "dep": "15:33", "haltMins": 5, "distanceKm": 638, "platform": 3 },
+        { "stationCode": "KMT", "arr": "17:02", "dep": "17:04", "haltMins": 2, "distanceKm": 529, "platform": 2 },
+        { "stationCode": "BZA", "arr": "18:35", "dep": "18:45", "haltMins": 10, "distanceKm": 431, "platform": 6 },
+        { "stationCode": "OGL", "arr": "20:32", "dep": "20:34", "haltMins": 2, "distanceKm": 293, "platform": 2 },
+        { "stationCode": "NLR", "arr": "22:02", "dep": "22:04", "haltMins": 2, "distanceKm": 176, "platform": 2 },
+        { "stationCode": "GDR", "arr": "22:48", "dep": "22:50", "haltMins": 2, "distanceKm": 137, "platform": 4 },
+        { "stationCode": "SPE", "arr": "23:32", "dep": "23:34", "haltMins": 2, "distanceKm": 83, "platform": 2 },
+        { "stationCode": "MAS", "arr": "04:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

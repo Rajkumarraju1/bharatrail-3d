@@ -1,0 +1,504 @@
+{
+  "corridor": {
+    "id": "CDG-KLK",
+    "name": "Chandigarh – Kalka Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 139,
+    "waypoints": [
+      {
+        "lat": 30.7016,
+        "lng": 76.8221,
+        "worldX": -933.72,
+        "worldY": 2.49,
+        "worldZ": -7788.7
+      },
+      {
+        "lat": 30.6745,
+        "lng": 76.7278,
+        "worldX": -974.14,
+        "worldY": 2.37,
+        "worldZ": -7776.78
+      },
+      {
+        "lat": 30.7468,
+        "lng": 76.6462,
+        "worldX": -1009.13,
+        "worldY": 2.31,
+        "worldZ": -7808.59
+      },
+      {
+        "lat": 30.7916,
+        "lng": 76.4981,
+        "worldX": -1072.62,
+        "worldY": 2.22,
+        "worldZ": -7828.3
+      },
+      {
+        "lat": 30.9669,
+        "lng": 76.5269,
+        "worldX": -1060.27,
+        "worldY": 2.05,
+        "worldZ": -7905.44
+      },
+      {
+        "lat": 31.0745,
+        "lng": 76.5762,
+        "worldX": -1039.14,
+        "worldY": 2.27,
+        "worldZ": -7952.78
+      },
+      {
+        "lat": 31.0425,
+        "lng": 76.7164,
+        "worldX": -979.03,
+        "worldY": 2.79,
+        "worldZ": -7938.7
+      },
+      {
+        "lat": 30.9578,
+        "lng": 76.7914,
+        "worldX": -946.88,
+        "worldY": 3.19,
+        "worldZ": -7901.43
+      },
+      {
+        "lat": 30.892,
+        "lng": 76.868,
+        "worldX": -914.04,
+        "worldY": 4.05,
+        "worldZ": -7872.48
+      },
+      {
+        "lat": 30.8371,
+        "lng": 76.9355,
+        "worldX": -885.1,
+        "worldY": 4.93,
+        "worldZ": -7848.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CDG",
+      "name": "Chandigarh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.7016,
+      "lng": 76.8221,
+      "elevationM": 332
+    },
+    {
+      "code": "SASN",
+      "name": "SAS Nagar Mohali",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.6745,
+      "lng": 76.7278,
+      "elevationM": 316
+    },
+    {
+      "code": "KHAR",
+      "name": "Kharar",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.7468,
+      "lng": 76.6462,
+      "elevationM": 308
+    },
+    {
+      "code": "MRND",
+      "name": "Morinda Junction",
+      "distanceKm": 46,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.7916,
+      "lng": 76.4981,
+      "elevationM": 296
+    },
+    {
+      "code": "RPAR",
+      "name": "Rupnagar",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 30.9669,
+      "lng": 76.5269,
+      "elevationM": 274
+    },
+    {
+      "code": "BRGR",
+      "name": "Bharatgarh",
+      "distanceKm": 81,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 31.0745,
+      "lng": 76.5762,
+      "elevationM": 302
+    },
+    {
+      "code": "NLGR",
+      "name": "Nalagarh",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 31.0425,
+      "lng": 76.7164,
+      "elevationM": 372
+    },
+    {
+      "code": "BDI",
+      "name": "Baddi",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.9578,
+      "lng": 76.7914,
+      "elevationM": 426
+    },
+    {
+      "code": "SRJ",
+      "name": "Surajpur Foothills",
+      "distanceKm": 123,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.892,
+      "lng": 76.868,
+      "elevationM": 540
+    },
+    {
+      "code": "KLK",
+      "name": "Kalka",
+      "distanceKm": 139,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.8371,
+      "lng": 76.9355,
+      "elevationM": 658
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22447",
+      "name": "Chandigarh–Kalka Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "07:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRND",
+          "arr": "08:04",
+          "dep": "08:07",
+          "haltMins": 3,
+          "distanceKm": 46,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "09:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22448",
+      "name": "Kalka–Chandigarh Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 2
+        },
+        {
+          "stationCode": "MRND",
+          "arr": "17:28",
+          "dep": "17:31",
+          "haltMins": 3,
+          "distanceKm": 46,
+          "platform": 2
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "18:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12005",
+      "name": "Chandigarh–Kalka Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SASN",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 16,
+          "platform": 1
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "00:28",
+          "dep": "00:32",
+          "haltMins": 4,
+          "distanceKm": 66,
+          "platform": 1
+        },
+        {
+          "stationCode": "BDI",
+          "arr": "01:12",
+          "dep": "01:15",
+          "haltMins": 3,
+          "distanceKm": 110,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12012",
+      "name": "Kalka–Chandigarh Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 4
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "00:34",
+          "dep": "00:38",
+          "haltMins": 4,
+          "distanceKm": 66,
+          "platform": 2
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14095",
+      "name": "Chandigarh–Kalka Himalayan Queen Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "SASN",
+          "arr": "23:25",
+          "dep": "23:27",
+          "haltMins": 2,
+          "distanceKm": 16,
+          "platform": 2
+        },
+        {
+          "stationCode": "KHAR",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 30,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRND",
+          "arr": "00:02",
+          "dep": "00:06",
+          "haltMins": 4,
+          "distanceKm": 46,
+          "platform": 3
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "00:30",
+          "dep": "00:34",
+          "haltMins": 4,
+          "distanceKm": 66,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRGR",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 81,
+          "platform": 1
+        },
+        {
+          "stationCode": "NLGR",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 1
+        },
+        {
+          "stationCode": "BDI",
+          "arr": "01:32",
+          "dep": "01:35",
+          "haltMins": 3,
+          "distanceKm": 110,
+          "platform": 2
+        },
+        {
+          "stationCode": "SRJ",
+          "arr": "01:50",
+          "dep": "01:52",
+          "haltMins": 2,
+          "distanceKm": 123,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "02:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "14796",
+      "name": "Kalka–Chandigarh Ekta Shivalik Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 6
+        },
+        {
+          "stationCode": "SRJ",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 123,
+          "platform": 2
+        },
+        {
+          "stationCode": "BDI",
+          "arr": "23:50",
+          "dep": "23:53",
+          "haltMins": 3,
+          "distanceKm": 110,
+          "platform": 3
+        },
+        {
+          "stationCode": "NLGR",
+          "arr": "00:10",
+          "dep": "00:12",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRGR",
+          "arr": "00:30",
+          "dep": "00:32",
+          "haltMins": 2,
+          "distanceKm": 81,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "00:54",
+          "dep": "00:58",
+          "haltMins": 4,
+          "distanceKm": 66,
+          "platform": 4
+        },
+        {
+          "stationCode": "MRND",
+          "arr": "01:22",
+          "dep": "01:26",
+          "haltMins": 4,
+          "distanceKm": 46,
+          "platform": 4
+        },
+        {
+          "stationCode": "KHAR",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 30,
+          "platform": 2
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "02:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

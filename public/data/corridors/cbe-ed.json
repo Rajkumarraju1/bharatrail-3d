@@ -1,0 +1,496 @@
+{
+  "corridor": {
+    "id": "CBE-ED",
+    "name": "Coimbatore – Erode Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 101,
+    "waypoints": [
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      },
+      {
+        "lat": 11.0235,
+        "lng": 77.0128,
+        "worldX": -851.96,
+        "worldY": 2.92,
+        "worldZ": 869.66
+      },
+      {
+        "lat": 11.0315,
+        "lng": 77.0685,
+        "worldX": -828.08,
+        "worldY": 2.76,
+        "worldZ": 866.14
+      },
+      {
+        "lat": 11.0452,
+        "lng": 77.1295,
+        "worldX": -801.93,
+        "worldY": 2.56,
+        "worldZ": 860.11
+      },
+      {
+        "lat": 11.0842,
+        "lng": 77.2635,
+        "worldX": -744.48,
+        "worldY": 2.34,
+        "worldZ": 842.95
+      },
+      {
+        "lat": 11.1085,
+        "lng": 77.3411,
+        "worldX": -711.21,
+        "worldY": 2.21,
+        "worldZ": 832.26
+      },
+      {
+        "lat": 11.1585,
+        "lng": 77.4545,
+        "worldX": -662.59,
+        "worldY": 1.96,
+        "worldZ": 810.26
+      },
+      {
+        "lat": 11.2132,
+        "lng": 77.5162,
+        "worldX": -636.14,
+        "worldY": 1.74,
+        "worldZ": 786.19
+      },
+      {
+        "lat": 11.2695,
+        "lng": 77.5885,
+        "worldX": -605.14,
+        "worldY": 1.51,
+        "worldZ": 761.42
+      },
+      {
+        "lat": 11.3282,
+        "lng": 77.7267,
+        "worldX": -545.89,
+        "worldY": 1.28,
+        "worldZ": 735.59
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CBE",
+      "name": "Coimbatore Jn",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    },
+    {
+      "code": "PLMD",
+      "name": "Pilamedu",
+      "distanceKm": 11,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.0235,
+      "lng": 77.0128,
+      "elevationM": 390
+    },
+    {
+      "code": "IGU",
+      "name": "Irugur Junction",
+      "distanceKm": 20,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 11.0315,
+      "lng": 77.0685,
+      "elevationM": 368
+    },
+    {
+      "code": "SUU",
+      "name": "Sulur Road",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.0452,
+      "lng": 77.1295,
+      "elevationM": 342
+    },
+    {
+      "code": "VNJ",
+      "name": "Vanjipalaiyam",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.0842,
+      "lng": 77.2635,
+      "elevationM": 312
+    },
+    {
+      "code": "TUP",
+      "name": "Tiruppur",
+      "distanceKm": 51,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.1085,
+      "lng": 77.3411,
+      "elevationM": 295
+    },
+    {
+      "code": "UKL",
+      "name": "Uttukuli",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.1585,
+      "lng": 77.4545,
+      "elevationM": 262
+    },
+    {
+      "code": "VZ",
+      "name": "Vijayamangalam",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.2132,
+      "lng": 77.5162,
+      "elevationM": 232
+    },
+    {
+      "code": "PY",
+      "name": "Perundurai",
+      "distanceKm": 87,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.2695,
+      "lng": 77.5885,
+      "elevationM": 202
+    },
+    {
+      "code": "ED",
+      "name": "Erode Jn",
+      "distanceKm": 101,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 11.3282,
+      "lng": 77.7267,
+      "elevationM": 171
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20721",
+      "name": "Coimbatore–Erode Kongu Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "06:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TUP",
+          "arr": "07:03",
+          "dep": "07:05",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 1
+        },
+        {
+          "stationCode": "ED",
+          "arr": "07:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20722",
+      "name": "Erode–Coimbatore Kongu Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "17:20",
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 2
+        },
+        {
+          "stationCode": "TUP",
+          "arr": "17:53",
+          "dep": "17:55",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 2
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "18:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12099",
+      "name": "Coimbatore–Erode Noyyal Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TUP",
+          "arr": "00:36",
+          "dep": "00:38",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 3
+        },
+        {
+          "stationCode": "ED",
+          "arr": "01:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12100",
+      "name": "Erode–Coimbatore Noyyal Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "00:08",
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 4
+        },
+        {
+          "stationCode": "TUP",
+          "arr": "00:39",
+          "dep": "00:41",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 4
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12681",
+      "name": "Coimbatore–Erode Nilambur Road Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "PLMD",
+          "arr": "00:04",
+          "dep": "00:06",
+          "haltMins": 2,
+          "distanceKm": 11,
+          "platform": 1
+        },
+        {
+          "stationCode": "IGU",
+          "arr": "00:13",
+          "dep": "00:15",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUU",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 1
+        },
+        {
+          "stationCode": "VNJ",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 39,
+          "platform": 1
+        },
+        {
+          "stationCode": "TUP",
+          "arr": "00:51",
+          "dep": "00:53",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 1
+        },
+        {
+          "stationCode": "UKL",
+          "arr": "01:03",
+          "dep": "01:05",
+          "haltMins": 2,
+          "distanceKm": 64,
+          "platform": 1
+        },
+        {
+          "stationCode": "VZ",
+          "arr": "01:13",
+          "dep": "01:15",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 1
+        },
+        {
+          "stationCode": "PY",
+          "arr": "01:24",
+          "dep": "01:26",
+          "haltMins": 2,
+          "distanceKm": 87,
+          "platform": 1
+        },
+        {
+          "stationCode": "ED",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "16860",
+      "name": "Erode–Coimbatore Cauvery Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 101,
+          "platform": 1
+        },
+        {
+          "stationCode": "PY",
+          "arr": "00:01",
+          "dep": "00:03",
+          "haltMins": 2,
+          "distanceKm": 87,
+          "platform": 2
+        },
+        {
+          "stationCode": "VZ",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 2
+        },
+        {
+          "stationCode": "UKL",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 64,
+          "platform": 2
+        },
+        {
+          "stationCode": "TUP",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 51,
+          "platform": 2
+        },
+        {
+          "stationCode": "VNJ",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 39,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUU",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 2
+        },
+        {
+          "stationCode": "IGU",
+          "arr": "01:11",
+          "dep": "01:13",
+          "haltMins": 2,
+          "distanceKm": 20,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLMD",
+          "arr": "01:19",
+          "dep": "01:21",
+          "haltMins": 2,
+          "distanceKm": 11,
+          "platform": 2
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

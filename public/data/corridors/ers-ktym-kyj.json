@@ -1,0 +1,345 @@
+{
+  "corridor": {
+    "id": "ERS-KTYM-KYJ",
+    "name": "Ernakulam Jn – Kottayam – Kayamkulam Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 115,
+    "waypoints": [
+      {
+        "lat": 9.9693,
+        "lng": 76.2907,
+        "worldX": -1161.54,
+        "worldY": 0.04,
+        "worldZ": 1333.51
+      },
+      {
+        "lat": 9.9577,
+        "lng": 76.3209,
+        "worldX": -1148.59,
+        "worldY": 0.07,
+        "worldZ": 1338.61
+      },
+      {
+        "lat": 9.946,
+        "lng": 76.351,
+        "worldX": -1135.69,
+        "worldY": 0.09,
+        "worldZ": 1343.76
+      },
+      {
+        "lat": 9.886,
+        "lng": 76.4115,
+        "worldX": -1109.75,
+        "worldY": 0.1,
+        "worldZ": 1370.16
+      },
+      {
+        "lat": 9.826,
+        "lng": 76.472,
+        "worldX": -1083.81,
+        "worldY": 0.12,
+        "worldZ": 1396.56
+      },
+      {
+        "lat": 9.7096,
+        "lng": 76.5016,
+        "worldX": -1071.12,
+        "worldY": 0.1,
+        "worldZ": 1447.78
+      },
+      {
+        "lat": 9.5931,
+        "lng": 76.5312,
+        "worldX": -1058.43,
+        "worldY": 0.09,
+        "worldZ": 1499.04
+      },
+      {
+        "lat": 9.5195,
+        "lng": 76.5361,
+        "worldX": -1056.33,
+        "worldY": 0.11,
+        "worldZ": 1531.42
+      },
+      {
+        "lat": 9.446,
+        "lng": 76.541,
+        "worldX": -1054.23,
+        "worldY": 0.14,
+        "worldZ": 1563.76
+      },
+      {
+        "lat": 9.4145,
+        "lng": 76.5595,
+        "worldX": -1046.3,
+        "worldY": 0.14,
+        "worldZ": 1577.62
+      },
+      {
+        "lat": 9.383,
+        "lng": 76.578,
+        "worldX": -1038.37,
+        "worldY": 0.14,
+        "worldZ": 1591.48
+      },
+      {
+        "lat": 9.3514,
+        "lng": 76.5978,
+        "worldX": -1029.88,
+        "worldY": 0.1,
+        "worldZ": 1605.38
+      },
+      {
+        "lat": 9.3198,
+        "lng": 76.6177,
+        "worldX": -1021.35,
+        "worldY": 0.07,
+        "worldZ": 1619.29
+      },
+      {
+        "lat": 9.2824,
+        "lng": 76.5829,
+        "worldX": -1036.27,
+        "worldY": 0.09,
+        "worldZ": 1635.74
+      },
+      {
+        "lat": 9.245,
+        "lng": 76.548,
+        "worldX": -1051.23,
+        "worldY": 0.1,
+        "worldZ": 1652.2
+      },
+      {
+        "lat": 9.2081,
+        "lng": 76.5273,
+        "worldX": -1060.1,
+        "worldY": 0.08,
+        "worldZ": 1668.44
+      },
+      {
+        "lat": 9.1712,
+        "lng": 76.5067,
+        "worldX": -1068.93,
+        "worldY": 0.06,
+        "worldZ": 1684.67
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ERS",
+      "name": "Ernakulam Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9693,
+      "lng": 76.2907,
+      "elevationM": 5
+    },
+    {
+      "code": "PVU",
+      "name": "Piravom Road",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 9.826,
+      "lng": 76.472,
+      "elevationM": 16
+    },
+    {
+      "code": "KTYM",
+      "name": "Kottayam",
+      "distanceKm": 60,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 9.5931,
+      "lng": 76.5312,
+      "elevationM": 12
+    },
+    {
+      "code": "CGY",
+      "name": "Changanassery",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.446,
+      "lng": 76.541,
+      "elevationM": 18
+    },
+    {
+      "code": "CNGR",
+      "name": "Chengannur",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 9.3198,
+      "lng": 76.6177,
+      "elevationM": 10
+    },
+    {
+      "code": "KYJ",
+      "name": "Kayamkulam Junction",
+      "distanceKm": 115,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 9.1712,
+      "lng": 76.5067,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16341",
+      "name": "Guruvayur–Thiruvananthapuram Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "08:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16342",
+      "name": "Thiruvananthapuram–Guruvayur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "18:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16345",
+      "name": "LTT Mumbai–Thiruvananthapuram Netravati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "01:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16346",
+      "name": "Thiruvananthapuram–LTT Mumbai Netravati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "01:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16349",
+      "name": "Kochuveli–Nilambur Road Rajyarani Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ERS",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KYJ",
+          "arr": "02:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16350",
+      "name": "Nilambur Road–Kochuveli Rajyarani Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KYJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 4
+        },
+        {
+          "stationCode": "ERS",
+          "arr": "02:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

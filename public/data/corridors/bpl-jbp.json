@@ -1,0 +1,560 @@
+{
+  "corridor": {
+    "id": "BPL-JBP",
+    "name": "Bhopal – Jabalpur Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 343,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 22.9908,
+        "lng": 77.5612,
+        "worldX": -616.85,
+        "worldY": 3.41,
+        "worldZ": -4395.95
+      },
+      {
+        "lat": 22.7441,
+        "lng": 77.7285,
+        "worldX": -545.12,
+        "worldY": 2.27,
+        "worldZ": -4287.4
+      },
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      },
+      {
+        "lat": 22.6584,
+        "lng": 78.0092,
+        "worldX": -424.78,
+        "worldY": 2.34,
+        "worldZ": -4249.7
+      },
+      {
+        "lat": 22.7628,
+        "lng": 78.3526,
+        "worldX": -277.56,
+        "worldY": 2.51,
+        "worldZ": -4295.63
+      },
+      {
+        "lat": 22.9218,
+        "lng": 78.7862,
+        "worldX": -91.66,
+        "worldY": 2.57,
+        "worldZ": -4365.59
+      },
+      {
+        "lat": 22.9482,
+        "lng": 79.1938,
+        "worldX": 83.09,
+        "worldY": 2.6,
+        "worldZ": -4377.21
+      },
+      {
+        "lat": 22.9765,
+        "lng": 79.5554,
+        "worldX": 238.11,
+        "worldY": 2.84,
+        "worldZ": -4389.66
+      },
+      {
+        "lat": 23.1656,
+        "lng": 79.951,
+        "worldX": 407.72,
+        "worldY": 3.09,
+        "worldZ": -4472.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "ODG",
+      "name": "Obaidullaganj",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9908,
+      "lng": 77.5612,
+      "elevationM": 455
+    },
+    {
+      "code": "NDPM",
+      "name": "Narmadapuram",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.7441,
+      "lng": 77.7285,
+      "elevationM": 302
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    },
+    {
+      "code": "BKT",
+      "name": "Bagra Tawa",
+      "distanceKm": 129,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.6584,
+      "lng": 78.0092,
+      "elevationM": 312
+    },
+    {
+      "code": "PPI",
+      "name": "Pipariya",
+      "distanceKm": 165,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.7628,
+      "lng": 78.3526,
+      "elevationM": 334
+    },
+    {
+      "code": "GAR",
+      "name": "Gadarwara",
+      "distanceKm": 215,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.9218,
+      "lng": 78.7862,
+      "elevationM": 342
+    },
+    {
+      "code": "NU",
+      "name": "Narsinghpur",
+      "distanceKm": 259,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.9482,
+      "lng": 79.1938,
+      "elevationM": 347
+    },
+    {
+      "code": "SRID",
+      "name": "Shridham",
+      "distanceKm": 292,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9765,
+      "lng": 79.5554,
+      "elevationM": 378
+    },
+    {
+      "code": "JBP",
+      "name": "Jabalpur Junction",
+      "distanceKm": 343,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1656,
+      "lng": 79.951,
+      "elevationM": 412
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20917",
+      "name": "Bhopal–Jabalpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NDPM",
+          "arr": "07:08",
+          "dep": "07:10",
+          "haltMins": 2,
+          "distanceKm": 73,
+          "platform": 1
+        },
+        {
+          "stationCode": "ET",
+          "arr": "07:30",
+          "dep": "07:34",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 1
+        },
+        {
+          "stationCode": "PPI",
+          "arr": "08:22",
+          "dep": "08:24",
+          "haltMins": 2,
+          "distanceKm": 165,
+          "platform": 1
+        },
+        {
+          "stationCode": "GAR",
+          "arr": "08:58",
+          "dep": "09:00",
+          "haltMins": 2,
+          "distanceKm": 215,
+          "platform": 1
+        },
+        {
+          "stationCode": "NU",
+          "arr": "09:30",
+          "dep": "09:32",
+          "haltMins": 2,
+          "distanceKm": 259,
+          "platform": 1
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "10:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 343,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20918",
+      "name": "Jabalpur–Bhopal Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "15:45",
+          "haltMins": 0,
+          "distanceKm": 343,
+          "platform": 2
+        },
+        {
+          "stationCode": "NU",
+          "arr": "16:44",
+          "dep": "16:46",
+          "haltMins": 2,
+          "distanceKm": 259,
+          "platform": 2
+        },
+        {
+          "stationCode": "GAR",
+          "arr": "17:16",
+          "dep": "17:18",
+          "haltMins": 2,
+          "distanceKm": 215,
+          "platform": 2
+        },
+        {
+          "stationCode": "PPI",
+          "arr": "17:52",
+          "dep": "17:54",
+          "haltMins": 2,
+          "distanceKm": 165,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "18:42",
+          "dep": "18:46",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "NDPM",
+          "arr": "19:06",
+          "dep": "19:08",
+          "haltMins": 2,
+          "distanceKm": 73,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "20:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22191",
+      "name": "Bhopal–Jabalpur Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ET",
+          "arr": "23:42",
+          "dep": "23:46",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 3
+        },
+        {
+          "stationCode": "PPI",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 165,
+          "platform": 3
+        },
+        {
+          "stationCode": "GAR",
+          "arr": "01:48",
+          "dep": "01:50",
+          "haltMins": 2,
+          "distanceKm": 215,
+          "platform": 3
+        },
+        {
+          "stationCode": "NU",
+          "arr": "02:22",
+          "dep": "02:24",
+          "haltMins": 2,
+          "distanceKm": 259,
+          "platform": 3
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 343,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22192",
+      "name": "Jabalpur–Bhopal Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 343,
+          "platform": 4
+        },
+        {
+          "stationCode": "NU",
+          "arr": "23:38",
+          "dep": "23:40",
+          "haltMins": 2,
+          "distanceKm": 259,
+          "platform": 4
+        },
+        {
+          "stationCode": "GAR",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 215,
+          "platform": 4
+        },
+        {
+          "stationCode": "PPI",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 165,
+          "platform": 4
+        },
+        {
+          "stationCode": "ET",
+          "arr": "02:38",
+          "dep": "02:42",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "04:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "22187",
+      "name": "Bhopal–Jabalpur Narmada Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "ODG",
+          "arr": "22:30",
+          "dep": "22:32",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "NDPM",
+          "arr": "23:02",
+          "dep": "23:04",
+          "haltMins": 2,
+          "distanceKm": 73,
+          "platform": 3
+        },
+        {
+          "stationCode": "ET",
+          "arr": "23:28",
+          "dep": "23:32",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 5
+        },
+        {
+          "stationCode": "BKT",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 129,
+          "platform": 1
+        },
+        {
+          "stationCode": "SRID",
+          "arr": "02:44",
+          "dep": "02:46",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 1
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 343,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "11464",
+      "name": "Jabalpur–Bhopal Somnath Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 343,
+          "platform": 6
+        },
+        {
+          "stationCode": "SRID",
+          "arr": "22:24",
+          "dep": "22:26",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKT",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 129,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "01:08",
+          "dep": "01:12",
+          "haltMins": 4,
+          "distanceKm": 98,
+          "platform": 6
+        },
+        {
+          "stationCode": "NDPM",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 73,
+          "platform": 4
+        },
+        {
+          "stationCode": "ODG",
+          "arr": "02:14",
+          "dep": "02:16",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "03:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

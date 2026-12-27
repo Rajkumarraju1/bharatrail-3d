@@ -1,0 +1,404 @@
+{
+  "corridor": {
+    "id": "PRYJ-CNB-AGC",
+    "name": "Prayagraj Jn – Kanpur Central – Etawah Jn – Tundla Jn – Agra Cantt Corridor",
+    "zones": [
+      "NCR"
+    ],
+    "totalDistanceKm": 447,
+    "waypoints": [
+      {
+        "lat": 25.4455,
+        "lng": 81.8342,
+        "worldX": 1215.09,
+        "worldY": 0.73,
+        "worldZ": -5476.02
+      },
+      {
+        "lat": 25.555,
+        "lng": 81.495,
+        "worldX": 1069.66,
+        "worldY": 0.79,
+        "worldZ": -5524.2
+      },
+      {
+        "lat": 25.655,
+        "lng": 81.32,
+        "worldX": 994.64,
+        "worldY": 0.81,
+        "worldZ": -5568.2
+      },
+      {
+        "lat": 25.775,
+        "lng": 81.115,
+        "worldX": 906.75,
+        "worldY": 0.84,
+        "worldZ": -5621
+      },
+      {
+        "lat": 25.925,
+        "lng": 80.815,
+        "worldX": 778.13,
+        "worldY": 0.87,
+        "worldZ": -5687
+      },
+      {
+        "lat": 26.05,
+        "lng": 80.575,
+        "worldX": 675.24,
+        "worldY": 0.9,
+        "worldZ": -5742
+      },
+      {
+        "lat": 26.4539,
+        "lng": 80.3511,
+        "worldX": 579.25,
+        "worldY": 0.94,
+        "worldZ": -5919.72
+      },
+      {
+        "lat": 26.565,
+        "lng": 79.725,
+        "worldX": 310.82,
+        "worldY": 1.02,
+        "worldZ": -5968.6
+      },
+      {
+        "lat": 26.645,
+        "lng": 79.515,
+        "worldX": 220.79,
+        "worldY": 1.05,
+        "worldZ": -6003.8
+      },
+      {
+        "lat": 26.7848,
+        "lng": 79.0238,
+        "worldX": 10.2,
+        "worldY": 1.1,
+        "worldZ": -6065.31
+      },
+      {
+        "lat": 27.105,
+        "lng": 78.595,
+        "worldX": -173.63,
+        "worldY": 1.21,
+        "worldZ": -6206.2
+      },
+      {
+        "lat": 27.155,
+        "lng": 78.395,
+        "worldX": -259.38,
+        "worldY": 1.24,
+        "worldZ": -6228.2
+      },
+      {
+        "lat": 27.2094,
+        "lng": 78.2345,
+        "worldX": -328.19,
+        "worldY": 1.26,
+        "worldZ": -6252.14
+      },
+      {
+        "lat": 27.1591,
+        "lng": 77.9899,
+        "worldX": -433.05,
+        "worldY": 1.28,
+        "worldZ": -6230
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PRYJ",
+      "name": "Prayagraj Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.4455,
+      "lng": 81.8342,
+      "elevationM": 98
+    },
+    {
+      "code": "BRE",
+      "name": "Bharwari",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.555,
+      "lng": 81.495,
+      "elevationM": 105
+    },
+    {
+      "code": "SRO",
+      "name": "Sirathu",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.655,
+      "lng": 81.32,
+      "elevationM": 108
+    },
+    {
+      "code": "KGA",
+      "name": "Khaga",
+      "distanceKm": 82,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.775,
+      "lng": 81.115,
+      "elevationM": 112
+    },
+    {
+      "code": "FTP",
+      "name": "Fatehpur",
+      "distanceKm": 117,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 25.925,
+      "lng": 80.815,
+      "elevationM": 116
+    },
+    {
+      "code": "BKO",
+      "name": "Bindki Road",
+      "distanceKm": 148,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.05,
+      "lng": 80.575,
+      "elevationM": 120
+    },
+    {
+      "code": "CNB",
+      "name": "Kanpur Central",
+      "distanceKm": 195,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.4539,
+      "lng": 80.3511,
+      "elevationM": 126
+    },
+    {
+      "code": "JJK",
+      "name": "Jhinjhak",
+      "distanceKm": 259,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.565,
+      "lng": 79.725,
+      "elevationM": 136
+    },
+    {
+      "code": "PHD",
+      "name": "Phaphund",
+      "distanceKm": 278,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.645,
+      "lng": 79.515,
+      "elevationM": 140
+    },
+    {
+      "code": "ETW",
+      "name": "Etawah Junction",
+      "distanceKm": 334,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.7848,
+      "lng": 79.0238,
+      "elevationM": 147
+    },
+    {
+      "code": "SKB",
+      "name": "Shikohabad Junction",
+      "distanceKm": 390,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.105,
+      "lng": 78.595,
+      "elevationM": 162
+    },
+    {
+      "code": "FZD",
+      "name": "Firozabad",
+      "distanceKm": 410,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 27.155,
+      "lng": 78.395,
+      "elevationM": 165
+    },
+    {
+      "code": "TDL",
+      "name": "Tundla Junction",
+      "distanceKm": 427,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 27.2094,
+      "lng": 78.2345,
+      "elevationM": 168
+    },
+    {
+      "code": "AGC",
+      "name": "Agra Cantt",
+      "distanceKm": 447,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1591,
+      "lng": 77.9899,
+      "elevationM": 171
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12033",
+      "name": "Kanpur–New Delhi Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PRYJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AGC",
+          "arr": "22:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12034",
+      "name": "New Delhi–Kanpur Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AGC",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 2
+        },
+        {
+          "stationCode": "PRYJ",
+          "arr": "23:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12397",
+      "name": "Gaya–New Delhi Mahabodhi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRYJ",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AGC",
+          "arr": "06:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12398",
+      "name": "New Delhi–Gaya Mahabodhi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AGC",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 2
+        },
+        {
+          "stationCode": "PRYJ",
+          "arr": "06:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12555",
+      "name": "Gorakhpur–Bathinda Gorakhdham SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRYJ",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "AGC",
+          "arr": "07:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12556",
+      "name": "Bathinda–Gorakhpur Gorakhdham SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AGC",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 4
+        },
+        {
+          "stationCode": "PRYJ",
+          "arr": "07:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

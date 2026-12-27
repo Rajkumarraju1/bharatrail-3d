@@ -1,0 +1,592 @@
+{
+  "corridor": {
+    "id": "CDG-ASR",
+    "name": "Chandigarh – Amritsar Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 293,
+    "waypoints": [
+      {
+        "lat": 30.7016,
+        "lng": 76.8221,
+        "worldX": -933.72,
+        "worldY": 2.49,
+        "worldZ": -7788.7
+      },
+      {
+        "lat": 30.3398,
+        "lng": 76.8271,
+        "worldX": -931.57,
+        "worldY": 2.05,
+        "worldZ": -7629.51
+      },
+      {
+        "lat": 30.4789,
+        "lng": 76.5944,
+        "worldX": -1031.34,
+        "worldY": 1.97,
+        "worldZ": -7690.72
+      },
+      {
+        "lat": 30.6305,
+        "lng": 76.3822,
+        "worldX": -1122.31,
+        "worldY": 1.92,
+        "worldZ": -7757.42
+      },
+      {
+        "lat": 30.7615,
+        "lng": 76.1125,
+        "worldX": -1237.94,
+        "worldY": 1.89,
+        "worldZ": -7815.06
+      },
+      {
+        "lat": 30.912,
+        "lng": 75.8473,
+        "worldX": -1351.63,
+        "worldY": 1.87,
+        "worldZ": -7881.28
+      },
+      {
+        "lat": 31.1268,
+        "lng": 75.7746,
+        "worldX": -1382.8,
+        "worldY": 1.79,
+        "worldZ": -7975.79
+      },
+      {
+        "lat": 31.326,
+        "lng": 75.5762,
+        "worldX": -1467.86,
+        "worldY": 1.71,
+        "worldZ": -8063.44
+      },
+      {
+        "lat": 31.5146,
+        "lng": 75.2912,
+        "worldX": -1590.05,
+        "worldY": 1.69,
+        "worldZ": -8146.42
+      },
+      {
+        "lat": 31.634,
+        "lng": 74.8648,
+        "worldX": -1772.85,
+        "worldY": 1.76,
+        "worldZ": -8198.96
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CDG",
+      "name": "Chandigarh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.7016,
+      "lng": 76.8221,
+      "elevationM": 332
+    },
+    {
+      "code": "UMB",
+      "name": "Ambala Cantt Junction",
+      "distanceKm": 43,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.3398,
+      "lng": 76.8271,
+      "elevationM": 274
+    },
+    {
+      "code": "RPJ",
+      "name": "Rajpura Junction",
+      "distanceKm": 71,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.4789,
+      "lng": 76.5944,
+      "elevationM": 263
+    },
+    {
+      "code": "SIR",
+      "name": "Sirhind Junction",
+      "distanceKm": 96,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.6305,
+      "lng": 76.3822,
+      "elevationM": 256
+    },
+    {
+      "code": "CWA",
+      "name": "Chawa Payal",
+      "distanceKm": 123,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.7615,
+      "lng": 76.1125,
+      "elevationM": 252
+    },
+    {
+      "code": "LDH",
+      "name": "Ludhiana Junction",
+      "distanceKm": 156,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.912,
+      "lng": 75.8473,
+      "elevationM": 249
+    },
+    {
+      "code": "GRY",
+      "name": "Goraya",
+      "distanceKm": 184,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.1268,
+      "lng": 75.7746,
+      "elevationM": 238
+    },
+    {
+      "code": "JUC",
+      "name": "Jalandhar City Junction",
+      "distanceKm": 213,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.326,
+      "lng": 75.5762,
+      "elevationM": 228
+    },
+    {
+      "code": "BEAS",
+      "name": "Beas Junction",
+      "distanceKm": 249,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 31.5146,
+      "lng": 75.2912,
+      "elevationM": 225
+    },
+    {
+      "code": "ASR",
+      "name": "Amritsar Junction",
+      "distanceKm": 293,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.634,
+      "lng": 74.8648,
+      "elevationM": 234
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22485",
+      "name": "Chandigarh–Amritsar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "06:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "06:42",
+          "dep": "06:44",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 1
+        },
+        {
+          "stationCode": "RPJ",
+          "arr": "07:06",
+          "dep": "07:08",
+          "haltMins": 2,
+          "distanceKm": 71,
+          "platform": 1
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "08:06",
+          "dep": "08:09",
+          "haltMins": 3,
+          "distanceKm": 156,
+          "platform": 1
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "08:50",
+          "dep": "08:52",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 1
+        },
+        {
+          "stationCode": "BEAS",
+          "arr": "09:18",
+          "dep": "09:20",
+          "haltMins": 2,
+          "distanceKm": 249,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "09:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 293,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22486",
+      "name": "Amritsar–Chandigarh Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 293,
+          "platform": 2
+        },
+        {
+          "stationCode": "BEAS",
+          "arr": "16:48",
+          "dep": "16:50",
+          "haltMins": 2,
+          "distanceKm": 249,
+          "platform": 2
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "17:16",
+          "dep": "17:18",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 2
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "17:58",
+          "dep": "18:01",
+          "haltMins": 3,
+          "distanceKm": 156,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPJ",
+          "arr": "19:00",
+          "dep": "19:02",
+          "haltMins": 2,
+          "distanceKm": 71,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "19:24",
+          "dep": "19:26",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 2
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "20:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12053",
+      "name": "Chandigarh–Amritsar Beas Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "23:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 3
+        },
+        {
+          "stationCode": "SIR",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 1
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "02:02",
+          "dep": "02:06",
+          "haltMins": 4,
+          "distanceKm": 156,
+          "platform": 3
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "02:48",
+          "dep": "02:50",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 3
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "03:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 293,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12412",
+      "name": "Amritsar–Chandigarh Superfast Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "23:00",
+          "haltMins": 0,
+          "distanceKm": 293,
+          "platform": 4
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "23:52",
+          "dep": "23:54",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 4
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "01:14",
+          "dep": "01:18",
+          "haltMins": 4,
+          "distanceKm": 156,
+          "platform": 4
+        },
+        {
+          "stationCode": "SIR",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "02:56",
+          "dep": "02:58",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 4
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "03:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12241",
+      "name": "Chandigarh–Amritsar Duronto Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "22:35",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "RPJ",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 71,
+          "platform": 3
+        },
+        {
+          "stationCode": "SIR",
+          "arr": "23:48",
+          "dep": "23:50",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 3
+        },
+        {
+          "stationCode": "CWA",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 123,
+          "platform": 1
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "01:44",
+          "dep": "01:48",
+          "haltMins": 4,
+          "distanceKm": 156,
+          "platform": 5
+        },
+        {
+          "stationCode": "GRY",
+          "arr": "02:14",
+          "dep": "02:16",
+          "haltMins": 2,
+          "distanceKm": 184,
+          "platform": 1
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "02:44",
+          "dep": "02:46",
+          "haltMins": 2,
+          "distanceKm": 213,
+          "platform": 5
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "03:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 293,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "14632",
+      "name": "Amritsar–Chandigarh Sutlej Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "21:55",
+          "haltMins": 0,
+          "distanceKm": 293,
+          "platform": 6
+        },
+        {
+          "stationCode": "BEAS",
+          "arr": "22:34",
+          "dep": "22:36",
+          "haltMins": 2,
+          "distanceKm": 249,
+          "platform": 3
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "23:08",
+          "dep": "23:12",
+          "haltMins": 4,
+          "distanceKm": 213,
+          "platform": 6
+        },
+        {
+          "stationCode": "GRY",
+          "arr": "23:38",
+          "dep": "23:40",
+          "haltMins": 2,
+          "distanceKm": 184,
+          "platform": 2
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "01:10",
+          "dep": "01:14",
+          "haltMins": 4,
+          "distanceKm": 156,
+          "platform": 6
+        },
+        {
+          "stationCode": "CWA",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 123,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIR",
+          "arr": "02:14",
+          "dep": "02:16",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 4
+        },
+        {
+          "stationCode": "RPJ",
+          "arr": "02:42",
+          "dep": "02:44",
+          "haltMins": 2,
+          "distanceKm": 71,
+          "platform": 4
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "03:12",
+          "dep": "03:14",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 5
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "03:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

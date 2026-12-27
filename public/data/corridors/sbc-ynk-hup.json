@@ -1,0 +1,317 @@
+{
+  "corridor": {
+    "id": "SBC-YNK-HUP",
+    "name": "KSR Bengaluru – Yelahanka Jn – Hindupur Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 108,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 13.012,
+        "lng": 77.5618,
+        "worldX": -616.59,
+        "worldY": 6.85,
+        "worldZ": -5.28
+      },
+      {
+        "lat": 13.046,
+        "lng": 77.554,
+        "worldX": -619.93,
+        "worldY": 6.83,
+        "worldZ": -20.24
+      },
+      {
+        "lat": 13.0733,
+        "lng": 77.5752,
+        "worldX": -610.84,
+        "worldY": 6.78,
+        "worldZ": -32.25
+      },
+      {
+        "lat": 13.1007,
+        "lng": 77.5963,
+        "worldX": -601.8,
+        "worldY": 6.73,
+        "worldZ": -44.31
+      },
+      {
+        "lat": 13.1971,
+        "lng": 77.5667,
+        "worldX": -614.49,
+        "worldY": 6.69,
+        "worldZ": -86.72
+      },
+      {
+        "lat": 13.2935,
+        "lng": 77.537,
+        "worldX": -627.22,
+        "worldY": 6.64,
+        "worldZ": -129.14
+      },
+      {
+        "lat": 13.3842,
+        "lng": 77.529,
+        "worldX": -630.65,
+        "worldY": 6.26,
+        "worldZ": -169.05
+      },
+      {
+        "lat": 13.475,
+        "lng": 77.521,
+        "worldX": -634.08,
+        "worldY": 5.89,
+        "worldZ": -209
+      },
+      {
+        "lat": 13.5431,
+        "lng": 77.518,
+        "worldX": -635.37,
+        "worldY": 5.66,
+        "worldZ": -238.96
+      },
+      {
+        "lat": 13.6112,
+        "lng": 77.515,
+        "worldX": -636.65,
+        "worldY": 5.44,
+        "worldZ": -268.93
+      },
+      {
+        "lat": 13.7203,
+        "lng": 77.5041,
+        "worldX": -641.33,
+        "worldY": 5.1,
+        "worldZ": -316.93
+      },
+      {
+        "lat": 13.8295,
+        "lng": 77.4932,
+        "worldX": -646,
+        "worldY": 4.76,
+        "worldZ": -364.98
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "YNK",
+      "name": "Yelahanka Junction",
+      "distanceKm": 23,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.1007,
+      "lng": 77.5963,
+      "elevationM": 898
+    },
+    {
+      "code": "DBU",
+      "name": "Doddaballapur",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.2935,
+      "lng": 77.537,
+      "elevationM": 885
+    },
+    {
+      "code": "TDE",
+      "name": "Thondebhavi",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.475,
+      "lng": 77.521,
+      "elevationM": 785
+    },
+    {
+      "code": "GBD",
+      "name": "Gauribidanur",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.6112,
+      "lng": 77.515,
+      "elevationM": 725
+    },
+    {
+      "code": "HUP",
+      "name": "Hindupur",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8295,
+      "lng": 77.4932,
+      "elevationM": 635
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16593",
+      "name": "Hazur Sahib Nanded–KSR Bengaluru Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HUP",
+          "arr": "07:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16594",
+      "name": "KSR Bengaluru–Hazur Sahib Nanded Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HUP",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "18:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16217",
+      "name": "Mysuru–Sainagar Shirdi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HUP",
+          "arr": "01:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16218",
+      "name": "Sainagar Shirdi–Mysuru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HUP",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56503",
+      "name": "KSR Bengaluru–Vijayawada Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HUP",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56504",
+      "name": "Vijayawada–KSR Bengaluru Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "HUP",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 108,
+          "platform": 4
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

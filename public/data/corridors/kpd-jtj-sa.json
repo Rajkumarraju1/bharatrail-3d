@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "KPD-JTJ-SA",
+    "name": "Katpadi Jn – Jolarpettai Jn – Salem Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 204,
+    "waypoints": [
+      {
+        "lat": 12.9718,
+        "lng": 79.1376,
+        "worldX": 58.99,
+        "worldY": 1.69,
+        "worldZ": 12.41
+      },
+      {
+        "lat": 12.9278,
+        "lng": 78.8925,
+        "worldX": -46.09,
+        "worldY": 2.01,
+        "worldZ": 31.77
+      },
+      {
+        "lat": 12.7918,
+        "lng": 78.7164,
+        "worldX": -121.59,
+        "worldY": 2.36,
+        "worldZ": 91.61
+      },
+      {
+        "lat": 12.6815,
+        "lng": 78.6188,
+        "worldX": -163.43,
+        "worldY": 2.74,
+        "worldZ": 140.14
+      },
+      {
+        "lat": 12.5679,
+        "lng": 78.5734,
+        "worldX": -182.89,
+        "worldY": 3,
+        "worldZ": 190.12
+      },
+      {
+        "lat": 12.3168,
+        "lng": 78.4635,
+        "worldX": -230.01,
+        "worldY": 3.01,
+        "worldZ": 300.61
+      },
+      {
+        "lat": 12.2385,
+        "lng": 78.4265,
+        "worldX": -245.87,
+        "worldY": 3.04,
+        "worldZ": 335.06
+      },
+      {
+        "lat": 12.1172,
+        "lng": 78.3958,
+        "worldX": -259.03,
+        "worldY": 2.98,
+        "worldZ": 388.43
+      },
+      {
+        "lat": 11.9885,
+        "lng": 78.2485,
+        "worldX": -322.19,
+        "worldY": 2.86,
+        "worldZ": 445.06
+      },
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KPD",
+      "name": "Katpadi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.9718,
+      "lng": 79.1376,
+      "elevationM": 225
+    },
+    {
+      "code": "GYM",
+      "name": "Gudiyattam",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.9278,
+      "lng": 78.8925,
+      "elevationM": 268
+    },
+    {
+      "code": "AB",
+      "name": "Ambur",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.7918,
+      "lng": 78.7164,
+      "elevationM": 315
+    },
+    {
+      "code": "VN",
+      "name": "Vaniyambadi",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.6815,
+      "lng": 78.6188,
+      "elevationM": 365
+    },
+    {
+      "code": "JTJ",
+      "name": "Jolarpettai Junction",
+      "distanceKm": 82,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 12.5679,
+      "lng": 78.5734,
+      "elevationM": 400
+    },
+    {
+      "code": "SLY",
+      "name": "Samalpatti",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.3168,
+      "lng": 78.4635,
+      "elevationM": 402
+    },
+    {
+      "code": "DST",
+      "name": "Dasampatti",
+      "distanceKm": 124,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.2385,
+      "lng": 78.4265,
+      "elevationM": 405
+    },
+    {
+      "code": "MAP",
+      "name": "Morappur",
+      "distanceKm": 139,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.1172,
+      "lng": 78.3958,
+      "elevationM": 398
+    },
+    {
+      "code": "BQI",
+      "name": "Bommidi",
+      "distanceKm": 168,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.9885,
+      "lng": 78.2485,
+      "elevationM": 382
+    },
+    {
+      "code": "SA",
+      "name": "Salem Junction",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22649",
+      "name": "MGR Chennai Central–Erode Yercaud SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "09:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22650",
+      "name": "Erode–MGR Chennai Central Yercaud SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12601",
+      "name": "MGR Chennai Central–Mangaluru SF Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "03:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12602",
+      "name": "Mangaluru–MGR Chennai Central SF Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "03:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22639",
+      "name": "MGR Chennai Central–Alappuzha SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KPD",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SA",
+          "arr": "03:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22640",
+      "name": "Alappuzha–MGR Chennai Central SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 4
+        },
+        {
+          "stationCode": "KPD",
+          "arr": "03:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "TLHD-CTC-BBS-KUR",
+    "name": "Talcher Road – Cuttack Jn – Bhubaneswar – Khurda Road Jn Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 144,
+    "waypoints": [
+      {
+        "lat": 20.945,
+        "lng": 85.205,
+        "worldX": 2660.23,
+        "worldY": 0.81,
+        "worldZ": -3495.8
+      },
+      {
+        "lat": 20.8725,
+        "lng": 85.2375,
+        "worldX": 2674.16,
+        "worldY": 0.76,
+        "worldZ": -3463.9
+      },
+      {
+        "lat": 20.8,
+        "lng": 85.27,
+        "worldX": 2688.09,
+        "worldY": 0.7,
+        "worldZ": -3432
+      },
+      {
+        "lat": 20.731,
+        "lng": 85.4325,
+        "worldX": 2757.76,
+        "worldY": 0.65,
+        "worldZ": -3401.64
+      },
+      {
+        "lat": 20.662,
+        "lng": 85.595,
+        "worldX": 2827.43,
+        "worldY": 0.58,
+        "worldZ": -3371.28
+      },
+      {
+        "lat": 20.586,
+        "lng": 85.6925,
+        "worldX": 2869.23,
+        "worldY": 0.47,
+        "worldZ": -3337.84
+      },
+      {
+        "lat": 20.51,
+        "lng": 85.79,
+        "worldX": 2911.03,
+        "worldY": 0.36,
+        "worldZ": -3304.4
+      },
+      {
+        "lat": 20.4872,
+        "lng": 85.8449,
+        "worldX": 2934.56,
+        "worldY": 0.32,
+        "worldZ": -3294.37
+      },
+      {
+        "lat": 20.4644,
+        "lng": 85.8998,
+        "worldX": 2958.1,
+        "worldY": 0.27,
+        "worldZ": -3284.34
+      },
+      {
+        "lat": 20.3655,
+        "lng": 85.8717,
+        "worldX": 2946.05,
+        "worldY": 0.31,
+        "worldZ": -3240.82
+      },
+      {
+        "lat": 20.2665,
+        "lng": 85.8436,
+        "worldX": 2934.01,
+        "worldY": 0.34,
+        "worldZ": -3197.26
+      },
+      {
+        "lat": 20.2108,
+        "lng": 85.7748,
+        "worldX": 2904.51,
+        "worldY": 0.28,
+        "worldZ": -3172.75
+      },
+      {
+        "lat": 20.155,
+        "lng": 85.706,
+        "worldX": 2875.02,
+        "worldY": 0.21,
+        "worldZ": -3148.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TLHD",
+      "name": "Talcher Road",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 20.945,
+      "lng": 85.205,
+      "elevationM": 108
+    },
+    {
+      "code": "MER",
+      "name": "Meramandali",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.8,
+      "lng": 85.27,
+      "elevationM": 94
+    },
+    {
+      "code": "DNKL",
+      "name": "Dhenkanal",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.662,
+      "lng": 85.595,
+      "elevationM": 78
+    },
+    {
+      "code": "RGH",
+      "name": "Rajathgarh",
+      "distanceKm": 80,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 20.51,
+      "lng": 85.79,
+      "elevationM": 48
+    },
+    {
+      "code": "CTC",
+      "name": "Cuttack Junction",
+      "distanceKm": 96,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.4644,
+      "lng": 85.8998,
+      "elevationM": 36
+    },
+    {
+      "code": "BBS",
+      "name": "Bhubaneswar",
+      "distanceKm": 124,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2665,
+      "lng": 85.8436,
+      "elevationM": 45
+    },
+    {
+      "code": "KUR",
+      "name": "Khurda Road Junction",
+      "distanceKm": 144,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.155,
+      "lng": 85.706,
+      "elevationM": 28
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18423",
+      "name": "Bhubaneswar–Nayagarh Town Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TLHD",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "18:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 144,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18424",
+      "name": "Nayagarh Town–Bhubaneswar Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 144,
+          "platform": 2
+        },
+        {
+          "stationCode": "TLHD",
+          "arr": "18:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20817",
+      "name": "Bhubaneswar–New Delhi Tejas Rajdhani Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "TLHD",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "02:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 144,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20818",
+      "name": "New Delhi–Bhubaneswar Tejas Rajdhani Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 144,
+          "platform": 2
+        },
+        {
+          "stationCode": "TLHD",
+          "arr": "02:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18415",
+      "name": "Barbil–Puri Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TLHD",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 144,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18416",
+      "name": "Puri–Barbil Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 144,
+          "platform": 4
+        },
+        {
+          "stationCode": "TLHD",
+          "arr": "02:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "corridor": {
+    "id": "MYS-HAS-MAJN",
+    "name": "Mysuru Jn – Hassan Jn – Mangaluru Jn Corridor",
+    "zones": [
+      "SWR",
+      "SR"
+    ],
+    "totalDistanceKm": 292,
+    "waypoints": [
+      {
+        "lat": 12.3133,
+        "lng": 76.6426,
+        "worldX": -1010.67,
+        "worldY": 5.75,
+        "worldZ": 302.15
+      },
+      {
+        "lat": 12.421,
+        "lng": 76.578,
+        "worldX": -1038.37,
+        "worldY": 5.7,
+        "worldZ": 254.76
+      },
+      {
+        "lat": 12.596,
+        "lng": 76.398,
+        "worldX": -1115.54,
+        "worldY": 6.08,
+        "worldZ": 177.76
+      },
+      {
+        "lat": 12.695,
+        "lng": 76.332,
+        "worldX": -1143.83,
+        "worldY": 6.29,
+        "worldZ": 134.2
+      },
+      {
+        "lat": 12.785,
+        "lng": 76.245,
+        "worldX": -1181.13,
+        "worldY": 6.49,
+        "worldZ": 94.6
+      },
+      {
+        "lat": 13.007,
+        "lng": 76.112,
+        "worldX": -1238.15,
+        "worldY": 7.14,
+        "worldZ": -3.08
+      },
+      {
+        "lat": 12.976,
+        "lng": 75.955,
+        "worldX": -1305.46,
+        "worldY": 7.06,
+        "worldZ": 10.56
+      },
+      {
+        "lat": 12.944,
+        "lng": 75.786,
+        "worldX": -1377.92,
+        "worldY": 6.86,
+        "worldZ": 24.64
+      },
+      {
+        "lat": 12.685,
+        "lng": 75.565,
+        "worldX": -1472.66,
+        "worldY": 0.96,
+        "worldZ": 138.6
+      },
+      {
+        "lat": 12.775,
+        "lng": 75.205,
+        "worldX": -1627,
+        "worldY": 0.61,
+        "worldZ": 99
+      },
+      {
+        "lat": 12.888,
+        "lng": 75.042,
+        "worldX": -1696.88,
+        "worldY": 0.27,
+        "worldZ": 49.28
+      },
+      {
+        "lat": 12.866,
+        "lng": 74.885,
+        "worldX": -1764.19,
+        "worldY": 0.18,
+        "worldZ": 58.96
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MYS",
+      "name": "Mysuru Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.3133,
+      "lng": 76.6426,
+      "elevationM": 767
+    },
+    {
+      "code": "KJS",
+      "name": "Krishnarajasagara",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.421,
+      "lng": 76.578,
+      "elevationM": 760
+    },
+    {
+      "code": "AKB",
+      "name": "Akkihebbalu",
+      "distanceKm": 46,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.596,
+      "lng": 76.398,
+      "elevationM": 810
+    },
+    {
+      "code": "HLN",
+      "name": "Holenarsipur",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.785,
+      "lng": 76.245,
+      "elevationM": 865
+    },
+    {
+      "code": "HAS",
+      "name": "Hassan Junction",
+      "distanceKm": 119,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.007,
+      "lng": 76.112,
+      "elevationM": 952
+    },
+    {
+      "code": "ALUR",
+      "name": "Alur",
+      "distanceKm": 142,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.976,
+      "lng": 75.955,
+      "elevationM": 942
+    },
+    {
+      "code": "SKLR",
+      "name": "Sakleshpur",
+      "distanceKm": 161,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.944,
+      "lng": 75.786,
+      "elevationM": 915
+    },
+    {
+      "code": "SBHR",
+      "name": "Subrahmanya Road",
+      "distanceKm": 204,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.685,
+      "lng": 75.565,
+      "elevationM": 128
+    },
+    {
+      "code": "KBPR",
+      "name": "Kabakaputtur",
+      "distanceKm": 246,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.775,
+      "lng": 75.205,
+      "elevationM": 82
+    },
+    {
+      "code": "BNTL",
+      "name": "Bantwala",
+      "distanceKm": 271,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.888,
+      "lng": 75.042,
+      "elevationM": 36
+    },
+    {
+      "code": "MAJN",
+      "name": "Mangaluru Junction",
+      "distanceKm": 292,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.866,
+      "lng": 74.885,
+      "elevationM": 24
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16585",
+      "name": "SMVT Bengaluru–Murdeshwar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MYS",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MAJN",
+          "arr": "10:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16586",
+      "name": "Murdeshwar–SMVT Bengaluru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAJN",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "MYS",
+          "arr": "21:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16511",
+      "name": "KSR Bengaluru–Kannur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MYS",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MAJN",
+          "arr": "04:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16512",
+      "name": "Kannur–KSR Bengaluru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAJN",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "MYS",
+          "arr": "04:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16575",
+      "name": "Yesvantpur–Mangaluru Junction Gomateshwara Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MYS",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MAJN",
+          "arr": "05:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16576",
+      "name": "Mangaluru Junction–Yesvantpur Gomateshwara Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MAJN",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 4
+        },
+        {
+          "stationCode": "MYS",
+          "arr": "05:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

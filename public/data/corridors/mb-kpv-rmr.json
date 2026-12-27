@@ -1,0 +1,277 @@
+{
+  "corridor": {
+    "id": "MB-KPV-RMR",
+    "name": "Moradabad Jn – Kashipur Jn – Ramnagar Corridor",
+    "zones": [
+      "NR",
+      "NER"
+    ],
+    "totalDistanceKm": 78,
+    "waypoints": [
+      {
+        "lat": 28.8317,
+        "lng": 78.7738,
+        "worldX": -96.98,
+        "worldY": 1.48,
+        "worldZ": -6965.95
+      },
+      {
+        "lat": 28.8928,
+        "lng": 78.8042,
+        "worldX": -83.94,
+        "worldY": 1.51,
+        "worldZ": -6992.83
+      },
+      {
+        "lat": 28.9539,
+        "lng": 78.8346,
+        "worldX": -70.91,
+        "worldY": 1.54,
+        "worldZ": -7019.72
+      },
+      {
+        "lat": 29.015,
+        "lng": 78.865,
+        "worldX": -57.88,
+        "worldY": 1.56,
+        "worldZ": -7046.6
+      },
+      {
+        "lat": 29.08,
+        "lng": 78.8967,
+        "worldX": -44.29,
+        "worldY": 1.58,
+        "worldZ": -7075.2
+      },
+      {
+        "lat": 29.145,
+        "lng": 78.9283,
+        "worldX": -30.74,
+        "worldY": 1.61,
+        "worldZ": -7103.8
+      },
+      {
+        "lat": 29.21,
+        "lng": 78.96,
+        "worldX": -17.15,
+        "worldY": 1.64,
+        "worldZ": -7132.4
+      },
+      {
+        "lat": 29.2717,
+        "lng": 79.015,
+        "worldX": 6.43,
+        "worldY": 1.95,
+        "worldZ": -7159.55
+      },
+      {
+        "lat": 29.3333,
+        "lng": 79.07,
+        "worldX": 30.01,
+        "worldY": 2.27,
+        "worldZ": -7186.65
+      },
+      {
+        "lat": 29.395,
+        "lng": 79.125,
+        "worldX": 53.59,
+        "worldY": 2.59,
+        "worldZ": -7213.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MB",
+      "name": "Moradabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.8317,
+      "lng": 78.7738,
+      "elevationM": 198
+    },
+    {
+      "code": "RSO",
+      "name": "Roshanpur",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.015,
+      "lng": 78.865,
+      "elevationM": 208
+    },
+    {
+      "code": "KPV",
+      "name": "Kashipur Junction",
+      "distanceKm": 51,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 29.21,
+      "lng": 78.96,
+      "elevationM": 218
+    },
+    {
+      "code": "RMR",
+      "name": "Ramnagar",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.395,
+      "lng": 79.125,
+      "elevationM": 345
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "25035",
+      "name": "Delhi–Ramnagar Corbett Park Link Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RMR",
+          "arr": "17:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "25036",
+      "name": "Ramnagar–Delhi Corbett Park Link Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RMR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "MB",
+          "arr": "17:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "25013",
+      "name": "Jaisalmer–Ramnagar Ranikhet Link Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RMR",
+          "arr": "01:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "25014",
+      "name": "Ramnagar–Jaisalmer Ranikhet Link Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RMR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "MB",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15055",
+      "name": "Agra Fort–Ramnagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RMR",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15056",
+      "name": "Ramnagar–Agra Fort Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RMR",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 3
+        },
+        {
+          "stationCode": "MB",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

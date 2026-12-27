@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "MMR-AWB-NED",
+    "name": "Manmad Jn – Chhatrapati Sambhajinagar – H.S. Nanded Corridor",
+    "zones": [
+      "SCR",
+      "CR"
+    ],
+    "totalDistanceKm": 350,
+    "waypoints": [
+      {
+        "lat": 20.2519,
+        "lng": 74.4394,
+        "worldX": -1955.23,
+        "worldY": 4.35,
+        "worldZ": -3190.84
+      },
+      {
+        "lat": 20.042,
+        "lng": 74.489,
+        "worldX": -1933.97,
+        "worldY": 4.35,
+        "worldZ": -3098.48
+      },
+      {
+        "lat": 19.998,
+        "lng": 74.661,
+        "worldX": -1860.23,
+        "worldY": 4.16,
+        "worldZ": -3079.12
+      },
+      {
+        "lat": 19.921,
+        "lng": 74.982,
+        "worldX": -1722.61,
+        "worldY": 3.94,
+        "worldZ": -3045.24
+      },
+      {
+        "lat": 19.8615,
+        "lng": 75.3112,
+        "worldX": -1581.47,
+        "worldY": 4.26,
+        "worldZ": -3019.06
+      },
+      {
+        "lat": 19.826,
+        "lng": 75.875,
+        "worldX": -1339.76,
+        "worldY": 3.73,
+        "worldZ": -3003.44
+      },
+      {
+        "lat": 19.589,
+        "lng": 76.214,
+        "worldX": -1194.42,
+        "worldY": 3.31,
+        "worldZ": -2899.16
+      },
+      {
+        "lat": 19.461,
+        "lng": 76.439,
+        "worldX": -1097.96,
+        "worldY": 3.13,
+        "worldZ": -2842.84
+      },
+      {
+        "lat": 19.261,
+        "lng": 76.774,
+        "worldX": -954.34,
+        "worldY": 3.04,
+        "worldZ": -2754.84
+      },
+      {
+        "lat": 19.177,
+        "lng": 77.028,
+        "worldX": -845.44,
+        "worldY": 2.82,
+        "worldZ": -2717.88
+      },
+      {
+        "lat": 19.156,
+        "lng": 77.319,
+        "worldX": -720.68,
+        "worldY": 2.69,
+        "worldZ": -2708.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MMR",
+      "name": "Manmad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2519,
+      "lng": 74.4394,
+      "elevationM": 580
+    },
+    {
+      "code": "YVL",
+      "name": "Yeola",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.042,
+      "lng": 74.489,
+      "elevationM": 580
+    },
+    {
+      "code": "NSL",
+      "name": "Nagarsol",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.998,
+      "lng": 74.661,
+      "elevationM": 554
+    },
+    {
+      "code": "LSR",
+      "name": "Lasur",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.921,
+      "lng": 74.982,
+      "elevationM": 525
+    },
+    {
+      "code": "AWB",
+      "name": "Chhatrapati Sambhajinagar",
+      "distanceKm": 113,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 19.8615,
+      "lng": 75.3112,
+      "elevationM": 568
+    },
+    {
+      "code": "J",
+      "name": "Jalna",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.826,
+      "lng": 75.875,
+      "elevationM": 498
+    },
+    {
+      "code": "PTU",
+      "name": "Partur",
+      "distanceKm": 220,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.589,
+      "lng": 76.214,
+      "elevationM": 442
+    },
+    {
+      "code": "SELU",
+      "name": "Selu",
+      "distanceKm": 247,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.461,
+      "lng": 76.439,
+      "elevationM": 418
+    },
+    {
+      "code": "PBN",
+      "name": "Parbhani Junction",
+      "distanceKm": 289,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.261,
+      "lng": 76.774,
+      "elevationM": 406
+    },
+    {
+      "code": "PAU",
+      "name": "Purna Junction",
+      "distanceKm": 318,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.177,
+      "lng": 77.028,
+      "elevationM": 376
+    },
+    {
+      "code": "NED",
+      "name": "Hazur Sahib Nanded",
+      "distanceKm": 350,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 19.156,
+      "lng": 77.319,
+      "elevationM": 358
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17617",
+      "name": "CSMT Mumbai–H.S. Nanded Tapovan Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MMR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NED",
+          "arr": "21:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17618",
+      "name": "H.S. Nanded–CSMT Mumbai Tapovan Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NED",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 2
+        },
+        {
+          "stationCode": "MMR",
+          "arr": "21:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17613",
+      "name": "Panvel–H.S. Nanded Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MMR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NED",
+          "arr": "05:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17614",
+      "name": "H.S. Nanded–Panvel Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NED",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 2
+        },
+        {
+          "stationCode": "MMR",
+          "arr": "05:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17687",
+      "name": "Manmad–Dharmabad Marathwada Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MMR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NED",
+          "arr": "05:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17688",
+      "name": "Dharmabad–Manmad Marathwada Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NED",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 350,
+          "platform": 4
+        },
+        {
+          "stationCode": "MMR",
+          "arr": "06:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

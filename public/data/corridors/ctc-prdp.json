@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "CTC-PRDP",
+    "name": "Cuttack Jn – Raghunathpur – Paradip Port Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 83,
+    "waypoints": [
+      {
+        "lat": 20.4644,
+        "lng": 85.8998,
+        "worldX": 2958.1,
+        "worldY": 0.27,
+        "worldZ": -3284.34
+      },
+      {
+        "lat": 20.4546,
+        "lng": 85.9515,
+        "worldX": 2980.27,
+        "worldY": 0.23,
+        "worldZ": -3280.02
+      },
+      {
+        "lat": 20.4448,
+        "lng": 86.0033,
+        "worldX": 3002.47,
+        "worldY": 0.2,
+        "worldZ": -3275.71
+      },
+      {
+        "lat": 20.435,
+        "lng": 86.055,
+        "worldX": 3024.64,
+        "worldY": 0.16,
+        "worldZ": -3271.4
+      },
+      {
+        "lat": 20.4193,
+        "lng": 86.1217,
+        "worldX": 3053.24,
+        "worldY": 0.15,
+        "worldZ": -3264.49
+      },
+      {
+        "lat": 20.4037,
+        "lng": 86.1883,
+        "worldX": 3081.79,
+        "worldY": 0.14,
+        "worldZ": -3257.63
+      },
+      {
+        "lat": 20.388,
+        "lng": 86.255,
+        "worldX": 3110.38,
+        "worldY": 0.12,
+        "worldZ": -3250.72
+      },
+      {
+        "lat": 20.367,
+        "lng": 86.3183,
+        "worldX": 3137.52,
+        "worldY": 0.11,
+        "worldZ": -3241.48
+      },
+      {
+        "lat": 20.346,
+        "lng": 86.3817,
+        "worldX": 3164.7,
+        "worldY": 0.1,
+        "worldZ": -3232.24
+      },
+      {
+        "lat": 20.325,
+        "lng": 86.445,
+        "worldX": 3191.84,
+        "worldY": 0.09,
+        "worldZ": -3223
+      },
+      {
+        "lat": 20.3093,
+        "lng": 86.5127,
+        "worldX": 3220.87,
+        "worldY": 0.08,
+        "worldZ": -3216.09
+      },
+      {
+        "lat": 20.2937,
+        "lng": 86.5803,
+        "worldX": 3249.85,
+        "worldY": 0.07,
+        "worldZ": -3209.23
+      },
+      {
+        "lat": 20.278,
+        "lng": 86.648,
+        "worldX": 3278.87,
+        "worldY": 0.06,
+        "worldZ": -3202.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CTC",
+      "name": "Cuttack Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.4644,
+      "lng": 85.8998,
+      "elevationM": 36
+    },
+    {
+      "code": "KNDG",
+      "name": "Kandarpur",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.435,
+      "lng": 86.055,
+      "elevationM": 22
+    },
+    {
+      "code": "RHN",
+      "name": "Raghunathpur",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.388,
+      "lng": 86.255,
+      "elevationM": 16
+    },
+    {
+      "code": "GPK",
+      "name": "Goraknath",
+      "distanceKm": 57,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.325,
+      "lng": 86.445,
+      "elevationM": 12
+    },
+    {
+      "code": "PRDP",
+      "name": "Paradip",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.278,
+      "lng": 86.648,
+      "elevationM": 8
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18413",
+      "name": "Paradip–Puri Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CTC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRDP",
+          "arr": "17:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 83,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18414",
+      "name": "Puri–Paradip Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PRDP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 83,
+          "platform": 2
+        },
+        {
+          "stationCode": "CTC",
+          "arr": "17:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22813",
+      "name": "Santragachi–Paradip Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CTC",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRDP",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 83,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22814",
+      "name": "Paradip–Santragachi Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRDP",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 83,
+          "platform": 2
+        },
+        {
+          "stationCode": "CTC",
+          "arr": "01:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22809",
+      "name": "Paradip–Visakhapatnam Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CTC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PRDP",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 83,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22810",
+      "name": "Visakhapatnam–Paradip Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRDP",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 83,
+          "platform": 3
+        },
+        {
+          "stationCode": "CTC",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

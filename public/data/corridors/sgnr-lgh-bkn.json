@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "SGNR-LGH-BKN",
+    "name": "Sri Ganganagar – Hanumangarh – Suratgarh – Lalgarh – Bikaner Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 325,
+    "waypoints": [
+      {
+        "lat": 29.9038,
+        "lng": 73.8772,
+        "worldX": -2196.26,
+        "worldY": 1.33,
+        "worldZ": -7437.67
+      },
+      {
+        "lat": 29.79,
+        "lng": 74.15,
+        "worldX": -2079.31,
+        "worldY": 1.32,
+        "worldZ": -7387.6
+      },
+      {
+        "lat": 29.61,
+        "lng": 74.28,
+        "worldX": -2023.57,
+        "worldY": 1.33,
+        "worldZ": -7308.4
+      },
+      {
+        "lat": 29.495,
+        "lng": 74.24,
+        "worldX": -2040.72,
+        "worldY": 1.33,
+        "worldZ": -7257.8
+      },
+      {
+        "lat": 29.475,
+        "lng": 74.08,
+        "worldX": -2109.32,
+        "worldY": 1.32,
+        "worldZ": -7249
+      },
+      {
+        "lat": 29.32,
+        "lng": 73.9,
+        "worldX": -2186.49,
+        "worldY": 1.32,
+        "worldZ": -7180.8
+      },
+      {
+        "lat": 28.88,
+        "lng": 73.82,
+        "worldX": -2220.78,
+        "worldY": 1.44,
+        "worldZ": -6987.2
+      },
+      {
+        "lat": 28.5,
+        "lng": 73.75,
+        "worldX": -2250.79,
+        "worldY": 1.53,
+        "worldZ": -6820
+      },
+      {
+        "lat": 28.31,
+        "lng": 73.48,
+        "worldX": -2366.55,
+        "worldY": 1.67,
+        "worldZ": -6736.4
+      },
+      {
+        "lat": 28.14,
+        "lng": 73.36,
+        "worldX": -2418,
+        "worldY": 1.74,
+        "worldZ": -6661.6
+      },
+      {
+        "lat": 28.0159,
+        "lng": 73.3185,
+        "worldX": -2435.79,
+        "worldY": 1.78,
+        "worldZ": -6607
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SGNR",
+      "name": "Sri Ganganagar",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 29.9038,
+      "lng": 73.8772,
+      "elevationM": 178
+    },
+    {
+      "code": "SDS",
+      "name": "Sadulshahr",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.79,
+      "lng": 74.15,
+      "elevationM": 176
+    },
+    {
+      "code": "HMH",
+      "name": "Hanumangarh Junction",
+      "distanceKm": 67,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.61,
+      "lng": 74.28,
+      "elevationM": 178
+    },
+    {
+      "code": "PGK",
+      "name": "Pilibanga",
+      "distanceKm": 100,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.475,
+      "lng": 74.08,
+      "elevationM": 176
+    },
+    {
+      "code": "SOG",
+      "name": "Suratgarh Junction",
+      "distanceKm": 125,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.32,
+      "lng": 73.9,
+      "elevationM": 176
+    },
+    {
+      "code": "MJN",
+      "name": "Mahajan",
+      "distanceKm": 165,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.88,
+      "lng": 73.82,
+      "elevationM": 192
+    },
+    {
+      "code": "LKS",
+      "name": "Lunkaransar",
+      "distanceKm": 222,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.5,
+      "lng": 73.75,
+      "elevationM": 204
+    },
+    {
+      "code": "JMD",
+      "name": "Jamsar",
+      "distanceKm": 262,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.31,
+      "lng": 73.48,
+      "elevationM": 222
+    },
+    {
+      "code": "LGH",
+      "name": "Lalgarh Junction",
+      "distanceKm": 295,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 28.14,
+      "lng": 73.36,
+      "elevationM": 232
+    },
+    {
+      "code": "BKN",
+      "name": "Bikaner Junction",
+      "distanceKm": 325,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.0159,
+      "lng": 73.3185,
+      "elevationM": 237
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12495",
+      "name": "Bikaner–Kolkata Pratap SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "20:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 325,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12496",
+      "name": "Kolkata–Bikaner Pratap SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 325,
+          "platform": 2
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "21:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14709",
+      "name": "Bikaner–Puri Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "04:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 325,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14710",
+      "name": "Puri–Bikaner Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 325,
+          "platform": 2
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "04:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14739",
+      "name": "Delhi Sarai Rohilla–Bikaner SF Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SGNR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "05:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 325,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14740",
+      "name": "Bikaner–Delhi Sarai Rohilla SF Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 325,
+          "platform": 4
+        },
+        {
+          "stationCode": "SGNR",
+          "arr": "05:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

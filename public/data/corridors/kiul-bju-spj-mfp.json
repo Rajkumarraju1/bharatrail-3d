@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "KIUL-BJU-SPJ-MFP",
+    "name": "Kiul Jn – Barauni Jn – Samastipur Jn – Muzaffarpur Jn Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 158,
+    "waypoints": [
+      {
+        "lat": 25.1743,
+        "lng": 86.1035,
+        "worldX": 3045.43,
+        "worldY": 0.37,
+        "worldZ": -5356.69
+      },
+      {
+        "lat": 25.2721,
+        "lng": 86.0418,
+        "worldX": 3018.98,
+        "worldY": 0.36,
+        "worldZ": -5399.72
+      },
+      {
+        "lat": 25.37,
+        "lng": 85.98,
+        "worldX": 2992.49,
+        "worldY": 0.34,
+        "worldZ": -5442.8
+      },
+      {
+        "lat": 25.4206,
+        "lng": 85.9791,
+        "worldX": 2992.1,
+        "worldY": 0.36,
+        "worldZ": -5465.06
+      },
+      {
+        "lat": 25.4712,
+        "lng": 85.9781,
+        "worldX": 2991.67,
+        "worldY": 0.37,
+        "worldZ": -5487.33
+      },
+      {
+        "lat": 25.5331,
+        "lng": 85.894,
+        "worldX": 2955.62,
+        "worldY": 0.37,
+        "worldZ": -5514.56
+      },
+      {
+        "lat": 25.595,
+        "lng": 85.81,
+        "worldX": 2919.6,
+        "worldY": 0.36,
+        "worldZ": -5541.8
+      },
+      {
+        "lat": 25.6325,
+        "lng": 85.785,
+        "worldX": 2908.88,
+        "worldY": 0.37,
+        "worldZ": -5558.3
+      },
+      {
+        "lat": 25.67,
+        "lng": 85.76,
+        "worldX": 2898.17,
+        "worldY": 0.38,
+        "worldZ": -5574.8
+      },
+      {
+        "lat": 25.766,
+        "lng": 85.771,
+        "worldX": 2902.88,
+        "worldY": 0.38,
+        "worldZ": -5617.04
+      },
+      {
+        "lat": 25.862,
+        "lng": 85.782,
+        "worldX": 2907.6,
+        "worldY": 0.39,
+        "worldZ": -5659.28
+      },
+      {
+        "lat": 25.9085,
+        "lng": 85.711,
+        "worldX": 2877.16,
+        "worldY": 0.4,
+        "worldZ": -5679.74
+      },
+      {
+        "lat": 25.955,
+        "lng": 85.64,
+        "worldX": 2846.72,
+        "worldY": 0.4,
+        "worldZ": -5700.2
+      },
+      {
+        "lat": 25.9825,
+        "lng": 85.59,
+        "worldX": 2825.28,
+        "worldY": 0.41,
+        "worldZ": -5712.3
+      },
+      {
+        "lat": 26.01,
+        "lng": 85.54,
+        "worldX": 2803.85,
+        "worldY": 0.41,
+        "worldZ": -5724.4
+      },
+      {
+        "lat": 26.066,
+        "lng": 85.465,
+        "worldX": 2771.69,
+        "worldY": 0.43,
+        "worldZ": -5749.04
+      },
+      {
+        "lat": 26.122,
+        "lng": 85.39,
+        "worldX": 2739.54,
+        "worldY": 0.43,
+        "worldZ": -5773.68
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KIUL",
+      "name": "Kiul Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.1743,
+      "lng": 86.1035,
+      "elevationM": 49
+    },
+    {
+      "code": "HTZ",
+      "name": "Hathidah Junction",
+      "distanceKm": 22,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.37,
+      "lng": 85.98,
+      "elevationM": 46
+    },
+    {
+      "code": "BJU",
+      "name": "Barauni Junction",
+      "distanceKm": 39,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4712,
+      "lng": 85.9781,
+      "elevationM": 49
+    },
+    {
+      "code": "BCH",
+      "name": "Bachwara Junction",
+      "distanceKm": 56,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.595,
+      "lng": 85.81,
+      "elevationM": 48
+    },
+    {
+      "code": "DLI",
+      "name": "Dalsingh Sarai",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.67,
+      "lng": 85.76,
+      "elevationM": 50
+    },
+    {
+      "code": "SPJ",
+      "name": "Samastipur Junction",
+      "distanceKm": 96,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 25.862,
+      "lng": 85.782,
+      "elevationM": 52
+    },
+    {
+      "code": "KRBP",
+      "name": "Khudiram Bose Pusa",
+      "distanceKm": 114,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.955,
+      "lng": 85.64,
+      "elevationM": 54
+    },
+    {
+      "code": "DOL",
+      "name": "Dholi",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.01,
+      "lng": 85.54,
+      "elevationM": 55
+    },
+    {
+      "code": "MFP",
+      "name": "Muzaffarpur Junction",
+      "distanceKm": 158,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 26.122,
+      "lng": 85.39,
+      "elevationM": 58
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13019",
+      "name": "Howrah–Kathgodam Bagh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MFP",
+          "arr": "18:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13020",
+      "name": "Kathgodam–Howrah Bagh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MFP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "18:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13021",
+      "name": "Howrah–Raxaul Mithila Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MFP",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13022",
+      "name": "Raxaul–Howrah Mithila Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MFP",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "02:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15203",
+      "name": "Barauni–Lucknow Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MFP",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15204",
+      "name": "Lucknow–Barauni Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MFP",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 4
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

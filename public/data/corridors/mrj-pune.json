@@ -1,0 +1,502 @@
+{
+  "corridor": {
+    "id": "MRJ-PUNE",
+    "name": "Miraj – Pune Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 279,
+    "waypoints": [
+      {
+        "lat": 16.8222,
+        "lng": 74.6458,
+        "worldX": -1866.74,
+        "worldY": 4.16,
+        "worldZ": -1681.77
+      },
+      {
+        "lat": 17.0725,
+        "lng": 74.442,
+        "worldX": -1954.12,
+        "worldY": 4.24,
+        "worldZ": -1791.9
+      },
+      {
+        "lat": 17.2877,
+        "lng": 74.1856,
+        "worldX": -2064.04,
+        "worldY": 4.26,
+        "worldZ": -1886.59
+      },
+      {
+        "lat": 17.456,
+        "lng": 74.132,
+        "worldX": -2087.02,
+        "worldY": 4.42,
+        "worldZ": -1960.64
+      },
+      {
+        "lat": 17.6805,
+        "lng": 74.0183,
+        "worldX": -2135.77,
+        "worldY": 4.81,
+        "worldZ": -2059.42
+      },
+      {
+        "lat": 17.882,
+        "lng": 74.1045,
+        "worldX": -2098.81,
+        "worldY": 5.33,
+        "worldZ": -2148.08
+      },
+      {
+        "lat": 18.1015,
+        "lng": 74.211,
+        "worldX": -2053.15,
+        "worldY": 4.09,
+        "worldZ": -2244.66
+      },
+      {
+        "lat": 18.2735,
+        "lng": 74.1585,
+        "worldX": -2075.66,
+        "worldY": 4.69,
+        "worldZ": -2320.34
+      },
+      {
+        "lat": 18.42,
+        "lng": 74.015,
+        "worldX": -2137.18,
+        "worldY": 4.39,
+        "worldZ": -2384.8
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MRJ",
+      "name": "Miraj Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.8222,
+      "lng": 74.6458,
+      "elevationM": 554
+    },
+    {
+      "code": "KIR",
+      "name": "Kirloskarvadi",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.0725,
+      "lng": 74.442,
+      "elevationM": 565
+    },
+    {
+      "code": "KRD",
+      "name": "Karad",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.2877,
+      "lng": 74.1856,
+      "elevationM": 568
+    },
+    {
+      "code": "MSV",
+      "name": "Masur",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.456,
+      "lng": 74.132,
+      "elevationM": 590
+    },
+    {
+      "code": "STR",
+      "name": "Satara",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.6805,
+      "lng": 74.0183,
+      "elevationM": 642
+    },
+    {
+      "code": "WTR",
+      "name": "Wathar",
+      "distanceKm": 166,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.882,
+      "lng": 74.1045,
+      "elevationM": 710
+    },
+    {
+      "code": "NIRA",
+      "name": "Nira",
+      "distanceKm": 195,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.1015,
+      "lng": 74.211,
+      "elevationM": 545
+    },
+    {
+      "code": "JJR",
+      "name": "Jejuri",
+      "distanceKm": 226,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2735,
+      "lng": 74.1585,
+      "elevationM": 625
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 279,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20697",
+      "name": "Miraj–Pune Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRD",
+          "arr": "07:05",
+          "dep": "07:07",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 1
+        },
+        {
+          "stationCode": "STR",
+          "arr": "07:50",
+          "dep": "07:52",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 1
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "09:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20698",
+      "name": "Pune–Miraj Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "STR",
+          "arr": "18:01",
+          "dep": "18:03",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRD",
+          "arr": "18:46",
+          "dep": "18:48",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 2
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "19:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12031",
+      "name": "Miraj–Pune Sahyadri Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KRD",
+          "arr": "23:29",
+          "dep": "23:31",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 3
+        },
+        {
+          "stationCode": "STR",
+          "arr": "00:18",
+          "dep": "00:20",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 3
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12032",
+      "name": "Pune–Miraj Sahyadri Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "22:25",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 4
+        },
+        {
+          "stationCode": "STR",
+          "arr": "00:21",
+          "dep": "00:23",
+          "haltMins": 2,
+          "distanceKm": 134,
+          "platform": 4
+        },
+        {
+          "stationCode": "KRD",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 4
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "11029",
+      "name": "Miraj–Pune Koyna Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "21:35",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KIR",
+          "arr": "22:01",
+          "dep": "22:03",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRD",
+          "arr": "22:35",
+          "dep": "22:37",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 2
+        },
+        {
+          "stationCode": "MSV",
+          "arr": "23:00",
+          "dep": "23:02",
+          "haltMins": 2,
+          "distanceKm": 102,
+          "platform": 1
+        },
+        {
+          "stationCode": "STR",
+          "arr": "23:28",
+          "dep": "23:31",
+          "haltMins": 3,
+          "distanceKm": 134,
+          "platform": 1
+        },
+        {
+          "stationCode": "WTR",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 166,
+          "platform": 1
+        },
+        {
+          "stationCode": "NIRA",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 195,
+          "platform": 1
+        },
+        {
+          "stationCode": "JJR",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 226,
+          "platform": 1
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "11030",
+      "name": "Pune–Miraj Deccan Queen Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 6
+        },
+        {
+          "stationCode": "JJR",
+          "arr": "22:25",
+          "dep": "22:27",
+          "haltMins": 2,
+          "distanceKm": 226,
+          "platform": 2
+        },
+        {
+          "stationCode": "NIRA",
+          "arr": "22:55",
+          "dep": "22:57",
+          "haltMins": 2,
+          "distanceKm": 195,
+          "platform": 2
+        },
+        {
+          "stationCode": "WTR",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 166,
+          "platform": 2
+        },
+        {
+          "stationCode": "STR",
+          "arr": "23:55",
+          "dep": "23:59",
+          "haltMins": 4,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "MSV",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 102,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRD",
+          "arr": "00:55",
+          "dep": "00:57",
+          "haltMins": 2,
+          "distanceKm": 75,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIR",
+          "arr": "01:33",
+          "dep": "01:35",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 2
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

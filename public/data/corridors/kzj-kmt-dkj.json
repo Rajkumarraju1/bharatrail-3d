@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "KZJ-KMT-DKJ",
+    "name": "Kazipet Jn – Dornakal Jn – Khammam Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 112,
+    "waypoints": [
+      {
+        "lat": 17.9718,
+        "lng": 79.5082,
+        "worldX": 217.88,
+        "worldY": 2.14,
+        "worldZ": -2187.59
+      },
+      {
+        "lat": 17.9704,
+        "lng": 79.5581,
+        "worldX": 239.27,
+        "worldY": 2.07,
+        "worldZ": -2186.98
+      },
+      {
+        "lat": 17.9689,
+        "lng": 79.6079,
+        "worldX": 260.62,
+        "worldY": 1.99,
+        "worldZ": -2186.32
+      },
+      {
+        "lat": 17.8424,
+        "lng": 79.7264,
+        "worldX": 311.42,
+        "worldY": 1.81,
+        "worldZ": -2130.66
+      },
+      {
+        "lat": 17.716,
+        "lng": 79.845,
+        "worldX": 362.27,
+        "worldY": 1.61,
+        "worldZ": -2075.04
+      },
+      {
+        "lat": 17.6563,
+        "lng": 79.9237,
+        "worldX": 396.01,
+        "worldY": 1.5,
+        "worldZ": -2048.77
+      },
+      {
+        "lat": 17.5966,
+        "lng": 80.0024,
+        "worldX": 429.75,
+        "worldY": 1.39,
+        "worldZ": -2022.5
+      },
+      {
+        "lat": 17.5208,
+        "lng": 80.0772,
+        "worldX": 461.82,
+        "worldY": 1.28,
+        "worldZ": -1989.15
+      },
+      {
+        "lat": 17.445,
+        "lng": 80.152,
+        "worldX": 493.89,
+        "worldY": 1.17,
+        "worldZ": -1955.8
+      },
+      {
+        "lat": 17.3462,
+        "lng": 80.1517,
+        "worldX": 493.76,
+        "worldY": 1,
+        "worldZ": -1912.33
+      },
+      {
+        "lat": 17.2473,
+        "lng": 80.1514,
+        "worldX": 493.63,
+        "worldY": 0.84,
+        "worldZ": -1868.81
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KZJ",
+      "name": "Kazipet Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.9718,
+      "lng": 79.5082,
+      "elevationM": 285
+    },
+    {
+      "code": "WL",
+      "name": "Warangal",
+      "distanceKm": 15,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.9689,
+      "lng": 79.6079,
+      "elevationM": 266
+    },
+    {
+      "code": "NKD",
+      "name": "Nekonda",
+      "distanceKm": 46,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.716,
+      "lng": 79.845,
+      "elevationM": 215
+    },
+    {
+      "code": "MABD",
+      "name": "Mahabubabad",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.5966,
+      "lng": 80.0024,
+      "elevationM": 185
+    },
+    {
+      "code": "DKJ",
+      "name": "Dornakal Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.445,
+      "lng": 80.152,
+      "elevationM": 156
+    },
+    {
+      "code": "KMT",
+      "name": "Khammam",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.2473,
+      "lng": 80.1514,
+      "elevationM": 112
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12861",
+      "name": "Visakhapatnam–Mahbubnagar Link Dakshin SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KZJ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KMT",
+          "arr": "08:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12862",
+      "name": "Mahbubnagar–Visakhapatnam Link Dakshin SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KMT",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "KZJ",
+          "arr": "18:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17659",
+      "name": "Secunderabad–Bhadrachalam Road Kakatiya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KZJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KMT",
+          "arr": "01:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17660",
+      "name": "Bhadrachalam Road–Secunderabad Kakatiya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KMT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "KZJ",
+          "arr": "01:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57225",
+      "name": "Vijayawada–Kazipet Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KZJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KMT",
+          "arr": "02:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "57226",
+      "name": "Kazipet–Vijayawada Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KMT",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 4
+        },
+        {
+          "stationCode": "KZJ",
+          "arr": "02:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

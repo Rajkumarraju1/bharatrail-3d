@@ -1,0 +1,274 @@
+{
+  "corridor": {
+    "id": "PNQ-SUR",
+    "name": "Pune – Solapur Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 267,
+    "waypoints": [
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.491,
+        "lng": 74.1325,
+        "worldX": -2086.81,
+        "worldY": 4.13,
+        "worldZ": -2416.04
+      },
+      {
+        "lat": 18.4956,
+        "lng": 74.349,
+        "worldX": -1993.99,
+        "worldY": 4.09,
+        "worldZ": -2418.06
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 18.2994,
+        "lng": 74.7695,
+        "worldX": -1813.71,
+        "worldY": 3.86,
+        "worldZ": -2331.74
+      },
+      {
+        "lat": 18.2484,
+        "lng": 75.1585,
+        "worldX": -1646.94,
+        "worldY": 3.94,
+        "worldZ": -2309.3
+      },
+      {
+        "lat": 18.1743,
+        "lng": 75.3114,
+        "worldX": -1581.39,
+        "worldY": 3.82,
+        "worldZ": -2276.69
+      },
+      {
+        "lat": 18.0819,
+        "lng": 75.4244,
+        "worldX": -1532.94,
+        "worldY": 3.76,
+        "worldZ": -2236.04
+      },
+      {
+        "lat": 18.0273,
+        "lng": 75.515,
+        "worldX": -1494.1,
+        "worldY": 3.69,
+        "worldZ": -2212.01
+      },
+      {
+        "lat": 17.8104,
+        "lng": 75.641,
+        "worldX": -1440.08,
+        "worldY": 3.54,
+        "worldZ": -2116.58
+      },
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "URI",
+      "name": "Uruli",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.491,
+      "lng": 74.1325,
+      "elevationM": 550
+    },
+    {
+      "code": "KDG",
+      "name": "Kedgaon",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.4956,
+      "lng": 74.349,
+      "elevationM": 545
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 81,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "BGVN",
+      "name": "Bhigwan",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.2994,
+      "lng": 74.7695,
+      "elevationM": 515
+    },
+    {
+      "code": "JEUR",
+      "name": "Jeur",
+      "distanceKm": 155,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.2484,
+      "lng": 75.1585,
+      "elevationM": 525
+    },
+    {
+      "code": "KWV",
+      "name": "Kurduvadi Junction",
+      "distanceKm": 193,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.0819,
+      "lng": 75.4244,
+      "elevationM": 501
+    },
+    {
+      "code": "MO",
+      "name": "Mohol",
+      "distanceKm": 234,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.8104,
+      "lng": 75.641,
+      "elevationM": 472
+    },
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 267,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 458
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22225",
+      "name": "Pune–Solapur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "06:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "DD", "arr": "07:08", "dep": "07:10", "haltMins": 2, "distanceKm": 81, "platform": 1 },
+        { "stationCode": "KWV", "arr": "08:30", "dep": "08:32", "haltMins": 2, "distanceKm": 193, "platform": 1 },
+        { "stationCode": "SUR", "arr": "09:35", "dep": null, "haltMins": 0, "distanceKm": 267, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22226",
+      "name": "Solapur–Pune Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SUR", "arr": null, "dep": "16:15", "haltMins": 0, "distanceKm": 267, "platform": 2 },
+        { "stationCode": "KWV", "arr": "17:15", "dep": "17:17", "haltMins": 2, "distanceKm": 193, "platform": 2 },
+        { "stationCode": "DD", "arr": "18:38", "dep": "18:40", "haltMins": 2, "distanceKm": 81, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "19:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12026",
+      "name": "Pune–Solapur Deccan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "17:20", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "DD", "arr": "18:22", "dep": "18:25", "haltMins": 3, "distanceKm": 81, "platform": 3 },
+        { "stationCode": "KWV", "arr": "19:48", "dep": "19:50", "haltMins": 2, "distanceKm": 193, "platform": 3 },
+        { "stationCode": "SUR", "arr": "20:55", "dep": null, "haltMins": 0, "distanceKm": 267, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12158",
+      "name": "Solapur–Pune Hutatma Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SUR", "arr": null, "dep": "23:20", "haltMins": 0, "distanceKm": 267, "platform": 4 },
+        { "stationCode": "MO", "arr": "23:50", "dep": "23:52", "haltMins": 2, "distanceKm": 234, "platform": 2 },
+        { "stationCode": "KWV", "arr": "00:28", "dep": "00:33", "haltMins": 5, "distanceKm": 193, "platform": 4 },
+        { "stationCode": "JEUR", "arr": "01:12", "dep": "01:14", "haltMins": 2, "distanceKm": 155, "platform": 2 },
+        { "stationCode": "BGVN", "arr": "01:58", "dep": "02:00", "haltMins": 2, "distanceKm": 110, "platform": 2 },
+        { "stationCode": "DD", "arr": "02:32", "dep": "02:37", "haltMins": 5, "distanceKm": 81, "platform": 4 },
+        { "stationCode": "KDG", "arr": "03:02", "dep": "03:04", "haltMins": 2, "distanceKm": 55, "platform": 2 },
+        { "stationCode": "URI", "arr": "03:30", "dep": "03:32", "haltMins": 2, "distanceKm": 29, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "04:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12115",
+      "name": "Pune–Solapur Siddheshwar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "23:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "URI", "arr": "23:28", "dep": "23:30", "haltMins": 2, "distanceKm": 29, "platform": 1 },
+        { "stationCode": "KDG", "arr": "23:55", "dep": "23:57", "haltMins": 2, "distanceKm": 55, "platform": 1 },
+        { "stationCode": "DD", "arr": "00:25", "dep": "00:30", "haltMins": 5, "distanceKm": 81, "platform": 5 },
+        { "stationCode": "BGVN", "arr": "01:02", "dep": "01:04", "haltMins": 2, "distanceKm": 110, "platform": 1 },
+        { "stationCode": "JEUR", "arr": "01:48", "dep": "01:50", "haltMins": 2, "distanceKm": 155, "platform": 1 },
+        { "stationCode": "KWV", "arr": "02:28", "dep": "02:33", "haltMins": 5, "distanceKm": 193, "platform": 5 },
+        { "stationCode": "MO", "arr": "03:10", "dep": "03:12", "haltMins": 2, "distanceKm": 234, "platform": 1 },
+        { "stationCode": "SUR", "arr": "03:50", "dep": null, "haltMins": 0, "distanceKm": 267, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12116",
+      "name": "Solapur–Pune Siddheshwar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SUR", "arr": null, "dep": "22:45", "haltMins": 0, "distanceKm": 267, "platform": 6 },
+        { "stationCode": "MO", "arr": "23:15", "dep": "23:17", "haltMins": 2, "distanceKm": 234, "platform": 3 },
+        { "stationCode": "BGVN", "arr": "01:12", "dep": "01:14", "haltMins": 2, "distanceKm": 110, "platform": 3 },
+        { "stationCode": "DD", "arr": "01:46", "dep": "01:51", "haltMins": 5, "distanceKm": 81, "platform": 6 },
+        { "stationCode": "KDG", "arr": "02:18", "dep": "02:20", "haltMins": 2, "distanceKm": 55, "platform": 3 },
+        { "stationCode": "URI", "arr": "02:46", "dep": "02:48", "haltMins": 2, "distanceKm": 29, "platform": 3 },
+        { "stationCode": "PUNE", "arr": "03:20", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "corridor": {
+    "id": "BPL-BZU-NGP",
+    "name": "Bhopal – Itarsi – Betul – Pandhurna – Nagpur Corridor",
+    "zones": [
+      "WCR",
+      "CR"
+    ],
+    "totalDistanceKm": 390,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 23.02,
+        "lng": 77.56,
+        "worldX": -617.36,
+        "worldY": 3.51,
+        "worldZ": -4408.8
+      },
+      {
+        "lat": 22.745,
+        "lng": 77.725,
+        "worldX": -546.62,
+        "worldY": 2.34,
+        "worldZ": -4287.8
+      },
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      },
+      {
+        "lat": 22.0947,
+        "lng": 77.9681,
+        "worldX": -442.4,
+        "worldY": 3.84,
+        "worldZ": -4001.67
+      },
+      {
+        "lat": 21.9016,
+        "lng": 77.9022,
+        "worldX": -470.65,
+        "worldY": 4.93,
+        "worldZ": -3916.7
+      },
+      {
+        "lat": 21.86,
+        "lng": 77.96,
+        "worldX": -445.87,
+        "worldY": 5.14,
+        "worldZ": -3898.4
+      },
+      {
+        "lat": 21.925,
+        "lng": 78.125,
+        "worldX": -375.13,
+        "worldY": 5.51,
+        "worldZ": -3927
+      },
+      {
+        "lat": 21.7712,
+        "lng": 78.2572,
+        "worldX": -318.46,
+        "worldY": 5.61,
+        "worldZ": -3859.33
+      },
+      {
+        "lat": 21.5947,
+        "lng": 78.5269,
+        "worldX": -202.83,
+        "worldY": 3.55,
+        "worldZ": -3781.67
+      },
+      {
+        "lat": 21.47,
+        "lng": 78.53,
+        "worldX": -201.5,
+        "worldY": 2.98,
+        "worldZ": -3726.8
+      },
+      {
+        "lat": 21.2725,
+        "lng": 78.5872,
+        "worldX": -176.98,
+        "worldY": 3.13,
+        "worldZ": -3639.9
+      },
+      {
+        "lat": 21.1517,
+        "lng": 79.0887,
+        "worldX": 38.03,
+        "worldY": 2.32,
+        "worldZ": -3586.75
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "OBD",
+      "name": "Obedullaganj",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.02,
+      "lng": 77.56,
+      "elevationM": 468
+    },
+    {
+      "code": "HBD",
+      "name": "Narmadapuram",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.745,
+      "lng": 77.725,
+      "elevationM": 312
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 92,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    },
+    {
+      "code": "GDYA",
+      "name": "Ghoradongri",
+      "distanceKm": 159,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.0947,
+      "lng": 77.9681,
+      "elevationM": 512
+    },
+    {
+      "code": "BZU",
+      "name": "Betul",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 21.9016,
+      "lng": 77.9022,
+      "elevationM": 658
+    },
+    {
+      "code": "AMLA",
+      "name": "Amla Junction",
+      "distanceKm": 205,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.925,
+      "lng": 78.125,
+      "elevationM": 735
+    },
+    {
+      "code": "MTY",
+      "name": "Multai",
+      "distanceKm": 248,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.7712,
+      "lng": 78.2572,
+      "elevationM": 748
+    },
+    {
+      "code": "PAR",
+      "name": "Pandhurna",
+      "distanceKm": 288,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.5947,
+      "lng": 78.5269,
+      "elevationM": 474
+    },
+    {
+      "code": "NRKR",
+      "name": "Narkher Junction",
+      "distanceKm": 305,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 21.47,
+      "lng": 78.53,
+      "elevationM": 398
+    },
+    {
+      "code": "KATL",
+      "name": "Katol",
+      "distanceKm": 335,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.2725,
+      "lng": 78.5872,
+      "elevationM": 417
+    },
+    {
+      "code": "NGP",
+      "name": "Nagpur Junction",
+      "distanceKm": 390,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.1517,
+      "lng": 79.0887,
+      "elevationM": 310
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22175",
+      "name": "Nagpur–Jaipur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "21:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22176",
+      "name": "Jaipur–Nagpur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "22:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22183",
+      "name": "Bhopal–Rewa Rewanchal SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "05:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22184",
+      "name": "Rewa–Bhopal Rewanchal SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "05:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12153",
+      "name": "LTT–Rani Kamalapati SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "06:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12154",
+      "name": "Rani Kamalapati–LTT SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 390,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "06:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

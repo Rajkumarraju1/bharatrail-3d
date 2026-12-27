@@ -1,0 +1,286 @@
+{
+  "corridor": {
+    "id": "CSMT-ADI",
+    "name": "Mumbai – Ahmedabad Corridor",
+    "zones": [
+      "CR",
+      "WR"
+    ],
+    "totalDistanceKm": 493,
+    "waypoints": [
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      },
+      {
+        "lat": 19.3812,
+        "lng": 72.8321,
+        "worldX": -2644.32,
+        "worldY": 0.08,
+        "worldZ": -2807.73
+      },
+      {
+        "lat": 19.6967,
+        "lng": 72.7755,
+        "worldX": -2668.59,
+        "worldY": 0.1,
+        "worldZ": -2946.55
+      },
+      {
+        "lat": 20.3717,
+        "lng": 72.9056,
+        "worldX": -2612.81,
+        "worldY": 0.2,
+        "worldZ": -3243.55
+      },
+      {
+        "lat": 20.6085,
+        "lng": 72.9342,
+        "worldX": -2600.55,
+        "worldY": 0.11,
+        "worldZ": -3347.74
+      },
+      {
+        "lat": 21.2049,
+        "lng": 72.8408,
+        "worldX": -2640.59,
+        "worldY": 0.1,
+        "worldZ": -3610.16
+      },
+      {
+        "lat": 21.7051,
+        "lng": 72.9959,
+        "worldX": -2574.09,
+        "worldY": 0.11,
+        "worldZ": -3830.24
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 22.556,
+        "lng": 72.9636,
+        "worldX": -2587.94,
+        "worldY": 0.29,
+        "worldZ": -4204.64
+      },
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CSMT",
+      "name": "Mumbai CSMT",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    },
+    {
+      "code": "BSR",
+      "name": "Vasai Road",
+      "distanceKm": 52,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 19.3812,
+      "lng": 72.8321,
+      "elevationM": 11
+    },
+    {
+      "code": "PLG",
+      "name": "Palghar",
+      "distanceKm": 87,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.6967,
+      "lng": 72.7755,
+      "elevationM": 14
+    },
+    {
+      "code": "VAPI",
+      "name": "Vapi",
+      "distanceKm": 170,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.3717,
+      "lng": 72.9056,
+      "elevationM": 27
+    },
+    {
+      "code": "BL",
+      "name": "Valsad",
+      "distanceKm": 196,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.6085,
+      "lng": 72.9342,
+      "elevationM": 15
+    },
+    {
+      "code": "ST",
+      "name": "Surat",
+      "distanceKm": 265,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.2049,
+      "lng": 72.8408,
+      "elevationM": 13
+    },
+    {
+      "code": "BH",
+      "name": "Bharuch Junction",
+      "distanceKm": 324,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.7051,
+      "lng": 72.9959,
+      "elevationM": 15
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 394,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "ANND",
+      "name": "Anand Junction",
+      "distanceKm": 430,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.556,
+      "lng": 72.9636,
+      "elevationM": 39
+    },
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 493,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20901",
+      "name": "Mumbai–Ahmedabad Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "VAPI", "arr": "07:55", "dep": "07:57", "haltMins": 2, "distanceKm": 170, "platform": 1 },
+        { "stationCode": "ST", "arr": "08:52", "dep": "08:57", "haltMins": 5, "distanceKm": 265, "platform": 1 },
+        { "stationCode": "BRC", "arr": "10:12", "dep": "10:16", "haltMins": 4, "distanceKm": 394, "platform": 1 },
+        { "stationCode": "ADI", "arr": "11:25", "dep": null, "haltMins": 0, "distanceKm": 493, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20902",
+      "name": "Ahmedabad–Mumbai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "14:05", "haltMins": 0, "distanceKm": 493, "platform": 2 },
+        { "stationCode": "BRC", "arr": "15:10", "dep": "15:14", "haltMins": 4, "distanceKm": 394, "platform": 2 },
+        { "stationCode": "ST", "arr": "16:32", "dep": "16:37", "haltMins": 5, "distanceKm": 265, "platform": 2 },
+        { "stationCode": "VAPI", "arr": "17:32", "dep": "17:34", "haltMins": 2, "distanceKm": 170, "platform": 2 },
+        { "stationCode": "CSMT", "arr": "19:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12009",
+      "name": "Mumbai–Ahmedabad Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "14:25", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "VAPI", "arr": "16:30", "dep": "16:32", "haltMins": 2, "distanceKm": 170, "platform": 3 },
+        { "stationCode": "ST", "arr": "17:35", "dep": "17:40", "haltMins": 5, "distanceKm": 265, "platform": 3 },
+        { "stationCode": "BH", "arr": "18:20", "dep": "18:22", "haltMins": 2, "distanceKm": 324, "platform": 1 },
+        { "stationCode": "BRC", "arr": "19:13", "dep": "19:18", "haltMins": 5, "distanceKm": 394, "platform": 3 },
+        { "stationCode": "ANND", "arr": "19:50", "dep": "19:52", "haltMins": 2, "distanceKm": 430, "platform": 1 },
+        { "stationCode": "ADI", "arr": "20:45", "dep": null, "haltMins": 0, "distanceKm": 493, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12932",
+      "name": "Ahmedabad–Mumbai Double Decker Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "14:40", "haltMins": 0, "distanceKm": 493, "platform": 4 },
+        { "stationCode": "ANND", "arr": "15:25", "dep": "15:27", "haltMins": 2, "distanceKm": 430, "platform": 2 },
+        { "stationCode": "BRC", "arr": "16:00", "dep": "16:05", "haltMins": 5, "distanceKm": 394, "platform": 4 },
+        { "stationCode": "BH", "arr": "16:52", "dep": "16:54", "haltMins": 2, "distanceKm": 324, "platform": 2 },
+        { "stationCode": "ST", "arr": "17:40", "dep": "17:45", "haltMins": 5, "distanceKm": 265, "platform": 4 },
+        { "stationCode": "BL", "arr": "18:35", "dep": "18:37", "haltMins": 2, "distanceKm": 196, "platform": 1 },
+        { "stationCode": "BSR", "arr": "20:32", "dep": "20:34", "haltMins": 2, "distanceKm": 52, "platform": 1 },
+        { "stationCode": "CSMT", "arr": "21:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12901",
+      "name": "Gujarat Mail Overnight Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "21:40", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BSR", "arr": "22:28", "dep": "22:30", "haltMins": 2, "distanceKm": 52, "platform": 5 },
+        { "stationCode": "PLG", "arr": "23:02", "dep": "23:04", "haltMins": 2, "distanceKm": 87, "platform": 1 },
+        { "stationCode": "VAPI", "arr": "00:08", "dep": "00:10", "haltMins": 2, "distanceKm": 170, "platform": 1 },
+        { "stationCode": "BL", "arr": "00:34", "dep": "00:36", "haltMins": 2, "distanceKm": 196, "platform": 2 },
+        { "stationCode": "ST", "arr": "01:32", "dep": "01:37", "haltMins": 5, "distanceKm": 265, "platform": 1 },
+        { "stationCode": "BH", "arr": "02:25", "dep": "02:27", "haltMins": 2, "distanceKm": 324, "platform": 3 },
+        { "stationCode": "BRC", "arr": "03:25", "dep": "03:30", "haltMins": 5, "distanceKm": 394, "platform": 5 },
+        { "stationCode": "ANND", "arr": "04:02", "dep": "04:04", "haltMins": 2, "distanceKm": 430, "platform": 3 },
+        { "stationCode": "ADI", "arr": "05:25", "dep": null, "haltMins": 0, "distanceKm": 493, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12902",
+      "name": "Gujarat Mail Overnight Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "21:55", "haltMins": 0, "distanceKm": 493, "platform": 6 },
+        { "stationCode": "ANND", "arr": "22:48", "dep": "22:50", "haltMins": 2, "distanceKm": 430, "platform": 4 },
+        { "stationCode": "BRC", "arr": "23:25", "dep": "23:30", "haltMins": 5, "distanceKm": 394, "platform": 6 },
+        { "stationCode": "BH", "arr": "00:25", "dep": "00:27", "haltMins": 2, "distanceKm": 324, "platform": 4 },
+        { "stationCode": "ST", "arr": "01:15", "dep": "01:20", "haltMins": 5, "distanceKm": 265, "platform": 2 },
+        { "stationCode": "BL", "arr": "02:18", "dep": "02:20", "haltMins": 2, "distanceKm": 196, "platform": 3 },
+        { "stationCode": "VAPI", "arr": "02:45", "dep": "02:47", "haltMins": 2, "distanceKm": 170, "platform": 2 },
+        { "stationCode": "PLG", "arr": "03:55", "dep": "03:57", "haltMins": 2, "distanceKm": 87, "platform": 2 },
+        { "stationCode": "BSR", "arr": "04:32", "dep": "04:34", "haltMins": 2, "distanceKm": 52, "platform": 6 },
+        { "stationCode": "CSMT", "arr": "05:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

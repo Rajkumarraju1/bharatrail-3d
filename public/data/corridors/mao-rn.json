@@ -1,0 +1,528 @@
+{
+  "corridor": {
+    "id": "MAO-RN",
+    "name": "Madgaon – Ratnagiri Corridor",
+    "zones": [
+      "KR"
+    ],
+    "totalDistanceKm": 265,
+    "waypoints": [
+      {
+        "lat": 15.2683,
+        "lng": 73.9693,
+        "worldX": -2156.78,
+        "worldY": 0.16,
+        "worldZ": -998.05
+      },
+      {
+        "lat": 15.4895,
+        "lng": 73.9305,
+        "worldX": -2173.41,
+        "worldY": 0.14,
+        "worldZ": -1095.38
+      },
+      {
+        "lat": 15.6195,
+        "lng": 73.8485,
+        "worldX": -2208.57,
+        "worldY": 0.18,
+        "worldZ": -1152.58
+      },
+      {
+        "lat": 15.8995,
+        "lng": 73.8355,
+        "worldX": -2214.14,
+        "worldY": 0.21,
+        "worldZ": -1275.78
+      },
+      {
+        "lat": 16.0145,
+        "lng": 73.6945,
+        "worldX": -2274.59,
+        "worldY": 0.24,
+        "worldZ": -1326.38
+      },
+      {
+        "lat": 16.2655,
+        "lng": 73.7115,
+        "worldX": -2267.3,
+        "worldY": 0.28,
+        "worldZ": -1436.82
+      },
+      {
+        "lat": 16.4945,
+        "lng": 73.7585,
+        "worldX": -2247.15,
+        "worldY": 0.39,
+        "worldZ": -1537.58
+      },
+      {
+        "lat": 16.6495,
+        "lng": 73.5755,
+        "worldX": -2325.61,
+        "worldY": 0.33,
+        "worldZ": -1605.78
+      },
+      {
+        "lat": 16.842,
+        "lng": 73.495,
+        "worldX": -2360.12,
+        "worldY": 0.27,
+        "worldZ": -1690.48
+      },
+      {
+        "lat": 16.9945,
+        "lng": 73.3485,
+        "worldX": -2422.93,
+        "worldY": 0.22,
+        "worldZ": -1757.58
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAO",
+      "name": "Madgaon Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 15.2683,
+      "lng": 73.9693,
+      "elevationM": 21
+    },
+    {
+      "code": "KRMI",
+      "name": "Karmali",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4895,
+      "lng": 73.9305,
+      "elevationM": 18
+    },
+    {
+      "code": "THVM",
+      "name": "Thivim",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6195,
+      "lng": 73.8485,
+      "elevationM": 24
+    },
+    {
+      "code": "SWV",
+      "name": "Sawantwadi Road",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.8995,
+      "lng": 73.8355,
+      "elevationM": 28
+    },
+    {
+      "code": "KUDL",
+      "name": "Kudal",
+      "distanceKm": 122,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.0145,
+      "lng": 73.6945,
+      "elevationM": 32
+    },
+    {
+      "code": "KKW",
+      "name": "Kankavli",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.2655,
+      "lng": 73.7115,
+      "elevationM": 38
+    },
+    {
+      "code": "VBW",
+      "name": "Vaibhavwadi Road",
+      "distanceKm": 189,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.4945,
+      "lng": 73.7585,
+      "elevationM": 52
+    },
+    {
+      "code": "RAJP",
+      "name": "Rajapur Road",
+      "distanceKm": 214,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.6495,
+      "lng": 73.5755,
+      "elevationM": 44
+    },
+    {
+      "code": "ADVI",
+      "name": "Adavali",
+      "distanceKm": 240,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.842,
+      "lng": 73.495,
+      "elevationM": 36
+    },
+    {
+      "code": "RN",
+      "name": "Ratnagiri",
+      "distanceKm": 265,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.9945,
+      "lng": 73.3485,
+      "elevationM": 30
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22229",
+      "name": "Madgaon–Ratnagiri Konkan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MAO",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRMI",
+          "arr": "06:39",
+          "dep": "06:41",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUDL",
+          "arr": "07:32",
+          "dep": "07:34",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 1
+        },
+        {
+          "stationCode": "RN",
+          "arr": "09:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22230",
+      "name": "Ratnagiri–Madgaon Konkan Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "RN",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUDL",
+          "arr": "17:44",
+          "dep": "17:46",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRMI",
+          "arr": "18:37",
+          "dep": "18:39",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAO",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12043",
+      "name": "Madgaon–Ratnagiri Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MAO",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "THVM",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 58,
+          "platform": 1
+        },
+        {
+          "stationCode": "KKW",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 158,
+          "platform": 1
+        },
+        {
+          "stationCode": "RN",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12044",
+      "name": "Ratnagiri–Madgaon Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "RN",
+          "arr": null,
+          "dep": "22:35",
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 4
+        },
+        {
+          "stationCode": "KKW",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 158,
+          "platform": 2
+        },
+        {
+          "stationCode": "THVM",
+          "arr": "01:04",
+          "dep": "01:06",
+          "haltMins": 2,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAO",
+          "arr": "01:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "10103",
+      "name": "Madgaon–Ratnagiri Mandovi Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAO",
+          "arr": null,
+          "dep": "21:35",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KRMI",
+          "arr": "22:02",
+          "dep": "22:04",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 1
+        },
+        {
+          "stationCode": "THVM",
+          "arr": "22:25",
+          "dep": "22:27",
+          "haltMins": 2,
+          "distanceKm": 58,
+          "platform": 2
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "22:57",
+          "dep": "22:59",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUDL",
+          "arr": "23:20",
+          "dep": "23:22",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 1
+        },
+        {
+          "stationCode": "KKW",
+          "arr": "23:52",
+          "dep": "23:54",
+          "haltMins": 2,
+          "distanceKm": 158,
+          "platform": 2
+        },
+        {
+          "stationCode": "VBW",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 1
+        },
+        {
+          "stationCode": "RAJP",
+          "arr": "00:49",
+          "dep": "00:51",
+          "haltMins": 2,
+          "distanceKm": 214,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADVI",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 240,
+          "platform": 1
+        },
+        {
+          "stationCode": "RN",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "10104",
+      "name": "Ratnagiri–Madgaon Konkan Kanya Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "RN",
+          "arr": null,
+          "dep": "21:15",
+          "haltMins": 0,
+          "distanceKm": 265,
+          "platform": 6
+        },
+        {
+          "stationCode": "ADVI",
+          "arr": "21:39",
+          "dep": "21:41",
+          "haltMins": 2,
+          "distanceKm": 240,
+          "platform": 2
+        },
+        {
+          "stationCode": "RAJP",
+          "arr": "22:03",
+          "dep": "22:05",
+          "haltMins": 2,
+          "distanceKm": 214,
+          "platform": 2
+        },
+        {
+          "stationCode": "VBW",
+          "arr": "22:27",
+          "dep": "22:29",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 2
+        },
+        {
+          "stationCode": "KKW",
+          "arr": "22:57",
+          "dep": "22:59",
+          "haltMins": 2,
+          "distanceKm": 158,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUDL",
+          "arr": "23:29",
+          "dep": "23:31",
+          "haltMins": 2,
+          "distanceKm": 122,
+          "platform": 2
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "THVM",
+          "arr": "00:31",
+          "dep": "00:33",
+          "haltMins": 2,
+          "distanceKm": 58,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRMI",
+          "arr": "00:57",
+          "dep": "00:59",
+          "haltMins": 2,
+          "distanceKm": 33,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAO",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

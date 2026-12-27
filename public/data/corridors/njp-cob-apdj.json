@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "NJP-COB-APDJ",
+    "name": "New Jalpaiguri – Jalpaiguri Road – Cooch Behar – Alipurduar Jn Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 161,
+    "waypoints": [
+      {
+        "lat": 26.6836,
+        "lng": 88.4437,
+        "worldX": 4048.73,
+        "worldY": 0.89,
+        "worldZ": -6020.78
+      },
+      {
+        "lat": 26.615,
+        "lng": 88.545,
+        "worldX": 4092.16,
+        "worldY": 0.78,
+        "worldZ": -5990.6
+      },
+      {
+        "lat": 26.575,
+        "lng": 88.685,
+        "worldX": 4152.18,
+        "worldY": 0.67,
+        "worldZ": -5973
+      },
+      {
+        "lat": 26.58,
+        "lng": 88.805,
+        "worldX": 4203.63,
+        "worldY": 0.66,
+        "worldZ": -5975.2
+      },
+      {
+        "lat": 26.5825,
+        "lng": 88.9182,
+        "worldX": 4252.16,
+        "worldY": 0.65,
+        "worldZ": -5976.3
+      },
+      {
+        "lat": 26.56,
+        "lng": 89.07,
+        "worldX": 4317.24,
+        "worldY": 0.57,
+        "worldZ": -5966.4
+      },
+      {
+        "lat": 26.525,
+        "lng": 89.205,
+        "worldX": 4375.12,
+        "worldY": 0.48,
+        "worldZ": -5951
+      },
+      {
+        "lat": 26.395,
+        "lng": 89.415,
+        "worldX": 4465.15,
+        "worldY": 0.34,
+        "worldZ": -5893.8
+      },
+      {
+        "lat": 26.415,
+        "lng": 89.505,
+        "worldX": 4503.73,
+        "worldY": 0.39,
+        "worldZ": -5902.6
+      },
+      {
+        "lat": 26.525,
+        "lng": 89.535,
+        "worldX": 4516.59,
+        "worldY": 0.66,
+        "worldZ": -5951
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NJP",
+      "name": "New Jalpaiguri",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.6836,
+      "lng": 88.4437,
+      "elevationM": 118
+    },
+    {
+      "code": "ABFC",
+      "name": "Ambari Falakata",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.615,
+      "lng": 88.545,
+      "elevationM": 104
+    },
+    {
+      "code": "JPE",
+      "name": "Jalpaiguri Road",
+      "distanceKm": 34,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.575,
+      "lng": 88.685,
+      "elevationM": 89
+    },
+    {
+      "code": "MYX",
+      "name": "Maynaguri Road",
+      "distanceKm": 51,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.58,
+      "lng": 88.805,
+      "elevationM": 88
+    },
+    {
+      "code": "DQG",
+      "name": "Dhupguri",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.5825,
+      "lng": 88.9182,
+      "elevationM": 86
+    },
+    {
+      "code": "SLGH",
+      "name": "Salbari",
+      "distanceKm": 85,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.56,
+      "lng": 89.07,
+      "elevationM": 76
+    },
+    {
+      "code": "FLK",
+      "name": "Falakata",
+      "distanceKm": 101,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.525,
+      "lng": 89.205,
+      "elevationM": 64
+    },
+    {
+      "code": "COB",
+      "name": "Cooch Behar",
+      "distanceKm": 136,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.395,
+      "lng": 89.415,
+      "elevationM": 46
+    },
+    {
+      "code": "APDJ",
+      "name": "Alipurduar Junction",
+      "distanceKm": 161,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.525,
+      "lng": 89.535,
+      "elevationM": 88
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15657",
+      "name": "Delhi–Kamakhya Brahmaputra Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "APDJ",
+          "arr": "18:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 161,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15658",
+      "name": "Kamakhya–Delhi Brahmaputra Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "APDJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 161,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "18:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15905",
+      "name": "Kanniyakumari–Dibrugarh Vivek Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "APDJ",
+          "arr": "01:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 161,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15906",
+      "name": "Dibrugarh–Kanniyakumari Vivek Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "APDJ",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 161,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "02:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15909",
+      "name": "Dibrugarh–Lalgarh Avadh Assam Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "APDJ",
+          "arr": "02:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 161,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15910",
+      "name": "Lalgarh–Dibrugarh Avadh Assam Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "APDJ",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 161,
+          "platform": 4
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "02:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

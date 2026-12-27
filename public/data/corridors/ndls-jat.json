@@ -1,0 +1,309 @@
+{
+  "corridor": {
+    "id": "NDLS-JAT",
+    "name": "New Delhi – Jammu Tawi Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 577,
+    "waypoints": [
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      },
+      {
+        "lat": 29.3909,
+        "lng": 76.9635,
+        "worldX": -873.09,
+        "worldY": 1.72,
+        "worldZ": -7212
+      },
+      {
+        "lat": 29.6857,
+        "lng": 76.9794,
+        "worldX": -866.28,
+        "worldY": 1.84,
+        "worldZ": -7341.71
+      },
+      {
+        "lat": 30.3398,
+        "lng": 76.8271,
+        "worldX": -931.57,
+        "worldY": 2.05,
+        "worldZ": -7629.51
+      },
+      {
+        "lat": 30.6305,
+        "lng": 76.3822,
+        "worldX": -1122.31,
+        "worldY": 1.92,
+        "worldZ": -7757.42
+      },
+      {
+        "lat": 30.912,
+        "lng": 75.8473,
+        "worldX": -1351.63,
+        "worldY": 1.87,
+        "worldZ": -7881.28
+      },
+      {
+        "lat": 31.3095,
+        "lng": 75.6194,
+        "worldX": -1449.34,
+        "worldY": 1.72,
+        "worldZ": -8056.18
+      },
+      {
+        "lat": 31.6685,
+        "lng": 75.6308,
+        "worldX": -1444.45,
+        "worldY": 1.77,
+        "worldZ": -8214.14
+      },
+      {
+        "lat": 32.2449,
+        "lng": 75.6476,
+        "worldX": -1437.25,
+        "worldY": 2.49,
+        "worldZ": -8467.76
+      },
+      {
+        "lat": 32.3917,
+        "lng": 75.5029,
+        "worldX": -1499.29,
+        "worldY": 2.31,
+        "worldZ": -8532.35
+      },
+      {
+        "lat": 32.7069,
+        "lng": 74.8801,
+        "worldX": -1766.3,
+        "worldY": 2.45,
+        "worldZ": -8671.04
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    },
+    {
+      "code": "PNP",
+      "name": "Panipat Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.3909,
+      "lng": 76.9635,
+      "elevationM": 229
+    },
+    {
+      "code": "KUN",
+      "name": "Karnal",
+      "distanceKm": 123,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.6857,
+      "lng": 76.9794,
+      "elevationM": 245
+    },
+    {
+      "code": "UMB",
+      "name": "Ambala Cantt Junction",
+      "distanceKm": 199,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.3398,
+      "lng": 76.8271,
+      "elevationM": 274
+    },
+    {
+      "code": "SIR",
+      "name": "Sirhind Junction",
+      "distanceKm": 252,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.6305,
+      "lng": 76.3822,
+      "elevationM": 256
+    },
+    {
+      "code": "LDH",
+      "name": "Ludhiana Junction",
+      "distanceKm": 312,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.912,
+      "lng": 75.8473,
+      "elevationM": 249
+    },
+    {
+      "code": "JRC",
+      "name": "Jalandhar Cantt Junction",
+      "distanceKm": 365,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.3095,
+      "lng": 75.6194,
+      "elevationM": 230
+    },
+    {
+      "code": "TDO",
+      "name": "Tanda Urmar",
+      "distanceKm": 410,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.6685,
+      "lng": 75.6308,
+      "elevationM": 236
+    },
+    {
+      "code": "PTKC",
+      "name": "Pathankot Cantt",
+      "distanceKm": 477,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.2449,
+      "lng": 75.6476,
+      "elevationM": 332
+    },
+    {
+      "code": "KTHU",
+      "name": "Kathua",
+      "distanceKm": 503,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.3917,
+      "lng": 75.5029,
+      "elevationM": 308
+    },
+    {
+      "code": "JAT",
+      "name": "Jammu Tawi",
+      "distanceKm": 577,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.7069,
+      "lng": 74.8801,
+      "elevationM": 327
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22439",
+      "name": "New Delhi–Jammu Tawi Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "UMB", "arr": "08:08", "dep": "08:11", "haltMins": 3, "distanceKm": 199, "platform": 1 },
+        { "stationCode": "LDH", "arr": "09:20", "dep": "09:23", "haltMins": 3, "distanceKm": 312, "platform": 1 },
+        { "stationCode": "JRC", "arr": "10:08", "dep": "10:11", "haltMins": 3, "distanceKm": 365, "platform": 1 },
+        { "stationCode": "PTKC", "arr": "11:22", "dep": "11:25", "haltMins": 3, "distanceKm": 477, "platform": 1 },
+        { "stationCode": "JAT", "arr": "12:40", "dep": null, "haltMins": 0, "distanceKm": 577, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22440",
+      "name": "Jammu Tawi–New Delhi Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "JAT", "arr": null, "dep": "15:00", "haltMins": 0, "distanceKm": 577, "platform": 2 },
+        { "stationCode": "PTKC", "arr": "16:12", "dep": "16:15", "haltMins": 3, "distanceKm": 477, "platform": 2 },
+        { "stationCode": "JRC", "arr": "17:26", "dep": "17:29", "haltMins": 3, "distanceKm": 365, "platform": 2 },
+        { "stationCode": "LDH", "arr": "18:15", "dep": "18:18", "haltMins": 3, "distanceKm": 312, "platform": 2 },
+        { "stationCode": "UMB", "arr": "19:30", "dep": "19:33", "haltMins": 3, "distanceKm": 199, "platform": 2 },
+        { "stationCode": "NDLS", "arr": "21:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12425",
+      "name": "New Delhi–Jammu Tawi Rajdhani Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 125,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "20:30", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "UMB", "arr": "23:05", "dep": "23:12", "haltMins": 7, "distanceKm": 199, "platform": 3 },
+        { "stationCode": "LDH", "arr": "00:32", "dep": "00:38", "haltMins": 6, "distanceKm": 312, "platform": 3 },
+        { "stationCode": "JRC", "arr": "01:28", "dep": "01:33", "haltMins": 5, "distanceKm": 365, "platform": 3 },
+        { "stationCode": "PTKC", "arr": "02:55", "dep": "03:00", "haltMins": 5, "distanceKm": 477, "platform": 3 },
+        { "stationCode": "KTHU", "arr": "03:28", "dep": "03:30", "haltMins": 2, "distanceKm": 503, "platform": 1 },
+        { "stationCode": "JAT", "arr": "04:30", "dep": null, "haltMins": 0, "distanceKm": 577, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12445",
+      "name": "Uttar Sampark Kranti Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "19:15", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "PNP", "arr": "20:32", "dep": "20:35", "haltMins": 3, "distanceKm": 89, "platform": 1 },
+        { "stationCode": "KUN", "arr": "21:05", "dep": "21:07", "haltMins": 2, "distanceKm": 123, "platform": 1 },
+        { "stationCode": "UMB", "arr": "22:25", "dep": "22:32", "haltMins": 7, "distanceKm": 199, "platform": 4 },
+        { "stationCode": "SIR", "arr": "23:25", "dep": "23:28", "haltMins": 3, "distanceKm": 252, "platform": 1 },
+        { "stationCode": "LDH", "arr": "00:30", "dep": "00:37", "haltMins": 7, "distanceKm": 312, "platform": 4 },
+        { "stationCode": "JRC", "arr": "01:28", "dep": "01:33", "haltMins": 5, "distanceKm": 365, "platform": 4 },
+        { "stationCode": "TDO", "arr": "02:18", "dep": "02:20", "haltMins": 2, "distanceKm": 410, "platform": 1 },
+        { "stationCode": "PTKC", "arr": "03:25", "dep": "03:30", "haltMins": 5, "distanceKm": 477, "platform": 4 },
+        { "stationCode": "KTHU", "arr": "03:58", "dep": "04:00", "haltMins": 2, "distanceKm": 503, "platform": 2 },
+        { "stationCode": "JAT", "arr": "05:05", "dep": null, "haltMins": 0, "distanceKm": 577, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12426",
+      "name": "Jammu Tawi–New Delhi Rajdhani Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "JAT", "arr": null, "dep": "20:15", "haltMins": 0, "distanceKm": 577, "platform": 5 },
+        { "stationCode": "KTHU", "arr": "21:25", "dep": "21:27", "haltMins": 2, "distanceKm": 503, "platform": 3 },
+        { "stationCode": "PTKC", "arr": "22:02", "dep": "22:08", "haltMins": 6, "distanceKm": 477, "platform": 5 },
+        { "stationCode": "TDO", "arr": "23:18", "dep": "23:20", "haltMins": 2, "distanceKm": 410, "platform": 2 },
+        { "stationCode": "JRC", "arr": "00:15", "dep": "00:22", "haltMins": 7, "distanceKm": 365, "platform": 5 },
+        { "stationCode": "LDH", "arr": "01:18", "dep": "01:25", "haltMins": 7, "distanceKm": 312, "platform": 5 },
+        { "stationCode": "SIR", "arr": "02:22", "dep": "02:25", "haltMins": 3, "distanceKm": 252, "platform": 2 },
+        { "stationCode": "UMB", "arr": "03:20", "dep": "03:28", "haltMins": 8, "distanceKm": 199, "platform": 5 },
+        { "stationCode": "KUN", "arr": "04:40", "dep": "04:42", "haltMins": 2, "distanceKm": 123, "platform": 2 },
+        { "stationCode": "PNP", "arr": "05:15", "dep": "05:18", "haltMins": 3, "distanceKm": 89, "platform": 2 },
+        { "stationCode": "NDLS", "arr": "06:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12472",
+      "name": "Jammu Tawi–New Delhi Swaraj SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "JAT", "arr": null, "dep": "19:10", "haltMins": 0, "distanceKm": 577, "platform": 6 },
+        { "stationCode": "KTHU", "arr": "20:20", "dep": "20:22", "haltMins": 2, "distanceKm": 503, "platform": 4 },
+        { "stationCode": "PTKC", "arr": "20:58", "dep": "21:04", "haltMins": 6, "distanceKm": 477, "platform": 6 },
+        { "stationCode": "TDO", "arr": "22:18", "dep": "22:20", "haltMins": 2, "distanceKm": 410, "platform": 3 },
+        { "stationCode": "JRC", "arr": "23:25", "dep": "23:32", "haltMins": 7, "distanceKm": 365, "platform": 6 },
+        { "stationCode": "LDH", "arr": "00:28", "dep": "00:35", "haltMins": 7, "distanceKm": 312, "platform": 6 },
+        { "stationCode": "SIR", "arr": "01:32", "dep": "01:35", "haltMins": 3, "distanceKm": 252, "platform": 3 },
+        { "stationCode": "UMB", "arr": "02:32", "dep": "02:40", "haltMins": 8, "distanceKm": 199, "platform": 6 },
+        { "stationCode": "KUN", "arr": "03:52", "dep": "03:54", "haltMins": 2, "distanceKm": 123, "platform": 3 },
+        { "stationCode": "PNP", "arr": "04:28", "dep": "04:31", "haltMins": 3, "distanceKm": 89, "platform": 3 },
+        { "stationCode": "NDLS", "arr": "05:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

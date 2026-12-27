@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "JSG-SBP-TLHD",
+    "name": "Jharsuguda Jn – Sambalpur Jn – Angul – Talcher Road Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 194,
+    "waypoints": [
+      {
+        "lat": 21.8559,
+        "lng": 84.0273,
+        "worldX": 2155.32,
+        "worldY": 1.65,
+        "worldZ": -3896.6
+      },
+      {
+        "lat": 21.7479,
+        "lng": 84.0286,
+        "worldX": 2155.88,
+        "worldY": 1.59,
+        "worldZ": -3849.08
+      },
+      {
+        "lat": 21.64,
+        "lng": 84.03,
+        "worldX": 2156.48,
+        "worldY": 1.53,
+        "worldZ": -3801.6
+      },
+      {
+        "lat": 21.554,
+        "lng": 84.01,
+        "worldX": 2147.9,
+        "worldY": 1.34,
+        "worldZ": -3763.76
+      },
+      {
+        "lat": 21.468,
+        "lng": 83.99,
+        "worldX": 2139.33,
+        "worldY": 1.16,
+        "worldZ": -3725.92
+      },
+      {
+        "lat": 21.384,
+        "lng": 84.07,
+        "worldX": 2173.62,
+        "worldY": 1.22,
+        "worldZ": -3688.96
+      },
+      {
+        "lat": 21.3,
+        "lng": 84.15,
+        "worldX": 2207.92,
+        "worldY": 1.29,
+        "worldZ": -3652
+      },
+      {
+        "lat": 21.24,
+        "lng": 84.1975,
+        "worldX": 2228.29,
+        "worldY": 1.37,
+        "worldZ": -3625.6
+      },
+      {
+        "lat": 21.18,
+        "lng": 84.245,
+        "worldX": 2248.65,
+        "worldY": 1.45,
+        "worldZ": -3599.2
+      },
+      {
+        "lat": 21.125,
+        "lng": 84.2925,
+        "worldX": 2269.02,
+        "worldY": 1.47,
+        "worldZ": -3575
+      },
+      {
+        "lat": 21.07,
+        "lng": 84.34,
+        "worldX": 2289.38,
+        "worldY": 1.48,
+        "worldZ": -3550.8
+      },
+      {
+        "lat": 21.005,
+        "lng": 84.54,
+        "worldX": 2375.12,
+        "worldY": 1.35,
+        "worldZ": -3522.2
+      },
+      {
+        "lat": 20.94,
+        "lng": 84.74,
+        "worldX": 2460.87,
+        "worldY": 1.21,
+        "worldZ": -3493.6
+      },
+      {
+        "lat": 20.89,
+        "lng": 84.915,
+        "worldX": 2535.9,
+        "worldY": 1.14,
+        "worldZ": -3471.6
+      },
+      {
+        "lat": 20.84,
+        "lng": 85.09,
+        "worldX": 2610.92,
+        "worldY": 1.06,
+        "worldZ": -3449.6
+      },
+      {
+        "lat": 20.8925,
+        "lng": 85.1475,
+        "worldX": 2635.57,
+        "worldY": 0.94,
+        "worldZ": -3472.7
+      },
+      {
+        "lat": 20.945,
+        "lng": 85.205,
+        "worldX": 2660.23,
+        "worldY": 0.81,
+        "worldZ": -3495.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JSG",
+      "name": "Jharsuguda Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8559,
+      "lng": 84.0273,
+      "elevationM": 220
+    },
+    {
+      "code": "RENG",
+      "name": "Rengali",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.64,
+      "lng": 84.03,
+      "elevationM": 204
+    },
+    {
+      "code": "SBP",
+      "name": "Sambalpur Junction",
+      "distanceKm": 49,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.468,
+      "lng": 83.99,
+      "elevationM": 154
+    },
+    {
+      "code": "JUJ",
+      "name": "Jujomura",
+      "distanceKm": 76,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.3,
+      "lng": 84.15,
+      "elevationM": 172
+    },
+    {
+      "code": "HATI",
+      "name": "Hatisara",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.18,
+      "lng": 84.245,
+      "elevationM": 194
+    },
+    {
+      "code": "RAIR",
+      "name": "Rairakhol",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.07,
+      "lng": 84.34,
+      "elevationM": 198
+    },
+    {
+      "code": "BONA",
+      "name": "Boinda",
+      "distanceKm": 145,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.94,
+      "lng": 84.74,
+      "elevationM": 162
+    },
+    {
+      "code": "ANGL",
+      "name": "Angul",
+      "distanceKm": 174,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.84,
+      "lng": 85.09,
+      "elevationM": 142
+    },
+    {
+      "code": "TLHD",
+      "name": "Talcher Road",
+      "distanceKm": 194,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 20.945,
+      "lng": 85.205,
+      "elevationM": 108
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18303",
+      "name": "Sambalpur–Puri Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TLHD",
+          "arr": "18:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 194,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18304",
+      "name": "Puri–Sambalpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TLHD",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 194,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "19:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18309",
+      "name": "Sambalpur–Jammu Tawi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TLHD",
+          "arr": "02:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 194,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18310",
+      "name": "Jammu Tawi–Sambalpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TLHD",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 194,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "02:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18105",
+      "name": "Rourkela–Puri Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TLHD",
+          "arr": "03:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 194,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18106",
+      "name": "Puri–Rourkela Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TLHD",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 194,
+          "platform": 3
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "03:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

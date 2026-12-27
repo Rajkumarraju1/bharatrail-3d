@@ -1,0 +1,358 @@
+{
+  "corridor": {
+    "id": "MAS-VSKP",
+    "name": "Chennai – Visakhapatnam Corridor",
+    "zones": [
+      "SR",
+      "SCR",
+      "ECoR"
+    ],
+    "totalDistanceKm": 781,
+    "waypoints": [
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      },
+      {
+        "lat": 13.38,
+        "lng": 80.145,
+        "worldX": 490.89,
+        "worldY": 0.07,
+        "worldZ": -167.2
+      },
+      {
+        "lat": 13.7024,
+        "lng": 80.0205,
+        "worldX": 437.51,
+        "worldY": 0.09,
+        "worldZ": -309.06
+      },
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 14.4426,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 0.14,
+        "worldZ": -634.74
+      },
+      {
+        "lat": 14.96,
+        "lng": 80.02,
+        "worldX": 437.3,
+        "worldY": 0.12,
+        "worldZ": -862.4
+      },
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      },
+      {
+        "lat": 15.8255,
+        "lng": 80.3522,
+        "worldX": 579.72,
+        "worldY": 0.07,
+        "worldZ": -1243.22
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.7107,
+        "lng": 81.1031,
+        "worldX": 901.65,
+        "worldY": 0.16,
+        "worldZ": -1632.71
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 17.0537,
+        "lng": 82.1691,
+        "worldX": 1358.67,
+        "worldY": 0.12,
+        "worldZ": -1783.63
+      },
+      {
+        "lat": 17.3596,
+        "lng": 82.5484,
+        "worldX": 1521.28,
+        "worldY": 0.14,
+        "worldZ": -1918.22
+      },
+      {
+        "lat": 17.56,
+        "lng": 82.96,
+        "worldX": 1697.74,
+        "worldY": 0.2,
+        "worldZ": -2006.4
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    },
+    {
+      "code": "SPE",
+      "name": "Sullurpeta",
+      "distanceKm": 83,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.7024,
+      "lng": 80.0205,
+      "elevationM": 12
+    },
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 137,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "NLR",
+      "name": "Nellore",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4426,
+      "lng": 79.9865,
+      "elevationM": 19
+    },
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 293,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    },
+    {
+      "code": "CLX",
+      "name": "Chirala",
+      "distanceKm": 343,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8255,
+      "lng": 80.3522,
+      "elevationM": 10
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "EE",
+      "name": "Eluru",
+      "distanceKm": 490,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7107,
+      "lng": 81.1031,
+      "elevationM": 22
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 580,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "SLO",
+      "name": "Samalkot Junction",
+      "distanceKm": 630,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.0537,
+      "lng": 82.1691,
+      "elevationM": 16
+    },
+    {
+      "code": "TUNI",
+      "name": "Tuni",
+      "distanceKm": 682,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.3596,
+      "lng": 82.5484,
+      "elevationM": 19
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 781,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20851",
+      "name": "Chennai–Visakhapatnam Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "GDR", "arr": "06:58", "dep": "07:00", "haltMins": 2, "distanceKm": 137, "platform": 1 },
+        { "stationCode": "NLR", "arr": "07:28", "dep": "07:30", "haltMins": 2, "distanceKm": 176, "platform": 1 },
+        { "stationCode": "OGL", "arr": "08:40", "dep": "08:42", "haltMins": 2, "distanceKm": 293, "platform": 1 },
+        { "stationCode": "BZA", "arr": "10:15", "dep": "10:20", "haltMins": 5, "distanceKm": 431, "platform": 1 },
+        { "stationCode": "RJY", "arr": "11:58", "dep": "12:00", "haltMins": 2, "distanceKm": 580, "platform": 1 },
+        { "stationCode": "SLO", "arr": "12:35", "dep": "12:37", "haltMins": 2, "distanceKm": 630, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "14:00", "dep": null, "haltMins": 0, "distanceKm": 781, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20852",
+      "name": "Visakhapatnam–Chennai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "14:25", "haltMins": 0, "distanceKm": 781, "platform": 2 },
+        { "stationCode": "SLO", "arr": "15:40", "dep": "15:42", "haltMins": 2, "distanceKm": 630, "platform": 2 },
+        { "stationCode": "RJY", "arr": "16:18", "dep": "16:20", "haltMins": 2, "distanceKm": 580, "platform": 2 },
+        { "stationCode": "BZA", "arr": "18:05", "dep": "18:10", "haltMins": 5, "distanceKm": 431, "platform": 2 },
+        { "stationCode": "OGL", "arr": "19:42", "dep": "19:44", "haltMins": 2, "distanceKm": 293, "platform": 2 },
+        { "stationCode": "NLR", "arr": "20:55", "dep": "20:57", "haltMins": 2, "distanceKm": 176, "platform": 2 },
+        { "stationCode": "GDR", "arr": "21:25", "dep": "21:27", "haltMins": 2, "distanceKm": 137, "platform": 2 },
+        { "stationCode": "MAS", "arr": "22:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12071",
+      "name": "Chennai–Visakhapatnam Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "13:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "GDR", "arr": "14:52", "dep": "14:54", "haltMins": 2, "distanceKm": 137, "platform": 3 },
+        { "stationCode": "NLR", "arr": "15:24", "dep": "15:26", "haltMins": 2, "distanceKm": 176, "platform": 3 },
+        { "stationCode": "OGL", "arr": "16:45", "dep": "16:47", "haltMins": 2, "distanceKm": 293, "platform": 3 },
+        { "stationCode": "BZA", "arr": "18:25", "dep": "18:30", "haltMins": 5, "distanceKm": 431, "platform": 3 },
+        { "stationCode": "EE", "arr": "19:15", "dep": "19:17", "haltMins": 2, "distanceKm": 490, "platform": 1 },
+        { "stationCode": "RJY", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 580, "platform": 3 },
+        { "stationCode": "SLO", "arr": "20:55", "dep": "20:57", "haltMins": 2, "distanceKm": 630, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "22:20", "dep": null, "haltMins": 0, "distanceKm": 781, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12712",
+      "name": "Pinakini Superfast Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "11:15", "haltMins": 0, "distanceKm": 781, "platform": 4 },
+        { "stationCode": "TUNI", "arr": "12:25", "dep": "12:27", "haltMins": 2, "distanceKm": 682, "platform": 1 },
+        { "stationCode": "SLO", "arr": "13:05", "dep": "13:07", "haltMins": 2, "distanceKm": 630, "platform": 4 },
+        { "stationCode": "RJY", "arr": "13:45", "dep": "13:47", "haltMins": 2, "distanceKm": 580, "platform": 4 },
+        { "stationCode": "EE", "arr": "14:55", "dep": "14:57", "haltMins": 2, "distanceKm": 490, "platform": 2 },
+        { "stationCode": "BZA", "arr": "15:48", "dep": "15:53", "haltMins": 5, "distanceKm": 431, "platform": 4 },
+        { "stationCode": "CLX", "arr": "16:55", "dep": "16:57", "haltMins": 2, "distanceKm": 343, "platform": 1 },
+        { "stationCode": "OGL", "arr": "17:35", "dep": "17:37", "haltMins": 2, "distanceKm": 293, "platform": 4 },
+        { "stationCode": "NLR", "arr": "18:52", "dep": "18:54", "haltMins": 2, "distanceKm": 176, "platform": 4 },
+        { "stationCode": "GDR", "arr": "19:28", "dep": "19:30", "haltMins": 2, "distanceKm": 137, "platform": 4 },
+        { "stationCode": "SPE", "arr": "20:10", "dep": "20:12", "haltMins": 2, "distanceKm": 83, "platform": 1 },
+        { "stationCode": "MAS", "arr": "21:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12842",
+      "name": "Coromandel East Coast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "18:10", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "SPE", "arr": "19:12", "dep": "19:14", "haltMins": 2, "distanceKm": 83, "platform": 2 },
+        { "stationCode": "GDR", "arr": "19:58", "dep": "20:00", "haltMins": 2, "distanceKm": 137, "platform": 5 },
+        { "stationCode": "NLR", "arr": "20:32", "dep": "20:34", "haltMins": 2, "distanceKm": 176, "platform": 1 },
+        { "stationCode": "OGL", "arr": "22:02", "dep": "22:04", "haltMins": 2, "distanceKm": 293, "platform": 1 },
+        { "stationCode": "CLX", "arr": "22:42", "dep": "22:44", "haltMins": 2, "distanceKm": 343, "platform": 2 },
+        { "stationCode": "BZA", "arr": "23:55", "dep": "00:05", "haltMins": 10, "distanceKm": 431, "platform": 5 },
+        { "stationCode": "EE", "arr": "00:52", "dep": "00:54", "haltMins": 2, "distanceKm": 490, "platform": 3 },
+        { "stationCode": "RJY", "arr": "02:05", "dep": "02:07", "haltMins": 2, "distanceKm": 580, "platform": 5 },
+        { "stationCode": "SLO", "arr": "02:45", "dep": "02:47", "haltMins": 2, "distanceKm": 630, "platform": 1 },
+        { "stationCode": "TUNI", "arr": "03:30", "dep": "03:32", "haltMins": 2, "distanceKm": 682, "platform": 2 },
+        { "stationCode": "VSKP", "arr": "05:15", "dep": null, "haltMins": 0, "distanceKm": 781, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12841",
+      "name": "Coromandel East Coast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "18:25", "haltMins": 0, "distanceKm": 781, "platform": 6 },
+        { "stationCode": "TUNI", "arr": "19:52", "dep": "19:54", "haltMins": 2, "distanceKm": 682, "platform": 3 },
+        { "stationCode": "SLO", "arr": "20:38", "dep": "20:40", "haltMins": 2, "distanceKm": 630, "platform": 2 },
+        { "stationCode": "RJY", "arr": "21:22", "dep": "21:25", "haltMins": 3, "distanceKm": 580, "platform": 2 },
+        { "stationCode": "EE", "arr": "22:38", "dep": "22:40", "haltMins": 2, "distanceKm": 490, "platform": 4 },
+        { "stationCode": "BZA", "arr": "23:35", "dep": "23:45", "haltMins": 10, "distanceKm": 431, "platform": 6 },
+        { "stationCode": "CLX", "arr": "00:55", "dep": "00:57", "haltMins": 2, "distanceKm": 343, "platform": 3 },
+        { "stationCode": "OGL", "arr": "01:38", "dep": "01:40", "haltMins": 2, "distanceKm": 293, "platform": 2 },
+        { "stationCode": "NLR", "arr": "03:05", "dep": "03:07", "haltMins": 2, "distanceKm": 176, "platform": 2 },
+        { "stationCode": "GDR", "arr": "03:42", "dep": "03:45", "haltMins": 3, "distanceKm": 137, "platform": 2 },
+        { "stationCode": "SPE", "arr": "04:30", "dep": "04:32", "haltMins": 2, "distanceKm": 83, "platform": 1 },
+        { "stationCode": "MAS", "arr": "05:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

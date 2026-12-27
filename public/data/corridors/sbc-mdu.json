@@ -1,0 +1,692 @@
+{
+  "corridor": {
+    "id": "SBC-MDU",
+    "name": "Bengaluru – Madurai Corridor",
+    "zones": [
+      "SWR",
+      "SR"
+    ],
+    "totalDistanceKm": 447,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.89,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9125,
+        "lng": 77.7052,
+        "worldX": -555.11,
+        "worldY": 6.61,
+        "worldZ": 38.5
+      },
+      {
+        "lat": 12.7409,
+        "lng": 77.8253,
+        "worldX": -503.62,
+        "worldY": 6.59,
+        "worldZ": 114
+      },
+      {
+        "lat": 12.5174,
+        "lng": 78.0348,
+        "worldX": -413.8,
+        "worldY": 5.21,
+        "worldZ": 212.34
+      },
+      {
+        "lat": 12.1211,
+        "lng": 78.1582,
+        "worldX": -360.9,
+        "worldY": 3.51,
+        "worldZ": 386.72
+      },
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.09,
+        "worldZ": 585.51
+      },
+      {
+        "lat": 11.4604,
+        "lng": 78.1818,
+        "worldX": -350.78,
+        "worldY": 1.91,
+        "worldZ": 677.42
+      },
+      {
+        "lat": 11.2189,
+        "lng": 78.1674,
+        "worldX": -356.95,
+        "worldY": 1.64,
+        "worldZ": 783.68
+      },
+      {
+        "lat": 10.9585,
+        "lng": 78.0815,
+        "worldX": -393.78,
+        "worldY": 0.91,
+        "worldZ": 898.26
+      },
+      {
+        "lat": 10.7134,
+        "lng": 78.0968,
+        "worldX": -387.22,
+        "worldY": 1.52,
+        "worldZ": 1006.1
+      },
+      {
+        "lat": 10.3547,
+        "lng": 77.9776,
+        "worldX": -438.33,
+        "worldY": 2.1,
+        "worldZ": 1163.93
+      },
+      {
+        "lat": 10.1815,
+        "lng": 78.0098,
+        "worldX": -424.52,
+        "worldY": 1.68,
+        "worldZ": 1240.14
+      },
+      {
+        "lat": 9.9195,
+        "lng": 78.1101,
+        "worldX": -381.52,
+        "worldY": 1.03,
+        "worldZ": 1355.42
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "CRLM",
+      "name": "Carmelaram",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.9125,
+      "lng": 77.7052,
+      "elevationM": 882
+    },
+    {
+      "code": "HSRA",
+      "name": "Hosur",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 12.7409,
+      "lng": 77.8253,
+      "elevationM": 879
+    },
+    {
+      "code": "RYK",
+      "name": "Rayakkottai",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.5174,
+      "lng": 78.0348,
+      "elevationM": 694
+    },
+    {
+      "code": "DPJ",
+      "name": "Dharmapuri",
+      "distanceKm": 151,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 12.1211,
+      "lng": 78.1582,
+      "elevationM": 468
+    },
+    {
+      "code": "SA",
+      "name": "Salem Junction",
+      "distanceKm": 219,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    },
+    {
+      "code": "RASP",
+      "name": "Rasipuram",
+      "distanceKm": 246,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 11.4604,
+      "lng": 78.1818,
+      "elevationM": 254
+    },
+    {
+      "code": "NMKL",
+      "name": "Namakkal",
+      "distanceKm": 273,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 11.2189,
+      "lng": 78.1674,
+      "elevationM": 218
+    },
+    {
+      "code": "KRR",
+      "name": "Karur Junction",
+      "distanceKm": 310,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.9585,
+      "lng": 78.0815,
+      "elevationM": 122
+    },
+    {
+      "code": "PLM",
+      "name": "Palayam",
+      "distanceKm": 345,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 10.7134,
+      "lng": 78.0968,
+      "elevationM": 202
+    },
+    {
+      "code": "DG",
+      "name": "Dindigul Junction",
+      "distanceKm": 383,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.3547,
+      "lng": 77.9776,
+      "elevationM": 280
+    },
+    {
+      "code": "KQN",
+      "name": "Kodaikanal Road",
+      "distanceKm": 408,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.1815,
+      "lng": 78.0098,
+      "elevationM": 224
+    },
+    {
+      "code": "MDU",
+      "name": "Madurai Junction",
+      "distanceKm": 447,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 9.9195,
+      "lng": 78.1101,
+      "elevationM": 138
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20677",
+      "name": "Bengaluru–Madurai Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "05:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "06:12",
+          "dep": "06:14",
+          "haltMins": 2,
+          "distanceKm": 59,
+          "platform": 1
+        },
+        {
+          "stationCode": "DPJ",
+          "arr": "07:14",
+          "dep": "07:16",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "08:04",
+          "dep": "08:08",
+          "haltMins": 4,
+          "distanceKm": 219,
+          "platform": 1
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "08:44",
+          "dep": "08:46",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "09:12",
+          "dep": "09:14",
+          "haltMins": 2,
+          "distanceKm": 310,
+          "platform": 1
+        },
+        {
+          "stationCode": "DG",
+          "arr": "10:02",
+          "dep": "10:04",
+          "haltMins": 2,
+          "distanceKm": 383,
+          "platform": 1
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "10:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20678",
+      "name": "Madurai–Bengaluru Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "15:15",
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 2
+        },
+        {
+          "stationCode": "DG",
+          "arr": "15:58",
+          "dep": "16:00",
+          "haltMins": 2,
+          "distanceKm": 383,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "16:46",
+          "dep": "16:48",
+          "haltMins": 2,
+          "distanceKm": 310,
+          "platform": 2
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "17:14",
+          "dep": "17:16",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "17:52",
+          "dep": "17:56",
+          "haltMins": 4,
+          "distanceKm": 219,
+          "platform": 2
+        },
+        {
+          "stationCode": "DPJ",
+          "arr": "18:44",
+          "dep": "18:46",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 2
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "19:46",
+          "dep": "19:48",
+          "haltMins": 2,
+          "distanceKm": 59,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "20:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12075",
+      "name": "Bengaluru–Madurai Kongu Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DPJ",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 3
+        },
+        {
+          "stationCode": "SA",
+          "arr": "02:02",
+          "dep": "02:06",
+          "haltMins": 4,
+          "distanceKm": 219,
+          "platform": 3
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "02:44",
+          "dep": "02:46",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 3
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "03:14",
+          "dep": "03:16",
+          "haltMins": 2,
+          "distanceKm": 310,
+          "platform": 3
+        },
+        {
+          "stationCode": "DG",
+          "arr": "04:08",
+          "dep": "04:10",
+          "haltMins": 2,
+          "distanceKm": 383,
+          "platform": 3
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "04:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12077",
+      "name": "Madurai–Bengaluru Kongu Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 4
+        },
+        {
+          "stationCode": "DG",
+          "arr": "23:14",
+          "dep": "23:16",
+          "haltMins": 2,
+          "distanceKm": 383,
+          "platform": 4
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 310,
+          "platform": 4
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 4
+        },
+        {
+          "stationCode": "SA",
+          "arr": "02:16",
+          "dep": "02:20",
+          "haltMins": 4,
+          "distanceKm": 219,
+          "platform": 4
+        },
+        {
+          "stationCode": "DPJ",
+          "arr": "03:12",
+          "dep": "03:14",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 4
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "05:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "16731",
+      "name": "Bengaluru–Madurai Vaigai Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBC",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "CRLM",
+          "arr": "22:24",
+          "dep": "22:26",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 1
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "22:56",
+          "dep": "22:58",
+          "haltMins": 2,
+          "distanceKm": 59,
+          "platform": 3
+        },
+        {
+          "stationCode": "RYK",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:12",
+          "dep": "01:16",
+          "haltMins": 4,
+          "distanceKm": 219,
+          "platform": 5
+        },
+        {
+          "stationCode": "RASP",
+          "arr": "01:42",
+          "dep": "01:44",
+          "haltMins": 2,
+          "distanceKm": 246,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "02:34",
+          "dep": "02:36",
+          "haltMins": 2,
+          "distanceKm": 310,
+          "platform": 5
+        },
+        {
+          "stationCode": "PLM",
+          "arr": "03:06",
+          "dep": "03:08",
+          "haltMins": 2,
+          "distanceKm": 345,
+          "platform": 1
+        },
+        {
+          "stationCode": "KQN",
+          "arr": "04:02",
+          "dep": "04:04",
+          "haltMins": 2,
+          "distanceKm": 408,
+          "platform": 1
+        },
+        {
+          "stationCode": "MDU",
+          "arr": "04:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17236",
+      "name": "Madurai–Bengaluru Pandian Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "MDU",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 447,
+          "platform": 6
+        },
+        {
+          "stationCode": "KQN",
+          "arr": "22:14",
+          "dep": "22:16",
+          "haltMins": 2,
+          "distanceKm": 408,
+          "platform": 2
+        },
+        {
+          "stationCode": "DG",
+          "arr": "22:40",
+          "dep": "22:42",
+          "haltMins": 2,
+          "distanceKm": 383,
+          "platform": 5
+        },
+        {
+          "stationCode": "PLM",
+          "arr": "23:18",
+          "dep": "23:20",
+          "haltMins": 2,
+          "distanceKm": 345,
+          "platform": 2
+        },
+        {
+          "stationCode": "RASP",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 246,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:36",
+          "dep": "01:40",
+          "haltMins": 4,
+          "distanceKm": 219,
+          "platform": 6
+        },
+        {
+          "stationCode": "RYK",
+          "arr": "03:18",
+          "dep": "03:20",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "HSRA",
+          "arr": "03:54",
+          "dep": "03:56",
+          "haltMins": 2,
+          "distanceKm": 59,
+          "platform": 4
+        },
+        {
+          "stationCode": "CRLM",
+          "arr": "04:28",
+          "dep": "04:30",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 2
+        },
+        {
+          "stationCode": "SBC",
+          "arr": "05:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

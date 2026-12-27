@@ -1,0 +1,627 @@
+{
+  "corridor": {
+    "id": "RNC-PNBE",
+    "name": "Ranchi – Patna Corridor",
+    "zones": [
+      "SER",
+      "ECR"
+    ],
+    "totalDistanceKm": 379,
+    "waypoints": [
+      {
+        "lat": 23.3526,
+        "lng": 85.3206,
+        "worldX": 2709.79,
+        "worldY": 4.88,
+        "worldZ": -4555.14
+      },
+      {
+        "lat": 23.4958,
+        "lng": 85.5015,
+        "worldX": 2787.34,
+        "worldY": 3.9,
+        "worldZ": -4618.15
+      },
+      {
+        "lat": 23.6228,
+        "lng": 85.4688,
+        "worldX": 2773.32,
+        "worldY": 2.57,
+        "worldZ": -4674.03
+      },
+      {
+        "lat": 23.8415,
+        "lng": 85.4242,
+        "worldX": 2754.2,
+        "worldY": 3.64,
+        "worldZ": -4770.26
+      },
+      {
+        "lat": 23.9896,
+        "lng": 85.3612,
+        "worldX": 2727.19,
+        "worldY": 4.53,
+        "worldZ": -4835.42
+      },
+      {
+        "lat": 24.2948,
+        "lng": 85.4265,
+        "worldX": 2755.19,
+        "worldY": 2.91,
+        "worldZ": -4969.71
+      },
+      {
+        "lat": 24.4326,
+        "lng": 85.5349,
+        "worldX": 2801.66,
+        "worldY": 2.99,
+        "worldZ": -5030.34
+      },
+      {
+        "lat": 24.5594,
+        "lng": 85.3948,
+        "worldX": 2741.6,
+        "worldY": 1.89,
+        "worldZ": -5086.14
+      },
+      {
+        "lat": 24.6758,
+        "lng": 85.1945,
+        "worldX": 2655.72,
+        "worldY": 1.24,
+        "worldZ": -5137.35
+      },
+      {
+        "lat": 24.8041,
+        "lng": 84.9994,
+        "worldX": 2572.08,
+        "worldY": 0.86,
+        "worldZ": -5193.8
+      },
+      {
+        "lat": 25.2116,
+        "lng": 84.9885,
+        "worldX": 2567.41,
+        "worldY": 0.51,
+        "worldZ": -5373.1
+      },
+      {
+        "lat": 25.6033,
+        "lng": 85.1376,
+        "worldX": 2631.33,
+        "worldY": 0.4,
+        "worldZ": -5545.45
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RNC",
+      "name": "Ranchi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3526,
+      "lng": 85.3206,
+      "elevationM": 651
+    },
+    {
+      "code": "SHKI",
+      "name": "Sanki",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.4958,
+      "lng": 85.5015,
+      "elevationM": 520
+    },
+    {
+      "code": "BRKA",
+      "name": "Barkakana Junction",
+      "distanceKm": 64,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.6228,
+      "lng": 85.4688,
+      "elevationM": 342
+    },
+    {
+      "code": "CHRE",
+      "name": "Charhi",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.8415,
+      "lng": 85.4242,
+      "elevationM": 485
+    },
+    {
+      "code": "HZME",
+      "name": "Hazaribagh Town",
+      "distanceKm": 121,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.9896,
+      "lng": 85.3612,
+      "elevationM": 604
+    },
+    {
+      "code": "BRHI",
+      "name": "Barhi",
+      "distanceKm": 151,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.2948,
+      "lng": 85.4265,
+      "elevationM": 388
+    },
+    {
+      "code": "KQR",
+      "name": "Koderma Junction",
+      "distanceKm": 178,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.4326,
+      "lng": 85.5349,
+      "elevationM": 398
+    },
+    {
+      "code": "GJPA",
+      "name": "Gujhandi",
+      "distanceKm": 212,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.5594,
+      "lng": 85.3948,
+      "elevationM": 252
+    },
+    {
+      "code": "PRP",
+      "name": "Paharpur",
+      "distanceKm": 248,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.6758,
+      "lng": 85.1945,
+      "elevationM": 165
+    },
+    {
+      "code": "GAYA",
+      "name": "Gaya Junction",
+      "distanceKm": 283,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 24.8041,
+      "lng": 84.9994,
+      "elevationM": 115
+    },
+    {
+      "code": "JHD",
+      "name": "Jehanabad",
+      "distanceKm": 331,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 25.2116,
+      "lng": 84.9885,
+      "elevationM": 68
+    },
+    {
+      "code": "PNBE",
+      "name": "Patna Junction",
+      "distanceKm": 379,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.6033,
+      "lng": 85.1376,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22350",
+      "name": "Ranchi–Patna Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "RNC",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "17:20",
+          "dep": "17:22",
+          "haltMins": 2,
+          "distanceKm": 64,
+          "platform": 1
+        },
+        {
+          "stationCode": "HZME",
+          "arr": "18:16",
+          "dep": "18:18",
+          "haltMins": 2,
+          "distanceKm": 121,
+          "platform": 1
+        },
+        {
+          "stationCode": "KQR",
+          "arr": "19:08",
+          "dep": "19:10",
+          "haltMins": 2,
+          "distanceKm": 178,
+          "platform": 1
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "20:30",
+          "dep": "20:35",
+          "haltMins": 5,
+          "distanceKm": 283,
+          "platform": 1
+        },
+        {
+          "stationCode": "JHD",
+          "arr": "21:14",
+          "dep": "21:16",
+          "haltMins": 2,
+          "distanceKm": 331,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNBE",
+          "arr": "22:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 379,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22349",
+      "name": "Patna–Ranchi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "PNBE",
+          "arr": null,
+          "dep": "07:00",
+          "haltMins": 0,
+          "distanceKm": 379,
+          "platform": 2
+        },
+        {
+          "stationCode": "JHD",
+          "arr": "07:44",
+          "dep": "07:46",
+          "haltMins": 2,
+          "distanceKm": 331,
+          "platform": 2
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "08:25",
+          "dep": "08:30",
+          "haltMins": 5,
+          "distanceKm": 283,
+          "platform": 2
+        },
+        {
+          "stationCode": "KQR",
+          "arr": "09:50",
+          "dep": "09:52",
+          "haltMins": 2,
+          "distanceKm": 178,
+          "platform": 2
+        },
+        {
+          "stationCode": "HZME",
+          "arr": "10:42",
+          "dep": "10:44",
+          "haltMins": 2,
+          "distanceKm": 121,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "11:40",
+          "dep": "11:42",
+          "haltMins": 2,
+          "distanceKm": 64,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNC",
+          "arr": "12:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12366",
+      "name": "Ranchi–Patna Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "RNC",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "HZME",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 121,
+          "platform": 3
+        },
+        {
+          "stationCode": "KQR",
+          "arr": "02:02",
+          "dep": "02:04",
+          "haltMins": 2,
+          "distanceKm": 178,
+          "platform": 3
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "03:20",
+          "dep": "03:25",
+          "haltMins": 5,
+          "distanceKm": 283,
+          "platform": 3
+        },
+        {
+          "stationCode": "JHD",
+          "arr": "04:04",
+          "dep": "04:06",
+          "haltMins": 2,
+          "distanceKm": 331,
+          "platform": 3
+        },
+        {
+          "stationCode": "PNBE",
+          "arr": "04:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 379,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12365",
+      "name": "Patna–Ranchi Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PNBE",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 379,
+          "platform": 4
+        },
+        {
+          "stationCode": "JHD",
+          "arr": "23:12",
+          "dep": "23:14",
+          "haltMins": 2,
+          "distanceKm": 331,
+          "platform": 4
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "23:44",
+          "dep": "23:48",
+          "haltMins": 4,
+          "distanceKm": 283,
+          "platform": 4
+        },
+        {
+          "stationCode": "KQR",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 178,
+          "platform": 4
+        },
+        {
+          "stationCode": "HZME",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 121,
+          "platform": 4
+        },
+        {
+          "stationCode": "RNC",
+          "arr": "04:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "18624",
+      "name": "Ranchi–Patna Hatia Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RNC",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "SHKI",
+          "arr": "22:34",
+          "dep": "22:36",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "23:08",
+          "dep": "23:10",
+          "haltMins": 2,
+          "distanceKm": 64,
+          "platform": 3
+        },
+        {
+          "stationCode": "CHRE",
+          "arr": "23:40",
+          "dep": "23:42",
+          "haltMins": 2,
+          "distanceKm": 93,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRHI",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 1
+        },
+        {
+          "stationCode": "GJPA",
+          "arr": "02:08",
+          "dep": "02:10",
+          "haltMins": 2,
+          "distanceKm": 212,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRP",
+          "arr": "02:48",
+          "dep": "02:50",
+          "haltMins": 2,
+          "distanceKm": 248,
+          "platform": 1
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "03:24",
+          "dep": "03:28",
+          "haltMins": 4,
+          "distanceKm": 283,
+          "platform": 5
+        },
+        {
+          "stationCode": "PNBE",
+          "arr": "04:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 379,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "18623",
+      "name": "Patna–Ranchi Islampur Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "PNBE",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 379,
+          "platform": 6
+        },
+        {
+          "stationCode": "GAYA",
+          "arr": "23:02",
+          "dep": "23:06",
+          "haltMins": 4,
+          "distanceKm": 283,
+          "platform": 6
+        },
+        {
+          "stationCode": "PRP",
+          "arr": "23:38",
+          "dep": "23:40",
+          "haltMins": 2,
+          "distanceKm": 248,
+          "platform": 2
+        },
+        {
+          "stationCode": "GJPA",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 212,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRHI",
+          "arr": "02:04",
+          "dep": "02:06",
+          "haltMins": 2,
+          "distanceKm": 151,
+          "platform": 2
+        },
+        {
+          "stationCode": "CHRE",
+          "arr": "03:02",
+          "dep": "03:04",
+          "haltMins": 2,
+          "distanceKm": 93,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRKA",
+          "arr": "03:36",
+          "dep": "03:40",
+          "haltMins": 4,
+          "distanceKm": 64,
+          "platform": 4
+        },
+        {
+          "stationCode": "SHKI",
+          "arr": "04:12",
+          "dep": "04:14",
+          "haltMins": 2,
+          "distanceKm": 32,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNC",
+          "arr": "04:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

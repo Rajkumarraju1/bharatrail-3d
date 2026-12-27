@@ -1,0 +1,360 @@
+{
+  "corridor": {
+    "id": "PUNE-MRJ-KOP",
+    "name": "Pune Jn – Miraj Jn – Kolhapur SCSMT Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 326,
+    "waypoints": [
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.2735,
+        "lng": 74.1585,
+        "worldX": -2075.66,
+        "worldY": 4.69,
+        "worldZ": -2320.34
+      },
+      {
+        "lat": 18.1015,
+        "lng": 74.211,
+        "worldX": -2053.15,
+        "worldY": 4.09,
+        "worldZ": -2244.66
+      },
+      {
+        "lat": 17.882,
+        "lng": 74.1045,
+        "worldX": -2098.81,
+        "worldY": 5.33,
+        "worldZ": -2148.08
+      },
+      {
+        "lat": 17.6805,
+        "lng": 74.0183,
+        "worldX": -2135.77,
+        "worldY": 4.81,
+        "worldZ": -2059.42
+      },
+      {
+        "lat": 17.456,
+        "lng": 74.132,
+        "worldX": -2087.02,
+        "worldY": 4.42,
+        "worldZ": -1960.64
+      },
+      {
+        "lat": 17.2877,
+        "lng": 74.1856,
+        "worldX": -2064.04,
+        "worldY": 4.26,
+        "worldZ": -1886.59
+      },
+      {
+        "lat": 17.0725,
+        "lng": 74.442,
+        "worldX": -1954.12,
+        "worldY": 4.37,
+        "worldZ": -1791.9
+      },
+      {
+        "lat": 16.8222,
+        "lng": 74.6458,
+        "worldX": -1866.74,
+        "worldY": 4.16,
+        "worldZ": -1681.77
+      },
+      {
+        "lat": 16.72,
+        "lng": 74.595,
+        "worldX": -1888.52,
+        "worldY": 4.15,
+        "worldZ": -1636.8
+      },
+      {
+        "lat": 16.695,
+        "lng": 74.432,
+        "worldX": -1958.41,
+        "worldY": 4.14,
+        "worldZ": -1625.8
+      },
+      {
+        "lat": 16.685,
+        "lng": 74.243,
+        "worldX": -2039.43,
+        "worldY": 4.18,
+        "worldZ": -1621.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "JJR",
+      "name": "Jejuri",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2735,
+      "lng": 74.1585,
+      "elevationM": 625
+    },
+    {
+      "code": "NIRA",
+      "name": "Nira",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.1015,
+      "lng": 74.211,
+      "elevationM": 545
+    },
+    {
+      "code": "WTR",
+      "name": "Wathar",
+      "distanceKm": 113,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.882,
+      "lng": 74.1045,
+      "elevationM": 710
+    },
+    {
+      "code": "STR",
+      "name": "Satara",
+      "distanceKm": 145,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.6805,
+      "lng": 74.0183,
+      "elevationM": 642
+    },
+    {
+      "code": "MSV",
+      "name": "Masur",
+      "distanceKm": 177,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.456,
+      "lng": 74.132,
+      "elevationM": 590
+    },
+    {
+      "code": "KRD",
+      "name": "Karad",
+      "distanceKm": 204,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.2877,
+      "lng": 74.1856,
+      "elevationM": 568
+    },
+    {
+      "code": "KOV",
+      "name": "Kirloskarwadi",
+      "distanceKm": 246,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.0725,
+      "lng": 74.442,
+      "elevationM": 582
+    },
+    {
+      "code": "MRJ",
+      "name": "Miraj Junction",
+      "distanceKm": 279,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.8222,
+      "lng": 74.6458,
+      "elevationM": 554
+    },
+    {
+      "code": "HTK",
+      "name": "Hatkanangale",
+      "distanceKm": 306,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.695,
+      "lng": 74.432,
+      "elevationM": 552
+    },
+    {
+      "code": "KOP",
+      "name": "Kolhapur SCSMT",
+      "distanceKm": 326,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.685,
+      "lng": 74.243,
+      "elevationM": 558
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12147",
+      "name": "Kolhapur–Hazrat Nizamuddin SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KOP",
+          "arr": "20:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 326,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12148",
+      "name": "Hazrat Nizamuddin–Kolhapur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 326,
+          "platform": 2
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "21:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17411",
+      "name": "CSMT Mumbai–Kolhapur Mahalaxmi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KOP",
+          "arr": "04:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 326,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17412",
+      "name": "Kolhapur–CSMT Mumbai Mahalaxmi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 326,
+          "platform": 2
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "04:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11039",
+      "name": "Kolhapur–Gondia Maharashtra Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KOP",
+          "arr": "05:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 326,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "11040",
+      "name": "Gondia–Kolhapur Maharashtra Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 326,
+          "platform": 4
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "05:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

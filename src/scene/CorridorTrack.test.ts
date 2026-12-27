@@ -1,7 +1,17 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
-import { buildCorridorCurve, computeStationTrackLayout, sampleRouteAtKm } from '../engine/routeMath';
+import ghyAgtlRaw from '../../public/data/corridors/ghy-agtl.json';
+import masCbeRaw from '../../public/data/corridors/mas-cbe.json';
+import sbcTkAskRaw from '../../public/data/corridors/sbc-tk-ask.json';
+import ublBgmRaw from '../../public/data/corridors/ubl-bgm.json';
+import {
+  KM_PER_WORLD_UNIT,
+  PLATFORM_DECK_WIDTH,
+  buildCorridorCurve,
+  computeStationTrackLayout,
+  sampleRouteAtKm,
+} from '../engine/routeMath';
 import type { CorridorDataset } from '../types/railway';
 import {
   ASPECT_CODE_DOUBLE_YELLOW,
@@ -11,18 +21,41 @@ import {
 } from '../engine/signaling';
 import {
   BENCH_SEAT_PALETTE,
+  FOB_STAIR_SPEC,
+  HIGHLIGHT_RIBBON_CONFIG,
+  MACRO_MAP_ZOOM_ALTITUDE,
+  MACRO_MAP_ZOOM_HYSTERESIS,
   OHE_WIRE_HEIGHT,
   SIGNAL_LENS_LOCAL_Y,
+  TRACK_SURFACE_SPEC,
+  buildCorridorTrackSceneData,
+  buildOhePortalMatrices,
   computeBenchYawForFacing,
+  computeCorridorOverlayState,
   computeDeckBenchSpecs,
+  computeHighlightedBeaconScale,
+  computeMacroHighlightFade,
+  computeMultiPlatformCrossoverSegments,
+  computeNextMacroZoomState,
   computeSignalFacingYaw,
+  computeStationFobPlacement,
+  computeTrackRenderBudgets,
   createBlockSignalGeometries,
+  createHighlightRibbonMaterials,
   createPlatformBenchGeometries,
+  dedupeStationsByCode,
+  forEachMainlineSleeperMatrix,
   pickBenchColorForSlot,
+  selectMacroStopCodesForLabels,
   writeSignalLensColors,
 } from './CorridorTrack';
+import { computeAdaptiveCameraNear } from './CameraRig';
 
 const dataset = rawDataset as CorridorDataset;
+const ghyAgtlDataset = ghyAgtlRaw as CorridorDataset;
+const masCbeDataset = masCbeRaw as CorridorDataset;
+const sbcTkAskDataset = sbcTkAskRaw as CorridorDataset;
+const ublBgmDataset = ublBgmRaw as CorridorDataset;
 
 describe('CorridorTrack platform benches', () => {
   it('orients bench seat forward (+X) directly toward served tracks on side and island platforms', () => {
@@ -192,4 +225,603 @@ describe('CorridorTrack platform benches', () => {
     signalHoodGeo.dispose();
     signalLensGeo.dispose();
   });
+
+  it('centers station FOBs and staircases accurately over asymmetric multi-platform outer decks', () => {
+    const curve = buildCorridorCurve(dataset.corridor.waypoints);
+    const kpd = dataset.stations.find((s) => s.code === 'KPD')!; // 5 PF: left decks [-0.62, -1.30, -1.98], right [+0.62, +1.30]
+    const kpdLayout = computeStationTrackLayout(kpd, 362, dataset.stations);
+    const sample = sampleRouteAtKm(curve, kpd.distanceKm, 362, 'DOWN', 0);
+    const yaw = Math.atan2(sample.tangent.x, sample.tangent.z);
+
+    // Verify local bench / FOB stair alignment and centered pin anchoring across KPD (5 PF) and BPB (6 PF)
+    const fob = computeStationFobPlacement(kpdLayout.deckOffsets, 1);
+    expect(fob.maxLeftDeckAbs).toBeCloseTo(1.98, 4);
+    expect(fob.maxRightDeckAbs).toBeCloseTo(1.3, 4);
+    expect(fob.fobCenterOffset).toBeCloseTo((1.98 - 1.3) * 0.5, 5);
+    expect(fob.pinOffset).toBeCloseTo(fob.fobCenterOffset, 5);
+    expect(fob.fobSpan).toBeGreaterThanOrEqual(
+      fob.maxLeftDeckAbs + fob.maxRightDeckAbs + PLATFORM_DECK_WIDTH
+    );
+
+    const bpb = ghyAgtlDataset.stations.find((s) => s.code === 'BPB')!;
+    const bpbLayout = computeStationTrackLayout(
+      bpb,
+      ghyAgtlDataset.corridor.totalDistanceKm,
+      ghyAgtlDataset.stations
+    );
+    const bpbFob = computeStationFobPlacement(bpbLayout.deckOffsets, 1);
+    expect(bpbFob.maxLeftDeckAbs).toBeCloseTo(1.98, 4);
+    expect(bpbFob.maxRightDeckAbs).toBeCloseTo(1.98, 4);
+    expect(bpbFob.fobCenterOffset).toBeCloseTo(0, 5);
+    expect(bpbFob.pinOffset).toBeCloseTo(0, 5);
+    expect(bpbFob.fobSpan).toBeGreaterThanOrEqual(
+      bpbFob.maxLeftDeckAbs + bpbFob.maxRightDeckAbs + PLATFORM_DECK_WIDTH
+    );
+
+    // Verify both FOB stair endpoints meet the FOB deck edge and outer platform top surface (y=0.17) cleanly
+    const halfStair = FOB_STAIR_SPEC.length * 0.5;
+    const leftTopEnd = new THREE.Vector3(0, 0, -halfStair)
+      .applyAxisAngle(new THREE.Vector3(1, 0, 0), FOB_STAIR_SPEC.pitchRad)
+      .add(new THREE.Vector3(0, FOB_STAIR_SPEC.fobCenterY + FOB_STAIR_SPEC.localY, FOB_STAIR_SPEC.localZ));
+    const leftBotEnd = new THREE.Vector3(0, 0, halfStair)
+      .applyAxisAngle(new THREE.Vector3(1, 0, 0), FOB_STAIR_SPEC.pitchRad)
+      .add(new THREE.Vector3(0, FOB_STAIR_SPEC.fobCenterY + FOB_STAIR_SPEC.localY, FOB_STAIR_SPEC.localZ));
+    expect(leftTopEnd.y).toBeCloseTo(0.96, 4);
+    expect(leftTopEnd.z).toBeCloseTo(0.1, 4);
+    expect(leftBotEnd.y).toBeCloseTo(0.165, 4);
+    expect(leftBotEnd.z).toBeCloseTo(0.98, 4);
+
+    const rightTopEnd = new THREE.Vector3(0, 0, halfStair)
+      .applyAxisAngle(new THREE.Vector3(1, 0, 0), -FOB_STAIR_SPEC.pitchRad)
+      .add(new THREE.Vector3(0, FOB_STAIR_SPEC.fobCenterY + FOB_STAIR_SPEC.localY, -FOB_STAIR_SPEC.localZ));
+    const rightBotEnd = new THREE.Vector3(0, 0, -halfStair)
+      .applyAxisAngle(new THREE.Vector3(1, 0, 0), -FOB_STAIR_SPEC.pitchRad)
+      .add(new THREE.Vector3(0, FOB_STAIR_SPEC.fobCenterY + FOB_STAIR_SPEC.localY, -FOB_STAIR_SPEC.localZ));
+    expect(rightTopEnd.y).toBeCloseTo(0.96, 4);
+    expect(rightTopEnd.z).toBeCloseTo(-0.1, 4);
+    expect(rightBotEnd.y).toBeCloseTo(0.165, 4);
+    expect(rightBotEnd.z).toBeCloseTo(-0.98, 4);
+
+    // Check BPB (GHY-AGTL 347 km) world-space transform & landing onto curved outer platform decks
+    const bpbCurve = buildCorridorCurve(ghyAgtlDataset.corridor.waypoints);
+    const bpbSample = sampleRouteAtKm(
+      bpbCurve,
+      bpb.distanceKm,
+      ghyAgtlDataset.corridor.totalDistanceKm,
+      'DOWN',
+      0
+    );
+    const bpbYaw = Math.atan2(bpbSample.tangent.x, bpbSample.tangent.z);
+    const bpbStationOrigin = new THREE.Vector3(
+      bpbSample.position.x,
+      bpbSample.position.y,
+      bpbSample.position.z
+    );
+    const leftBotWorld = new THREE.Vector3(
+      bpbFob.fobCenterOffset + bpbFob.leftStairLocalX,
+      FOB_STAIR_SPEC.bottomAnchorY,
+      FOB_STAIR_SPEC.bottomLandingZ
+    )
+      .applyAxisAngle(new THREE.Vector3(0, 1, 0), bpbYaw)
+      .add(bpbStationOrigin);
+    const rightBotWorld = new THREE.Vector3(
+      bpbFob.fobCenterOffset + bpbFob.rightStairLocalX,
+      FOB_STAIR_SPEC.bottomAnchorY,
+      -FOB_STAIR_SPEC.bottomLandingZ
+    )
+      .applyAxisAngle(new THREE.Vector3(0, 1, 0), bpbYaw)
+      .add(bpbStationOrigin);
+
+    const bpbLeftDeckSample = sampleRouteAtKm(
+      bpbCurve,
+      bpb.distanceKm + FOB_STAIR_SPEC.bottomLandingZ * KM_PER_WORLD_UNIT,
+      ghyAgtlDataset.corridor.totalDistanceKm,
+      'DOWN',
+      bpbFob.maxLeftDeckAbs
+    );
+    const bpbRightDeckSample = sampleRouteAtKm(
+      bpbCurve,
+      bpb.distanceKm - FOB_STAIR_SPEC.bottomLandingZ * KM_PER_WORLD_UNIT,
+      ghyAgtlDataset.corridor.totalDistanceKm,
+      'DOWN',
+      -bpbFob.maxRightDeckAbs
+    );
+
+    const leftDeckTopY = bpbLeftDeckSample.position.y + 0.17;
+    const rightDeckTopY = bpbRightDeckSample.position.y + 0.17;
+    expect(Math.hypot(leftBotWorld.x - bpbLeftDeckSample.position.x, leftBotWorld.z - bpbLeftDeckSample.position.z)).toBeLessThan(
+      PLATFORM_DECK_WIDTH * 0.5
+    );
+    expect(Math.hypot(rightBotWorld.x - bpbRightDeckSample.position.x, rightBotWorld.z - bpbRightDeckSample.position.z)).toBeLessThan(
+      PLATFORM_DECK_WIDTH * 0.5
+    );
+    expect(Math.abs(leftBotWorld.y - leftDeckTopY)).toBeLessThan(0.03);
+    expect(Math.abs(rightBotWorld.y - rightDeckTopY)).toBeLessThan(0.03);
+
+    // Local +X in group with rotationY(yaw) maps along -sample.lateral -> verify left stair lands on d=-1.98, right stair on d=+1.30
+    const leftStairWorldX = new THREE.Vector3(fob.fobCenterOffset + fob.leftStairLocalX, 0, 0).applyAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      yaw
+    );
+    const rightStairWorldX = new THREE.Vector3(fob.fobCenterOffset + fob.rightStairLocalX, 0, 0).applyAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      yaw
+    );
+    const latVec = new THREE.Vector3(sample.lateral.x, 0, sample.lateral.z);
+    expect(leftStairWorldX.dot(latVec)).toBeCloseTo(-1.98, 4);
+    expect(rightStairWorldX.dot(latVec)).toBeCloseTo(1.3, 4);
+
+    // Deduplicates repeated station codes cleanly so duplicate markers/BOARD badges cannot render
+    const dupes = dedupeStationsByCode([
+      dataset.stations[0]!,
+      { ...dataset.stations[0]!, name: 'Duplicate SBC' },
+      dataset.stations[1]!,
+    ]);
+    expect(dupes).toHaveLength(2);
+    expect(dupes.map((s) => s.code)).toEqual(['SBC', dataset.stations[1]!.code]);
+  });
+
+  it('leaves Route #1 (SBC-MAS) budgets untouched while scaling middle-track parity and crossover ballast for Routes #2-#17', () => {
+    const sbcMas = computeTrackRenderBudgets('SBC-MAS', 362, 1334);
+    expect(sbcMas.isBaselineSbcMas).toBe(true);
+    expect(sbcMas.mainlineSleeperCount).toBe(3800);
+    expect(sbcMas.mainlineGantryCount).toBe(260);
+    expect(sbcMas.bedSegs).toBe(1024);
+    expect(sbcMas.railCurveSamples).toBe(1376);
+    expect(sbcMas.embankmentSamples).toBe(1900);
+    expect(sbcMas.turnoutBallastRadius).toBe(0.105);
+    expect(sbcMas.turnoutBallastRadialSegs).toBe(5);
+    expect(sbcMas.includeCrossoverBallast).toBe(false);
+
+    const sbcVskp = computeTrackRenderBudgets('SBC-VSKP', 1075, 3779);
+    expect(sbcVskp.isBaselineSbcMas).toBe(false);
+    expect(sbcVskp.mainlineSleeperCount).toBe(Math.round(3779 / 0.35));
+    expect(sbcVskp.bedSegs).toBe(Math.round(3779 / 1.25));
+    expect(sbcVskp.railCurveSamples).toBe(Math.round(3779 / 0.95));
+    expect(sbcVskp.embankmentSamples).toBe(sbcVskp.railCurveSamples);
+    expect(sbcVskp.turnoutBallastRadius).toBe(0.11);
+    expect(sbcVskp.turnoutBallastRadialSegs).toBe(6);
+    expect(sbcVskp.includeCrossoverBallast).toBe(true);
+
+    const csmtHwh = computeTrackRenderBudgets('CSMT-HWH', 1968, 7255);
+    expect(csmtHwh.mainlineSleeperCount).toBe(16000);
+    expect(csmtHwh.bedSegs).toBe(Math.round(7255 / 1.25));
+    expect(csmtHwh.railCurveSamples).toBe(Math.round(7255 / 0.95));
+    expect(csmtHwh.embankmentSamples).toBe(csmtHwh.railCurveSamples);
+    expect(csmtHwh.includeCrossoverBallast).toBe(true);
+
+    const sbcMys = computeTrackRenderBudgets('SBC-MYS', 139, 512);
+    expect(sbcMys.mainlineSleeperCount).toBe(Math.round(512 / 0.35));
+    expect(sbcMys.bedSegs).toBe(1024);
+    expect(sbcMys.railCurveSamples).toBe(1280);
+    expect(sbcMys.includeCrossoverBallast).toBe(true);
+  });
+
+  it('scales highlighted station beacons at pan-India altitude and selects uncluttered macro stop labels', () => {
+    // Close-up keeps compact platform beacons
+    expect(computeHighlightedBeaconScale(true, true, false, 'HIDDEN')).toBeCloseTo(1.4, 4);
+    expect(computeHighlightedBeaconScale(false, true, false, 'HIDDEN')).toBeCloseTo(1.2, 4);
+    expect(computeHighlightedBeaconScale(false, false, false, 'HIDDEN')).toBe(1);
+
+    // Macro pan-India altitude boosts highlighted train stops while keeping unhighlighted unobtrusive
+    expect(computeHighlightedBeaconScale(true, true, true, 'MAJOR_STATES')).toBe(185);
+    expect(computeHighlightedBeaconScale(true, true, true, 'ALL_STATES')).toBe(42);
+    expect(computeHighlightedBeaconScale(false, false, true, 'MAJOR_STATES')).toBe(1);
+
+    // Macro stop selection picks at most 5 evenly spaced stops always including origin & destination
+    const stopCodes = dataset.stations.map((s) => s.code);
+    const picked = selectMacroStopCodesForLabels(dataset.stations, stopCodes, 5);
+    expect(picked.length).toBeLessThanOrEqual(5);
+    expect(picked[0]).toBe(dataset.stations[0]!.code);
+    expect(picked[picked.length - 1]).toBe(dataset.stations[dataset.stations.length - 1]!.code);
+  });
+
+  it('stabilizes macro-zoom toggle with hysteresis and crossfades highlight ribbon opacity smoothly', () => {
+    expect(computeNextMacroZoomState(false, 'OVERVIEW', MACRO_MAP_ZOOM_ALTITUDE - 5)).toBe(false);
+    expect(computeNextMacroZoomState(false, 'OVERVIEW', MACRO_MAP_ZOOM_ALTITUDE)).toBe(true);
+    // Inside hysteresis deadband stays active when already engaged
+    expect(
+      computeNextMacroZoomState(true, 'OVERVIEW', MACRO_MAP_ZOOM_ALTITUDE - MACRO_MAP_ZOOM_HYSTERESIS + 1)
+    ).toBe(true);
+    expect(
+      computeNextMacroZoomState(true, 'OVERVIEW', MACRO_MAP_ZOOM_ALTITUDE - MACRO_MAP_ZOOM_HYSTERESIS - 1)
+    ).toBe(false);
+    expect(computeNextMacroZoomState(true, 'CAB', 500)).toBe(false);
+
+    // Smooth opacity crossfade from 0 -> 1 over altitude without hard pop, always 0 in STATION view
+    expect(computeMacroHighlightFade(false, 'OVERVIEW', 500)).toBe(0);
+    expect(computeMacroHighlightFade(true, 'OVERVIEW', 50)).toBe(0);
+    expect(computeMacroHighlightFade(true, 'STATION', 12)).toBe(0);
+    expect(computeMacroHighlightFade(true, 'STATION', 200)).toBe(0);
+    const midFade = computeMacroHighlightFade(true, 'OVERVIEW', 95);
+    expect(midFade).toBeGreaterThan(0);
+    expect(midFade).toBeLessThan(1);
+    expect(computeMacroHighlightFade(true, 'OVERVIEW', 200)).toBe(1);
+
+    // Highlight ribbon materials carry depth-safe polygonOffset, fog={false}, and vertical clearance above OHE wires
+    const { highlightHaloMat, highlightCoreMat } = createHighlightRibbonMaterials();
+    expect(highlightHaloMat.polygonOffset).toBe(true);
+    expect(highlightCoreMat.polygonOffset).toBe(true);
+    expect(highlightCoreMat.polygonOffsetFactor).toBeLessThan(highlightHaloMat.polygonOffsetFactor);
+    expect(highlightHaloMat.depthWrite).toBe(false);
+    expect(highlightCoreMat.depthWrite).toBe(false);
+    expect(highlightHaloMat.fog).toBe(false);
+    expect(highlightCoreMat.fog).toBe(false);
+    expect(HIGHLIGHT_RIBBON_CONFIG.haloYOffset).toBeGreaterThan(OHE_WIRE_HEIGHT);
+    expect(HIGHLIGHT_RIBBON_CONFIG.coreYOffset).toBeGreaterThan(HIGHLIGHT_RIBBON_CONFIG.haloYOffset);
+
+    // Verify adaptive camera near plane stays well below crossfade & macro camera clearance distances
+    const closeNear = computeAdaptiveCameraNear('OVERVIEW', 60);
+    expect(closeNear).toBeLessThan(60 - HIGHLIGHT_RIBBON_CONFIG.coreYOffset);
+    const sbcHybMacroNear = computeAdaptiveCameraNear('OVERVIEW', 2020);
+    expect(sbcHybMacroNear).toBeLessThanOrEqual(36);
+    expect(sbcHybMacroNear).toBeLessThan(2020 - HIGHLIGHT_RIBBON_CONFIG.coreYOffset);
+
+    highlightHaloMat.dispose();
+    highlightCoreMat.dispose();
+  });
+
+  it('zeros all corridor highlight ribbons, cyan guide tubes, and rail emissive tints in STATION mode and close zoom', () => {
+    // STATION mode zeroes every ribbon, guide tube, and cyan rail tint regardless of altitude
+    for (const alt of [8, 45, 95, 250, 2000]) {
+      const highlightedStation = computeCorridorOverlayState(true, 'STATION', alt);
+      expect(highlightedStation.showHighlightRibbon).toBe(false);
+      expect(highlightedStation.showGuideLines).toBe(false);
+      expect(highlightedStation.haloOpacity).toBe(0);
+      expect(highlightedStation.coreOpacity).toBe(0);
+      expect(highlightedStation.guideOpacity).toBe(0);
+      expect(highlightedStation.guideEmissiveIntensity).toBe(0);
+      expect(highlightedStation.railEmissiveIntensity).toBe(0);
+      expect(highlightedStation.stationPinEmissiveIntensity).toBeCloseTo(0.7, 5);
+      expect(highlightedStation.stationJunctionPinEmissiveIntensity).toBeCloseTo(0.85, 5);
+      expect(highlightedStation.junctionRingEmissiveIntensity).toBeCloseTo(0.85, 5);
+
+      const plainStation = computeCorridorOverlayState(false, 'STATION', alt);
+      expect(plainStation.showGuideLines).toBe(false);
+      expect(plainStation.guideOpacity).toBe(0);
+      expect(plainStation.guideEmissiveIntensity).toBe(0);
+    }
+
+    // Close-up OVERVIEW (<= 55) also hides guide tubes and highlight ribbons cleanly
+    const closeOverview = computeCorridorOverlayState(true, 'OVERVIEW', 40);
+    expect(closeOverview.showHighlightRibbon).toBe(false);
+    expect(closeOverview.showGuideLines).toBe(false);
+    expect(closeOverview.guideOpacity).toBe(0);
+    expect(closeOverview.railEmissiveIntensity).toBe(0);
+
+    // Mid-zoom OVERVIEW crossfades every overlay smoothly between 0 and max
+    const midOverview = computeCorridorOverlayState(true, 'OVERVIEW', 95);
+    expect(midOverview.showHighlightRibbon).toBe(true);
+    expect(midOverview.showGuideLines).toBe(true);
+    expect(midOverview.guideOpacity).toBeGreaterThan(0);
+    expect(midOverview.guideOpacity).toBeLessThan(0.94);
+    expect(midOverview.railEmissiveIntensity).toBeGreaterThan(0);
+    expect(midOverview.railEmissiveIntensity).toBeLessThan(0.3);
+
+    // Macro OVERVIEW restores full highlight ribbon + guide tube accents
+    const macroHighlighted = computeCorridorOverlayState(true, 'OVERVIEW', 300);
+    expect(macroHighlighted.haloOpacity).toBeCloseTo(HIGHLIGHT_RIBBON_CONFIG.haloOpacity, 5);
+    expect(macroHighlighted.coreOpacity).toBeCloseTo(HIGHLIGHT_RIBBON_CONFIG.coreOpacity, 5);
+    expect(macroHighlighted.guideOpacity).toBeCloseTo(0.94, 5);
+    expect(macroHighlighted.guideEmissiveIntensity).toBeCloseTo(1.9, 5);
+    expect(macroHighlighted.railEmissiveIntensity).toBeCloseTo(0.3, 5);
+
+    const macroPlain = computeCorridorOverlayState(false, 'OVERVIEW', 300);
+    expect(macroPlain.showHighlightRibbon).toBe(false);
+    expect(macroPlain.showGuideLines).toBe(true);
+    expect(macroPlain.guideOpacity).toBeCloseTo(0.5, 5);
+    expect(macroPlain.railEmissiveIntensity).toBe(0);
+  });
+
+  it('keeps ballast crown, sleepers, and rails cleanly layered above the embankment with readable diffuse steel contrast', () => {
+    expect(TRACK_SURFACE_SPEC.embankmentTopY).toBeLessThan(TRACK_SURFACE_SPEC.ballastCrownY);
+    expect(TRACK_SURFACE_SPEC.ballastCrownY).toBeLessThan(TRACK_SURFACE_SPEC.sleeperCenterY);
+    expect(TRACK_SURFACE_SPEC.sleeperCenterY).toBeLessThan(TRACK_SURFACE_SPEC.railCenterY);
+    expect(TRACK_SURFACE_SPEC.railMetalness).toBeLessThanOrEqual(0.65);
+    expect(TRACK_SURFACE_SPEC.railRoughness).toBeGreaterThanOrEqual(0.25);
+
+    // Verify short synthetic branches thin redundant sleeper matrices so adjacent ties never overlap into a flat grey ribbon
+    const shortCurve = buildCorridorCurve([
+      { lat: 17.0537, lng: 82.1691, worldX: 0, worldY: 0.12, worldZ: 0 },
+      { lat: 16.952, lng: 82.256, worldX: 40, worldY: 0.12, worldZ: 40 },
+    ]);
+    const shortBudgets = computeTrackRenderBudgets('SHORT-BRANCH', 48, shortCurve.getLength());
+    const visiblePositions: THREE.Vector3[] = [];
+    forEachMainlineSleeperMatrix(shortCurve, shortBudgets.mainlineSleeperCount, (idx, mat) => {
+      if (idx % 2 !== 0) return;
+      const sx = Math.hypot(mat.elements[0], mat.elements[1], mat.elements[2]);
+      if (sx > 0.1) {
+        visiblePositions.push(new THREE.Vector3(mat.elements[12], mat.elements[13], mat.elements[14]));
+      }
+    });
+    expect(visiblePositions.length).toBeGreaterThan(100);
+    for (let i = 1; i < Math.min(20, visiblePositions.length); i++) {
+      expect(visiblePositions[i]!.distanceTo(visiblePositions[i - 1]!)).toBeGreaterThan(0.18);
+    }
+  });
+
+  it('proves BPB (347 km, GHY-AGTL) InstancedMesh counts, frustumCulled, boundingSpheres, and local rail/sleeper/ballast/deck/canopy placement', () => {
+    const sceneData = buildCorridorTrackSceneData(
+      ghyAgtlDataset.corridor,
+      ghyAgtlDataset.stations
+    );
+    const sleeperGeo = new THREE.BoxGeometry(0.26, 0.042, 0.075);
+    const sleeperMat = new THREE.MeshStandardMaterial();
+
+    const mainSleeperMesh = new THREE.InstancedMesh(
+      sleeperGeo,
+      sleeperMat,
+      sceneData.trackBudgets.mainlineSleeperCount * 2
+    );
+    mainSleeperMesh.frustumCulled = false;
+    forEachMainlineSleeperMatrix(
+      sceneData.baseCurve,
+      sceneData.trackBudgets.mainlineSleeperCount,
+      (idx, mat) => mainSleeperMesh.setMatrixAt(idx, mat)
+    );
+    mainSleeperMesh.instanceMatrix.needsUpdate = true;
+
+    const turnoutSleeperMesh = new THREE.InstancedMesh(
+      sleeperGeo,
+      sleeperMat,
+      sceneData.turnoutSleeperMatrices.length
+    );
+    turnoutSleeperMesh.frustumCulled = false;
+    sceneData.turnoutSleeperMatrices.forEach((m, i) => turnoutSleeperMesh.setMatrixAt(i, m));
+    turnoutSleeperMesh.instanceMatrix.needsUpdate = true;
+
+    const bpb = ghyAgtlDataset.stations.find((s) => s.code === 'BPB')!;
+    const bpbSample = sampleRouteAtKm(
+      sceneData.baseCurve,
+      bpb.distanceKm,
+      ghyAgtlDataset.corridor.totalDistanceKm,
+      'DOWN',
+      0
+    );
+    const bpbOrigin = new THREE.Vector3(
+      bpbSample.position.x,
+      bpbSample.position.y,
+      bpbSample.position.z
+    );
+
+    const countNearBpb = (geo: THREE.BufferGeometry) => {
+      const pos = geo.getAttribute('position');
+      let count = 0;
+      let minRelY = Infinity;
+      let maxRelY = -Infinity;
+      for (let i = 0; i < pos.count; i++) {
+        const dx = pos.getX(i) - bpbOrigin.x;
+        const dz = pos.getZ(i) - bpbOrigin.z;
+        if (dx * dx + dz * dz <= 64) {
+          count++;
+          const relY = pos.getY(i) - bpbOrigin.y;
+          if (relY < minRelY) minRelY = relY;
+          if (relY > maxRelY) maxRelY = relY;
+        }
+      }
+      return { count, minRelY, maxRelY };
+    };
+
+    const countSleepersNearBpb = (mesh: THREE.InstancedMesh) => {
+      const m = new THREE.Matrix4();
+      const p = new THREE.Vector3();
+      let count = 0;
+      let minRelY = Infinity;
+      let maxRelY = -Infinity;
+      for (let i = 0; i < mesh.count; i++) {
+        mesh.getMatrixAt(i, m);
+        p.setFromMatrixPosition(m);
+        const dx = p.x - bpbOrigin.x;
+        const dz = p.z - bpbOrigin.z;
+        if (dx * dx + dz * dz <= 64) {
+          count++;
+          const relY = p.y - bpbOrigin.y;
+          if (relY < minRelY) minRelY = relY;
+          if (relY > maxRelY) maxRelY = relY;
+        }
+      }
+      return { count, minRelY, maxRelY };
+    };
+
+    const mainSleeperNear = countSleepersNearBpb(mainSleeperMesh);
+    const turnoutSleeperNear = countSleepersNearBpb(turnoutSleeperMesh);
+    const downRailNear = countNearBpb(sceneData.trackGeometries.downRailL);
+    const upRailNear = countNearBpb(sceneData.trackGeometries.upRailR);
+    const turnoutRailNear = countNearBpb(sceneData.trackGeometries.turnoutRails);
+    const downBedNear = countNearBpb(sceneData.trackGeometries.downBed);
+    const turnoutBedNear = countNearBpb(sceneData.trackGeometries.turnoutBallast);
+    const bpbDeckNear = countNearBpb(sceneData.trackGeometries.stationDeckByCode['BPB']!);
+    const canopyNear = countNearBpb(sceneData.trackGeometries.stationCanopies);
+
+    expect(mainSleeperMesh.count).toBe(sceneData.trackBudgets.mainlineSleeperCount * 2);
+    expect(mainSleeperMesh.frustumCulled).toBe(false);
+    expect(turnoutSleeperMesh.count).toBeGreaterThan(0);
+    expect(turnoutSleeperMesh.frustumCulled).toBe(false);
+    expect(mainSleeperNear.count).toBeGreaterThan(50);
+    expect(turnoutSleeperNear.count).toBeGreaterThan(50);
+    expect(downRailNear.count).toBeGreaterThan(50);
+    expect(upRailNear.count).toBeGreaterThan(50);
+    expect(turnoutRailNear.count).toBeGreaterThan(100);
+    expect(downBedNear.count).toBeGreaterThan(50);
+    expect(turnoutBedNear.count).toBeGreaterThan(100);
+    expect(bpbDeckNear.count).toBeGreaterThan(100);
+    expect(canopyNear.count).toBeGreaterThan(100);
+
+    // Check spheres enclose BPB yard, spline stays strictly above India landmass (-0.04), and no deck/canopy overlaps rail Y band
+    expect(bpbOrigin.y).toBeGreaterThanOrEqual(0.14);
+    expect(downRailNear.minRelY + bpbOrigin.y).toBeGreaterThan(0.18);
+    expect(mainSleeperNear.minRelY + bpbOrigin.y).toBeGreaterThan(0.18);
+    expect(
+      sceneData.trackGeometries.downRailL.boundingSphere!.distanceToPoint(bpbOrigin)
+    ).toBeLessThanOrEqual(0.5);
+    expect(
+      sceneData.trackGeometries.turnoutRails.boundingSphere!.distanceToPoint(bpbOrigin)
+    ).toBeLessThanOrEqual(0.5);
+    expect(canopyNear.minRelY).toBeGreaterThan(0.45);
+    expect(bpbDeckNear.minRelY).toBeGreaterThanOrEqual(0.059);
+
+    sleeperGeo.dispose();
+    sleeperMat.dispose();
+    Object.values(sceneData.trackGeometries).forEach((g) => {
+      if (g instanceof THREE.BufferGeometry) g.dispose();
+      else Object.values(g).forEach((dg) => dg.dispose());
+    });
+  });
+
+  it('keeps SBC-MAS OHE gantry budget at 260 while scaling MAS-CBE and UBL-BGM to uniform ~5.13 wu world-space portal spacing', () => {
+    const measureMainlineSpacing = (corridorData: CorridorDataset) => {
+      const sceneData = buildCorridorTrackSceneData(
+        corridorData.corridor,
+        corridorData.stations
+      );
+      const arcLen = sceneData.baseCurve.getLength();
+      const count = sceneData.trackBudgets.mainlineGantryCount;
+      const p0 = new THREE.Vector3();
+      const p1 = new THREE.Vector3();
+      const gaps: number[] = [];
+      for (let i = 0; i < count - 1; i++) {
+        sceneData.baseCurve.getPointAt((i + 0.5) / count, p0);
+        sceneData.baseCurve.getPointAt((i + 1.5) / count, p1);
+        gaps.push(p0.distanceTo(p1));
+      }
+      Object.values(sceneData.trackGeometries).forEach((g) => {
+        if (g instanceof THREE.BufferGeometry) g.dispose();
+        else Object.values(g).forEach((dg) => dg.dispose());
+      });
+      return {
+        isBaseline: sceneData.trackBudgets.isBaselineSbcMas,
+        count,
+        arcLen,
+        avgWu: gaps.reduce((sum, v) => sum + v, 0) / gaps.length,
+        minWu: Math.min(...gaps),
+        maxWu: Math.max(...gaps),
+      };
+    };
+
+    const sbcMasStats = measureMainlineSpacing(dataset);
+    expect(sbcMasStats.isBaseline).toBe(true);
+    expect(sbcMasStats.count).toBe(260);
+    expect(sbcMasStats.avgWu).toBeGreaterThanOrEqual(5.0);
+    expect(sbcMasStats.avgWu).toBeLessThanOrEqual(5.25);
+
+    const masCbeStats = measureMainlineSpacing(masCbeDataset);
+    expect(masCbeStats.isBaseline).toBe(false);
+    expect(masCbeStats.count).toBe(Math.round(masCbeStats.arcLen / 5.13));
+    expect(masCbeStats.minWu).toBeGreaterThanOrEqual(5.0);
+    expect(masCbeStats.maxWu).toBeLessThanOrEqual(5.25);
+    expect(masCbeStats.avgWu).toBeCloseTo(5.13, 1);
+
+    const ublBgmStats = measureMainlineSpacing(ublBgmDataset);
+    expect(ublBgmStats.isBaseline).toBe(false);
+    expect(ublBgmStats.count).toBe(Math.round(ublBgmStats.arcLen / 5.13));
+    expect(ublBgmStats.minWu).toBeGreaterThanOrEqual(5.0);
+    expect(ublBgmStats.maxWu).toBeLessThanOrEqual(5.25);
+    expect(ublBgmStats.avgWu).toBeCloseTo(5.13, 1);
+  }, 15_000);
+
+  it('keeps short-branch OHE portals uncrowded and renders 4-PF junction bidirectional diamond crossovers', () => {
+    const shortCurve = buildCorridorCurve([
+      { lat: 17.0537, lng: 82.1691, worldX: 0, worldY: 0.12, worldZ: 0 },
+      { lat: 16.952, lng: 82.256, worldX: 40, worldY: 0.12, worldZ: 40 },
+    ]);
+    const shortBudgets = computeTrackRenderBudgets('SHORT-BRANCH', 48, shortCurve.getLength());
+    const bwtStation = dataset.stations.find((s) => s.code === 'BWT')!; // 4 PF JCN
+    const bwtLayout = computeStationTrackLayout(bwtStation, dataset.corridor.totalDistanceKm, dataset.stations);
+    const shortPortals = buildOhePortalMatrices(
+      shortCurve,
+      { id: 'SHORT-BRANCH', name: 'Short Branch', zones: ['SCR'], totalDistanceKm: 48, waypoints: [] },
+      [bwtLayout],
+      shortBudgets.mainlineGantryCount
+    );
+    const wuPerKm = shortCurve.getLength() / 48;
+    const sortedKms = [...shortPortals.portalKms].sort((a, b) => a - b);
+    expect(sortedKms.length).toBeLessThanOrEqual(16);
+    for (let i = 1; i < sortedKms.length; i++) {
+      expect((sortedKms[i]! - sortedKms[i - 1]!) * wuPerKm).toBeGreaterThanOrEqual(4.8);
+    }
+
+    // Verify 4-PF junctions (BWT) render full bidirectional diamond crossover diagonals
+    const bwtCrossovers = computeMultiPlatformCrossoverSegments(bwtLayout);
+    expect(bwtCrossovers).toHaveLength(4);
+    expect(bwtCrossovers.some((s) => s.fromOffset < 0 && s.toOffset > 0)).toBe(true);
+    expect(bwtCrossovers.some((s) => s.fromOffset > 0 && s.toOffset < 0)).toBe(true);
+  });
+
+  it('keeps SBC-TK-ASK SBC throat free of diagonal reversals, stacked sleepers, and terminal stub cutoffs', () => {
+    const wps = sbcTkAskDataset.corridor.waypoints;
+    for (let i = 1; i < wps.length - 1; i++) {
+      const a = wps[i - 1]!;
+      const b = wps[i]!;
+      const c = wps[i + 1]!;
+      const v1x = b.worldX - a.worldX;
+      const v1z = b.worldZ - a.worldZ;
+      const v2x = c.worldX - b.worldX;
+      const v2z = c.worldZ - b.worldZ;
+      const dot = (v1x * v2x + v1z * v2z) / (Math.hypot(v1x, v1z) * Math.hypot(v2x, v2z));
+      expect(dot).toBeGreaterThan(0.5);
+    }
+
+    const sceneData = buildCorridorTrackSceneData(
+      sbcTkAskDataset.corridor,
+      sbcTkAskDataset.stations
+    );
+    expect(sceneData.trackGeometries.junctionSpurBallast.attributes.position?.count ?? 0).toBe(0);
+
+    const sbcOrigin = new THREE.Vector3(wps[0]!.worldX, wps[0]!.worldY, wps[0]!.worldZ);
+    const mainNear: THREE.Vector3[] = [];
+    forEachMainlineSleeperMatrix(
+      sceneData.baseCurve,
+      sceneData.trackBudgets.mainlineSleeperCount,
+      (_idx, m) => {
+        const pos = new THREE.Vector3().setFromMatrixPosition(m);
+        if (pos.y > -50 && pos.distanceTo(sbcOrigin) < 55) {
+          mainNear.push(pos);
+        }
+      }
+    );
+    const turnNear: THREE.Vector3[] = [];
+    for (const m of sceneData.turnoutSleeperMatrices) {
+      const pos = new THREE.Vector3().setFromMatrixPosition(m);
+      if (pos.distanceTo(sbcOrigin) < 55) {
+        turnNear.push(pos);
+      }
+    }
+
+    expect(turnNear.length).toBeGreaterThan(100);
+    const cellSize = 0.2;
+    const grid = new Map<string, THREE.Vector3[]>();
+    const addToGrid = (pt: THREE.Vector3) => {
+      const k = `${Math.floor(pt.x / cellSize)},${Math.floor(pt.z / cellSize)}`;
+      const bucket = grid.get(k);
+      if (bucket) bucket.push(pt);
+      else grid.set(k, [pt]);
+    };
+    let minPairDistSq = Infinity;
+    const checkAgainstGrid = (pt: THREE.Vector3) => {
+      const cx = Math.floor(pt.x / cellSize);
+      const cz = Math.floor(pt.z / cellSize);
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dz = -1; dz <= 1; dz++) {
+          const bucket = grid.get(`${cx + dx},${cz + dz}`);
+          if (!bucket) continue;
+          for (const other of bucket) {
+            const dSq = pt.distanceToSquared(other);
+            if (dSq < minPairDistSq) minPairDistSq = dSq;
+          }
+        }
+      }
+    };
+    for (const a of mainNear) addToGrid(a);
+    for (const b of turnNear) {
+      checkAgainstGrid(b);
+      addToGrid(b);
+    }
+    expect(minPairDistSq).toBeGreaterThanOrEqual(0.14 * 0.14);
+    for (const g of Object.values(sceneData.trackGeometries)) {
+      if (g instanceof THREE.BufferGeometry) g.dispose();
+    }
+    for (const g of Object.values(sceneData.trackGeometries.stationDeckByCode)) {
+      g.dispose();
+    }
+  }, 25_000);
 });

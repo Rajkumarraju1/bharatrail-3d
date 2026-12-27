@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "RRB-BDVT-SMET",
+    "name": "Birur Jn – Bhadravati – Shivamogga Town Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 63,
+    "waypoints": [
+      {
+        "lat": 13.5964,
+        "lng": 75.9746,
+        "worldX": -1297.06,
+        "worldY": 6.27,
+        "worldZ": -262.42
+      },
+      {
+        "lat": 13.6329,
+        "lng": 75.9211,
+        "worldX": -1319.99,
+        "worldY": 5.93,
+        "worldZ": -278.48
+      },
+      {
+        "lat": 13.6695,
+        "lng": 75.8675,
+        "worldX": -1342.97,
+        "worldY": 5.6,
+        "worldZ": -294.58
+      },
+      {
+        "lat": 13.706,
+        "lng": 75.814,
+        "worldX": -1365.91,
+        "worldY": 5.26,
+        "worldZ": -310.64
+      },
+      {
+        "lat": 13.7513,
+        "lng": 75.7767,
+        "worldX": -1381.9,
+        "worldY": 5.02,
+        "worldZ": -330.57
+      },
+      {
+        "lat": 13.7967,
+        "lng": 75.7393,
+        "worldX": -1397.94,
+        "worldY": 4.76,
+        "worldZ": -350.55
+      },
+      {
+        "lat": 13.842,
+        "lng": 75.702,
+        "worldX": -1413.93,
+        "worldY": 4.51,
+        "worldZ": -370.48
+      },
+      {
+        "lat": 13.8707,
+        "lng": 75.6597,
+        "worldX": -1432.06,
+        "worldY": 4.43,
+        "worldZ": -383.11
+      },
+      {
+        "lat": 13.8993,
+        "lng": 75.6173,
+        "worldX": -1450.24,
+        "worldY": 4.35,
+        "worldZ": -395.69
+      },
+      {
+        "lat": 13.928,
+        "lng": 75.575,
+        "worldX": -1468.38,
+        "worldY": 4.27,
+        "worldZ": -408.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RRB",
+      "name": "Birur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.5964,
+      "lng": 75.9746,
+      "elevationM": 836
+    },
+    {
+      "code": "TKE",
+      "name": "Tarikere",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.706,
+      "lng": 75.814,
+      "elevationM": 702
+    },
+    {
+      "code": "BDVT",
+      "name": "Bhadravati",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.842,
+      "lng": 75.702,
+      "elevationM": 602
+    },
+    {
+      "code": "SMET",
+      "name": "Shivamogga Town",
+      "distanceKm": 63,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.928,
+      "lng": 75.575,
+      "elevationM": 569
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16227",
+      "name": "Mysuru–Talguppa Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RRB",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMET",
+          "arr": "07:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 63,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16228",
+      "name": "Talguppa–Mysuru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SMET",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 63,
+          "platform": 2
+        },
+        {
+          "stationCode": "RRB",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16581",
+      "name": "Yesvantpur–Shivamogga Town Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RRB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMET",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 63,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16582",
+      "name": "Shivamogga Town–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SMET",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 63,
+          "platform": 2
+        },
+        {
+          "stationCode": "RRB",
+          "arr": "01:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56275",
+      "name": "Mysuru–Shivamogga Town Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RRB",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SMET",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 63,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56276",
+      "name": "Shivamogga Town–Mysuru Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SMET",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 63,
+          "platform": 4
+        },
+        {
+          "stationCode": "RRB",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

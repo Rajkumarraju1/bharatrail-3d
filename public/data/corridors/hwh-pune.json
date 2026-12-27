@@ -1,0 +1,448 @@
+{
+  "corridor": {
+    "id": "HWH-PUNE",
+    "name": "Howrah – Pune Corridor",
+    "zones": [
+      "SER",
+      "SECR",
+      "CR"
+    ],
+    "totalDistanceKm": 2022,
+    "waypoints": [
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.7689,
+        "lng": 86.1972,
+        "worldX": 3085.6,
+        "worldY": 1.19,
+        "worldZ": -4298.32
+      },
+      {
+        "lat": 22.2279,
+        "lng": 84.8628,
+        "worldX": 2513.52,
+        "worldY": 1.64,
+        "worldZ": -4060.28
+      },
+      {
+        "lat": 21.8559,
+        "lng": 84.0273,
+        "worldX": 2155.32,
+        "worldY": 1.65,
+        "worldZ": -3896.6
+      },
+      {
+        "lat": 22.0626,
+        "lng": 82.1642,
+        "worldX": 1356.56,
+        "worldY": 1.96,
+        "worldZ": -3987.54
+      },
+      {
+        "lat": 21.2571,
+        "lng": 81.6295,
+        "worldX": 1127.33,
+        "worldY": 2.23,
+        "worldZ": -3633.12
+      },
+      {
+        "lat": 21.1966,
+        "lng": 81.2923,
+        "worldX": 982.76,
+        "worldY": 2.29,
+        "worldZ": -3606.5
+      },
+      {
+        "lat": 21.4549,
+        "lng": 80.1961,
+        "worldX": 512.8,
+        "worldY": 2.34,
+        "worldZ": -3720.16
+      },
+      {
+        "lat": 21.1517,
+        "lng": 79.0887,
+        "worldX": 38.03,
+        "worldY": 2.32,
+        "worldZ": -3586.75
+      },
+      {
+        "lat": 20.8588,
+        "lng": 77.7433,
+        "worldX": -538.78,
+        "worldY": 2.25,
+        "worldZ": -3457.87
+      },
+      {
+        "lat": 20.7069,
+        "lng": 77.0079,
+        "worldX": -854.06,
+        "worldY": 2.11,
+        "worldZ": -3391.04
+      },
+      {
+        "lat": 21.0456,
+        "lng": 75.7882,
+        "worldX": -1376.97,
+        "worldY": 1.57,
+        "worldZ": -3540.06
+      },
+      {
+        "lat": 20.2512,
+        "lng": 74.4397,
+        "worldX": -1955.1,
+        "worldY": 4.33,
+        "worldZ": -3190.53
+      },
+      {
+        "lat": 19.8825,
+        "lng": 74.4775,
+        "worldX": -1938.9,
+        "worldY": 3.79,
+        "worldZ": -3028.3
+      },
+      {
+        "lat": 19.0825,
+        "lng": 74.7165,
+        "worldX": -1836.43,
+        "worldY": 4.87,
+        "worldZ": -2676.3
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 116,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "TATA",
+      "name": "Tatanagar Junction",
+      "distanceKm": 251,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7689,
+      "lng": 86.1972,
+      "elevationM": 159
+    },
+    {
+      "code": "ROU",
+      "name": "Rourkela Junction",
+      "distanceKm": 415,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.2279,
+      "lng": 84.8628,
+      "elevationM": 219
+    },
+    {
+      "code": "JSG",
+      "name": "Jharsuguda Junction",
+      "distanceKm": 516,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8559,
+      "lng": 84.0273,
+      "elevationM": 220
+    },
+    {
+      "code": "BSP",
+      "name": "Bilaspur Junction",
+      "distanceKm": 720,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.0626,
+      "lng": 82.1642,
+      "elevationM": 262
+    },
+    {
+      "code": "R",
+      "name": "Raipur Junction",
+      "distanceKm": 830,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.2571,
+      "lng": 81.6295,
+      "elevationM": 298
+    },
+    {
+      "code": "DURG",
+      "name": "Durg Junction",
+      "distanceKm": 867,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.1966,
+      "lng": 81.2923,
+      "elevationM": 305
+    },
+    {
+      "code": "G",
+      "name": "Gondia Junction",
+      "distanceKm": 1001,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.4549,
+      "lng": 80.1961,
+      "elevationM": 312
+    },
+    {
+      "code": "NGP",
+      "name": "Nagpur Junction",
+      "distanceKm": 1131,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.1517,
+      "lng": 79.0887,
+      "elevationM": 310
+    },
+    {
+      "code": "BD",
+      "name": "Badnera Junction",
+      "distanceKm": 1305,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.8588,
+      "lng": 77.7433,
+      "elevationM": 300
+    },
+    {
+      "code": "AK",
+      "name": "Akola Junction",
+      "distanceKm": 1384,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.7069,
+      "lng": 77.0079,
+      "elevationM": 282
+    },
+    {
+      "code": "BSL",
+      "name": "Bhusaval Junction",
+      "distanceKm": 1524,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.0456,
+      "lng": 75.7882,
+      "elevationM": 209
+    },
+    {
+      "code": "MMR",
+      "name": "Manmad Junction",
+      "distanceKm": 1708,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2512,
+      "lng": 74.4397,
+      "elevationM": 577
+    },
+    {
+      "code": "KPG",
+      "name": "Kopargaon",
+      "distanceKm": 1750,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.8825,
+      "lng": 74.4775,
+      "elevationM": 505
+    },
+    {
+      "code": "ANG",
+      "name": "Ahmadnagar",
+      "distanceKm": 1862,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.0825,
+      "lng": 74.7165,
+      "elevationM": 649
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 1946,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 2022,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20825",
+      "name": "Howrah–Pune Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "05:35", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KGP", "arr": "06:52", "dep": "06:55", "haltMins": 3, "distanceKm": 116, "platform": 1 },
+        { "stationCode": "TATA", "arr": "08:25", "dep": "08:30", "haltMins": 5, "distanceKm": 251, "platform": 1 },
+        { "stationCode": "ROU", "arr": "10:15", "dep": "10:18", "haltMins": 3, "distanceKm": 415, "platform": 1 },
+        { "stationCode": "BSP", "arr": "13:20", "dep": "13:25", "haltMins": 5, "distanceKm": 720, "platform": 1 },
+        { "stationCode": "R", "arr": "14:40", "dep": "14:45", "haltMins": 5, "distanceKm": 830, "platform": 1 },
+        { "stationCode": "NGP", "arr": "17:45", "dep": "17:50", "haltMins": 5, "distanceKm": 1131, "platform": 1 },
+        { "stationCode": "BSL", "arr": "21:45", "dep": "21:50", "haltMins": 5, "distanceKm": 1524, "platform": 1 },
+        { "stationCode": "MMR", "arr": "23:45", "dep": "23:48", "haltMins": 3, "distanceKm": 1708, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "03:10", "dep": null, "haltMins": 0, "distanceKm": 2022, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20826",
+      "name": "Pune–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "05:50", "haltMins": 0, "distanceKm": 2022, "platform": 2 },
+        { "stationCode": "MMR", "arr": "09:10", "dep": "09:13", "haltMins": 3, "distanceKm": 1708, "platform": 2 },
+        { "stationCode": "BSL", "arr": "11:10", "dep": "11:15", "haltMins": 5, "distanceKm": 1524, "platform": 2 },
+        { "stationCode": "NGP", "arr": "15:10", "dep": "15:15", "haltMins": 5, "distanceKm": 1131, "platform": 2 },
+        { "stationCode": "R", "arr": "18:15", "dep": "18:20", "haltMins": 5, "distanceKm": 830, "platform": 2 },
+        { "stationCode": "BSP", "arr": "19:35", "dep": "19:40", "haltMins": 5, "distanceKm": 720, "platform": 2 },
+        { "stationCode": "ROU", "arr": "22:45", "dep": "22:48", "haltMins": 3, "distanceKm": 415, "platform": 2 },
+        { "stationCode": "TATA", "arr": "00:35", "dep": "00:40", "haltMins": 5, "distanceKm": 251, "platform": 2 },
+        { "stationCode": "KGP", "arr": "02:10", "dep": "02:13", "haltMins": 3, "distanceKm": 116, "platform": 2 },
+        { "stationCode": "HWH", "arr": "03:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12222",
+      "name": "Howrah–Pune AC Duronto",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "08:20", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "TATA", "arr": "11:35", "dep": "11:40", "haltMins": 5, "distanceKm": 251, "platform": 3 },
+        { "stationCode": "BSP", "arr": "17:20", "dep": "17:30", "haltMins": 10, "distanceKm": 720, "platform": 3 },
+        { "stationCode": "NGP", "arr": "22:45", "dep": "22:55", "haltMins": 10, "distanceKm": 1131, "platform": 3 },
+        { "stationCode": "BSL", "arr": "03:45", "dep": "03:50", "haltMins": 5, "distanceKm": 1524, "platform": 3 },
+        { "stationCode": "DD", "arr": "09:50", "dep": "09:55", "haltMins": 5, "distanceKm": 1946, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "11:30", "dep": null, "haltMins": 0, "distanceKm": 2022, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12221",
+      "name": "Pune–Howrah AC Duronto",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "15:15", "haltMins": 0, "distanceKm": 2022, "platform": 4 },
+        { "stationCode": "DD", "arr": "16:35", "dep": "16:40", "haltMins": 5, "distanceKm": 1946, "platform": 2 },
+        { "stationCode": "BSL", "arr": "22:55", "dep": "23:00", "haltMins": 5, "distanceKm": 1524, "platform": 4 },
+        { "stationCode": "NGP", "arr": "03:50", "dep": "04:00", "haltMins": 10, "distanceKm": 1131, "platform": 4 },
+        { "stationCode": "BSP", "arr": "09:20", "dep": "09:30", "haltMins": 10, "distanceKm": 720, "platform": 4 },
+        { "stationCode": "TATA", "arr": "15:15", "dep": "15:20", "haltMins": 5, "distanceKm": 251, "platform": 4 },
+        { "stationCode": "HWH", "arr": "18:25", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12130",
+      "name": "Howrah–Pune Azad Hind Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "22:10", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "KGP", "arr": "23:55", "dep": "00:00", "haltMins": 5, "distanceKm": 116, "platform": 3 },
+        { "stationCode": "TATA", "arr": "01:55", "dep": "02:02", "haltMins": 7, "distanceKm": 251, "platform": 5 },
+        { "stationCode": "ROU", "arr": "04:18", "dep": "04:23", "haltMins": 5, "distanceKm": 415, "platform": 3 },
+        { "stationCode": "JSG", "arr": "05:50", "dep": "05:55", "haltMins": 5, "distanceKm": 516, "platform": 1 },
+        { "stationCode": "BSP", "arr": "09:05", "dep": "09:15", "haltMins": 10, "distanceKm": 720, "platform": 5 },
+        { "stationCode": "R", "arr": "10:50", "dep": "10:55", "haltMins": 5, "distanceKm": 830, "platform": 3 },
+        { "stationCode": "DURG", "arr": "11:40", "dep": "11:45", "haltMins": 5, "distanceKm": 867, "platform": 1 },
+        { "stationCode": "G", "arr": "13:35", "dep": "13:40", "haltMins": 5, "distanceKm": 1001, "platform": 1 },
+        { "stationCode": "NGP", "arr": "15:35", "dep": "15:45", "haltMins": 10, "distanceKm": 1131, "platform": 5 },
+        { "stationCode": "BD", "arr": "18:10", "dep": "18:13", "haltMins": 3, "distanceKm": 1305, "platform": 1 },
+        { "stationCode": "AK", "arr": "19:20", "dep": "19:23", "haltMins": 3, "distanceKm": 1384, "platform": 1 },
+        { "stationCode": "BSL", "arr": "21:20", "dep": "21:30", "haltMins": 10, "distanceKm": 1524, "platform": 5 },
+        { "stationCode": "MMR", "arr": "00:05", "dep": "00:10", "haltMins": 5, "distanceKm": 1708, "platform": 3 },
+        { "stationCode": "KPG", "arr": "00:50", "dep": "00:52", "haltMins": 2, "distanceKm": 1750, "platform": 1 },
+        { "stationCode": "ANG", "arr": "02:35", "dep": "02:38", "haltMins": 3, "distanceKm": 1862, "platform": 1 },
+        { "stationCode": "DD", "arr": "04:15", "dep": "04:20", "haltMins": 5, "distanceKm": 1946, "platform": 3 },
+        { "stationCode": "PUNE", "arr": "07:10", "dep": null, "haltMins": 0, "distanceKm": 2022, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12129",
+      "name": "Pune–Howrah Azad Hind Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "18:35", "haltMins": 0, "distanceKm": 2022, "platform": 6 },
+        { "stationCode": "DD", "arr": "19:50", "dep": "19:55", "haltMins": 5, "distanceKm": 1946, "platform": 4 },
+        { "stationCode": "ANG", "arr": "21:20", "dep": "21:23", "haltMins": 3, "distanceKm": 1862, "platform": 2 },
+        { "stationCode": "KPG", "arr": "23:02", "dep": "23:04", "haltMins": 2, "distanceKm": 1750, "platform": 2 },
+        { "stationCode": "MMR", "arr": "23:55", "dep": "00:00", "haltMins": 5, "distanceKm": 1708, "platform": 4 },
+        { "stationCode": "BSL", "arr": "02:35", "dep": "02:45", "haltMins": 10, "distanceKm": 1524, "platform": 6 },
+        { "stationCode": "AK", "arr": "04:40", "dep": "04:43", "haltMins": 3, "distanceKm": 1384, "platform": 2 },
+        { "stationCode": "BD", "arr": "05:52", "dep": "05:55", "haltMins": 3, "distanceKm": 1305, "platform": 2 },
+        { "stationCode": "NGP", "arr": "08:30", "dep": "08:40", "haltMins": 10, "distanceKm": 1131, "platform": 6 },
+        { "stationCode": "G", "arr": "10:30", "dep": "10:35", "haltMins": 5, "distanceKm": 1001, "platform": 2 },
+        { "stationCode": "DURG", "arr": "12:25", "dep": "12:30", "haltMins": 5, "distanceKm": 867, "platform": 2 },
+        { "stationCode": "R", "arr": "13:15", "dep": "13:20", "haltMins": 5, "distanceKm": 830, "platform": 4 },
+        { "stationCode": "BSP", "arr": "15:00", "dep": "15:10", "haltMins": 10, "distanceKm": 720, "platform": 6 },
+        { "stationCode": "JSG", "arr": "18:10", "dep": "18:15", "haltMins": 5, "distanceKm": 516, "platform": 2 },
+        { "stationCode": "ROU", "arr": "19:45", "dep": "19:50", "haltMins": 5, "distanceKm": 415, "platform": 4 },
+        { "stationCode": "TATA", "arr": "22:05", "dep": "22:12", "haltMins": 7, "distanceKm": 251, "platform": 6 },
+        { "stationCode": "KGP", "arr": "00:15", "dep": "00:20", "haltMins": 5, "distanceKm": 116, "platform": 4 },
+        { "stationCode": "HWH", "arr": "03:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

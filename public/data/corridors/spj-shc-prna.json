@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "SPJ-SHC-PRNA",
+    "name": "Samastipur Jn – Khagaria Jn – Saharsa Jn – Purnia Jn Corridor",
+    "zones": [
+      "ECR",
+      "NFR"
+    ],
+    "totalDistanceKm": 243,
+    "waypoints": [
+      {
+        "lat": 25.862,
+        "lng": 85.782,
+        "worldX": 2907.6,
+        "worldY": 0.39,
+        "worldZ": -5659.28
+      },
+      {
+        "lat": 25.75,
+        "lng": 86.03,
+        "worldX": 3013.92,
+        "worldY": 0.36,
+        "worldZ": -5610
+      },
+      {
+        "lat": 25.72,
+        "lng": 86.22,
+        "worldX": 3095.38,
+        "worldY": 0.33,
+        "worldZ": -5596.8
+      },
+      {
+        "lat": 25.5015,
+        "lng": 86.473,
+        "worldX": 3203.85,
+        "worldY": 0.3,
+        "worldZ": -5500.66
+      },
+      {
+        "lat": 25.515,
+        "lng": 86.565,
+        "worldX": 3243.29,
+        "worldY": 0.29,
+        "worldZ": -5506.6
+      },
+      {
+        "lat": 25.725,
+        "lng": 86.585,
+        "worldX": 3251.86,
+        "worldY": 0.3,
+        "worldZ": -5599
+      },
+      {
+        "lat": 25.882,
+        "lng": 86.598,
+        "worldX": 3257.44,
+        "worldY": 0.32,
+        "worldZ": -5668.08
+      },
+      {
+        "lat": 25.92,
+        "lng": 86.79,
+        "worldX": 3339.75,
+        "worldY": 0.32,
+        "worldZ": -5684.8
+      },
+      {
+        "lat": 25.9,
+        "lng": 86.99,
+        "worldX": 3425.5,
+        "worldY": 0.31,
+        "worldZ": -5676
+      },
+      {
+        "lat": 25.89,
+        "lng": 87.17,
+        "worldX": 3502.67,
+        "worldY": 0.3,
+        "worldZ": -5671.6
+      },
+      {
+        "lat": 25.778,
+        "lng": 87.475,
+        "worldX": 3633.43,
+        "worldY": 0.28,
+        "worldZ": -5622.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SPJ",
+      "name": "Samastipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 25.862,
+      "lng": 85.782,
+      "elevationM": 52
+    },
+    {
+      "code": "ROA",
+      "name": "Rusera Ghat",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.75,
+      "lng": 86.03,
+      "elevationM": 48
+    },
+    {
+      "code": "HSQ",
+      "name": "Hasanpur Road",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.72,
+      "lng": 86.22,
+      "elevationM": 44
+    },
+    {
+      "code": "KGG",
+      "name": "Khagaria Junction",
+      "distanceKm": 95,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.5015,
+      "lng": 86.473,
+      "elevationM": 40
+    },
+    {
+      "code": "MNE",
+      "name": "Mansi Junction",
+      "distanceKm": 112,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.515,
+      "lng": 86.565,
+      "elevationM": 39
+    },
+    {
+      "code": "SBV",
+      "name": "Simri Bakhtiyarpur",
+      "distanceKm": 129,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.725,
+      "lng": 86.585,
+      "elevationM": 40
+    },
+    {
+      "code": "SHC",
+      "name": "Saharsa Junction",
+      "distanceKm": 146,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 25.882,
+      "lng": 86.598,
+      "elevationM": 42
+    },
+    {
+      "code": "DMH",
+      "name": "Dauram Madhepura",
+      "distanceKm": 167,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.92,
+      "lng": 86.79,
+      "elevationM": 42
+    },
+    {
+      "code": "MRL",
+      "name": "Murliganj",
+      "distanceKm": 187,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.9,
+      "lng": 86.99,
+      "elevationM": 41
+    },
+    {
+      "code": "BNMK",
+      "name": "Banmankhi Junction",
+      "distanceKm": 207,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.89,
+      "lng": 87.17,
+      "elevationM": 40
+    },
+    {
+      "code": "PRNA",
+      "name": "Purnia Junction",
+      "distanceKm": 243,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.778,
+      "lng": 87.475,
+      "elevationM": 38
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15279",
+      "name": "Saharsa–Anand Vihar Poorabiya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SPJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRNA",
+          "arr": "19:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 243,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15280",
+      "name": "Anand Vihar–Saharsa Poorabiya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRNA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 243,
+          "platform": 2
+        },
+        {
+          "stationCode": "SPJ",
+          "arr": "20:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13205",
+      "name": "Saharsa–Patliputra Janhit Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SPJ",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PRNA",
+          "arr": "03:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 243,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13206",
+      "name": "Patliputra–Saharsa Janhit Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRNA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 243,
+          "platform": 2
+        },
+        {
+          "stationCode": "SPJ",
+          "arr": "03:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14617",
+      "name": "Banmankhi–Amritsar Jansewa Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SPJ",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PRNA",
+          "arr": "04:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 243,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14618",
+      "name": "Amritsar–Banmankhi Jansewa Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PRNA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 243,
+          "platform": 4
+        },
+        {
+          "stationCode": "SPJ",
+          "arr": "04:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

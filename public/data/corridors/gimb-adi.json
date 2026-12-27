@@ -1,0 +1,566 @@
+{
+  "corridor": {
+    "id": "GIMB-ADI",
+    "name": "Gandhidham – Ahmedabad Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 300,
+    "waypoints": [
+      {
+        "lat": 23.0753,
+        "lng": 70.1337,
+        "worldX": -3801.19,
+        "worldY": 0.2,
+        "worldZ": -4433.13
+      },
+      {
+        "lat": 23.2952,
+        "lng": 70.3418,
+        "worldX": -3711.97,
+        "worldY": 0.32,
+        "worldZ": -4529.89
+      },
+      {
+        "lat": 23.3016,
+        "lng": 70.506,
+        "worldX": -3641.57,
+        "worldY": 0.16,
+        "worldZ": -4532.7
+      },
+      {
+        "lat": 23.2185,
+        "lng": 70.658,
+        "worldX": -3576.41,
+        "worldY": 0.09,
+        "worldZ": -4496.14
+      },
+      {
+        "lat": 23.0897,
+        "lng": 70.7525,
+        "worldX": -3535.89,
+        "worldY": 0.14,
+        "worldZ": -4439.47
+      },
+      {
+        "lat": 23.0125,
+        "lng": 71.1825,
+        "worldX": -3351.54,
+        "worldY": 0.33,
+        "worldZ": -4405.5
+      },
+      {
+        "lat": 22.9965,
+        "lng": 71.4665,
+        "worldX": -3229.78,
+        "worldY": 0.36,
+        "worldZ": -4398.46
+      },
+      {
+        "lat": 23.1229,
+        "lng": 72.0545,
+        "worldX": -2977.69,
+        "worldY": 0.21,
+        "worldZ": -4454.08
+      },
+      {
+        "lat": 22.9925,
+        "lng": 72.3785,
+        "worldX": -2838.79,
+        "worldY": 0.31,
+        "worldZ": -4396.7
+      },
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GIMB",
+      "name": "Gandhidham Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.0753,
+      "lng": 70.1337,
+      "elevationM": 27
+    },
+    {
+      "code": "BCOB",
+      "name": "Bhachau",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.2952,
+      "lng": 70.3418,
+      "elevationM": 42
+    },
+    {
+      "code": "SIOB",
+      "name": "Samakhiali Junction",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.3016,
+      "lng": 70.506,
+      "elevationM": 22
+    },
+    {
+      "code": "MALB",
+      "name": "Maliya Miyana Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.0897,
+      "lng": 70.7525,
+      "elevationM": 18
+    },
+    {
+      "code": "HVD",
+      "name": "Halvad",
+      "distanceKm": 141,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.0125,
+      "lng": 71.1825,
+      "elevationM": 44
+    },
+    {
+      "code": "DHG",
+      "name": "Dhrangadhra Junction",
+      "distanceKm": 171,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.9965,
+      "lng": 71.4665,
+      "elevationM": 48
+    },
+    {
+      "code": "VG",
+      "name": "Viramgam Junction",
+      "distanceKm": 235,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1229,
+      "lng": 72.0545,
+      "elevationM": 28
+    },
+    {
+      "code": "SAU",
+      "name": "Sanand",
+      "distanceKm": 272,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.9925,
+      "lng": 72.3785,
+      "elevationM": 41
+    },
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 300,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20933",
+      "name": "Gandhidham–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "06:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "06:52",
+          "dep": "06:54",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "MALB",
+          "arr": "07:18",
+          "dep": "07:20",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHG",
+          "arr": "08:08",
+          "dep": "08:10",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 1
+        },
+        {
+          "stationCode": "VG",
+          "arr": "08:52",
+          "dep": "08:56",
+          "haltMins": 4,
+          "distanceKm": 235,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "09:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 300,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20934",
+      "name": "Ahmedabad–Gandhidham Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 300,
+          "platform": 2
+        },
+        {
+          "stationCode": "VG",
+          "arr": "16:58",
+          "dep": "17:02",
+          "haltMins": 4,
+          "distanceKm": 235,
+          "platform": 2
+        },
+        {
+          "stationCode": "DHG",
+          "arr": "17:44",
+          "dep": "17:46",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALB",
+          "arr": "18:36",
+          "dep": "18:38",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "19:02",
+          "dep": "19:04",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "19:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12959",
+      "name": "Gandhidham–Ahmedabad Kutch Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 3
+        },
+        {
+          "stationCode": "MALB",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHG",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 3
+        },
+        {
+          "stationCode": "VG",
+          "arr": "01:48",
+          "dep": "01:52",
+          "haltMins": 4,
+          "distanceKm": 235,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 300,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12960",
+      "name": "Ahmedabad–Gandhidham Kutch Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 300,
+          "platform": 4
+        },
+        {
+          "stationCode": "VG",
+          "arr": "23:18",
+          "dep": "23:22",
+          "haltMins": 4,
+          "distanceKm": 235,
+          "platform": 4
+        },
+        {
+          "stationCode": "DHG",
+          "arr": "00:10",
+          "dep": "00:12",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALB",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 4
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "01:38",
+          "dep": "01:40",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 4
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19405",
+      "name": "Gandhidham–Ahmedabad Saurashtra-Kutch Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "21:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BCOB",
+          "arr": "22:26",
+          "dep": "22:28",
+          "haltMins": 2,
+          "distanceKm": 36,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "22:50",
+          "dep": "22:52",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "MALB",
+          "arr": "23:22",
+          "dep": "23:24",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 1
+        },
+        {
+          "stationCode": "HVD",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 141,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHG",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 1
+        },
+        {
+          "stationCode": "VG",
+          "arr": "01:18",
+          "dep": "01:22",
+          "haltMins": 4,
+          "distanceKm": 235,
+          "platform": 5
+        },
+        {
+          "stationCode": "SAU",
+          "arr": "01:52",
+          "dep": "01:54",
+          "haltMins": 2,
+          "distanceKm": 272,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "02:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 300,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "22952",
+      "name": "Ahmedabad–Gandhidham Kutch Superfast Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 300,
+          "platform": 6
+        },
+        {
+          "stationCode": "SAU",
+          "arr": "22:28",
+          "dep": "22:30",
+          "haltMins": 2,
+          "distanceKm": 272,
+          "platform": 2
+        },
+        {
+          "stationCode": "VG",
+          "arr": "23:02",
+          "dep": "23:06",
+          "haltMins": 4,
+          "distanceKm": 235,
+          "platform": 6
+        },
+        {
+          "stationCode": "DHG",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 171,
+          "platform": 3
+        },
+        {
+          "stationCode": "HVD",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 141,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALB",
+          "arr": "01:04",
+          "dep": "01:06",
+          "haltMins": 2,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "BCOB",
+          "arr": "02:02",
+          "dep": "02:04",
+          "haltMins": 2,
+          "distanceKm": 36,
+          "platform": 2
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

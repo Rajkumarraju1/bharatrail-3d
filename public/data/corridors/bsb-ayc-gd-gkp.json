@@ -1,0 +1,371 @@
+{
+  "corridor": {
+    "id": "BSB-AYC-GD-GKP",
+    "name": "Varanasi Jn – Ayodhya Cantt – Gonda Jn – Gorakhpur Jn Corridor",
+    "zones": [
+      "NR",
+      "NER"
+    ],
+    "totalDistanceKm": 438,
+    "waypoints": [
+      {
+        "lat": 25.325,
+        "lng": 82.988,
+        "worldX": 1709.75,
+        "worldY": 0.61,
+        "worldZ": -5423
+      },
+      {
+        "lat": 25.755,
+        "lng": 82.685,
+        "worldX": 1579.84,
+        "worldY": 0.64,
+        "worldZ": -5612.2
+      },
+      {
+        "lat": 26.055,
+        "lng": 82.685,
+        "worldX": 1579.84,
+        "worldY": 0.66,
+        "worldZ": -5744.2
+      },
+      {
+        "lat": 26.425,
+        "lng": 82.535,
+        "worldX": 1515.54,
+        "worldY": 0.7,
+        "worldZ": -5907
+      },
+      {
+        "lat": 26.765,
+        "lng": 82.135,
+        "worldX": 1344.05,
+        "worldY": 0.77,
+        "worldZ": -6056.6
+      },
+      {
+        "lat": 27.1338,
+        "lng": 81.9619,
+        "worldX": 1269.83,
+        "worldY": 0.84,
+        "worldZ": -6218.87
+      },
+      {
+        "lat": 27.43,
+        "lng": 82.18,
+        "worldX": 1363.34,
+        "worldY": 0.81,
+        "worldZ": -6349.2
+      },
+      {
+        "lat": 27.54,
+        "lng": 82.41,
+        "worldX": 1461.94,
+        "worldY": 0.78,
+        "worldZ": -6397.6
+      },
+      {
+        "lat": 27.5,
+        "lng": 82.82,
+        "worldX": 1637.72,
+        "worldY": 0.72,
+        "worldZ": -6380
+      },
+      {
+        "lat": 27.27,
+        "lng": 83.1,
+        "worldX": 1757.76,
+        "worldY": 0.67,
+        "worldZ": -6278.8
+      },
+      {
+        "lat": 27.1,
+        "lng": 83.28,
+        "worldX": 1834.93,
+        "worldY": 0.65,
+        "worldZ": -6204
+      },
+      {
+        "lat": 26.7591,
+        "lng": 83.3812,
+        "worldX": 1878.32,
+        "worldY": 0.61,
+        "worldZ": -6054
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BSB",
+      "name": "Varanasi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 25.325,
+      "lng": 82.988,
+      "elevationM": 81
+    },
+    {
+      "code": "JNU",
+      "name": "Jaunpur Junction",
+      "distanceKm": 58,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 25.755,
+      "lng": 82.685,
+      "elevationM": 85
+    },
+    {
+      "code": "SHG",
+      "name": "Shahganj Junction",
+      "distanceKm": 92,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.055,
+      "lng": 82.685,
+      "elevationM": 88
+    },
+    {
+      "code": "ABP",
+      "name": "Akbarpur Junction",
+      "distanceKm": 136,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.425,
+      "lng": 82.535,
+      "elevationM": 94
+    },
+    {
+      "code": "AYC",
+      "name": "Ayodhya Cantt",
+      "distanceKm": 196,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.765,
+      "lng": 82.135,
+      "elevationM": 102
+    },
+    {
+      "code": "GD",
+      "name": "Gonda Junction",
+      "distanceKm": 236,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1338,
+      "lng": 81.9619,
+      "elevationM": 112
+    },
+    {
+      "code": "BLP",
+      "name": "Balrampur",
+      "distanceKm": 278,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.43,
+      "lng": 82.18,
+      "elevationM": 108
+    },
+    {
+      "code": "TLR",
+      "name": "Tulsipur",
+      "distanceKm": 305,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.54,
+      "lng": 82.41,
+      "elevationM": 104
+    },
+    {
+      "code": "BNY",
+      "name": "Barhni",
+      "distanceKm": 345,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.5,
+      "lng": 82.82,
+      "elevationM": 96
+    },
+    {
+      "code": "SDDN",
+      "name": "Siddharthnagar",
+      "distanceKm": 372,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 27.27,
+      "lng": 83.1,
+      "elevationM": 90
+    },
+    {
+      "code": "ANDN",
+      "name": "Anand Nagar Junction",
+      "distanceKm": 396,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 27.1,
+      "lng": 83.28,
+      "elevationM": 86
+    },
+    {
+      "code": "GKP",
+      "name": "Gorakhpur Junction",
+      "distanceKm": 438,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.7591,
+      "lng": 83.3812,
+      "elevationM": 81
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14215",
+      "name": "Prayagraj Sangam–Lucknow Ganga Gomti Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BSB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GKP",
+          "arr": "22:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 438,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14216",
+      "name": "Lucknow–Prayagraj Sangam Ganga Gomti Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GKP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 438,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSB",
+          "arr": "22:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14203",
+      "name": "Varanasi–Lucknow Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BSB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GKP",
+          "arr": "06:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 438,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14204",
+      "name": "Lucknow–Varanasi Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GKP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 438,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSB",
+          "arr": "06:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15073",
+      "name": "Singrauli–Tanakpur Triveni Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GKP",
+          "arr": "07:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 438,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15074",
+      "name": "Tanakpur–Singrauli Triveni Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GKP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 438,
+          "platform": 4
+        },
+        {
+          "stationCode": "BSB",
+          "arr": "07:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

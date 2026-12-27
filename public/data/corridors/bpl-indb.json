@@ -1,0 +1,308 @@
+{
+  "corridor": {
+    "id": "BPL-INDB",
+    "name": "Bhopal – Indore Corridor",
+    "zones": [
+      "WCR",
+      "WR"
+    ],
+    "totalDistanceKm": 406,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 23.2035,
+        "lng": 77.0846,
+        "worldX": -821.18,
+        "worldY": 3.76,
+        "worldZ": -4489.54
+      },
+      {
+        "lat": 23.1336,
+        "lng": 76.8358,
+        "worldX": -927.84,
+        "worldY": 3.69,
+        "worldZ": -4458.78
+      },
+      {
+        "lat": 23.3949,
+        "lng": 76.7162,
+        "worldX": -979.12,
+        "worldY": 3.36,
+        "worldZ": -4573.76
+      },
+      {
+        "lat": 23.2591,
+        "lng": 76.1528,
+        "worldX": -1220.66,
+        "worldY": 3.51,
+        "worldZ": -4514
+      },
+      {
+        "lat": 23.1785,
+        "lng": 75.7798,
+        "worldX": -1380.57,
+        "worldY": 3.69,
+        "worldZ": -4478.54
+      },
+      {
+        "lat": 23.4583,
+        "lng": 75.4176,
+        "worldX": -1535.86,
+        "worldY": 3.49,
+        "worldZ": -4601.65
+      },
+      {
+        "lat": 23.3414,
+        "lng": 75.0497,
+        "worldX": -1693.58,
+        "worldY": 3.71,
+        "worldZ": -4550.22
+      },
+      {
+        "lat": 23.0487,
+        "lng": 75.3822,
+        "worldX": -1551.03,
+        "worldY": 3.65,
+        "worldZ": -4421.43
+      },
+      {
+        "lat": 22.9333,
+        "lng": 75.6472,
+        "worldX": -1437.42,
+        "worldY": 3.81,
+        "worldZ": -4370.65
+      },
+      {
+        "lat": 22.7176,
+        "lng": 75.8698,
+        "worldX": -1341.99,
+        "worldY": 4.15,
+        "worldZ": -4275.74
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "SEH",
+      "name": "Sehore",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.2035,
+      "lng": 77.0846,
+      "elevationM": 502
+    },
+    {
+      "code": "KPP",
+      "name": "Kalapipal",
+      "distanceKm": 68,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.1336,
+      "lng": 76.8358,
+      "elevationM": 492
+    },
+    {
+      "code": "SJP",
+      "name": "Shujalpur",
+      "distanceKm": 97,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.3949,
+      "lng": 76.7162,
+      "elevationM": 448
+    },
+    {
+      "code": "MKC",
+      "name": "Maksi Junction",
+      "distanceKm": 156,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.2591,
+      "lng": 76.1528,
+      "elevationM": 468
+    },
+    {
+      "code": "UJN",
+      "name": "Ujjain Junction",
+      "distanceKm": 197,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.1785,
+      "lng": 75.7798,
+      "elevationM": 492
+    },
+    {
+      "code": "NAD",
+      "name": "Nagda Junction",
+      "distanceKm": 252,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.4583,
+      "lng": 75.4176,
+      "elevationM": 465
+    },
+    {
+      "code": "RTM",
+      "name": "Ratlam Junction",
+      "distanceKm": 294,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.3414,
+      "lng": 75.0497,
+      "elevationM": 494
+    },
+    {
+      "code": "BNG",
+      "name": "Barnagar",
+      "distanceKm": 342,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.0487,
+      "lng": 75.3822,
+      "elevationM": 486
+    },
+    {
+      "code": "FTD",
+      "name": "Fatehabad Chandrawatiganj Jn",
+      "distanceKm": 373,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.9333,
+      "lng": 75.6472,
+      "elevationM": 508
+    },
+    {
+      "code": "INDB",
+      "name": "Indore Junction",
+      "distanceKm": 406,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7176,
+      "lng": 75.8698,
+      "elevationM": 553
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20911",
+      "name": "Bhopal–Indore Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "BPL", "arr": null, "dep": "06:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "SJP", "arr": "07:12", "dep": "07:14", "haltMins": 2, "distanceKm": 97, "platform": 1 },
+        { "stationCode": "UJN", "arr": "08:25", "dep": "08:30", "haltMins": 5, "distanceKm": 197, "platform": 1 },
+        { "stationCode": "NAD", "arr": "09:08", "dep": "09:10", "haltMins": 2, "distanceKm": 252, "platform": 1 },
+        { "stationCode": "RTM", "arr": "09:42", "dep": "09:46", "haltMins": 4, "distanceKm": 294, "platform": 1 },
+        { "stationCode": "INDB", "arr": "11:05", "dep": null, "haltMins": 0, "distanceKm": 406, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20912",
+      "name": "Indore–Bhopal Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "INDB", "arr": null, "dep": "16:30", "haltMins": 0, "distanceKm": 406, "platform": 2 },
+        { "stationCode": "RTM", "arr": "17:45", "dep": "17:49", "haltMins": 4, "distanceKm": 294, "platform": 2 },
+        { "stationCode": "NAD", "arr": "18:22", "dep": "18:24", "haltMins": 2, "distanceKm": 252, "platform": 2 },
+        { "stationCode": "UJN", "arr": "19:02", "dep": "19:07", "haltMins": 5, "distanceKm": 197, "platform": 2 },
+        { "stationCode": "SJP", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 97, "platform": 2 },
+        { "stationCode": "BPL", "arr": "21:25", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "22911",
+      "name": "Bhopal–Indore Malwa Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "BPL", "arr": null, "dep": "19:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "SEH", "arr": "19:50", "dep": "19:52", "haltMins": 2, "distanceKm": 39, "platform": 1 },
+        { "stationCode": "MKC", "arr": "21:20", "dep": "21:23", "haltMins": 3, "distanceKm": 156, "platform": 1 },
+        { "stationCode": "UJN", "arr": "22:00", "dep": "22:05", "haltMins": 5, "distanceKm": 197, "platform": 3 },
+        { "stationCode": "NAD", "arr": "22:50", "dep": "22:53", "haltMins": 3, "distanceKm": 252, "platform": 3 },
+        { "stationCode": "RTM", "arr": "23:30", "dep": "23:35", "haltMins": 5, "distanceKm": 294, "platform": 3 },
+        { "stationCode": "FTD", "arr": "00:32", "dep": "00:34", "haltMins": 2, "distanceKm": 373, "platform": 1 },
+        { "stationCode": "INDB", "arr": "01:15", "dep": null, "haltMins": 0, "distanceKm": 406, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "19323",
+      "name": "Bhopal–Indore Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "BPL", "arr": null, "dep": "18:30", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "SEH", "arr": "19:12", "dep": "19:14", "haltMins": 2, "distanceKm": 39, "platform": 2 },
+        { "stationCode": "KPP", "arr": "19:42", "dep": "19:44", "haltMins": 2, "distanceKm": 68, "platform": 1 },
+        { "stationCode": "SJP", "arr": "20:14", "dep": "20:17", "haltMins": 3, "distanceKm": 97, "platform": 3 },
+        { "stationCode": "MKC", "arr": "21:18", "dep": "21:21", "haltMins": 3, "distanceKm": 156, "platform": 2 },
+        { "stationCode": "UJN", "arr": "22:05", "dep": "22:15", "haltMins": 10, "distanceKm": 197, "platform": 4 },
+        { "stationCode": "NAD", "arr": "23:10", "dep": "23:13", "haltMins": 3, "distanceKm": 252, "platform": 4 },
+        { "stationCode": "RTM", "arr": "23:55", "dep": "00:02", "haltMins": 7, "distanceKm": 294, "platform": 4 },
+        { "stationCode": "BNG", "arr": "00:58", "dep": "01:00", "haltMins": 2, "distanceKm": 342, "platform": 1 },
+        { "stationCode": "FTD", "arr": "01:30", "dep": "01:32", "haltMins": 2, "distanceKm": 373, "platform": 2 },
+        { "stationCode": "INDB", "arr": "02:15", "dep": null, "haltMins": 0, "distanceKm": 406, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "19324",
+      "name": "Indore–Bhopal Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "INDB", "arr": null, "dep": "18:00", "haltMins": 0, "distanceKm": 406, "platform": 5 },
+        { "stationCode": "FTD", "arr": "18:40", "dep": "18:42", "haltMins": 2, "distanceKm": 373, "platform": 3 },
+        { "stationCode": "BNG", "arr": "19:15", "dep": "19:17", "haltMins": 2, "distanceKm": 342, "platform": 2 },
+        { "stationCode": "RTM", "arr": "20:10", "dep": "20:18", "haltMins": 8, "distanceKm": 294, "platform": 5 },
+        { "stationCode": "NAD", "arr": "21:00", "dep": "21:03", "haltMins": 3, "distanceKm": 252, "platform": 5 },
+        { "stationCode": "UJN", "arr": "21:55", "dep": "22:05", "haltMins": 10, "distanceKm": 197, "platform": 5 },
+        { "stationCode": "MKC", "arr": "22:45", "dep": "22:48", "haltMins": 3, "distanceKm": 156, "platform": 3 },
+        { "stationCode": "SJP", "arr": "23:48", "dep": "23:51", "haltMins": 3, "distanceKm": 97, "platform": 4 },
+        { "stationCode": "KPP", "arr": "00:20", "dep": "00:22", "haltMins": 2, "distanceKm": 68, "platform": 2 },
+        { "stationCode": "SEH", "arr": "00:55", "dep": "00:57", "haltMins": 2, "distanceKm": 39, "platform": 3 },
+        { "stationCode": "BPL", "arr": "01:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "19304",
+      "name": "Indore–Bhopal Overnight Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "INDB", "arr": null, "dep": "20:00", "haltMins": 0, "distanceKm": 406, "platform": 6 },
+        { "stationCode": "FTD", "arr": "20:42", "dep": "20:44", "haltMins": 2, "distanceKm": 373, "platform": 4 },
+        { "stationCode": "BNG", "arr": "21:18", "dep": "21:20", "haltMins": 2, "distanceKm": 342, "platform": 3 },
+        { "stationCode": "RTM", "arr": "22:18", "dep": "22:28", "haltMins": 10, "distanceKm": 294, "platform": 6 },
+        { "stationCode": "NAD", "arr": "23:12", "dep": "23:16", "haltMins": 4, "distanceKm": 252, "platform": 6 },
+        { "stationCode": "UJN", "arr": "00:12", "dep": "00:22", "haltMins": 10, "distanceKm": 197, "platform": 6 },
+        { "stationCode": "MKC", "arr": "01:08", "dep": "01:12", "haltMins": 4, "distanceKm": 156, "platform": 4 },
+        { "stationCode": "BPL", "arr": "03:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

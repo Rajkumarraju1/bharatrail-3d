@@ -1,0 +1,399 @@
+{
+  "corridor": {
+    "id": "PUNE-NDLS",
+    "name": "Pune – New Delhi Corridor",
+    "zones": [
+      "CR",
+      "WCR",
+      "NCR",
+      "NR"
+    ],
+    "totalDistanceKm": 1516,
+    "waypoints": [
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 19.0825,
+        "lng": 74.7165,
+        "worldX": -1836.43,
+        "worldY": 4.87,
+        "worldZ": -2676.3
+      },
+      {
+        "lat": 19.8825,
+        "lng": 74.4775,
+        "worldX": -1938.9,
+        "worldY": 3.79,
+        "worldZ": -3028.3
+      },
+      {
+        "lat": 20.2512,
+        "lng": 74.4397,
+        "worldX": -1955.1,
+        "worldY": 4.33,
+        "worldZ": -3190.53
+      },
+      {
+        "lat": 21.0456,
+        "lng": 75.7882,
+        "worldX": -1376.97,
+        "worldY": 1.57,
+        "worldZ": -3540.06
+      },
+      {
+        "lat": 21.8256,
+        "lng": 76.3526,
+        "worldX": -1135,
+        "worldY": 2.35,
+        "worldZ": -3883.26
+      },
+      {
+        "lat": 22.6111,
+        "lng": 77.7681,
+        "worldX": -528.14,
+        "worldY": 2.38,
+        "worldZ": -4228.88
+      },
+      {
+        "lat": 23.2225,
+        "lng": 77.4396,
+        "worldX": -668.98,
+        "worldY": 3.84,
+        "worldZ": -4497.9
+      },
+      {
+        "lat": 24.1844,
+        "lng": 78.2031,
+        "worldX": -341.65,
+        "worldY": 3.09,
+        "worldZ": -4921.14
+      },
+      {
+        "lat": 25.4484,
+        "lng": 78.5567,
+        "worldX": -190.05,
+        "worldY": 2.13,
+        "worldZ": -5477.3
+      },
+      {
+        "lat": 26.2183,
+        "lng": 78.1828,
+        "worldX": -350.35,
+        "worldY": 1.59,
+        "worldZ": -5816.05
+      },
+      {
+        "lat": 27.1591,
+        "lng": 77.9899,
+        "worldX": -433.05,
+        "worldY": 1.28,
+        "worldZ": -6230
+      },
+      {
+        "lat": 27.4793,
+        "lng": 77.6736,
+        "worldX": -568.66,
+        "worldY": 1.3,
+        "worldZ": -6370.89
+      },
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 76,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "ANG",
+      "name": "Ahmadnagar",
+      "distanceKm": 160,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.0825,
+      "lng": 74.7165,
+      "elevationM": 649
+    },
+    {
+      "code": "KPG",
+      "name": "Kopargaon",
+      "distanceKm": 272,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.8825,
+      "lng": 74.4775,
+      "elevationM": 505
+    },
+    {
+      "code": "MMR",
+      "name": "Manmad Junction",
+      "distanceKm": 314,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2512,
+      "lng": 74.4397,
+      "elevationM": 577
+    },
+    {
+      "code": "BSL",
+      "name": "Bhusaval Junction",
+      "distanceKm": 498,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.0456,
+      "lng": 75.7882,
+      "elevationM": 209
+    },
+    {
+      "code": "KNW",
+      "name": "Khandwa Junction",
+      "distanceKm": 622,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8256,
+      "lng": 76.3526,
+      "elevationM": 313
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 805,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6111,
+      "lng": 77.7681,
+      "elevationM": 318
+    },
+    {
+      "code": "RKMP",
+      "name": "Rani Kamalapati",
+      "distanceKm": 896,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2225,
+      "lng": 77.4396,
+      "elevationM": 512
+    },
+    {
+      "code": "BINA",
+      "name": "Bina Junction",
+      "distanceKm": 1040,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.1844,
+      "lng": 78.2031,
+      "elevationM": 412
+    },
+    {
+      "code": "VGLJ",
+      "name": "Virangana Lakshmibai Jhansi",
+      "distanceKm": 1192,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4484,
+      "lng": 78.5567,
+      "elevationM": 284
+    },
+    {
+      "code": "GWL",
+      "name": "Gwalior Junction",
+      "distanceKm": 1289,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.2183,
+      "lng": 78.1828,
+      "elevationM": 212
+    },
+    {
+      "code": "AGC",
+      "name": "Agra Cantt",
+      "distanceKm": 1407,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1591,
+      "lng": 77.9899,
+      "elevationM": 171
+    },
+    {
+      "code": "MTJ",
+      "name": "Mathura Junction",
+      "distanceKm": 1461,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 27.4793,
+      "lng": 77.6736,
+      "elevationM": 174
+    },
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 1516,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12263",
+      "name": "Pune–New Delhi AC Duronto",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "11:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "DD", "arr": "12:12", "dep": "12:15", "haltMins": 3, "distanceKm": 76, "platform": 1 },
+        { "stationCode": "BSL", "arr": "17:20", "dep": "17:25", "haltMins": 5, "distanceKm": 498, "platform": 1 },
+        { "stationCode": "ET", "arr": "21:15", "dep": "21:20", "haltMins": 5, "distanceKm": 805, "platform": 1 },
+        { "stationCode": "RKMP", "arr": "22:35", "dep": "22:40", "haltMins": 5, "distanceKm": 896, "platform": 1 },
+        { "stationCode": "VGLJ", "arr": "02:15", "dep": "02:20", "haltMins": 5, "distanceKm": 1192, "platform": 1 },
+        { "stationCode": "AGC", "arr": "04:55", "dep": "04:58", "haltMins": 3, "distanceKm": 1407, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "06:45", "dep": null, "haltMins": 0, "distanceKm": 1516, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "12264",
+      "name": "New Delhi–Pune AC Duronto",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 1516, "platform": 2 },
+        { "stationCode": "AGC", "arr": "08:05", "dep": "08:08", "haltMins": 3, "distanceKm": 1407, "platform": 2 },
+        { "stationCode": "VGLJ", "arr": "10:40", "dep": "10:45", "haltMins": 5, "distanceKm": 1192, "platform": 2 },
+        { "stationCode": "RKMP", "arr": "14:15", "dep": "14:20", "haltMins": 5, "distanceKm": 896, "platform": 2 },
+        { "stationCode": "ET", "arr": "15:35", "dep": "15:40", "haltMins": 5, "distanceKm": 805, "platform": 2 },
+        { "stationCode": "BSL", "arr": "19:30", "dep": "19:35", "haltMins": 5, "distanceKm": 498, "platform": 2 },
+        { "stationCode": "DD", "arr": "00:35", "dep": "00:38", "haltMins": 3, "distanceKm": 76, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "01:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "11077",
+      "name": "Pune–New Delhi Jhelum Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "17:20", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "DD", "arr": "18:35", "dep": "18:40", "haltMins": 5, "distanceKm": 76, "platform": 3 },
+        { "stationCode": "ANG", "arr": "19:58", "dep": "20:00", "haltMins": 2, "distanceKm": 160, "platform": 1 },
+        { "stationCode": "KPG", "arr": "21:38", "dep": "21:40", "haltMins": 2, "distanceKm": 272, "platform": 1 },
+        { "stationCode": "MMR", "arr": "22:30", "dep": "22:35", "haltMins": 5, "distanceKm": 314, "platform": 1 },
+        { "stationCode": "BSL", "arr": "01:15", "dep": "01:25", "haltMins": 10, "distanceKm": 498, "platform": 3 },
+        { "stationCode": "KNW", "arr": "03:20", "dep": "03:25", "haltMins": 5, "distanceKm": 622, "platform": 1 },
+        { "stationCode": "ET", "arr": "06:15", "dep": "06:25", "haltMins": 10, "distanceKm": 805, "platform": 3 },
+        { "stationCode": "RKMP", "arr": "08:05", "dep": "08:10", "haltMins": 5, "distanceKm": 896, "platform": 3 },
+        { "stationCode": "BINA", "arr": "10:25", "dep": "10:30", "haltMins": 5, "distanceKm": 1040, "platform": 1 },
+        { "stationCode": "VGLJ", "arr": "12:45", "dep": "12:55", "haltMins": 10, "distanceKm": 1192, "platform": 3 },
+        { "stationCode": "GWL", "arr": "14:20", "dep": "14:25", "haltMins": 5, "distanceKm": 1289, "platform": 1 },
+        { "stationCode": "AGC", "arr": "16:15", "dep": "16:20", "haltMins": 5, "distanceKm": 1407, "platform": 3 },
+        { "stationCode": "MTJ", "arr": "17:10", "dep": "17:15", "haltMins": 5, "distanceKm": 1461, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "19:35", "dep": null, "haltMins": 0, "distanceKm": 1516, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "11078",
+      "name": "New Delhi–Pune Jhelum Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "11:15", "haltMins": 0, "distanceKm": 1516, "platform": 4 },
+        { "stationCode": "MTJ", "arr": "13:05", "dep": "13:10", "haltMins": 5, "distanceKm": 1461, "platform": 2 },
+        { "stationCode": "AGC", "arr": "13:58", "dep": "14:03", "haltMins": 5, "distanceKm": 1407, "platform": 4 },
+        { "stationCode": "GWL", "arr": "15:45", "dep": "15:50", "haltMins": 5, "distanceKm": 1289, "platform": 2 },
+        { "stationCode": "VGLJ", "arr": "17:20", "dep": "17:30", "haltMins": 10, "distanceKm": 1192, "platform": 4 },
+        { "stationCode": "BINA", "arr": "19:45", "dep": "19:50", "haltMins": 5, "distanceKm": 1040, "platform": 2 },
+        { "stationCode": "RKMP", "arr": "21:55", "dep": "22:00", "haltMins": 5, "distanceKm": 896, "platform": 4 },
+        { "stationCode": "ET", "arr": "23:45", "dep": "23:55", "haltMins": 10, "distanceKm": 805, "platform": 4 },
+        { "stationCode": "KNW", "arr": "02:35", "dep": "02:40", "haltMins": 5, "distanceKm": 622, "platform": 2 },
+        { "stationCode": "BSL", "arr": "04:40", "dep": "04:50", "haltMins": 10, "distanceKm": 498, "platform": 4 },
+        { "stationCode": "MMR", "arr": "07:35", "dep": "07:40", "haltMins": 5, "distanceKm": 314, "platform": 2 },
+        { "stationCode": "KPG", "arr": "08:25", "dep": "08:27", "haltMins": 2, "distanceKm": 272, "platform": 2 },
+        { "stationCode": "ANG", "arr": "10:02", "dep": "10:05", "haltMins": 3, "distanceKm": 160, "platform": 2 },
+        { "stationCode": "DD", "arr": "11:35", "dep": "11:40", "haltMins": 5, "distanceKm": 76, "platform": 4 },
+        { "stationCode": "PUNE", "arr": "13:20", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "22685",
+      "name": "Pune–New Delhi Sampark Kranti",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "PUNE", "arr": null, "dep": "09:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "DD", "arr": "10:10", "dep": "10:12", "haltMins": 2, "distanceKm": 76, "platform": 5 },
+        { "stationCode": "ANG", "arr": "11:25", "dep": "11:27", "haltMins": 2, "distanceKm": 160, "platform": 3 },
+        { "stationCode": "MMR", "arr": "13:35", "dep": "13:40", "haltMins": 5, "distanceKm": 314, "platform": 3 },
+        { "stationCode": "BSL", "arr": "16:15", "dep": "16:20", "haltMins": 5, "distanceKm": 498, "platform": 5 },
+        { "stationCode": "KNW", "arr": "18:05", "dep": "18:08", "haltMins": 3, "distanceKm": 622, "platform": 3 },
+        { "stationCode": "ET", "arr": "20:35", "dep": "20:45", "haltMins": 10, "distanceKm": 805, "platform": 5 },
+        { "stationCode": "RKMP", "arr": "22:08", "dep": "22:13", "haltMins": 5, "distanceKm": 896, "platform": 5 },
+        { "stationCode": "BINA", "arr": "00:10", "dep": "00:15", "haltMins": 5, "distanceKm": 1040, "platform": 3 },
+        { "stationCode": "VGLJ", "arr": "02:25", "dep": "02:33", "haltMins": 8, "distanceKm": 1192, "platform": 5 },
+        { "stationCode": "GWL", "arr": "03:45", "dep": "03:48", "haltMins": 3, "distanceKm": 1289, "platform": 3 },
+        { "stationCode": "AGC", "arr": "05:30", "dep": "05:35", "haltMins": 5, "distanceKm": 1407, "platform": 5 },
+        { "stationCode": "NDLS", "arr": "07:55", "dep": null, "haltMins": 0, "distanceKm": 1516, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "20694",
+      "name": "New Delhi–Pune Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "05:55", "haltMins": 0, "distanceKm": 1516, "platform": 6 },
+        { "stationCode": "AGC", "arr": "07:38", "dep": "07:40", "haltMins": 2, "distanceKm": 1407, "platform": 6 },
+        { "stationCode": "GWL", "arr": "08:52", "dep": "08:54", "haltMins": 2, "distanceKm": 1289, "platform": 4 },
+        { "stationCode": "VGLJ", "arr": "09:58", "dep": "10:03", "haltMins": 5, "distanceKm": 1192, "platform": 6 },
+        { "stationCode": "BINA", "arr": "11:42", "dep": "11:44", "haltMins": 2, "distanceKm": 1040, "platform": 4 },
+        { "stationCode": "RKMP", "arr": "13:18", "dep": "13:23", "haltMins": 5, "distanceKm": 896, "platform": 6 },
+        { "stationCode": "ET", "arr": "14:32", "dep": "14:35", "haltMins": 3, "distanceKm": 805, "platform": 6 },
+        { "stationCode": "KNW", "arr": "16:30", "dep": "16:32", "haltMins": 2, "distanceKm": 622, "platform": 4 },
+        { "stationCode": "BSL", "arr": "18:05", "dep": "18:10", "haltMins": 5, "distanceKm": 498, "platform": 6 },
+        { "stationCode": "MMR", "arr": "20:02", "dep": "20:05", "haltMins": 3, "distanceKm": 314, "platform": 4 },
+        { "stationCode": "ANG", "arr": "21:25", "dep": "21:27", "haltMins": 2, "distanceKm": 160, "platform": 4 },
+        { "stationCode": "PUNE", "arr": "22:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

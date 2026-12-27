@@ -13,14 +13,27 @@ type LatLng = readonly [number, number];
 // Simplified accurate coastal & international boundary polygon of mainland India [lat, lng]
 const INDIA_MAINLAND_COAST: readonly LatLng[] = [
   [8.08, 77.55], // Kanyakumari
-  [8.52, 76.93], // Thiruvananthapuram
+  [8.46, 76.91], // Thiruvananthapuram coast
+  [8.85, 76.54], // Kollam coast
+  [9.15, 76.45], // Kayamkulam coast
   [9.93, 76.27], // Kochi
   [11.25, 75.78], // Kozhikode
-  [12.91, 74.85], // Mangaluru
-  [14.8, 74.12], // Karwar
-  [15.49, 73.82], // Goa
+  [11.87, 75.35], // Kannur
+  [12.5, 74.98], // Kasaragod
+  [12.76, 74.85], // Talapady / KA-KL coast
+  [12.86, 74.815], // Mangaluru coast
+  [13.09, 74.76], // Mulki coast
+  [13.35, 74.7], // Udupi / Malpe coast
+  [13.63, 74.66], // Kundapura coast
+  [13.98, 74.53], // Bhatkal coast
+  [14.8, 74.11], // Karwar
+  [15.01, 74.0], // Canacona coast
+  [15.27, 73.91], // Colva / Madgaon coast
+  [15.49, 73.79], // Goa
   [16.99, 73.31], // Ratnagiri
-  [19.07, 72.88], // Mumbai
+  [18.9, 72.78], // Mumbai / Colaba
+  [19.4, 72.76], // Vasai coast
+  [19.72, 72.7], // Palghar coast
   [20.95, 72.83], // Surat coast
   [21.75, 72.15], // Gulf of Khambhat
   [20.71, 70.98], // Diu
@@ -71,12 +84,16 @@ const INDIA_MAINLAND_COAST: readonly LatLng[] = [
   [21.55, 87.1], // Balasore
   [20.25, 86.7], // Paradip
   [19.35, 85.05], // Chilika
-  [17.68, 83.22], // Visakhapatnam
+  [17.7, 83.33], // Visakhapatnam
   [16.6, 82.25], // Kakinada
   [15.85, 80.85], // Machilipatnam
   [14.45, 80.15], // Nellore
   [13.55, 80.28], // Pulicat
-  [13.08, 80.28], // Chennai
+  [13.22, 80.33], // Ennore coast
+  [13.1, 80.305], // Chennai Harbour / Royapuram
+  [13.04, 80.29], // Marina / Santhome
+  [12.96, 80.27], // Thiruvanmiyur coast
+  [12.62, 80.2], // Mahabalipuram coast
   [11.93, 79.83], // Puducherry
   [10.3, 79.85], // Point Calimere
   [9.28, 79.31], // Rameswaram
@@ -94,11 +111,11 @@ const SRI_LANKA_COAST: readonly LatLng[] = [
   [9.65, 80.02],
 ];
 
-// Subtle South Indian state border polylines (Karnataka, Tamil Nadu, Andhra Pradesh)
+// India state border polylines using exact shared tri-junction coordinates (no parallel double lines)
 const STATE_BORDER_PATHS: readonly (readonly LatLng[])[] = [
-  // Karnataka boundary loop / interior border (with MH, GA, KL, TN, AP, TS)
+  // Karnataka interior border (with GA, MH, TS, AP, TN, KL)
   [
-    [14.8, 74.12],
+    [14.8, 74.11],
     [15.75, 74.35],
     [16.65, 74.45],
     [17.35, 75.7],
@@ -112,9 +129,9 @@ const STATE_BORDER_PATHS: readonly (readonly LatLng[])[] = [
     [12.15, 77.75],
     [11.65, 76.65],
     [12.1, 75.85],
-    [12.91, 74.85],
+    [12.76, 74.85],
   ],
-  // Tamil Nadu boundary (with KL, KA, AP)
+  // Tamil Nadu / Kerala-AP boundary
   [
     [8.08, 77.55],
     [9.45, 77.28],
@@ -127,7 +144,7 @@ const STATE_BORDER_PATHS: readonly (readonly LatLng[])[] = [
     [13.38, 79.68],
     [13.55, 80.28],
   ],
-  // Andhra Pradesh boundary (with KA, TS, OD)
+  // Andhra Pradesh / Telangana-Odisha boundary
   [
     [13.55, 80.28],
     [13.38, 79.68],
@@ -143,7 +160,135 @@ const STATE_BORDER_PATHS: readonly (readonly LatLng[])[] = [
     [18.3, 82.65],
     [19.05, 84.75],
   ],
+  // Maharashtra boundary (single GJ-MH border from coast to tri-junction [21.45, 74.35], then east & south to KA/TS)
+  [
+    [20.22, 72.76],
+    [21.45, 74.35],
+    [21.45, 77.75],
+    [21.15, 80.35],
+    [19.65, 80.25],
+    [18.75, 79.95],
+    [19.25, 77.85],
+    [18.15, 76.9],
+  ],
+  // Telangana-Chhattisgarh-Odisha northern leg from shared tri-junction [18.75, 79.95] & [17.55, 80.95]
+  [
+    [17.55, 80.95],
+    [18.75, 79.95],
+  ],
+  // Gujarat-MP-Rajasthan boundary branching from [21.45, 74.35]
+  [
+    [21.45, 74.35],
+    [23.15, 74.35],
+    [24.55, 72.85],
+    [24.3, 71.1],
+  ],
+  // Rajasthan-MP-UP-Haryana border
+  [
+    [23.15, 74.35],
+    [24.65, 75.85],
+    [25.35, 76.85],
+    [26.85, 77.85],
+    [28.45, 76.15],
+    [29.1, 72.8],
+  ],
+  // Madhya Pradesh-UP-Chhattisgarh border
+  [
+    [26.85, 77.85],
+    [25.25, 78.65],
+    [24.65, 80.65],
+    [24.25, 82.65],
+    [22.15, 84.05],
+    [21.15, 80.35],
+  ],
+  // Chhattisgarh-Odisha-Jharkhand border
+  [
+    [19.65, 80.25],
+    [19.35, 82.35],
+    [21.45, 83.75],
+    [22.15, 84.05],
+    [22.45, 86.75],
+    [21.55, 87.1],
+  ],
+  // UP-Delhi-Uttarakhand-Haryana-Punjab borders
+  [
+    [26.85, 77.85],
+    [28.65, 77.35],
+    [29.85, 77.45],
+    [30.25, 80.65],
+  ],
+  [
+    [28.45, 76.15],
+    [29.85, 77.45],
+    [31.45, 78.95],
+  ],
+  [
+    [30.9, 74.55],
+    [30.45, 76.45],
+    [29.85, 77.45],
+  ],
+  [
+    [32.45, 74.65],
+    [32.35, 76.85],
+    [31.45, 78.95],
+  ],
+  // UP-Bihar-Jharkhand-West Bengal borders
+  [
+    [27.25, 84.5],
+    [25.25, 83.85],
+    [24.25, 82.65],
+  ],
+  [
+    [25.25, 88.85],
+    [24.65, 86.85],
+    [23.85, 85.25],
+    [22.15, 84.05],
+  ],
+  [
+    [24.65, 86.85],
+    [23.2, 86.95],
+    [22.45, 86.75],
+  ],
 ];
+
+/**
+ * Returns whether a WGS84 point falls strictly inside the extruded India mainland coast polygon.
+ */
+export function isLatLngInsideIndiaMainland(lat: number, lng: number): boolean {
+  const coastPoly = INDIA_MAINLAND_COAST.map(([cLat, cLng]) =>
+    projectLatLngToWorld(cLat, cLng, 0)
+  );
+  const p = projectLatLngToWorld(lat, lng, 0);
+  return pointInPolygon(p.worldX, p.worldZ, coastPoly);
+}
+
+/**
+ * Returns the minimum XZ planar distance (in world units) from a WGS84 point
+ * to the nearest India mainland coastline segment.
+ */
+export function computeDistanceToIndiaCoastlineWu(lat: number, lng: number): number {
+  const coastPoly = INDIA_MAINLAND_COAST.map(([cLat, cLng]) =>
+    projectLatLngToWorld(cLat, cLng, 0)
+  );
+  const p = projectLatLngToWorld(lat, lng, 0);
+  let minSq = Infinity;
+  for (let i = 0; i < coastPoly.length; i++) {
+    const a = coastPoly[i]!;
+    const b = coastPoly[(i + 1) % coastPoly.length]!;
+    const vx = b.worldX - a.worldX;
+    const vz = b.worldZ - a.worldZ;
+    const lenSq = vx * vx + vz * vz;
+    const t =
+      lenSq > 1e-12
+        ? Math.max(0, Math.min(1, ((p.worldX - a.worldX) * vx + (p.worldZ - a.worldZ) * vz) / lenSq))
+        : 0;
+    const dx = p.worldX - (a.worldX + t * vx);
+    const dz = p.worldZ - (a.worldZ + t * vz);
+    const sq = dx * dx + dz * dz;
+    if (sq < minSq) minSq = sq;
+  }
+  return Math.sqrt(minSq);
+}
 
 function pointInPolygon(x: number, z: number, poly: readonly { worldX: number; worldZ: number }[]): boolean {
   let inside = false;
@@ -212,7 +357,7 @@ function createOceanGridTexture(): THREE.CanvasTexture {
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(16, 16);
+  texture.repeat.set(36, 36);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
@@ -375,7 +520,7 @@ function buildStateBordersGeometry(corridor: Corridor): THREE.BufferGeometry {
     if (minDistSq < 18 * 18) {
       y = Math.min(y, Math.max(-0.04, nearestTrackY - 0.24));
     }
-    return Math.max(-0.01, y) + 0.05;
+    return Math.max(0.02, y) + 0.14;
   };
 
   for (const path of STATE_BORDER_PATHS) {
@@ -406,28 +551,36 @@ function buildStateBordersGeometry(corridor: Corridor): THREE.BufferGeometry {
 
 export function createIndiaMapAssets(corridor: Corridor) {
   const oceanTex = createOceanGridTexture();
-  const oceanGeo = finalizeGeometry(new THREE.PlaneGeometry(8200, 8200), 'oceanPlaneGeo');
+  const oceanGeo = finalizeGeometry(new THREE.PlaneGeometry(18000, 18000), 'oceanPlaneGeo');
   const oceanMat = new THREE.MeshStandardMaterial({
     color: '#08101f',
     map: oceanTex,
     roughness: 0.96,
     metalness: 0.04,
+    polygonOffset: true,
+    polygonOffsetFactor: 4,
+    polygonOffsetUnits: 4,
   });
 
   const indiaLandGeo = buildExtrudedLandmass(INDIA_MAINLAND_COAST, 0.28, -0.04, 'indiaMainlandGeo');
   const sriLankaGeo = buildExtrudedLandmass(SRI_LANKA_COAST, 0.28, -0.04, 'sriLankaGeo');
   const landMat = new THREE.MeshStandardMaterial({
-    color: '#0e172a',
+    color: '#111e36',
     roughness: 0.92,
     metalness: 0.06,
+    polygonOffset: true,
+    polygonOffsetFactor: 2,
+    polygonOffsetUnits: 2,
   });
 
-  const indiaCoastGeo = buildCoastOutline(INDIA_MAINLAND_COAST, -0.02, 'indiaCoastOutlineGeo');
-  const sriLankaCoastGeo = buildCoastOutline(SRI_LANKA_COAST, -0.02, 'sriLankaCoastOutlineGeo');
+  const indiaCoastGeo = buildCoastOutline(INDIA_MAINLAND_COAST, 0.14, 'indiaCoastOutlineGeo');
+  const sriLankaCoastGeo = buildCoastOutline(SRI_LANKA_COAST, 0.14, 'sriLankaCoastOutlineGeo');
   const coastMat = new THREE.LineBasicMaterial({
     color: '#38bdf8',
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.92,
+    fog: false,
+    depthWrite: false,
   });
 
   const deccanReliefGeo = buildDeccanReliefGeometry(corridor);
@@ -436,13 +589,18 @@ export function createIndiaMapAssets(corridor: Corridor) {
     roughness: 0.94,
     metalness: 0.04,
     side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
   });
 
   const stateBordersGeo = buildStateBordersGeometry(corridor);
   const stateBordersMat = new THREE.LineBasicMaterial({
-    color: '#94a3b8',
+    color: '#cbd5e1',
     transparent: true,
-    opacity: 0.36,
+    opacity: 0.62,
+    fog: false,
+    depthWrite: false,
   });
 
   return {
@@ -470,14 +628,18 @@ export function createIndiaMapAssets(corridor: Corridor) {
 
 export function IndiaMap({ corridor }: IndiaMapProps) {
   const assets = useMemo(() => createIndiaMapAssets(corridor), [corridor]);
-  const indiaCoastLine = useMemo(
-    () => new THREE.Line(assets.geometries.indiaCoastGeo, assets.materials.coastMat),
-    [assets]
-  );
-  const sriLankaCoastLine = useMemo(
-    () => new THREE.Line(assets.geometries.sriLankaCoastGeo, assets.materials.coastMat),
-    [assets]
-  );
+  const indiaCoastLine = useMemo(() => {
+    const line = new THREE.Line(assets.geometries.indiaCoastGeo, assets.materials.coastMat);
+    line.renderOrder = 4;
+    line.frustumCulled = false;
+    return line;
+  }, [assets]);
+  const sriLankaCoastLine = useMemo(() => {
+    const line = new THREE.Line(assets.geometries.sriLankaCoastGeo, assets.materials.coastMat);
+    line.renderOrder = 4;
+    line.frustumCulled = false;
+    return line;
+  }, [assets]);
 
   useEffect(() => {
     return () => {
@@ -493,19 +655,31 @@ export function IndiaMap({ corridor }: IndiaMapProps) {
         geometry={assets.geometries.oceanGeo}
         material={assets.materials.oceanMat}
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[40, -0.32, -1600]}
+        position={[0, -0.32, -2600]}
+        renderOrder={0}
       />
-      <mesh geometry={assets.geometries.indiaLandGeo} material={assets.materials.landMat} />
-      <mesh geometry={assets.geometries.sriLankaGeo} material={assets.materials.landMat} />
+      <mesh
+        geometry={assets.geometries.indiaLandGeo}
+        material={assets.materials.landMat}
+        renderOrder={1}
+      />
+      <mesh
+        geometry={assets.geometries.sriLankaGeo}
+        material={assets.materials.landMat}
+        renderOrder={1}
+      />
       <mesh
         geometry={assets.geometries.deccanReliefGeo}
         material={assets.materials.deccanReliefMat}
+        renderOrder={2}
       />
       <primitive object={indiaCoastLine} />
       <primitive object={sriLankaCoastLine} />
       <lineSegments
         geometry={assets.geometries.stateBordersGeo}
         material={assets.materials.stateBordersMat}
+        renderOrder={3}
+        frustumCulled={false}
       />
     </group>
   );

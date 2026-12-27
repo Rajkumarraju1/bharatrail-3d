@@ -1,0 +1,649 @@
+{
+  "corridor": {
+    "id": "GIMB-PNU",
+    "name": "Gandhidham – Palanpur Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 301,
+    "waypoints": [
+      {
+        "lat": 23.0753,
+        "lng": 70.1337,
+        "worldX": -3801.19,
+        "worldY": 0.2,
+        "worldZ": -4433.13
+      },
+      {
+        "lat": 23.2952,
+        "lng": 70.3418,
+        "worldX": -3711.97,
+        "worldY": 0.32,
+        "worldZ": -4529.89
+      },
+      {
+        "lat": 23.3016,
+        "lng": 70.506,
+        "worldX": -3641.57,
+        "worldY": 0.16,
+        "worldZ": -4532.7
+      },
+      {
+        "lat": 23.4015,
+        "lng": 70.7065,
+        "worldX": -3555.61,
+        "worldY": 0.21,
+        "worldZ": -4576.66
+      },
+      {
+        "lat": 23.5625,
+        "lng": 70.985,
+        "worldX": -3436.21,
+        "worldY": 0.18,
+        "worldZ": -4647.5
+      },
+      {
+        "lat": 23.7645,
+        "lng": 71.1865,
+        "worldX": -3349.83,
+        "worldY": 0.14,
+        "worldZ": -4736.38
+      },
+      {
+        "lat": 23.8315,
+        "lng": 71.6085,
+        "worldX": -3168.9,
+        "worldY": 0.21,
+        "worldZ": -4765.86
+      },
+      {
+        "lat": 24.0985,
+        "lng": 71.772,
+        "worldX": -3098.81,
+        "worldY": 0.46,
+        "worldZ": -4883.34
+      },
+      {
+        "lat": 24.2225,
+        "lng": 71.9585,
+        "worldX": -3018.85,
+        "worldY": 0.81,
+        "worldZ": -4937.9
+      },
+      {
+        "lat": 24.2585,
+        "lng": 72.186,
+        "worldX": -2921.32,
+        "worldY": 1.06,
+        "worldZ": -4953.74
+      },
+      {
+        "lat": 24.1724,
+        "lng": 72.4293,
+        "worldX": -2817.01,
+        "worldY": 1.61,
+        "worldZ": -4915.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GIMB",
+      "name": "Gandhidham Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.0753,
+      "lng": 70.1337,
+      "elevationM": 27
+    },
+    {
+      "code": "BCOB",
+      "name": "Bhachau",
+      "distanceKm": 36,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.2952,
+      "lng": 70.3418,
+      "elevationM": 42
+    },
+    {
+      "code": "SIOB",
+      "name": "Samakhiali Junction",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.3016,
+      "lng": 70.506,
+      "elevationM": 22
+    },
+    {
+      "code": "CTRD",
+      "name": "Chitrod",
+      "distanceKm": 89,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.4015,
+      "lng": 70.7065,
+      "elevationM": 28
+    },
+    {
+      "code": "ADSR",
+      "name": "Adesar",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.5625,
+      "lng": 70.985,
+      "elevationM": 24
+    },
+    {
+      "code": "SNL",
+      "name": "Santalpur",
+      "distanceKm": 148,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.7645,
+      "lng": 71.1865,
+      "elevationM": 19
+    },
+    {
+      "code": "RDHP",
+      "name": "Radhanpur",
+      "distanceKm": 192,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.8315,
+      "lng": 71.6085,
+      "elevationM": 28
+    },
+    {
+      "code": "DIOR",
+      "name": "Diyodar",
+      "distanceKm": 221,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.0985,
+      "lng": 71.772,
+      "elevationM": 62
+    },
+    {
+      "code": "BLDI",
+      "name": "Bhildi Junction",
+      "distanceKm": 247,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.2225,
+      "lng": 71.9585,
+      "elevationM": 108
+    },
+    {
+      "code": "DISA",
+      "name": "Deesa",
+      "distanceKm": 273,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.2585,
+      "lng": 72.186,
+      "elevationM": 142
+    },
+    {
+      "code": "PNU",
+      "name": "Palanpur Junction",
+      "distanceKm": 301,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 24.1724,
+      "lng": 72.4293,
+      "elevationM": 215
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20929",
+      "name": "Gandhidham–Palanpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "06:58",
+          "dep": "07:00",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "07:38",
+          "dep": "07:40",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 1
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "08:30",
+          "dep": "08:32",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "09:10",
+          "dep": "09:12",
+          "haltMins": 2,
+          "distanceKm": 247,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "09:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20930",
+      "name": "Palanpur–Gandhidham Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "16:05",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "16:45",
+          "dep": "16:47",
+          "haltMins": 2,
+          "distanceKm": 247,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "17:25",
+          "dep": "17:27",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "18:16",
+          "dep": "18:18",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "18:56",
+          "dep": "18:58",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12975",
+      "name": "Gandhidham–Palanpur Kutch-Banaskantha Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "23:30",
+          "dep": "23:32",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "00:18",
+          "dep": "00:20",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 3
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "01:56",
+          "dep": "01:58",
+          "haltMins": 2,
+          "distanceKm": 247,
+          "platform": 3
+        },
+        {
+          "stationCode": "DISA",
+          "arr": "02:20",
+          "dep": "02:22",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "02:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12976",
+      "name": "Palanpur–Gandhidham Kutch-Banaskantha Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 4
+        },
+        {
+          "stationCode": "DISA",
+          "arr": "22:42",
+          "dep": "22:44",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "23:08",
+          "dep": "23:10",
+          "haltMins": 2,
+          "distanceKm": 247,
+          "platform": 4
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 3
+        },
+        {
+          "stationCode": "SNL",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 148,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 3
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "01:48",
+          "dep": "01:50",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 4
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19117",
+      "name": "Gandhidham–Palanpur Banaskantha Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "23:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BCOB",
+          "arr": "23:32",
+          "dep": "23:34",
+          "haltMins": 2,
+          "distanceKm": 36,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "23:56",
+          "dep": "23:58",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 1
+        },
+        {
+          "stationCode": "CTRD",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 89,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 1
+        },
+        {
+          "stationCode": "SNL",
+          "arr": "01:24",
+          "dep": "01:26",
+          "haltMins": 2,
+          "distanceKm": 148,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 1
+        },
+        {
+          "stationCode": "DIOR",
+          "arr": "02:34",
+          "dep": "02:36",
+          "haltMins": 2,
+          "distanceKm": 221,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "03:00",
+          "dep": "03:02",
+          "haltMins": 2,
+          "distanceKm": 247,
+          "platform": 1
+        },
+        {
+          "stationCode": "DISA",
+          "arr": "03:26",
+          "dep": "03:28",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "04:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19269",
+      "name": "Palanpur–Gandhidham Kutch-Aravalli Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "21:15",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 5
+        },
+        {
+          "stationCode": "DISA",
+          "arr": "21:45",
+          "dep": "21:47",
+          "haltMins": 2,
+          "distanceKm": 273,
+          "platform": 3
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "22:15",
+          "dep": "22:17",
+          "haltMins": 2,
+          "distanceKm": 247,
+          "platform": 1
+        },
+        {
+          "stationCode": "DIOR",
+          "arr": "22:44",
+          "dep": "22:46",
+          "haltMins": 2,
+          "distanceKm": 221,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "23:14",
+          "dep": "23:16",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 2
+        },
+        {
+          "stationCode": "SNL",
+          "arr": "23:54",
+          "dep": "23:56",
+          "haltMins": 2,
+          "distanceKm": 148,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 118,
+          "platform": 1
+        },
+        {
+          "stationCode": "CTRD",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 89,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "01:22",
+          "dep": "01:24",
+          "haltMins": 2,
+          "distanceKm": 62,
+          "platform": 2
+        },
+        {
+          "stationCode": "BCOB",
+          "arr": "01:50",
+          "dep": "01:52",
+          "haltMins": 2,
+          "distanceKm": 36,
+          "platform": 2
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "02:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

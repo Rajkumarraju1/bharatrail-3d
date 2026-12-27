@@ -1,0 +1,440 @@
+{
+  "corridor": {
+    "id": "HWH-MAS",
+    "name": "Howrah – Chennai Corridor",
+    "zones": [
+      "SER",
+      "ECoR",
+      "SCR",
+      "SR"
+    ],
+    "totalDistanceKm": 1661,
+    "waypoints": [
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 21.4944,
+        "lng": 86.9154,
+        "worldX": 3393.51,
+        "worldY": 0.12,
+        "worldZ": -3737.54
+      },
+      {
+        "lat": 21.0558,
+        "lng": 86.4941,
+        "worldX": 3212.89,
+        "worldY": 0.17,
+        "worldZ": -3544.55
+      },
+      {
+        "lat": 20.4644,
+        "lng": 85.8998,
+        "worldX": 2958.1,
+        "worldY": 0.27,
+        "worldZ": -3284.34
+      },
+      {
+        "lat": 20.2665,
+        "lng": 85.8436,
+        "worldX": 2934.01,
+        "worldY": 0.34,
+        "worldZ": -3197.26
+      },
+      {
+        "lat": 19.315,
+        "lng": 84.7941,
+        "worldX": 2484.06,
+        "worldY": 0.18,
+        "worldZ": -2778.6
+      },
+      {
+        "lat": 18.1124,
+        "lng": 83.3956,
+        "worldX": 1884.49,
+        "worldY": 0.47,
+        "worldZ": -2249.46
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      },
+      {
+        "lat": 17.0537,
+        "lng": 82.1691,
+        "worldX": 1358.67,
+        "worldY": 0.12,
+        "worldZ": -1783.63
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 16.7107,
+        "lng": 81.1031,
+        "worldX": 901.65,
+        "worldY": 0.16,
+        "worldZ": -1632.71
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      },
+      {
+        "lat": 14.4426,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 0.14,
+        "worldZ": -634.74
+      },
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 116,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "BLS",
+      "name": "Balasore",
+      "distanceKm": 232,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.4944,
+      "lng": 86.9154,
+      "elevationM": 16
+    },
+    {
+      "code": "BHC",
+      "name": "Bhadrak",
+      "distanceKm": 294,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.0558,
+      "lng": 86.4941,
+      "elevationM": 23
+    },
+    {
+      "code": "CTC",
+      "name": "Cuttack Junction",
+      "distanceKm": 409,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.4644,
+      "lng": 85.8998,
+      "elevationM": 36
+    },
+    {
+      "code": "BBS",
+      "name": "Bhubaneswar",
+      "distanceKm": 437,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2665,
+      "lng": 85.8436,
+      "elevationM": 45
+    },
+    {
+      "code": "BAM",
+      "name": "Brahmapur",
+      "distanceKm": 583,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.315,
+      "lng": 84.7941,
+      "elevationM": 24
+    },
+    {
+      "code": "VZM",
+      "name": "Vizianagaram Junction",
+      "distanceKm": 818,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.1124,
+      "lng": 83.3956,
+      "elevationM": 63
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 879,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    },
+    {
+      "code": "SLO",
+      "name": "Samalkot Junction",
+      "distanceKm": 1030,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.0537,
+      "lng": 82.1691,
+      "elevationM": 16
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 1080,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "EE",
+      "name": "Eluru",
+      "distanceKm": 1170,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7107,
+      "lng": 81.1031,
+      "elevationM": 22
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 1229,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 1367,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    },
+    {
+      "code": "NLR",
+      "name": "Nellore",
+      "distanceKm": 1484,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4426,
+      "lng": 79.9865,
+      "elevationM": 19
+    },
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 1523,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 1661,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20889",
+      "name": "Howrah–Chennai Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "05:50", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KGP", "arr": "07:05", "dep": "07:07", "haltMins": 2, "distanceKm": 116, "platform": 1 },
+        { "stationCode": "BBS", "arr": "10:28", "dep": "10:33", "haltMins": 5, "distanceKm": 437, "platform": 1 },
+        { "stationCode": "BAM", "arr": "12:00", "dep": "12:02", "haltMins": 2, "distanceKm": 583, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "15:00", "dep": "15:05", "haltMins": 5, "distanceKm": 879, "platform": 1 },
+        { "stationCode": "RJY", "arr": "17:02", "dep": "17:04", "haltMins": 2, "distanceKm": 1080, "platform": 1 },
+        { "stationCode": "BZA", "arr": "18:30", "dep": "18:35", "haltMins": 5, "distanceKm": 1229, "platform": 1 },
+        { "stationCode": "NLR", "arr": "21:00", "dep": "21:02", "haltMins": 2, "distanceKm": 1484, "platform": 1 },
+        { "stationCode": "MAS", "arr": "22:45", "dep": null, "haltMins": 0, "distanceKm": 1661, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20890",
+      "name": "Chennai–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 1661, "platform": 2 },
+        { "stationCode": "NLR", "arr": "07:40", "dep": "07:42", "haltMins": 2, "distanceKm": 1484, "platform": 2 },
+        { "stationCode": "BZA", "arr": "10:15", "dep": "10:20", "haltMins": 5, "distanceKm": 1229, "platform": 2 },
+        { "stationCode": "RJY", "arr": "11:48", "dep": "11:50", "haltMins": 2, "distanceKm": 1080, "platform": 2 },
+        { "stationCode": "VSKP", "arr": "13:50", "dep": "13:55", "haltMins": 5, "distanceKm": 879, "platform": 2 },
+        { "stationCode": "BAM", "arr": "16:50", "dep": "16:52", "haltMins": 2, "distanceKm": 583, "platform": 2 },
+        { "stationCode": "BBS", "arr": "18:22", "dep": "18:27", "haltMins": 5, "distanceKm": 437, "platform": 2 },
+        { "stationCode": "KGP", "arr": "21:38", "dep": "21:40", "haltMins": 2, "distanceKm": 116, "platform": 2 },
+        { "stationCode": "HWH", "arr": "22:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12245",
+      "name": "Howrah–Chennai Duronto Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "14:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "KGP", "arr": "15:30", "dep": "15:32", "haltMins": 2, "distanceKm": 116, "platform": 3 },
+        { "stationCode": "BHC", "arr": "17:45", "dep": "17:47", "haltMins": 2, "distanceKm": 294, "platform": 1 },
+        { "stationCode": "CTC", "arr": "19:12", "dep": "19:15", "haltMins": 3, "distanceKm": 409, "platform": 1 },
+        { "stationCode": "BBS", "arr": "19:40", "dep": "19:45", "haltMins": 5, "distanceKm": 437, "platform": 3 },
+        { "stationCode": "VZM", "arr": "00:25", "dep": "00:30", "haltMins": 5, "distanceKm": 818, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "01:20", "dep": "01:30", "haltMins": 10, "distanceKm": 879, "platform": 3 },
+        { "stationCode": "BZA", "arr": "06:05", "dep": "06:15", "haltMins": 10, "distanceKm": 1229, "platform": 3 },
+        { "stationCode": "OGL", "arr": "07:55", "dep": "07:57", "haltMins": 2, "distanceKm": 1367, "platform": 1 },
+        { "stationCode": "GDR", "arr": "09:50", "dep": "09:52", "haltMins": 2, "distanceKm": 1523, "platform": 1 },
+        { "stationCode": "MAS", "arr": "11:30", "dep": null, "haltMins": 0, "distanceKm": 1661, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12844",
+      "name": "Chennai–Howrah East Coast Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "16:15", "haltMins": 0, "distanceKm": 1661, "platform": 4 },
+        { "stationCode": "GDR", "arr": "18:05", "dep": "18:07", "haltMins": 2, "distanceKm": 1523, "platform": 2 },
+        { "stationCode": "NLR", "arr": "18:40", "dep": "18:42", "haltMins": 2, "distanceKm": 1484, "platform": 3 },
+        { "stationCode": "OGL", "arr": "20:15", "dep": "20:17", "haltMins": 2, "distanceKm": 1367, "platform": 2 },
+        { "stationCode": "BZA", "arr": "22:15", "dep": "22:25", "haltMins": 10, "distanceKm": 1229, "platform": 4 },
+        { "stationCode": "EE", "arr": "23:12", "dep": "23:14", "haltMins": 2, "distanceKm": 1170, "platform": 1 },
+        { "stationCode": "RJY", "arr": "00:28", "dep": "00:30", "haltMins": 2, "distanceKm": 1080, "platform": 3 },
+        { "stationCode": "SLO", "arr": "01:08", "dep": "01:10", "haltMins": 2, "distanceKm": 1030, "platform": 1 },
+        { "stationCode": "VSKP", "arr": "03:20", "dep": "03:30", "haltMins": 10, "distanceKm": 879, "platform": 4 },
+        { "stationCode": "VZM", "arr": "04:20", "dep": "04:22", "haltMins": 2, "distanceKm": 818, "platform": 2 },
+        { "stationCode": "BBS", "arr": "09:40", "dep": "09:45", "haltMins": 5, "distanceKm": 437, "platform": 4 },
+        { "stationCode": "CTC", "arr": "10:12", "dep": "10:15", "haltMins": 3, "distanceKm": 409, "platform": 2 },
+        { "stationCode": "BLS", "arr": "12:45", "dep": "12:47", "haltMins": 2, "distanceKm": 232, "platform": 1 },
+        { "stationCode": "KGP", "arr": "14:20", "dep": "14:23", "haltMins": 3, "distanceKm": 116, "platform": 4 },
+        { "stationCode": "HWH", "arr": "15:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12839",
+      "name": "Howrah–Chennai Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "23:55", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "KGP", "arr": "01:35", "dep": "01:40", "haltMins": 5, "distanceKm": 116, "platform": 5 },
+        { "stationCode": "BLS", "arr": "03:18", "dep": "03:20", "haltMins": 2, "distanceKm": 232, "platform": 2 },
+        { "stationCode": "BHC", "arr": "04:15", "dep": "04:17", "haltMins": 2, "distanceKm": 294, "platform": 2 },
+        { "stationCode": "CTC", "arr": "05:55", "dep": "06:00", "haltMins": 5, "distanceKm": 409, "platform": 3 },
+        { "stationCode": "BBS", "arr": "06:30", "dep": "06:35", "haltMins": 5, "distanceKm": 437, "platform": 5 },
+        { "stationCode": "BAM", "arr": "08:40", "dep": "08:42", "haltMins": 2, "distanceKm": 583, "platform": 3 },
+        { "stationCode": "VZM", "arr": "12:05", "dep": "12:10", "haltMins": 5, "distanceKm": 818, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "13:05", "dep": "13:20", "haltMins": 15, "distanceKm": 879, "platform": 5 },
+        { "stationCode": "SLO", "arr": "15:25", "dep": "15:27", "haltMins": 2, "distanceKm": 1030, "platform": 2 },
+        { "stationCode": "RJY", "arr": "16:12", "dep": "16:15", "haltMins": 3, "distanceKm": 1080, "platform": 4 },
+        { "stationCode": "EE", "arr": "17:30", "dep": "17:32", "haltMins": 2, "distanceKm": 1170, "platform": 2 },
+        { "stationCode": "BZA", "arr": "18:30", "dep": "18:40", "haltMins": 10, "distanceKm": 1229, "platform": 5 },
+        { "stationCode": "OGL", "arr": "20:35", "dep": "20:37", "haltMins": 2, "distanceKm": 1367, "platform": 3 },
+        { "stationCode": "NLR", "arr": "22:18", "dep": "22:20", "haltMins": 2, "distanceKm": 1484, "platform": 4 },
+        { "stationCode": "GDR", "arr": "22:58", "dep": "23:00", "haltMins": 2, "distanceKm": 1523, "platform": 3 },
+        { "stationCode": "MAS", "arr": "01:10", "dep": null, "haltMins": 0, "distanceKm": 1661, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12840",
+      "name": "Chennai–Howrah Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAS", "arr": null, "dep": "19:15", "haltMins": 0, "distanceKm": 1661, "platform": 6 },
+        { "stationCode": "GDR", "arr": "21:18", "dep": "21:20", "haltMins": 2, "distanceKm": 1523, "platform": 4 },
+        { "stationCode": "NLR", "arr": "21:55", "dep": "21:57", "haltMins": 2, "distanceKm": 1484, "platform": 1 },
+        { "stationCode": "OGL", "arr": "23:28", "dep": "23:30", "haltMins": 2, "distanceKm": 1367, "platform": 4 },
+        { "stationCode": "BZA", "arr": "01:30", "dep": "01:40", "haltMins": 10, "distanceKm": 1229, "platform": 6 },
+        { "stationCode": "EE", "arr": "02:28", "dep": "02:30", "haltMins": 2, "distanceKm": 1170, "platform": 3 },
+        { "stationCode": "RJY", "arr": "03:45", "dep": "03:48", "haltMins": 3, "distanceKm": 1080, "platform": 5 },
+        { "stationCode": "SLO", "arr": "04:28", "dep": "04:30", "haltMins": 2, "distanceKm": 1030, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "06:40", "dep": "06:55", "haltMins": 15, "distanceKm": 879, "platform": 6 },
+        { "stationCode": "VZM", "arr": "07:45", "dep": "07:50", "haltMins": 5, "distanceKm": 818, "platform": 4 },
+        { "stationCode": "BAM", "arr": "11:10", "dep": "11:12", "haltMins": 2, "distanceKm": 583, "platform": 4 },
+        { "stationCode": "BBS", "arr": "13:18", "dep": "13:23", "haltMins": 5, "distanceKm": 437, "platform": 6 },
+        { "stationCode": "CTC", "arr": "13:52", "dep": "13:55", "haltMins": 3, "distanceKm": 409, "platform": 4 },
+        { "stationCode": "BHC", "arr": "15:30", "dep": "15:32", "haltMins": 2, "distanceKm": 294, "platform": 3 },
+        { "stationCode": "BLS", "arr": "16:28", "dep": "16:30", "haltMins": 2, "distanceKm": 232, "platform": 3 },
+        { "stationCode": "KGP", "arr": "18:10", "dep": "18:15", "haltMins": 5, "distanceKm": 116, "platform": 6 },
+        { "stationCode": "HWH", "arr": "20:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

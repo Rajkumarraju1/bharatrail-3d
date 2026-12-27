@@ -1,0 +1,304 @@
+{
+  "corridor": {
+    "id": "GGN-RE-NNL",
+    "name": "Gurugram – Pataudi Road – Rewari Jn – Ateli – Narnaul Corridor",
+    "zones": [
+      "NR",
+      "NWR"
+    ],
+    "totalDistanceKm": 112,
+    "waypoints": [
+      {
+        "lat": 28.49,
+        "lng": 77.015,
+        "worldX": -851.01,
+        "worldY": 1.63,
+        "worldZ": -6815.6
+      },
+      {
+        "lat": 28.4075,
+        "lng": 76.895,
+        "worldX": -902.46,
+        "worldY": 1.69,
+        "worldZ": -6779.3
+      },
+      {
+        "lat": 28.325,
+        "lng": 76.775,
+        "worldX": -953.91,
+        "worldY": 1.76,
+        "worldZ": -6743
+      },
+      {
+        "lat": 28.262,
+        "lng": 76.6935,
+        "worldX": -988.85,
+        "worldY": 1.8,
+        "worldZ": -6715.28
+      },
+      {
+        "lat": 28.199,
+        "lng": 76.612,
+        "worldX": -1023.79,
+        "worldY": 1.84,
+        "worldZ": -6687.56
+      },
+      {
+        "lat": 28.172,
+        "lng": 76.5085,
+        "worldX": -1068.16,
+        "worldY": 1.93,
+        "worldZ": -6675.68
+      },
+      {
+        "lat": 28.145,
+        "lng": 76.405,
+        "worldX": -1112.54,
+        "worldY": 2.02,
+        "worldZ": -6663.8
+      },
+      {
+        "lat": 28.1225,
+        "lng": 76.3325,
+        "worldX": -1143.62,
+        "worldY": 2.12,
+        "worldZ": -6653.9
+      },
+      {
+        "lat": 28.1,
+        "lng": 76.26,
+        "worldX": -1174.7,
+        "worldY": 2.21,
+        "worldZ": -6644
+      },
+      {
+        "lat": 28.0725,
+        "lng": 76.1825,
+        "worldX": -1207.93,
+        "worldY": 2.29,
+        "worldZ": -6631.9
+      },
+      {
+        "lat": 28.045,
+        "lng": 76.105,
+        "worldX": -1241.15,
+        "worldY": 2.36,
+        "worldZ": -6619.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GGN",
+      "name": "Gurugram",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.49,
+      "lng": 77.015,
+      "elevationM": 217
+    },
+    {
+      "code": "PTRD",
+      "name": "Pataudi Road",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.325,
+      "lng": 76.775,
+      "elevationM": 235
+    },
+    {
+      "code": "RE",
+      "name": "Rewari Junction",
+      "distanceKm": 52,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 28.199,
+      "lng": 76.612,
+      "elevationM": 245
+    },
+    {
+      "code": "KNAR",
+      "name": "Kund",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.145,
+      "lng": 76.405,
+      "elevationM": 270
+    },
+    {
+      "code": "ATEL",
+      "name": "Ateli",
+      "distanceKm": 94,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.1,
+      "lng": 76.26,
+      "elevationM": 295
+    },
+    {
+      "code": "NNL",
+      "name": "Narnaul",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.045,
+      "lng": 76.105,
+      "elevationM": 315
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14021",
+      "name": "Delhi–Sikar Sainik Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GGN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NNL",
+          "arr": "17:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14022",
+      "name": "Sikar–Delhi Sainik Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NNL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "GGN",
+          "arr": "18:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22985",
+      "name": "Udaipur City–Delhi Sarai Rohilla Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GGN",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NNL",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22986",
+      "name": "Delhi Sarai Rohilla–Udaipur City Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NNL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "GGN",
+          "arr": "01:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22949",
+      "name": "Bandra Terminus–Delhi Sarai Rohilla SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GGN",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NNL",
+          "arr": "01:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22950",
+      "name": "Delhi Sarai Rohilla–Bandra Terminus SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NNL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 112,
+          "platform": 3
+        },
+        {
+          "stationCode": "GGN",
+          "arr": "02:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

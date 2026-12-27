@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "SC-NZB-BMO",
+    "name": "Secunderabad Jn – Kamareddy – Nizamabad Jn – Basar Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 190,
+    "waypoints": [
+      {
+        "lat": 17.4344,
+        "lng": 78.5013,
+        "worldX": -213.8,
+        "worldY": 4.02,
+        "worldZ": -1951.14
+      },
+      {
+        "lat": 17.515,
+        "lng": 78.516,
+        "worldX": -207.5,
+        "worldY": 4.18,
+        "worldZ": -1986.6
+      },
+      {
+        "lat": 17.63,
+        "lng": 78.487,
+        "worldX": -219.93,
+        "worldY": 4.31,
+        "worldZ": -2037.2
+      },
+      {
+        "lat": 17.756,
+        "lng": 78.464,
+        "worldX": -229.8,
+        "worldY": 4.14,
+        "worldZ": -2092.64
+      },
+      {
+        "lat": 17.943,
+        "lng": 78.445,
+        "worldX": -237.94,
+        "worldY": 3.97,
+        "worldZ": -2174.92
+      },
+      {
+        "lat": 18.106,
+        "lng": 78.414,
+        "worldX": -251.23,
+        "worldY": 3.71,
+        "worldZ": -2246.64
+      },
+      {
+        "lat": 18.32,
+        "lng": 78.342,
+        "worldX": -282.1,
+        "worldY": 3.49,
+        "worldZ": -2340.8
+      },
+      {
+        "lat": 18.498,
+        "lng": 78.221,
+        "worldX": -333.98,
+        "worldY": 3.19,
+        "worldZ": -2419.12
+      },
+      {
+        "lat": 18.6715,
+        "lng": 78.1024,
+        "worldX": -384.82,
+        "worldY": 2.94,
+        "worldZ": -2495.46
+      },
+      {
+        "lat": 18.8806,
+        "lng": 77.9531,
+        "worldX": -448.83,
+        "worldY": 2.67,
+        "worldZ": -2587.46
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SC",
+      "name": "Secunderabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 17.4344,
+      "lng": 78.5013,
+      "elevationM": 536
+    },
+    {
+      "code": "MED",
+      "name": "Medchal",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.63,
+      "lng": 78.487,
+      "elevationM": 575
+    },
+    {
+      "code": "MNO",
+      "name": "Manoharabad",
+      "distanceKm": 45,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 17.756,
+      "lng": 78.464,
+      "elevationM": 552
+    },
+    {
+      "code": "WDR",
+      "name": "Wadiaram",
+      "distanceKm": 68,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.943,
+      "lng": 78.445,
+      "elevationM": 530
+    },
+    {
+      "code": "AKE",
+      "name": "Akanapet",
+      "distanceKm": 88,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.106,
+      "lng": 78.414,
+      "elevationM": 495
+    },
+    {
+      "code": "KMC",
+      "name": "Kamareddy",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.32,
+      "lng": 78.342,
+      "elevationM": 465
+    },
+    {
+      "code": "IDL",
+      "name": "Indalwai",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.498,
+      "lng": 78.221,
+      "elevationM": 425
+    },
+    {
+      "code": "NZB",
+      "name": "Nizamabad Junction",
+      "distanceKm": 161,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.6715,
+      "lng": 78.1024,
+      "elevationM": 392
+    },
+    {
+      "code": "BSX",
+      "name": "Basar",
+      "distanceKm": 190,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.8806,
+      "lng": 77.9531,
+      "elevationM": 356
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17063",
+      "name": "Manmad–Secunderabad Ajanta Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSX",
+          "arr": "09:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 190,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17064",
+      "name": "Secunderabad–Manmad Ajanta Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSX",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 190,
+          "platform": 2
+        },
+        {
+          "stationCode": "SC",
+          "arr": "19:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17057",
+      "name": "CSMT Mumbai–Lingampalli Devagiri Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BSX",
+          "arr": "03:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 190,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17058",
+      "name": "Lingampalli–CSMT Mumbai Devagiri Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSX",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 190,
+          "platform": 2
+        },
+        {
+          "stationCode": "SC",
+          "arr": "03:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17661",
+      "name": "Kacheguda–Nagarsol Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSX",
+          "arr": "03:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 190,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17662",
+      "name": "Nagarsol–Kacheguda Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BSX",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 190,
+          "platform": 4
+        },
+        {
+          "stationCode": "SC",
+          "arr": "03:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

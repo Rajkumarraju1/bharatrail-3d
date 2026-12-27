@@ -1,0 +1,277 @@
+{
+  "corridor": {
+    "id": "ASN-DHN-GMO",
+    "name": "Asansol Jn – Dhanbad Jn – Netaji SC Bose Gomoh Jn Corridor",
+    "zones": [
+      "ER",
+      "ECR"
+    ],
+    "totalDistanceKm": 89,
+    "waypoints": [
+      {
+        "lat": 23.6913,
+        "lng": 86.9746,
+        "worldX": 3418.89,
+        "worldY": 0.84,
+        "worldZ": -4704.17
+      },
+      {
+        "lat": 23.7092,
+        "lng": 86.9114,
+        "worldX": 3391.8,
+        "worldY": 0.9,
+        "worldZ": -4712.05
+      },
+      {
+        "lat": 23.7271,
+        "lng": 86.8482,
+        "worldX": 3364.7,
+        "worldY": 0.95,
+        "worldZ": -4719.92
+      },
+      {
+        "lat": 23.745,
+        "lng": 86.785,
+        "worldX": 3337.61,
+        "worldY": 1.01,
+        "worldZ": -4727.8
+      },
+      {
+        "lat": 23.7605,
+        "lng": 86.666,
+        "worldX": 3286.59,
+        "worldY": 1.24,
+        "worldZ": -4734.62
+      },
+      {
+        "lat": 23.7761,
+        "lng": 86.5471,
+        "worldX": 3235.61,
+        "worldY": 1.48,
+        "worldZ": -4741.48
+      },
+      {
+        "lat": 23.7916,
+        "lng": 86.4281,
+        "worldX": 3184.6,
+        "worldY": 1.71,
+        "worldZ": -4748.3
+      },
+      {
+        "lat": 23.8184,
+        "lng": 86.3374,
+        "worldX": 3145.71,
+        "worldY": 1.75,
+        "worldZ": -4760.1
+      },
+      {
+        "lat": 23.8452,
+        "lng": 86.2467,
+        "worldX": 3106.83,
+        "worldY": 1.78,
+        "worldZ": -4771.89
+      },
+      {
+        "lat": 23.872,
+        "lng": 86.156,
+        "worldX": 3067.94,
+        "worldY": 1.81,
+        "worldZ": -4783.68
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ASN",
+      "name": "Asansol Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.6913,
+      "lng": 86.9746,
+      "elevationM": 112
+    },
+    {
+      "code": "KMME",
+      "name": "Kumardubi",
+      "distanceKm": 24,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.745,
+      "lng": 86.785,
+      "elevationM": 135
+    },
+    {
+      "code": "DHN",
+      "name": "Dhanbad Junction",
+      "distanceKm": 59,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.7916,
+      "lng": 86.4281,
+      "elevationM": 228
+    },
+    {
+      "code": "GMO",
+      "name": "Netaji SC Bose Gomoh Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.872,
+      "lng": 86.156,
+      "elevationM": 242
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12313",
+      "name": "Sealdah–New Delhi Rajdhani Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GMO",
+          "arr": "17:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 89,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12314",
+      "name": "New Delhi–Sealdah Rajdhani Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GMO",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 89,
+          "platform": 2
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "17:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13301",
+      "name": "Dhanbad–Tatanagar Swarnarekha Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GMO",
+          "arr": "01:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 89,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13302",
+      "name": "Tatanagar–Dhanbad Swarnarekha Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GMO",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 89,
+          "platform": 2
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13151",
+      "name": "Kolkata–Jammu Tawi Sealdah Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GMO",
+          "arr": "01:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 89,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13152",
+      "name": "Jammu Tawi–Kolkata Sealdah Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GMO",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 89,
+          "platform": 4
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "01:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

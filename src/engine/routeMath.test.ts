@@ -1,13 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
+import masCbeRaw from '../../public/data/corridors/mas-cbe.json';
+import { getTimelineDotVariant } from '../components/JourneyTimeline';
 import { getTrainConsistSpec } from '../scene/TrainFleet';
 import type { CorridorDataset } from '../types/railway';
 import {
   CORRIDOR_ARC_LENGTH_DIVISIONS,
   DEFAULT_TRACK_HALF_SPACING,
   PLATFORM_BAY_STEP,
+  PLATFORM_CANOPY_WIDTH,
+  PLATFORM_DECK_WIDTH,
+  TRAIN_ENVELOPE_HALF_WIDTH,
+  auditCorridorStationClearances,
   buildCorridorCurve,
   buildSmoothedCurvePoints,
+  computeCorridorJourneyTimeline,
   computeDelayMinutes,
   computeStationETAs,
   computeStationTrackLayout,
@@ -185,6 +192,43 @@ describe('routeMath schedule, overnight wrap, delay, and ETA math', () => {
     expect(etas.map((e) => e.status)).toEqual(['PASSED', 'AT_STATION', 'UPCOMING']);
     expect(etas[1]?.platform).toBe(3);
     expect(etas[2]?.estimatedArr).toBe(formatMinutesToTime(parseTimeToMinutes('21:25') + 15));
+
+    // Corridor Journey Timeline includes all in-between passing stations in travel order
+    const fullDown = computeCorridorJourneyTimeline(shatabdi, dataset.stations, 160, 0, parseTimeToMinutes('18:20'));
+    expect(fullDown).toHaveLength(15);
+    expect(fullDown[0]!.stationCode).toBe('SBC');
+    expect(fullDown[0]!.isIntermediate).toBe(false);
+    expect(fullDown[0]!.status).toBe('PASSED');
+    expect(getTimelineDotVariant(fullDown[0]!)).toBe('MAIN_PASSED');
+
+    // Intermediate stations before 160 km (KJM, WFD, BWT, KPN, JTJ) are PASSED -> small green dots
+    const passedJtj = fullDown.find((e) => e.stationCode === 'JTJ')!;
+    expect(passedJtj.isIntermediate).toBe(true);
+    expect(passedJtj.status).toBe('PASSED');
+    expect(getTimelineDotVariant(passedJtj)).toBe('INTERMEDIATE_PASSED_GREEN');
+
+    // Intermediate station after 160 km (VN at 164 km, WJR at 256 km) are UPCOMING -> subtle unfilled dots
+    const upcomingVn = fullDown.find((e) => e.stationCode === 'VN')!;
+    expect(upcomingVn.isIntermediate).toBe(true);
+    expect(upcomingVn.status).toBe('UPCOMING');
+    expect(getTimelineDotVariant(upcomingVn)).toBe('INTERMEDIATE_UPCOMING_UNFILLED');
+    expect(upcomingVn.estimatedArr).not.toBeNull();
+
+    // Main halt KPD (232 km) remains clearly non-intermediate
+    const mainKpd = fullDown.find((e) => e.stationCode === 'KPD')!;
+    expect(mainKpd.isIntermediate).toBe(false);
+    expect(mainKpd.platform).toBe(3);
+
+    // UP direction (MAS -> SBC) orders all 15 stations in descending km (362 -> 0) with intermediate passed states
+    const upShatabdi = dataset.trains.find((t) => t.trainNumber === '12007')!;
+    const fullUp = computeCorridorJourneyTimeline(upShatabdi, dataset.stations, 250, 0, parseTimeToMinutes('07:25'));
+    expect(fullUp.map((e) => e.stationCode)).toEqual(
+      dataset.stations.map((s) => s.code).reverse()
+    );
+    const upPassedAjj = fullUp.find((e) => e.stationCode === 'AJJ')!;
+    expect(upPassedAjj.isIntermediate).toBe(true);
+    expect(upPassedAjj.status).toBe('PASSED');
+    expect(getTimelineDotVariant(upPassedAjj)).toBe('INTERMEDIATE_PASSED_GREEN');
   });
 });
 
@@ -344,5 +388,42 @@ describe('rule-based station track layout and platform routing', () => {
       5
     );
     expect(CORRIDOR_ARC_LENGTH_DIVISIONS).toBeGreaterThanOrEqual(6400);
+  });
+
+  it('guarantees track, train-envelope, canopy, and neighbor throat clearance across every station in SBC-MAS, MAS-CBE, and dense pairs', () => {
+    const masCbe = masCbeRaw as CorridorDataset;
+    const sbcMasAudits = auditCorridorStationClearances(
+      dataset.stations,
+      dataset.corridor.totalDistanceKm
+    );
+    const masCbeAudits = auditCorridorStationClearances(
+      masCbe.stations,
+      masCbe.corridor.totalDistanceKm
+    );
+
+    for (const audit of [...sbcMasAudits, ...masCbeAudits]) {
+      expect(audit.passed, `${audit.stationCode} failed clearance audit`).toBe(true);
+      expect(audit.overlapsNeighbor, `${audit.stationCode} overlaps neighbor`).toBe(false);
+      expect(audit.hasValidThroat, `${audit.stationCode} invalid throat`).toBe(true);
+      expect(audit.minTrackToDeckEdgeClearance).toBeGreaterThanOrEqual(0.22);
+      expect(audit.minTrainEnvelopeClearance).toBeGreaterThan(0.1);
+    }
+
+    // Verify canopies stay narrower than platform decks so tracks stay strictly unobstructed laterally
+    expect(PLATFORM_CANOPY_WIDTH).toBeLessThan(PLATFORM_DECK_WIDTH);
+    expect(TRAIN_ENVELOPE_HALF_WIDTH).toBeLessThan(0.12);
+
+    // Dense 5 km terminal-to-neighbor pair still reserves clean turnout throat with zero overlap
+    const denseStations = [
+      { code: 'TERM', name: 'Terminus', distanceKm: 0, isJunction: false, platforms: 12 },
+      { code: 'SUB1', name: 'Suburban', distanceKm: 5, isJunction: false, platforms: 4 },
+      { code: 'SUB2', name: 'Outer', distanceKm: 12, isJunction: false, platforms: 3 },
+    ];
+    const denseAudits = auditCorridorStationClearances(denseStations, 100);
+    for (const audit of denseAudits) {
+      expect(audit.passed).toBe(true);
+      expect(audit.overlapsNeighbor).toBe(false);
+      expect(audit.hasValidThroat).toBe(true);
+    }
   });
 });

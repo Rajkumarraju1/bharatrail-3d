@@ -5,8 +5,13 @@ import {
   clearLiveFeedCache,
   getCachedCorridorStatus,
   getConfiguredRailApiKey,
+  hasConfiguredLiveFeedProviders,
   syncLiveCorridorStatus,
+  syncLiveRouteSearch,
+  syncLiveSingleTrain,
+  syncLiveStationBoard,
 } from './liveRailFeed';
+import { buildProviderChainFromEnv, queryProvidersInOrder } from './railProviderChain';
 
 function createMemoryStorage(): StorageLike {
   const store = new Map<string, string>();
@@ -21,19 +26,23 @@ function createMemoryStorage(): StorageLike {
   };
 }
 
-describe('liveRailFeed quota-safe adapter', () => {
+describe('liveRailFeed multi-key proxy & quota-safe adapter', () => {
   beforeEach(() => {
     clearLiveFeedCache();
   });
 
-  it('reads optional VITE_RAILRADAR_API_KEY / VITE_RAILCORE_API_KEY cleanly and returns SIMULATION without key', async () => {
+  it('builds strict Primary -> Secondary -> Tertiary chain from env and returns SIMULATION when unconfigured', async () => {
+    expect(hasConfiguredLiveFeedProviders(undefined, {})).toBe(false);
     expect(getConfiguredRailApiKey(undefined, {})).toBeNull();
-    expect(getConfiguredRailApiKey(undefined, { VITE_RAILRADAR_API_KEY: '  radar-123  ' })).toBe(
-      'radar-123'
-    );
-    expect(getConfiguredRailApiKey(undefined, { VITE_RAILCORE_API_KEY: 'core-456' })).toBe(
-      'core-456'
-    );
+
+    const chain = buildProviderChainFromEnv({
+      VITE_RAILKIT_API_KEY: 'kit-3',
+      VITE_RAILCORE_API_KEY: 'core-2',
+      VITE_RAILRADAR_API_KEY: 'radar-1',
+    });
+    expect(chain.map((c) => c.id)).toEqual(['RAILRADAR', 'RAILCORE', 'RAILKIT']);
+    expect(chain.map((c) => c.priority)).toEqual([1, 2, 3]);
+    expect(hasConfiguredLiveFeedProviders(undefined, { VITE_RAILKIT_API_KEY: 'kit-3' })).toBe(true);
 
     const fetchSpy = vi.fn();
     const res = await syncLiveCorridorStatus({
@@ -44,84 +53,187 @@ describe('liveRailFeed quota-safe adapter', () => {
     });
 
     expect(res.source).toBe('SIMULATION');
+    expect(res.provider).toBeNull();
     expect(res.reason).toBe('NO_API_KEY');
     expect(res.trainOverrides).toEqual({});
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('caches LIVE CACHE within TTL, serves cache without burning quota, and refreshes after expiry', async () => {
+  it('automatically walks Primary -> Secondary -> Tertiary on 429, timeout, error, or empty data', async () => {
     const storage = createMemoryStorage();
-    const fetchSpy = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({
-        trains: [
-          { trainNumber: '12658', delayMins: 14, speedKmph: 92 },
-          { trainNumber: '20608', delayMins: 0, speedKmph: 128 },
-        ],
-      }),
-    });
+    const envThreeKeys = {
+      VITE_RAILRADAR_API_KEY: 'radar-primary',
+      VITE_RAILCORE_API_KEY: 'core-secondary',
+      VITE_RAILKIT_API_KEY: 'kit-tertiary',
+    };
+
+    // Primary returns 429; Secondary returns empty ({ trains: [] }); Tertiary succeeds cleanly
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 429 })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ trains: [] }) })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          trains: [{ trainNumber: '12658', delayMins: 9 }],
+        }),
+      });
 
     const t0 = 1_700_000_000_000;
-    const uncached = getCachedCorridorStatus('SBC-MAS', t0, storage);
-    expect(uncached.source).toBe('SIMULATION');
-    expect(uncached.reason).toBe('UNCACHED');
-
-    const first = await syncLiveCorridorStatus({
+    const res = await syncLiveSingleTrain({
       corridorId: 'SBC-MAS',
-      apiKey: 'demo-key',
+      trainNumber: '12658',
+      envOverride: envThreeKeys,
+      nowMs: t0,
+      fetchImpl: fetchSpy as unknown as typeof fetch,
+      storage,
+      isOnline: true,
+    });
+
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+    expect(res.source).toBe('LIVE CACHE');
+    expect(res.provider).toBe('RAILKIT');
+    expect(res.trainOverrides['12658']?.delayMins).toBe(9);
+    expect(res.attempts).toEqual([
+      { provider: 'RAILRADAR', ok: false, reason: 'RATE_LIMITED', httpStatus: 429 },
+      { provider: 'RAILCORE', ok: false, reason: 'NO_MATCHING_DATA', httpStatus: 200 },
+      { provider: 'RAILKIT', ok: true, httpStatus: 200 },
+    ]);
+
+    // Verify timeout / network error also triggers next provider without throwing
+    const abortErr = new Error('The operation was aborted');
+    abortErr.name = 'AbortError';
+    const timeoutFetch = vi
+      .fn()
+      .mockRejectedValueOnce(abortErr)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ trains: [{ trainNumber: '20608', delayMins: 2 }] }),
+      });
+
+    const chain = buildProviderChainFromEnv(envThreeKeys);
+    const timeoutRes = await queryProvidersInOrder({
+      providers: chain,
+      query: { scope: 'station', corridorId: 'SBC-MAS', stationCode: 'KPD' },
+      fetchImpl: timeoutFetch as unknown as typeof fetch,
+      timeoutMs: 2500,
+    });
+
+    expect(timeoutRes.ok).toBe(true);
+    expect(timeoutRes.provider).toBe('RAILCORE');
+    expect(timeoutRes.attempts).toEqual([
+      { provider: 'RAILRADAR', ok: false, reason: 'TIMEOUT' },
+      { provider: 'RAILCORE', ok: true, httpStatus: 200 },
+    ]);
+    // Tertiary was NOT called once Secondary succeeded (quota preserved)
+    expect(timeoutFetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('honors 15-minute cache first across corridor, single-train, station, and route queries', async () => {
+    const storage = createMemoryStorage();
+    const envKeys = { VITE_RAILRADAR_API_KEY: 'radar-1' };
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ trains: [{ trainNumber: '12658', delayMins: 14 }] }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ trains: [{ trainNumber: '12007', delayMins: 3 }] }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ trains: [{ trainNumber: '20608', delayMins: 0 }] }),
+      });
+
+    const t0 = 1_700_000_000_000;
+    expect(getCachedCorridorStatus('SBC-MAS', t0, storage).source).toBe('SIMULATION');
+
+    const c1 = await syncLiveCorridorStatus({
+      corridorId: 'SBC-MAS',
+      envOverride: envKeys,
       nowMs: t0,
       ttlMs: DEFAULT_LIVE_FEED_TTL_MS,
       fetchImpl: fetchSpy as unknown as typeof fetch,
       storage,
-      isOnline: true,
     });
-    expect(first.source).toBe('LIVE CACHE');
-    expect(first.fromCache).toBe(false);
-    expect(first.trainOverrides['12658']?.delayMins).toBe(14);
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(c1.source).toBe('LIVE CACHE');
+    expect(c1.provider).toBe('RAILRADAR');
+    expect(c1.fromCache).toBe(false);
 
-    // Second manual sync within 15-min TTL hits cache with zero extra network call
-    const cachedHit = await syncLiveCorridorStatus({
+    // Repeat corridor query within 15 min hits cache with zero extra network call
+    const c2 = await syncLiveCorridorStatus({
       corridorId: 'SBC-MAS',
-      apiKey: 'demo-key',
-      nowMs: t0 + 5 * 60 * 1000,
+      envOverride: envKeys,
+      nowMs: t0 + 10 * 60 * 1000,
       ttlMs: DEFAULT_LIVE_FEED_TTL_MS,
       fetchImpl: fetchSpy as unknown as typeof fetch,
       storage,
-      isOnline: true,
     });
-    expect(cachedHit.source).toBe('LIVE CACHE');
-    expect(cachedHit.fromCache).toBe(true);
-    expect(cachedHit.trainOverrides['20608']?.speedKmph).toBe(128);
+    expect(c2.fromCache).toBe(true);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
 
-    // Past TTL expiry, cached read returns SIMULATION and manual sync fetches fresh once
-    const afterExpiry = t0 + DEFAULT_LIVE_FEED_TTL_MS + 1000;
-    expect(getCachedCorridorStatus('SBC-MAS', afterExpiry, storage).source).toBe('SIMULATION');
-
-    const refreshed = await syncLiveCorridorStatus({
+    // Independent on-demand Station Board & Route searches cache cleanly
+    const st1 = await syncLiveStationBoard({
       corridorId: 'SBC-MAS',
-      apiKey: 'demo-key',
-      nowMs: afterExpiry,
-      ttlMs: DEFAULT_LIVE_FEED_TTL_MS,
+      stationCode: 'JTJ',
+      envOverride: envKeys,
+      nowMs: t0,
       fetchImpl: fetchSpy as unknown as typeof fetch,
       storage,
-      isOnline: true,
     });
-    expect(refreshed.source).toBe('LIVE CACHE');
-    expect(refreshed.fromCache).toBe(false);
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    const st2 = await syncLiveStationBoard({
+      corridorId: 'SBC-MAS',
+      stationCode: 'JTJ',
+      envOverride: envKeys,
+      nowMs: t0 + 60_000,
+      fetchImpl: fetchSpy as unknown as typeof fetch,
+      storage,
+    });
+    expect(st1.fromCache).toBe(false);
+    expect(st2.fromCache).toBe(true);
+
+    const rt1 = await syncLiveRouteSearch({
+      corridorId: 'SBC-MAS',
+      fromCode: 'SBC',
+      toCode: 'MAS',
+      envOverride: envKeys,
+      nowMs: t0,
+      fetchImpl: fetchSpy as unknown as typeof fetch,
+      storage,
+    });
+    const rt2 = await syncLiveRouteSearch({
+      corridorId: 'SBC-MAS',
+      fromCode: 'SBC',
+      toCode: 'MAS',
+      envOverride: envKeys,
+      nowMs: t0 + 60_000,
+      fetchImpl: fetchSpy as unknown as typeof fetch,
+      storage,
+    });
+    expect(rt1.fromCache).toBe(false);
+    expect(rt2.fromCache).toBe(true);
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
   });
 
-  it('falls back safely to SIMULATION without throwing on offline, 429 rate-limit, or network failure', async () => {
+  it('falls back safely to SIMULATION when offline or when all configured providers fail', async () => {
     const storage = createMemoryStorage();
+    const envKeys = {
+      VITE_RAILRADAR_API_KEY: 'radar-1',
+      VITE_RAILCORE_API_KEY: 'core-2',
+      VITE_RAILKIT_API_KEY: 'kit-3',
+    };
 
-    // Offline
     const offlineFetch = vi.fn();
     const offlineRes = await syncLiveCorridorStatus({
       corridorId: 'SBC-MAS',
-      apiKey: 'demo-key',
+      envOverride: envKeys,
       isOnline: false,
       fetchImpl: offlineFetch as unknown as typeof fetch,
       storage,
@@ -130,27 +242,22 @@ describe('liveRailFeed quota-safe adapter', () => {
     expect(offlineRes.reason).toBe('OFFLINE');
     expect(offlineFetch).not.toHaveBeenCalled();
 
-    // HTTP 429 Rate limit
-    const rateLimitRes = await syncLiveCorridorStatus({
-      corridorId: 'SBC-MAS',
-      apiKey: 'demo-key',
-      isOnline: true,
-      fetchImpl: vi.fn().mockResolvedValue({ ok: false, status: 429 }) as unknown as typeof fetch,
-      storage,
-    });
-    expect(rateLimitRes.source).toBe('SIMULATION');
-    expect(rateLimitRes.reason).toBe('RATE_LIMITED');
-    expect(rateLimitRes.httpStatus).toBe(429);
+    const allFailFetch = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 429 })
+      .mockRejectedValueOnce(new Error('Network down'))
+      .mockResolvedValueOnce({ ok: false, status: 503 });
 
-    // Network rejection
-    const netErrRes = await syncLiveCorridorStatus({
+    const allFailRes = await syncLiveCorridorStatus({
       corridorId: 'SBC-MAS',
-      apiKey: 'demo-key',
+      envOverride: envKeys,
       isOnline: true,
-      fetchImpl: vi.fn().mockRejectedValue(new Error('Network down')) as unknown as typeof fetch,
+      fetchImpl: allFailFetch as unknown as typeof fetch,
       storage,
     });
-    expect(netErrRes.source).toBe('SIMULATION');
-    expect(netErrRes.reason).toBe('NETWORK_ERROR');
+    expect(allFailRes.source).toBe('SIMULATION');
+    expect(allFailRes.provider).toBeNull();
+    expect(allFailRes.reason).toBe('HTTP_ERROR');
+    expect(allFailRes.attempts).toHaveLength(3);
   });
 });

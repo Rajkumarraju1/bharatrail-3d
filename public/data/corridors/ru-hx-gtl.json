@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "RU-HX-GTL",
+    "name": "Renigunta – Kadapa – Guntakal Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 309,
+    "waypoints": [
+      {
+        "lat": 13.6354,
+        "lng": 79.5063,
+        "worldX": 217.06,
+        "worldY": 0.82,
+        "worldZ": -279.58
+      },
+      {
+        "lat": 13.9545,
+        "lng": 79.3485,
+        "worldX": 149.41,
+        "worldY": 1.31,
+        "worldZ": -419.98
+      },
+      {
+        "lat": 14.1915,
+        "lng": 79.1585,
+        "worldX": 67.95,
+        "worldY": 1.11,
+        "worldZ": -524.26
+      },
+      {
+        "lat": 14.2745,
+        "lng": 79.1185,
+        "worldX": 50.8,
+        "worldY": 1.06,
+        "worldZ": -560.78
+      },
+      {
+        "lat": 14.4673,
+        "lng": 78.8242,
+        "worldX": -75.37,
+        "worldY": 1.03,
+        "worldZ": -645.61
+      },
+      {
+        "lat": 14.5965,
+        "lng": 78.6645,
+        "worldX": -143.84,
+        "worldY": 1.16,
+        "worldZ": -702.46
+      },
+      {
+        "lat": 14.6365,
+        "lng": 78.5385,
+        "worldX": -197.86,
+        "worldY": 1.24,
+        "worldZ": -720.06
+      },
+      {
+        "lat": 14.9065,
+        "lng": 78.0065,
+        "worldX": -425.94,
+        "worldY": 1.92,
+        "worldZ": -838.86
+      },
+      {
+        "lat": 15.1186,
+        "lng": 77.6382,
+        "worldX": -583.83,
+        "worldY": 2.74,
+        "worldZ": -932.18
+      },
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RU",
+      "name": "Renigunta Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.6354,
+      "lng": 79.5063,
+      "elevationM": 109
+    },
+    {
+      "code": "KOU",
+      "name": "Koduru",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.9545,
+      "lng": 79.3485,
+      "elevationM": 175
+    },
+    {
+      "code": "RJP",
+      "name": "Rajampet",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.1915,
+      "lng": 79.1585,
+      "elevationM": 148
+    },
+    {
+      "code": "NRE",
+      "name": "Nandalur",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.2745,
+      "lng": 79.1185,
+      "elevationM": 142
+    },
+    {
+      "code": "HX",
+      "name": "Kadapa",
+      "distanceKm": 126,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4673,
+      "lng": 78.8242,
+      "elevationM": 138
+    },
+    {
+      "code": "KML",
+      "name": "Kamalapuram",
+      "distanceKm": 150,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.5965,
+      "lng": 78.6645,
+      "elevationM": 154
+    },
+    {
+      "code": "YA",
+      "name": "Yerraguntla Junction",
+      "distanceKm": 167,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 14.6365,
+      "lng": 78.5385,
+      "elevationM": 165
+    },
+    {
+      "code": "TU",
+      "name": "Tadipatri",
+      "distanceKm": 233,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.9065,
+      "lng": 78.0065,
+      "elevationM": 256
+    },
+    {
+      "code": "GY",
+      "name": "Gooty Junction",
+      "distanceKm": 281,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.1186,
+      "lng": 77.6382,
+      "elevationM": 365
+    },
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 309,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12793",
+      "name": "Tirupati–Nizamabad Rayalaseema SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RU",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "09:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 309,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12794",
+      "name": "Nizamabad–Tirupati Rayalaseema SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 309,
+          "platform": 2
+        },
+        {
+          "stationCode": "RU",
+          "arr": "19:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17415",
+      "name": "Tirupati–Kolhapur Haripriya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RU",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "03:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 309,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17416",
+      "name": "Kolhapur–Tirupati Haripriya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 309,
+          "platform": 4
+        },
+        {
+          "stationCode": "RU",
+          "arr": "03:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "57401",
+      "name": "Tirupati–Guntakal Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RU",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "03:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 309,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "57402",
+      "name": "Guntakal–Tirupati Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 309,
+          "platform": 6
+        },
+        {
+          "stationCode": "RU",
+          "arr": "03:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

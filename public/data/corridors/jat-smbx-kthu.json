@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "JAT-SMBX-KTHU",
+    "name": "Jammu Tawi – Samba – Hiranagar – Kathua Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 78,
+    "waypoints": [
+      {
+        "lat": 32.7069,
+        "lng": 74.8801,
+        "worldX": -1766.3,
+        "worldY": 2.45,
+        "worldZ": -8671.04
+      },
+      {
+        "lat": 32.6558,
+        "lng": 74.9599,
+        "worldX": -1732.08,
+        "worldY": 2.59,
+        "worldZ": -8648.55
+      },
+      {
+        "lat": 32.6046,
+        "lng": 75.0396,
+        "worldX": -1697.91,
+        "worldY": 2.74,
+        "worldZ": -8626.02
+      },
+      {
+        "lat": 32.5535,
+        "lng": 75.1194,
+        "worldX": -1663.7,
+        "worldY": 2.88,
+        "worldZ": -8603.54
+      },
+      {
+        "lat": 32.5207,
+        "lng": 75.1713,
+        "worldX": -1641.45,
+        "worldY": 2.76,
+        "worldZ": -8589.11
+      },
+      {
+        "lat": 32.4878,
+        "lng": 75.2231,
+        "worldX": -1619.24,
+        "worldY": 2.63,
+        "worldZ": -8574.63
+      },
+      {
+        "lat": 32.455,
+        "lng": 75.275,
+        "worldX": -1596.99,
+        "worldY": 2.51,
+        "worldZ": -8560.2
+      },
+      {
+        "lat": 32.4339,
+        "lng": 75.351,
+        "worldX": -1564.41,
+        "worldY": 2.44,
+        "worldZ": -8550.92
+      },
+      {
+        "lat": 32.4128,
+        "lng": 75.4269,
+        "worldX": -1531.87,
+        "worldY": 2.38,
+        "worldZ": -8541.63
+      },
+      {
+        "lat": 32.3917,
+        "lng": 75.5029,
+        "worldX": -1499.29,
+        "worldY": 2.31,
+        "worldZ": -8532.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JAT",
+      "name": "Jammu Tawi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.7069,
+      "lng": 74.8801,
+      "elevationM": 327
+    },
+    {
+      "code": "SMBX",
+      "name": "Samba",
+      "distanceKm": 33,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 32.5535,
+      "lng": 75.1194,
+      "elevationM": 384
+    },
+    {
+      "code": "HRNR",
+      "name": "Hiranagar",
+      "distanceKm": 52,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.455,
+      "lng": 75.275,
+      "elevationM": 335
+    },
+    {
+      "code": "KTHU",
+      "name": "Kathua",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.3917,
+      "lng": 75.5029,
+      "elevationM": 308
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "04689",
+      "name": "SMVD Katra–Jalandhar City Express Special",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "17:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04690",
+      "name": "Jalandhar City–SMVD Katra Express Special",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTHU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "17:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16787",
+      "name": "Tirunelveli–SMVD Katra Navyug Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "01:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16788",
+      "name": "SMVD Katra–Tirunelveli Navyug Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTHU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14603",
+      "name": "Saharsa–Amritsar Jan Sadharan Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14604",
+      "name": "Amritsar–Saharsa Jan Sadharan Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTHU",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 4
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

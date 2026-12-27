@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "HW-YNRK",
+    "name": "Haridwar Jn – Raiwala Jn – Yog Nagari Rishikesh Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 34,
+    "waypoints": [
+      {
+        "lat": 29.9482,
+        "lng": 78.1558,
+        "worldX": -361.93,
+        "worldY": 2.21,
+        "worldZ": -7457.21
+      },
+      {
+        "lat": 29.9616,
+        "lng": 78.1676,
+        "worldX": -356.87,
+        "worldY": 2.25,
+        "worldZ": -7463.1
+      },
+      {
+        "lat": 29.9749,
+        "lng": 78.1795,
+        "worldX": -351.77,
+        "worldY": 2.29,
+        "worldZ": -7468.96
+      },
+      {
+        "lat": 29.9883,
+        "lng": 78.1913,
+        "worldX": -346.71,
+        "worldY": 2.35,
+        "worldZ": -7474.85
+      },
+      {
+        "lat": 30.0016,
+        "lng": 78.2032,
+        "worldX": -341.61,
+        "worldY": 2.39,
+        "worldZ": -7480.7
+      },
+      {
+        "lat": 30.015,
+        "lng": 78.215,
+        "worldX": -336.55,
+        "worldY": 2.44,
+        "worldZ": -7486.6
+      },
+      {
+        "lat": 30.033,
+        "lng": 78.229,
+        "worldX": -330.55,
+        "worldY": 2.5,
+        "worldZ": -7494.52
+      },
+      {
+        "lat": 30.051,
+        "lng": 78.243,
+        "worldX": -324.54,
+        "worldY": 2.58,
+        "worldZ": -7502.44
+      },
+      {
+        "lat": 30.069,
+        "lng": 78.257,
+        "worldX": -318.54,
+        "worldY": 2.65,
+        "worldZ": -7510.36
+      },
+      {
+        "lat": 30.087,
+        "lng": 78.271,
+        "worldX": -312.54,
+        "worldY": 2.72,
+        "worldZ": -7518.28
+      },
+      {
+        "lat": 30.105,
+        "lng": 78.285,
+        "worldX": -306.54,
+        "worldY": 2.79,
+        "worldZ": -7526.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HW",
+      "name": "Haridwar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 29.9482,
+      "lng": 78.1558,
+      "elevationM": 294
+    },
+    {
+      "code": "RWL",
+      "name": "Raiwala Junction",
+      "distanceKm": 16,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 30.015,
+      "lng": 78.215,
+      "elevationM": 325
+    },
+    {
+      "code": "YNRK",
+      "name": "Yog Nagari Rishikesh",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.105,
+      "lng": 78.285,
+      "elevationM": 372
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14609",
+      "name": "Yog Nagari Rishikesh–SMVD Katra Hemkunt Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HW",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "YNRK",
+          "arr": "16:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 34,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14610",
+      "name": "SMVD Katra–Yog Nagari Rishikesh Hemkunt Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YNRK",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 34,
+          "platform": 2
+        },
+        {
+          "stationCode": "HW",
+          "arr": "17:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14309",
+      "name": "Laxmibai Nagar–Yog Nagari Rishikesh Ujjaini Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HW",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "YNRK",
+          "arr": "00:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 34,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14310",
+      "name": "Yog Nagari Rishikesh–Laxmibai Nagar Ujjaini Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YNRK",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 34,
+          "platform": 2
+        },
+        {
+          "stationCode": "HW",
+          "arr": "00:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22659",
+      "name": "Kochuveli–Yog Nagari Rishikesh SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HW",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "YNRK",
+          "arr": "00:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 34,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22660",
+      "name": "Yog Nagari Rishikesh–Kochuveli SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YNRK",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 34,
+          "platform": 3
+        },
+        {
+          "stationCode": "HW",
+          "arr": "00:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

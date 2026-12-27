@@ -1,0 +1,304 @@
+{
+  "corridor": {
+    "id": "MAO-MAQ",
+    "name": "Madgaon – Mangaluru Corridor",
+    "zones": [
+      "KR",
+      "SR"
+    ],
+    "totalDistanceKm": 366,
+    "waypoints": [
+      {
+        "lat": 15.2683,
+        "lng": 73.9693,
+        "worldX": -2156.78,
+        "worldY": 0.16,
+        "worldZ": -998.05
+      },
+      {
+        "lat": 15.0124,
+        "lng": 74.0315,
+        "worldX": -2130.11,
+        "worldY": 0.16,
+        "worldZ": -885.46
+      },
+      {
+        "lat": 14.8124,
+        "lng": 74.1605,
+        "worldX": -2074.8,
+        "worldY": 0.12,
+        "worldZ": -797.46
+      },
+      {
+        "lat": 14.4265,
+        "lng": 74.4168,
+        "worldX": -1964.92,
+        "worldY": 0.16,
+        "worldZ": -627.66
+      },
+      {
+        "lat": 14.2797,
+        "lng": 74.4439,
+        "worldX": -1953.3,
+        "worldY": 0.14,
+        "worldZ": -563.07
+      },
+      {
+        "lat": 13.9875,
+        "lng": 74.5608,
+        "worldX": -1903.19,
+        "worldY": 0.16,
+        "worldZ": -434.5
+      },
+      {
+        "lat": 13.8672,
+        "lng": 74.6425,
+        "worldX": -1868.16,
+        "worldY": 0.14,
+        "worldZ": -381.57
+      },
+      {
+        "lat": 13.6317,
+        "lng": 74.6924,
+        "worldX": -1846.77,
+        "worldY": 0.18,
+        "worldZ": -277.95
+      },
+      {
+        "lat": 13.3409,
+        "lng": 74.7695,
+        "worldX": -1813.71,
+        "worldY": 0.2,
+        "worldZ": -150
+      },
+      {
+        "lat": 13.0912,
+        "lng": 74.7912,
+        "worldX": -1804.41,
+        "worldY": 0.14,
+        "worldZ": -40.13
+      },
+      {
+        "lat": 12.8632,
+        "lng": 74.843,
+        "worldX": -1782.2,
+        "worldY": 0.1,
+        "worldZ": 60.19
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAO",
+      "name": "Madgaon Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 15.2683,
+      "lng": 73.9693,
+      "elevationM": 21
+    },
+    {
+      "code": "CNO",
+      "name": "Canacona",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.0124,
+      "lng": 74.0315,
+      "elevationM": 22
+    },
+    {
+      "code": "KAWR",
+      "name": "Karwar",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 14.8124,
+      "lng": 74.1605,
+      "elevationM": 16
+    },
+    {
+      "code": "KT",
+      "name": "Kumta",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4265,
+      "lng": 74.4168,
+      "elevationM": 22
+    },
+    {
+      "code": "HNA",
+      "name": "Honnavar",
+      "distanceKm": 161,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.2797,
+      "lng": 74.4439,
+      "elevationM": 19
+    },
+    {
+      "code": "BTJL",
+      "name": "Bhatkal",
+      "distanceKm": 200,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.9875,
+      "lng": 74.5608,
+      "elevationM": 22
+    },
+    {
+      "code": "BYNR",
+      "name": "Mookambika Road Byndoor",
+      "distanceKm": 226,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8672,
+      "lng": 74.6425,
+      "elevationM": 19
+    },
+    {
+      "code": "KUDA",
+      "name": "Kundapura",
+      "distanceKm": 263,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.6317,
+      "lng": 74.6924,
+      "elevationM": 24
+    },
+    {
+      "code": "UD",
+      "name": "Udupi",
+      "distanceKm": 305,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 13.3409,
+      "lng": 74.7695,
+      "elevationM": 27
+    },
+    {
+      "code": "MULK",
+      "name": "Mulki",
+      "distanceKm": 336,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.0912,
+      "lng": 74.7912,
+      "elevationM": 18
+    },
+    {
+      "code": "MAQ",
+      "name": "Mangaluru Central",
+      "distanceKm": 366,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.8632,
+      "lng": 74.843,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20645",
+      "name": "Madgaon–Mangaluru Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAO", "arr": null, "dep": "06:10", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KAWR", "arr": "07:05", "dep": "07:07", "haltMins": 2, "distanceKm": 70, "platform": 1 },
+        { "stationCode": "HNA", "arr": "08:12", "dep": "08:14", "haltMins": 2, "distanceKm": 161, "platform": 1 },
+        { "stationCode": "BTJL", "arr": "08:45", "dep": "08:47", "haltMins": 2, "distanceKm": 200, "platform": 1 },
+        { "stationCode": "UD", "arr": "09:50", "dep": "09:52", "haltMins": 2, "distanceKm": 305, "platform": 1 },
+        { "stationCode": "MAQ", "arr": "10:40", "dep": null, "haltMins": 0, "distanceKm": 366, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20646",
+      "name": "Mangaluru–Madgaon Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "MAQ", "arr": null, "dep": "15:35", "haltMins": 0, "distanceKm": 366, "platform": 2 },
+        { "stationCode": "UD", "arr": "16:22", "dep": "16:24", "haltMins": 2, "distanceKm": 305, "platform": 2 },
+        { "stationCode": "BTJL", "arr": "17:28", "dep": "17:30", "haltMins": 2, "distanceKm": 200, "platform": 2 },
+        { "stationCode": "HNA", "arr": "17:58", "dep": "18:00", "haltMins": 2, "distanceKm": 161, "platform": 2 },
+        { "stationCode": "KAWR", "arr": "19:05", "dep": "19:07", "haltMins": 2, "distanceKm": 70, "platform": 2 },
+        { "stationCode": "MAO", "arr": "20:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "22635",
+      "name": "Madgaon–Mangaluru Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAO", "arr": null, "dep": "16:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "KAWR", "arr": "17:15", "dep": "17:17", "haltMins": 2, "distanceKm": 70, "platform": 3 },
+        { "stationCode": "KT", "arr": "18:10", "dep": "18:12", "haltMins": 2, "distanceKm": 134, "platform": 1 },
+        { "stationCode": "KUDA", "arr": "19:55", "dep": "19:57", "haltMins": 2, "distanceKm": 263, "platform": 1 },
+        { "stationCode": "UD", "arr": "20:32", "dep": "20:34", "haltMins": 2, "distanceKm": 305, "platform": 3 },
+        { "stationCode": "MAQ", "arr": "21:45", "dep": null, "haltMins": 0, "distanceKm": 366, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "22636",
+      "name": "Mangaluru–Madgaon Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAQ", "arr": null, "dep": "08:15", "haltMins": 0, "distanceKm": 366, "platform": 4 },
+        { "stationCode": "UD", "arr": "09:15", "dep": "09:17", "haltMins": 2, "distanceKm": 305, "platform": 4 },
+        { "stationCode": "KUDA", "arr": "09:50", "dep": "09:52", "haltMins": 2, "distanceKm": 263, "platform": 2 },
+        { "stationCode": "KT", "arr": "11:35", "dep": "11:37", "haltMins": 2, "distanceKm": 134, "platform": 2 },
+        { "stationCode": "KAWR", "arr": "12:35", "dep": "12:37", "haltMins": 2, "distanceKm": 70, "platform": 4 },
+        { "stationCode": "MAO", "arr": "13:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12133",
+      "name": "Madgaon–Mangaluru Konkan Overnight SF",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAO", "arr": null, "dep": "22:20", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "CNO", "arr": "22:58", "dep": "23:00", "haltMins": 2, "distanceKm": 39, "platform": 1 },
+        { "stationCode": "KAWR", "arr": "23:30", "dep": "23:35", "haltMins": 5, "distanceKm": 70, "platform": 5 },
+        { "stationCode": "KT", "arr": "00:30", "dep": "00:32", "haltMins": 2, "distanceKm": 134, "platform": 3 },
+        { "stationCode": "HNA", "arr": "00:58", "dep": "01:00", "haltMins": 2, "distanceKm": 161, "platform": 3 },
+        { "stationCode": "BTJL", "arr": "01:36", "dep": "01:38", "haltMins": 2, "distanceKm": 200, "platform": 3 },
+        { "stationCode": "BYNR", "arr": "02:02", "dep": "02:04", "haltMins": 2, "distanceKm": 226, "platform": 1 },
+        { "stationCode": "KUDA", "arr": "02:38", "dep": "02:40", "haltMins": 2, "distanceKm": 263, "platform": 3 },
+        { "stationCode": "UD", "arr": "03:18", "dep": "03:20", "haltMins": 2, "distanceKm": 305, "platform": 5 },
+        { "stationCode": "MULK", "arr": "03:50", "dep": "03:52", "haltMins": 2, "distanceKm": 336, "platform": 1 },
+        { "stationCode": "MAQ", "arr": "04:30", "dep": null, "haltMins": 0, "distanceKm": 366, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12134",
+      "name": "Mangaluru–Madgaon Konkan Overnight SF",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "MAQ", "arr": null, "dep": "22:00", "haltMins": 0, "distanceKm": 366, "platform": 6 },
+        { "stationCode": "MULK", "arr": "22:32", "dep": "22:34", "haltMins": 2, "distanceKm": 336, "platform": 2 },
+        { "stationCode": "UD", "arr": "23:05", "dep": "23:08", "haltMins": 3, "distanceKm": 305, "platform": 6 },
+        { "stationCode": "KUDA", "arr": "23:45", "dep": "23:47", "haltMins": 2, "distanceKm": 263, "platform": 4 },
+        { "stationCode": "BYNR", "arr": "00:22", "dep": "00:24", "haltMins": 2, "distanceKm": 226, "platform": 2 },
+        { "stationCode": "BTJL", "arr": "00:48", "dep": "00:50", "haltMins": 2, "distanceKm": 200, "platform": 4 },
+        { "stationCode": "HNA", "arr": "01:28", "dep": "01:30", "haltMins": 2, "distanceKm": 161, "platform": 4 },
+        { "stationCode": "KT", "arr": "01:55", "dep": "01:57", "haltMins": 2, "distanceKm": 134, "platform": 4 },
+        { "stationCode": "KAWR", "arr": "02:55", "dep": "03:00", "haltMins": 5, "distanceKm": 70, "platform": 6 },
+        { "stationCode": "CNO", "arr": "03:30", "dep": "03:32", "haltMins": 2, "distanceKm": 39, "platform": 2 },
+        { "stationCode": "MAO", "arr": "04:10", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

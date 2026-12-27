@@ -1,0 +1,377 @@
+{
+  "corridor": {
+    "id": "CNB-LKO-BBK-GD",
+    "name": "Kanpur Central – Lucknow NR – Barabanki Jn – Gonda Jn Corridor",
+    "zones": [
+      "NCR",
+      "NR",
+      "NER"
+    ],
+    "totalDistanceKm": 191,
+    "waypoints": [
+      {
+        "lat": 26.4539,
+        "lng": 80.3511,
+        "worldX": 579.25,
+        "worldY": 0.94,
+        "worldZ": -5919.72
+      },
+      {
+        "lat": 26.4995,
+        "lng": 80.4205,
+        "worldX": 609,
+        "worldY": 0.94,
+        "worldZ": -5939.78
+      },
+      {
+        "lat": 26.545,
+        "lng": 80.49,
+        "worldX": 638.8,
+        "worldY": 0.94,
+        "worldZ": -5959.8
+      },
+      {
+        "lat": 26.595,
+        "lng": 80.5725,
+        "worldX": 674.17,
+        "worldY": 0.94,
+        "worldZ": -5981.8
+      },
+      {
+        "lat": 26.645,
+        "lng": 80.655,
+        "worldX": 709.54,
+        "worldY": 0.93,
+        "worldZ": -6003.8
+      },
+      {
+        "lat": 26.68,
+        "lng": 80.71,
+        "worldX": 733.12,
+        "worldY": 0.93,
+        "worldZ": -6019.2
+      },
+      {
+        "lat": 26.715,
+        "lng": 80.765,
+        "worldX": 756.7,
+        "worldY": 0.92,
+        "worldZ": -6034.6
+      },
+      {
+        "lat": 26.7734,
+        "lng": 80.8428,
+        "worldX": 790.05,
+        "worldY": 0.92,
+        "worldZ": -6060.3
+      },
+      {
+        "lat": 26.8317,
+        "lng": 80.9206,
+        "worldX": 823.41,
+        "worldY": 0.92,
+        "worldZ": -6085.95
+      },
+      {
+        "lat": 26.8778,
+        "lng": 81.0585,
+        "worldX": 882.53,
+        "worldY": 0.94,
+        "worldZ": -6106.23
+      },
+      {
+        "lat": 26.9239,
+        "lng": 81.1965,
+        "worldX": 941.69,
+        "worldY": 0.94,
+        "worldZ": -6126.52
+      },
+      {
+        "lat": 26.9845,
+        "lng": 81.3307,
+        "worldX": 999.22,
+        "worldY": 0.92,
+        "worldZ": -6153.18
+      },
+      {
+        "lat": 27.045,
+        "lng": 81.465,
+        "worldX": 1056.8,
+        "worldY": 0.9,
+        "worldZ": -6179.8
+      },
+      {
+        "lat": 27.085,
+        "lng": 81.58,
+        "worldX": 1106.1,
+        "worldY": 0.89,
+        "worldZ": -6197.4
+      },
+      {
+        "lat": 27.125,
+        "lng": 81.695,
+        "worldX": 1155.41,
+        "worldY": 0.87,
+        "worldZ": -6215
+      },
+      {
+        "lat": 27.1294,
+        "lng": 81.8285,
+        "worldX": 1212.64,
+        "worldY": 0.85,
+        "worldZ": -6216.94
+      },
+      {
+        "lat": 27.1338,
+        "lng": 81.9619,
+        "worldX": 1269.83,
+        "worldY": 0.84,
+        "worldZ": -6218.87
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CNB",
+      "name": "Kanpur Central",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.4539,
+      "lng": 80.3511,
+      "elevationM": 126
+    },
+    {
+      "code": "ON",
+      "name": "Unnao Junction",
+      "distanceKm": 18,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.545,
+      "lng": 80.49,
+      "elevationM": 125
+    },
+    {
+      "code": "AJN",
+      "name": "Ajgain",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.645,
+      "lng": 80.655,
+      "elevationM": 124
+    },
+    {
+      "code": "HRN",
+      "name": "Harauni",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.715,
+      "lng": 80.765,
+      "elevationM": 123
+    },
+    {
+      "code": "LKO",
+      "name": "Lucknow Charbagh NR",
+      "distanceKm": 73,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 26.8317,
+      "lng": 80.9206,
+      "elevationM": 123
+    },
+    {
+      "code": "BBK",
+      "name": "Barabanki Junction",
+      "distanceKm": 102,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.9239,
+      "lng": 81.1965,
+      "elevationM": 126
+    },
+    {
+      "code": "BUW",
+      "name": "Burhwal Junction",
+      "distanceKm": 132,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 27.045,
+      "lng": 81.465,
+      "elevationM": 120
+    },
+    {
+      "code": "CLJ",
+      "name": "Colonelganj",
+      "distanceKm": 160,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 27.125,
+      "lng": 81.695,
+      "elevationM": 116
+    },
+    {
+      "code": "GD",
+      "name": "Gonda Junction",
+      "distanceKm": 191,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1338,
+      "lng": 81.9619,
+      "elevationM": 112
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12003",
+      "name": "Lucknow–New Delhi Swarna Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CNB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GD",
+          "arr": "18:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 191,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12004",
+      "name": "New Delhi–Lucknow Swarna Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GD",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 191,
+          "platform": 2
+        },
+        {
+          "stationCode": "CNB",
+          "arr": "19:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15007",
+      "name": "Varanasi City–Lucknow Jn Krishak Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CNB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GD",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 191,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15008",
+      "name": "Lucknow Jn–Varanasi City Krishak Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GD",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 191,
+          "platform": 2
+        },
+        {
+          "stationCode": "CNB",
+          "arr": "02:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15023",
+      "name": "Gorakhpur–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CNB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GD",
+          "arr": "03:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 191,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15024",
+      "name": "Yesvantpur–Gorakhpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GD",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 191,
+          "platform": 4
+        },
+        {
+          "stationCode": "CNB",
+          "arr": "03:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

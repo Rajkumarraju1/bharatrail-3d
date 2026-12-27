@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "GDR-OGL",
+    "name": "Gudur – Nellore – Ongole Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 154,
+    "waypoints": [
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 14.3165,
+        "lng": 79.9465,
+        "worldX": 405.79,
+        "worldY": 0.14,
+        "worldZ": -579.26
+      },
+      {
+        "lat": 14.4426,
+        "lng": 79.9865,
+        "worldX": 422.94,
+        "worldY": 0.14,
+        "worldZ": -634.74
+      },
+      {
+        "lat": 14.5945,
+        "lng": 80.0045,
+        "worldX": 430.65,
+        "worldY": 0.12,
+        "worldZ": -701.58
+      },
+      {
+        "lat": 14.6885,
+        "lng": 80.0245,
+        "worldX": 439.23,
+        "worldY": 0.12,
+        "worldZ": -742.94
+      },
+      {
+        "lat": 14.7825,
+        "lng": 80.0115,
+        "worldX": 433.65,
+        "worldY": 0.11,
+        "worldZ": -784.3
+      },
+      {
+        "lat": 14.9132,
+        "lng": 79.9929,
+        "worldX": 425.68,
+        "worldY": 0.14,
+        "worldZ": -841.81
+      },
+      {
+        "lat": 15.0725,
+        "lng": 80.0145,
+        "worldX": 434.94,
+        "worldY": 0.12,
+        "worldZ": -911.9
+      },
+      {
+        "lat": 15.2495,
+        "lng": 80.0275,
+        "worldX": 440.51,
+        "worldY": 0.1,
+        "worldZ": -989.78
+      },
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "VKT",
+      "name": "Venkatachalam",
+      "distanceKm": 19,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.3165,
+      "lng": 79.9465,
+      "elevationM": 18
+    },
+    {
+      "code": "NLR",
+      "name": "Nellore",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.4426,
+      "lng": 79.9865,
+      "elevationM": 19
+    },
+    {
+      "code": "KJJ",
+      "name": "Kodavaluru",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.5945,
+      "lng": 80.0045,
+      "elevationM": 16
+    },
+    {
+      "code": "BTTR",
+      "name": "Bitragunta",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.7825,
+      "lng": 80.0115,
+      "elevationM": 15
+    },
+    {
+      "code": "KVZ",
+      "name": "Kavali",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 14.9132,
+      "lng": 79.9929,
+      "elevationM": 18
+    },
+    {
+      "code": "TTU",
+      "name": "Tettu",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.0725,
+      "lng": 80.0145,
+      "elevationM": 16
+    },
+    {
+      "code": "SKM",
+      "name": "Singarayakonda",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.2495,
+      "lng": 80.0275,
+      "elevationM": 14
+    },
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 154,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12709",
+      "name": "Gudur–Secunderabad Simhapuri SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "OGL",
+          "arr": "07:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12710",
+      "name": "Secunderabad–Gudur Simhapuri SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OGL",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "18:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17403",
+      "name": "Tirupati–Narsapur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "OGL",
+          "arr": "01:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17404",
+      "name": "Narsapur–Tirupati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OGL",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 4
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "01:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17248",
+      "name": "Dharmavaram–Narsapur Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "OGL",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17247",
+      "name": "Narsapur–Dharmavaram Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "OGL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 154,
+          "platform": 2
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "01:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

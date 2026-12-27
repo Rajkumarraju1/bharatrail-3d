@@ -1,0 +1,351 @@
+{
+  "corridor": {
+    "id": "BHL-SINA-BRML",
+    "name": "Banihal – Qazigund – Srinagar – Budgam – Baramulla Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 137,
+    "waypoints": [
+      {
+        "lat": 33.435,
+        "lng": 75.195,
+        "worldX": -1631.29,
+        "worldY": 12.49,
+        "worldZ": -8991.4
+      },
+      {
+        "lat": 33.515,
+        "lng": 75.175,
+        "worldX": -1639.86,
+        "worldY": 12.51,
+        "worldZ": -9026.6
+      },
+      {
+        "lat": 33.595,
+        "lng": 75.155,
+        "worldX": -1648.44,
+        "worldY": 12.53,
+        "worldZ": -9061.8
+      },
+      {
+        "lat": 33.665,
+        "lng": 75.14,
+        "worldX": -1654.87,
+        "worldY": 12.25,
+        "worldZ": -9092.6
+      },
+      {
+        "lat": 33.735,
+        "lng": 75.125,
+        "worldX": -1661.3,
+        "worldY": 11.96,
+        "worldZ": -9123.4
+      },
+      {
+        "lat": 33.825,
+        "lng": 75.07,
+        "worldX": -1684.88,
+        "worldY": 11.94,
+        "worldZ": -9163
+      },
+      {
+        "lat": 33.915,
+        "lng": 75.015,
+        "worldX": -1708.46,
+        "worldY": 11.91,
+        "worldZ": -9202.6
+      },
+      {
+        "lat": 33.98,
+        "lng": 74.91,
+        "worldX": -1753.48,
+        "worldY": 11.9,
+        "worldZ": -9231.2
+      },
+      {
+        "lat": 34.045,
+        "lng": 74.805,
+        "worldX": -1798.49,
+        "worldY": 11.89,
+        "worldZ": -9259.8
+      },
+      {
+        "lat": 34.0325,
+        "lng": 74.76,
+        "worldX": -1817.78,
+        "worldY": 11.89,
+        "worldZ": -9254.3
+      },
+      {
+        "lat": 34.02,
+        "lng": 74.715,
+        "worldX": -1837.08,
+        "worldY": 11.9,
+        "worldZ": -9248.8
+      },
+      {
+        "lat": 34.1525,
+        "lng": 74.595,
+        "worldX": -1888.52,
+        "worldY": 11.88,
+        "worldZ": -9307.1
+      },
+      {
+        "lat": 34.285,
+        "lng": 74.475,
+        "worldX": -1939.97,
+        "worldY": 11.86,
+        "worldZ": -9365.4
+      },
+      {
+        "lat": 34.245,
+        "lng": 74.41,
+        "worldX": -1967.84,
+        "worldY": 11.85,
+        "worldZ": -9347.8
+      },
+      {
+        "lat": 34.205,
+        "lng": 74.345,
+        "worldX": -1995.7,
+        "worldY": 11.84,
+        "worldZ": -9330.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BAHL",
+      "name": "Banihal",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 33.435,
+      "lng": 75.195,
+      "elevationM": 1666
+    },
+    {
+      "code": "QAZG",
+      "name": "Qazigund",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 33.595,
+      "lng": 75.155,
+      "elevationM": 1670
+    },
+    {
+      "code": "ANH",
+      "name": "Anantnag",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 33.735,
+      "lng": 75.125,
+      "elevationM": 1595
+    },
+    {
+      "code": "AWP",
+      "name": "Awantipora",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 33.915,
+      "lng": 75.015,
+      "elevationM": 1588
+    },
+    {
+      "code": "SINA",
+      "name": "Srinagar",
+      "distanceKm": 78,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 34.045,
+      "lng": 74.805,
+      "elevationM": 1585
+    },
+    {
+      "code": "BDGM",
+      "name": "Budgam",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 34.02,
+      "lng": 74.715,
+      "elevationM": 1587
+    },
+    {
+      "code": "SPR",
+      "name": "Sopore",
+      "distanceKm": 121,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 34.285,
+      "lng": 74.475,
+      "elevationM": 1581
+    },
+    {
+      "code": "BRML",
+      "name": "Baramulla",
+      "distanceKm": 137,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 34.205,
+      "lng": 74.345,
+      "elevationM": 1579
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "04661",
+      "name": "Banihal–Baramulla Vistadome DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAHL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRML",
+          "arr": "18:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 137,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04662",
+      "name": "Baramulla–Banihal Vistadome DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRML",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 137,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAHL",
+          "arr": "18:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04663",
+      "name": "Banihal–Baramulla Fast DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAHL",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRML",
+          "arr": "02:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 137,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04664",
+      "name": "Baramulla–Banihal Fast DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRML",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 137,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAHL",
+          "arr": "02:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04667",
+      "name": "Banihal–Baramulla Link DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAHL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRML",
+          "arr": "02:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 137,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "04668",
+      "name": "Baramulla–Banihal Link DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRML",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 137,
+          "platform": 3
+        },
+        {
+          "stationCode": "BAHL",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

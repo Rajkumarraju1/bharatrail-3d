@@ -1,0 +1,306 @@
+{
+  "corridor": {
+    "id": "BRC-GDA-DHD",
+    "name": "Vadodara Jn – Godhra Jn – Dahod Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 149,
+    "waypoints": [
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      },
+      {
+        "lat": 22.403,
+        "lng": 73.253,
+        "worldX": -2463.87,
+        "worldY": 0.43,
+        "worldZ": -4137.32
+      },
+      {
+        "lat": 22.495,
+        "lng": 73.325,
+        "worldX": -2433,
+        "worldY": 0.57,
+        "worldZ": -4177.8
+      },
+      {
+        "lat": 22.638,
+        "lng": 73.478,
+        "worldX": -2367.41,
+        "worldY": 0.72,
+        "worldZ": -4240.72
+      },
+      {
+        "lat": 22.705,
+        "lng": 73.549,
+        "worldX": -2336.97,
+        "worldY": 0.8,
+        "worldZ": -4270.2
+      },
+      {
+        "lat": 22.7712,
+        "lng": 73.6212,
+        "worldX": -2306.01,
+        "worldY": 0.89,
+        "worldZ": -4299.33
+      },
+      {
+        "lat": 22.802,
+        "lng": 73.895,
+        "worldX": -2188.63,
+        "worldY": 1.47,
+        "worldZ": -4312.88
+      },
+      {
+        "lat": 22.825,
+        "lng": 74.085,
+        "worldX": -2107.17,
+        "worldY": 1.84,
+        "worldZ": -4323
+      },
+      {
+        "lat": 22.829,
+        "lng": 74.172,
+        "worldX": -2069.87,
+        "worldY": 2.08,
+        "worldZ": -4324.76
+      },
+      {
+        "lat": 22.8336,
+        "lng": 74.2602,
+        "worldX": -2032.06,
+        "worldY": 2.33,
+        "worldZ": -4326.78
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    },
+    {
+      "code": "SLJ",
+      "name": "Samlaya Junction",
+      "distanceKm": 27,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 22.495,
+      "lng": 73.325,
+      "elevationM": 76
+    },
+    {
+      "code": "DROL",
+      "name": "Derol",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.638,
+      "lng": 73.478,
+      "elevationM": 96
+    },
+    {
+      "code": "GDA",
+      "name": "Godhra Junction",
+      "distanceKm": 73,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7712,
+      "lng": 73.6212,
+      "elevationM": 118
+    },
+    {
+      "code": "PPJ",
+      "name": "Piplod",
+      "distanceKm": 99,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.802,
+      "lng": 73.895,
+      "elevationM": 196
+    },
+    {
+      "code": "LIMB",
+      "name": "Limkheda",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.825,
+      "lng": 74.085,
+      "elevationM": 245
+    },
+    {
+      "code": "DHD",
+      "name": "Dahod",
+      "distanceKm": 149,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.8336,
+      "lng": 74.2602,
+      "elevationM": 311
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19019",
+      "name": "Bandra Terminus–Haridwar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19020",
+      "name": "Haridwar–Bandra Terminus Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHD",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "18:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12909",
+      "name": "Bandra Terminus–Hazrat Nizamuddin Garib Rath",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "02:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12910",
+      "name": "Hazrat Nizamuddin–Bandra Terminus Garib Rath",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHD",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "02:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19319",
+      "name": "Veraval–Indore Mahamana Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHD",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19320",
+      "name": "Indore–Veraval Mahamana Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHD",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 4
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "02:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

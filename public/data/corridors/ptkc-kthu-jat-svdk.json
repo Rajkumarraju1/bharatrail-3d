@@ -1,0 +1,333 @@
+{
+  "corridor": {
+    "id": "PTKC-KTHU-JAT-SVDK",
+    "name": "Pathankot Cantt – Kathua – Jammu Tawi – SMVD Katra Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 177,
+    "waypoints": [
+      {
+        "lat": 32.2449,
+        "lng": 75.6476,
+        "worldX": -1437.25,
+        "worldY": 2.49,
+        "worldZ": -8467.76
+      },
+      {
+        "lat": 32.3917,
+        "lng": 75.5029,
+        "worldX": -1499.29,
+        "worldY": 2.31,
+        "worldZ": -8532.35
+      },
+      {
+        "lat": 32.455,
+        "lng": 75.275,
+        "worldX": -1596.99,
+        "worldY": 2.51,
+        "worldZ": -8560.2
+      },
+      {
+        "lat": 32.5535,
+        "lng": 75.1194,
+        "worldX": -1663.7,
+        "worldY": 2.88,
+        "worldZ": -8603.54
+      },
+      {
+        "lat": 32.635,
+        "lng": 74.925,
+        "worldX": -1747.05,
+        "worldY": 2.66,
+        "worldZ": -8639.4
+      },
+      {
+        "lat": 32.7069,
+        "lng": 74.8801,
+        "worldX": -1766.3,
+        "worldY": 2.45,
+        "worldZ": -8671.04
+      },
+      {
+        "lat": 32.79,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 2.96,
+        "worldZ": -8707.6
+      },
+      {
+        "lat": 32.845,
+        "lng": 75.095,
+        "worldX": -1674.16,
+        "worldY": 3.9,
+        "worldZ": -8731.8
+      },
+      {
+        "lat": 32.915,
+        "lng": 75.115,
+        "worldX": -1665.59,
+        "worldY": 4.95,
+        "worldZ": -8762.6
+      },
+      {
+        "lat": 32.965,
+        "lng": 75.025,
+        "worldX": -1704.17,
+        "worldY": 5.7,
+        "worldZ": -8784.6
+      },
+      {
+        "lat": 32.985,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 6.34,
+        "worldZ": -8793.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PTKC",
+      "name": "Pathankot Cantt",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.2449,
+      "lng": 75.6476,
+      "elevationM": 332
+    },
+    {
+      "code": "KTHU",
+      "name": "Kathua",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.3917,
+      "lng": 75.5029,
+      "elevationM": 308
+    },
+    {
+      "code": "HRNR",
+      "name": "Hiranagar",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.455,
+      "lng": 75.275,
+      "elevationM": 335
+    },
+    {
+      "code": "SMBX",
+      "name": "Samba",
+      "distanceKm": 68,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 32.5535,
+      "lng": 75.1194,
+      "elevationM": 384
+    },
+    {
+      "code": "JAT",
+      "name": "Jammu Tawi",
+      "distanceKm": 101,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.7069,
+      "lng": 74.8801,
+      "elevationM": 327
+    },
+    {
+      "code": "BDDD",
+      "name": "Bajalta",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.79,
+      "lng": 74.945,
+      "elevationM": 395
+    },
+    {
+      "code": "MNVL",
+      "name": "Manwal",
+      "distanceKm": 135,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.845,
+      "lng": 75.095,
+      "elevationM": 520
+    },
+    {
+      "code": "MCTM",
+      "name": "Martyr Capt. Tushar Mahajan (Udhampur)",
+      "distanceKm": 152,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.915,
+      "lng": 75.115,
+      "elevationM": 660
+    },
+    {
+      "code": "SVDK",
+      "name": "Shri Mata Vaishno Devi Katra",
+      "distanceKm": 177,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 32.985,
+      "lng": 74.945,
+      "elevationM": 845
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14033",
+      "name": "Delhi–SMVD Katra Jammu Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTKC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SVDK",
+          "arr": "18:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14034",
+      "name": "SMVD Katra–Delhi Jammu Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SVDK",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "19:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16031",
+      "name": "MGR Chennai Central–SMVD Katra Andaman Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTKC",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SVDK",
+          "arr": "02:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16032",
+      "name": "SMVD Katra–MGR Chennai Central Andaman Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SVDK",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "02:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19803",
+      "name": "Kota–SMVD Katra Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTKC",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SVDK",
+          "arr": "02:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19804",
+      "name": "SMVD Katra–Kota Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SVDK",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 4
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "02:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

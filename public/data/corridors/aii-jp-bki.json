@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "AII-JP-BKI",
+    "name": "Ajmer Jn – Jaipur Jn – Bandikui Jn Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 225,
+    "waypoints": [
+      {
+        "lat": 26.4563,
+        "lng": 74.6376,
+        "worldX": -1870.26,
+        "worldY": 3.65,
+        "worldZ": -5920.77
+      },
+      {
+        "lat": 26.5877,
+        "lng": 74.8556,
+        "worldX": -1776.8,
+        "worldY": 3.25,
+        "worldZ": -5978.59
+      },
+      {
+        "lat": 26.6855,
+        "lng": 74.985,
+        "worldX": -1721.32,
+        "worldY": 3.04,
+        "worldZ": -6021.62
+      },
+      {
+        "lat": 26.7885,
+        "lng": 75.1585,
+        "worldX": -1646.94,
+        "worldY": 2.94,
+        "worldZ": -6066.94
+      },
+      {
+        "lat": 26.8726,
+        "lng": 75.2386,
+        "worldX": -1612.6,
+        "worldY": 2.91,
+        "worldZ": -6103.94
+      },
+      {
+        "lat": 26.9065,
+        "lng": 75.4912,
+        "worldX": -1504.3,
+        "worldY": 2.98,
+        "worldZ": -6118.86
+      },
+      {
+        "lat": 26.9196,
+        "lng": 75.7878,
+        "worldX": -1377.14,
+        "worldY": 3.23,
+        "worldZ": -6124.62
+      },
+      {
+        "lat": 26.898,
+        "lng": 76.05,
+        "worldX": -1264.73,
+        "worldY": 2.8,
+        "worldZ": -6115.12
+      },
+      {
+        "lat": 26.91,
+        "lng": 76.338,
+        "worldX": -1141.26,
+        "worldY": 2.49,
+        "worldZ": -6120.4
+      },
+      {
+        "lat": 27.053,
+        "lng": 76.572,
+        "worldX": -1040.94,
+        "worldY": 2.19,
+        "worldZ": -6183.32
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "AII",
+      "name": "Ajmer Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.4563,
+      "lng": 74.6376,
+      "elevationM": 486
+    },
+    {
+      "code": "KSG",
+      "name": "Kishangarh",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.5877,
+      "lng": 74.8556,
+      "elevationM": 433
+    },
+    {
+      "code": "SKN",
+      "name": "Sakhun",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.6855,
+      "lng": 74.985,
+      "elevationM": 406
+    },
+    {
+      "code": "NL",
+      "name": "Naraina",
+      "distanceKm": 61,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.7885,
+      "lng": 75.1585,
+      "elevationM": 392
+    },
+    {
+      "code": "FL",
+      "name": "Phulera Junction",
+      "distanceKm": 80,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.8726,
+      "lng": 75.2386,
+      "elevationM": 388
+    },
+    {
+      "code": "JOB",
+      "name": "Asalpur Jobner",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.9065,
+      "lng": 75.4912,
+      "elevationM": 398
+    },
+    {
+      "code": "JP",
+      "name": "Jaipur Junction",
+      "distanceKm": 135,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.9196,
+      "lng": 75.7878,
+      "elevationM": 431
+    },
+    {
+      "code": "BSO",
+      "name": "Bassi",
+      "distanceKm": 167,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.898,
+      "lng": 76.05,
+      "elevationM": 374
+    },
+    {
+      "code": "DO",
+      "name": "Dausa",
+      "distanceKm": 196,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.91,
+      "lng": 76.338,
+      "elevationM": 332
+    },
+    {
+      "code": "BKI",
+      "name": "Bandikui Junction",
+      "distanceKm": 225,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.053,
+      "lng": 76.572,
+      "elevationM": 292
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12985",
+      "name": "Jaipur–Delhi Sarai Rohilla AC Double Decker Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKI",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12986",
+      "name": "Delhi Sarai Rohilla–Jaipur AC Double Decker Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BKI",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12987",
+      "name": "Sealdah–Ajmer SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BKI",
+          "arr": "03:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12988",
+      "name": "Ajmer–Sealdah SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKI",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "03:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19613",
+      "name": "Ajmer–Amritsar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BKI",
+          "arr": "03:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19614",
+      "name": "Amritsar–Ajmer Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKI",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 4
+        },
+        {
+          "stationCode": "AII",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

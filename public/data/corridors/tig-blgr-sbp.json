@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "TIG-BLGR-SBP",
+    "name": "Titlagarh Jn – Balangir – Bargarh Road – Sambalpur Jn Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 181,
+    "waypoints": [
+      {
+        "lat": 20.285,
+        "lng": 83.148,
+        "worldX": 1778.34,
+        "worldY": 1.6,
+        "worldZ": -3205.4
+      },
+      {
+        "lat": 20.435,
+        "lng": 83.338,
+        "worldX": 1859.8,
+        "worldY": 1.56,
+        "worldZ": -3271.4
+      },
+      {
+        "lat": 20.56,
+        "lng": 83.42,
+        "worldX": 1894.95,
+        "worldY": 1.47,
+        "worldZ": -3326.4
+      },
+      {
+        "lat": 20.708,
+        "lng": 83.485,
+        "worldX": 1922.82,
+        "worldY": 1.41,
+        "worldZ": -3391.52
+      },
+      {
+        "lat": 20.885,
+        "lng": 83.528,
+        "worldX": 1941.26,
+        "worldY": 1.36,
+        "worldZ": -3469.4
+      },
+      {
+        "lat": 21.02,
+        "lng": 83.54,
+        "worldX": 1946.4,
+        "worldY": 1.32,
+        "worldZ": -3528.8
+      },
+      {
+        "lat": 21.185,
+        "lng": 83.588,
+        "worldX": 1966.98,
+        "worldY": 1.29,
+        "worldZ": -3601.4
+      },
+      {
+        "lat": 21.335,
+        "lng": 83.628,
+        "worldX": 1984.13,
+        "worldY": 1.27,
+        "worldZ": -3667.4
+      },
+      {
+        "lat": 21.39,
+        "lng": 83.79,
+        "worldX": 2053.58,
+        "worldY": 1.21,
+        "worldZ": -3691.6
+      },
+      {
+        "lat": 21.468,
+        "lng": 83.99,
+        "worldX": 2139.33,
+        "worldY": 1.16,
+        "worldZ": -3725.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TIG",
+      "name": "Titlagarh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.285,
+      "lng": 83.148,
+      "elevationM": 214
+    },
+    {
+      "code": "STL",
+      "name": "Saintala",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.435,
+      "lng": 83.338,
+      "elevationM": 208
+    },
+    {
+      "code": "DBPD",
+      "name": "Deogaon Road",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.56,
+      "lng": 83.42,
+      "elevationM": 196
+    },
+    {
+      "code": "BLGR",
+      "name": "Balangir",
+      "distanceKm": 64,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.708,
+      "lng": 83.485,
+      "elevationM": 188
+    },
+    {
+      "code": "LOI",
+      "name": "Loisingha",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.885,
+      "lng": 83.528,
+      "elevationM": 182
+    },
+    {
+      "code": "DUNG",
+      "name": "Dungripali",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.02,
+      "lng": 83.54,
+      "elevationM": 176
+    },
+    {
+      "code": "BPLR",
+      "name": "Barpali",
+      "distanceKm": 120,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.185,
+      "lng": 83.588,
+      "elevationM": 172
+    },
+    {
+      "code": "BRGA",
+      "name": "Bargarh Road",
+      "distanceKm": 138,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.335,
+      "lng": 83.628,
+      "elevationM": 170
+    },
+    {
+      "code": "ATS",
+      "name": "Attabira",
+      "distanceKm": 160,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.39,
+      "lng": 83.79,
+      "elevationM": 162
+    },
+    {
+      "code": "SBP",
+      "name": "Sambalpur Junction",
+      "distanceKm": 181,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.468,
+      "lng": 83.99,
+      "elevationM": 154
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12893",
+      "name": "Bhubaneswar–Balangir Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SBP",
+          "arr": "18:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12894",
+      "name": "Balangir–Bhubaneswar Intercity SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SBP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18301",
+      "name": "Sambalpur–Rayagada Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SBP",
+          "arr": "02:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18302",
+      "name": "Rayagada–Sambalpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SBP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 2
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "02:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12871",
+      "name": "Howrah–Titlagarh Ispat SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TIG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SBP",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12872",
+      "name": "Titlagarh–Howrah Ispat SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SBP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 181,
+          "platform": 4
+        },
+        {
+          "stationCode": "TIG",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

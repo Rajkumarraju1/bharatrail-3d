@@ -1,0 +1,409 @@
+{
+  "corridor": {
+    "id": "HWH-NDLS",
+    "name": "Howrah – New Delhi Corridor",
+    "zones": [
+      "ER",
+      "ECR",
+      "NCR",
+      "NR"
+    ],
+    "totalDistanceKm": 1451,
+    "waypoints": [
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      },
+      {
+        "lat": 23.2496,
+        "lng": 87.8696,
+        "worldX": 3802.6,
+        "worldY": 0.24,
+        "worldZ": -4509.82
+      },
+      {
+        "lat": 23.4956,
+        "lng": 87.3193,
+        "worldX": 3566.67,
+        "worldY": 0.49,
+        "worldZ": -4618.06
+      },
+      {
+        "lat": 23.6913,
+        "lng": 86.9746,
+        "worldX": 3418.89,
+        "worldY": 0.84,
+        "worldZ": -4704.17
+      },
+      {
+        "lat": 23.7916,
+        "lng": 86.4281,
+        "worldX": 3184.6,
+        "worldY": 1.71,
+        "worldZ": -4748.3
+      },
+      {
+        "lat": 24.4326,
+        "lng": 85.5349,
+        "worldX": 2801.66,
+        "worldY": 2.98,
+        "worldZ": -5030.34
+      },
+      {
+        "lat": 24.8041,
+        "lng": 84.9994,
+        "worldX": 2572.08,
+        "worldY": 0.86,
+        "worldZ": -5193.8
+      },
+      {
+        "lat": 24.9502,
+        "lng": 84.0148,
+        "worldX": 2149.96,
+        "worldY": 0.78,
+        "worldZ": -5258.09
+      },
+      {
+        "lat": 25.2804,
+        "lng": 83.1195,
+        "worldX": 1766.12,
+        "worldY": 0.61,
+        "worldZ": -5403.38
+      },
+      {
+        "lat": 25.4455,
+        "lng": 81.8342,
+        "worldX": 1215.09,
+        "worldY": 0.73,
+        "worldZ": -5476.02
+      },
+      {
+        "lat": 26.4539,
+        "lng": 80.3511,
+        "worldX": 579.25,
+        "worldY": 0.94,
+        "worldZ": -5919.72
+      },
+      {
+        "lat": 26.7848,
+        "lng": 79.0238,
+        "worldX": 10.2,
+        "worldY": 1.1,
+        "worldZ": -6065.31
+      },
+      {
+        "lat": 27.2094,
+        "lng": 78.2345,
+        "worldX": -328.19,
+        "worldY": 1.26,
+        "worldZ": -6252.14
+      },
+      {
+        "lat": 27.8902,
+        "lng": 78.0748,
+        "worldX": -396.65,
+        "worldY": 1.33,
+        "worldZ": -6551.69
+      },
+      {
+        "lat": 28.6512,
+        "lng": 77.4326,
+        "worldX": -671.98,
+        "worldY": 1.6,
+        "worldZ": -6886.53
+      },
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    },
+    {
+      "code": "BWN",
+      "name": "Barddhaman Junction",
+      "distanceKm": 95,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.2496,
+      "lng": 87.8696,
+      "elevationM": 32
+    },
+    {
+      "code": "DGR",
+      "name": "Durgapur",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 23.4956,
+      "lng": 87.3193,
+      "elevationM": 65
+    },
+    {
+      "code": "ASN",
+      "name": "Asansol Junction",
+      "distanceKm": 200,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.6913,
+      "lng": 86.9746,
+      "elevationM": 112
+    },
+    {
+      "code": "DHN",
+      "name": "Dhanbad Junction",
+      "distanceKm": 259,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.7916,
+      "lng": 86.4281,
+      "elevationM": 228
+    },
+    {
+      "code": "KQR",
+      "name": "Koderma Junction",
+      "distanceKm": 353,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.4326,
+      "lng": 85.5349,
+      "elevationM": 398
+    },
+    {
+      "code": "GAYA",
+      "name": "Gaya Junction",
+      "distanceKm": 458,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 24.8041,
+      "lng": 84.9994,
+      "elevationM": 115
+    },
+    {
+      "code": "SSM",
+      "name": "Sasaram Junction",
+      "distanceKm": 568,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.9502,
+      "lng": 84.0148,
+      "elevationM": 104
+    },
+    {
+      "code": "DDU",
+      "name": "Pt DD Upadhyaya Jn",
+      "distanceKm": 667,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.2804,
+      "lng": 83.1195,
+      "elevationM": 81
+    },
+    {
+      "code": "PRYJ",
+      "name": "Prayagraj Junction",
+      "distanceKm": 819,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.4455,
+      "lng": 81.8342,
+      "elevationM": 98
+    },
+    {
+      "code": "CNB",
+      "name": "Kanpur Central",
+      "distanceKm": 1011,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.4539,
+      "lng": 80.3511,
+      "elevationM": 126
+    },
+    {
+      "code": "ETW",
+      "name": "Etawah Junction",
+      "distanceKm": 1150,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.7848,
+      "lng": 79.0238,
+      "elevationM": 147
+    },
+    {
+      "code": "TDL",
+      "name": "Tundla Junction",
+      "distanceKm": 1242,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 27.2094,
+      "lng": 78.2345,
+      "elevationM": 168
+    },
+    {
+      "code": "ALJN",
+      "name": "Aligarh Junction",
+      "distanceKm": 1320,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 27.8902,
+      "lng": 78.0748,
+      "elevationM": 178
+    },
+    {
+      "code": "GZB",
+      "name": "Ghaziabad Junction",
+      "distanceKm": 1425,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.6512,
+      "lng": 77.4326,
+      "elevationM": 214
+    },
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 1451,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22301",
+      "name": "Howrah–New Delhi Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "05:50", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "ASN", "arr": "07:55", "dep": "07:57", "haltMins": 2, "distanceKm": 200, "platform": 1 },
+        { "stationCode": "DHN", "arr": "08:40", "dep": "08:42", "haltMins": 2, "distanceKm": 259, "platform": 1 },
+        { "stationCode": "GAYA", "arr": "10:42", "dep": "10:44", "haltMins": 2, "distanceKm": 458, "platform": 1 },
+        { "stationCode": "DDU", "arr": "12:50", "dep": "12:55", "haltMins": 5, "distanceKm": 667, "platform": 1 },
+        { "stationCode": "PRYJ", "arr": "14:22", "dep": "14:25", "haltMins": 3, "distanceKm": 819, "platform": 1 },
+        { "stationCode": "CNB", "arr": "16:12", "dep": "16:15", "haltMins": 3, "distanceKm": 1011, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "20:20", "dep": null, "haltMins": 0, "distanceKm": 1451, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22302",
+      "name": "New Delhi–Howrah Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 1451, "platform": 2 },
+        { "stationCode": "CNB", "arr": "09:58", "dep": "10:02", "haltMins": 4, "distanceKm": 1011, "platform": 2 },
+        { "stationCode": "PRYJ", "arr": "11:45", "dep": "11:48", "haltMins": 3, "distanceKm": 819, "platform": 2 },
+        { "stationCode": "DDU", "arr": "13:18", "dep": "13:23", "haltMins": 5, "distanceKm": 667, "platform": 2 },
+        { "stationCode": "GAYA", "arr": "15:25", "dep": "15:27", "haltMins": 2, "distanceKm": 458, "platform": 2 },
+        { "stationCode": "DHN", "arr": "17:28", "dep": "17:30", "haltMins": 2, "distanceKm": 259, "platform": 2 },
+        { "stationCode": "ASN", "arr": "18:12", "dep": "18:14", "haltMins": 2, "distanceKm": 200, "platform": 2 },
+        { "stationCode": "HWH", "arr": "20:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12301",
+      "name": "Howrah–New Delhi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "16:50", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "ASN", "arr": "19:02", "dep": "19:04", "haltMins": 2, "distanceKm": 200, "platform": 3 },
+        { "stationCode": "DHN", "arr": "19:50", "dep": "19:55", "haltMins": 5, "distanceKm": 259, "platform": 3 },
+        { "stationCode": "GAYA", "arr": "22:18", "dep": "22:22", "haltMins": 4, "distanceKm": 458, "platform": 3 },
+        { "stationCode": "DDU", "arr": "00:35", "dep": "00:45", "haltMins": 10, "distanceKm": 667, "platform": 3 },
+        { "stationCode": "PRYJ", "arr": "02:35", "dep": "02:38", "haltMins": 3, "distanceKm": 819, "platform": 3 },
+        { "stationCode": "CNB", "arr": "04:45", "dep": "04:50", "haltMins": 5, "distanceKm": 1011, "platform": 3 },
+        { "stationCode": "NDLS", "arr": "10:05", "dep": null, "haltMins": 0, "distanceKm": 1451, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12302",
+      "name": "New Delhi–Howrah Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "16:55", "haltMins": 0, "distanceKm": 1451, "platform": 4 },
+        { "stationCode": "CNB", "arr": "21:32", "dep": "21:37", "haltMins": 5, "distanceKm": 1011, "platform": 4 },
+        { "stationCode": "PRYJ", "arr": "23:40", "dep": "23:44", "haltMins": 4, "distanceKm": 819, "platform": 4 },
+        { "stationCode": "DDU", "arr": "01:35", "dep": "01:45", "haltMins": 10, "distanceKm": 667, "platform": 4 },
+        { "stationCode": "GAYA", "arr": "03:58", "dep": "04:02", "haltMins": 4, "distanceKm": 458, "platform": 4 },
+        { "stationCode": "DHN", "arr": "06:30", "dep": "06:35", "haltMins": 5, "distanceKm": 259, "platform": 4 },
+        { "stationCode": "ASN", "arr": "07:22", "dep": "07:24", "haltMins": 2, "distanceKm": 200, "platform": 4 },
+        { "stationCode": "HWH", "arr": "09:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12311",
+      "name": "Howrah–New Delhi Netaji Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "21:55", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BWN", "arr": "23:10", "dep": "23:13", "haltMins": 3, "distanceKm": 95, "platform": 1 },
+        { "stationCode": "DGR", "arr": "00:05", "dep": "00:07", "haltMins": 2, "distanceKm": 158, "platform": 1 },
+        { "stationCode": "ASN", "arr": "00:48", "dep": "00:53", "haltMins": 5, "distanceKm": 200, "platform": 5 },
+        { "stationCode": "DHN", "arr": "01:55", "dep": "02:00", "haltMins": 5, "distanceKm": 259, "platform": 5 },
+        { "stationCode": "KQR", "arr": "03:20", "dep": "03:22", "haltMins": 2, "distanceKm": 353, "platform": 1 },
+        { "stationCode": "GAYA", "arr": "04:55", "dep": "05:00", "haltMins": 5, "distanceKm": 458, "platform": 5 },
+        { "stationCode": "SSM", "arr": "06:22", "dep": "06:24", "haltMins": 2, "distanceKm": 568, "platform": 1 },
+        { "stationCode": "DDU", "arr": "08:05", "dep": "08:15", "haltMins": 10, "distanceKm": 667, "platform": 5 },
+        { "stationCode": "PRYJ", "arr": "10:40", "dep": "10:45", "haltMins": 5, "distanceKm": 819, "platform": 5 },
+        { "stationCode": "CNB", "arr": "13:35", "dep": "13:45", "haltMins": 10, "distanceKm": 1011, "platform": 5 },
+        { "stationCode": "ETW", "arr": "15:28", "dep": "15:30", "haltMins": 2, "distanceKm": 1150, "platform": 1 },
+        { "stationCode": "TDL", "arr": "16:50", "dep": "16:55", "haltMins": 5, "distanceKm": 1242, "platform": 1 },
+        { "stationCode": "ALJN", "arr": "18:02", "dep": "18:05", "haltMins": 3, "distanceKm": 1320, "platform": 1 },
+        { "stationCode": "GZB", "arr": "19:55", "dep": "19:58", "haltMins": 3, "distanceKm": 1425, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "20:55", "dep": null, "haltMins": 0, "distanceKm": 1451, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12312",
+      "name": "New Delhi–Howrah Poorva Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "17:40", "haltMins": 0, "distanceKm": 1451, "platform": 6 },
+        { "stationCode": "GZB", "arr": "18:22", "dep": "18:24", "haltMins": 2, "distanceKm": 1425, "platform": 2 },
+        { "stationCode": "ALJN", "arr": "19:48", "dep": "19:50", "haltMins": 2, "distanceKm": 1320, "platform": 2 },
+        { "stationCode": "TDL", "arr": "20:58", "dep": "21:02", "haltMins": 4, "distanceKm": 1242, "platform": 2 },
+        { "stationCode": "ETW", "arr": "22:08", "dep": "22:10", "haltMins": 2, "distanceKm": 1150, "platform": 2 },
+        { "stationCode": "CNB", "arr": "23:55", "dep": "00:05", "haltMins": 10, "distanceKm": 1011, "platform": 6 },
+        { "stationCode": "PRYJ", "arr": "02:40", "dep": "02:45", "haltMins": 5, "distanceKm": 819, "platform": 6 },
+        { "stationCode": "DDU", "arr": "05:05", "dep": "05:15", "haltMins": 10, "distanceKm": 667, "platform": 6 },
+        { "stationCode": "SSM", "arr": "06:35", "dep": "06:37", "haltMins": 2, "distanceKm": 568, "platform": 2 },
+        { "stationCode": "GAYA", "arr": "08:05", "dep": "08:10", "haltMins": 5, "distanceKm": 458, "platform": 6 },
+        { "stationCode": "KQR", "arr": "09:28", "dep": "09:30", "haltMins": 2, "distanceKm": 353, "platform": 2 },
+        { "stationCode": "DHN", "arr": "11:02", "dep": "11:07", "haltMins": 5, "distanceKm": 259, "platform": 6 },
+        { "stationCode": "ASN", "arr": "12:08", "dep": "12:12", "haltMins": 4, "distanceKm": 200, "platform": 6 },
+        { "stationCode": "DGR", "arr": "12:48", "dep": "12:50", "haltMins": 2, "distanceKm": 158, "platform": 2 },
+        { "stationCode": "BWN", "arr": "13:50", "dep": "13:53", "haltMins": 3, "distanceKm": 95, "platform": 2 },
+        { "stationCode": "HWH", "arr": "15:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "corridor": {
+    "id": "ADI-BRC",
+    "name": "Ahmedabad – Vadodara Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 99,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 22.9025,
+        "lng": 72.6825,
+        "worldX": -2708.46,
+        "worldY": 0.33,
+        "worldZ": -4357.1
+      },
+      {
+        "lat": 22.8255,
+        "lng": 72.7615,
+        "worldX": -2674.59,
+        "worldY": 0.29,
+        "worldZ": -4323.22
+      },
+      {
+        "lat": 22.7485,
+        "lng": 72.8185,
+        "worldX": -2650.15,
+        "worldY": 0.28,
+        "worldZ": -4289.34
+      },
+      {
+        "lat": 22.6955,
+        "lng": 72.8615,
+        "worldX": -2631.72,
+        "worldY": 0.27,
+        "worldZ": -4266.02
+      },
+      {
+        "lat": 22.556,
+        "lng": 72.9636,
+        "worldX": -2587.94,
+        "worldY": 0.29,
+        "worldZ": -4204.64
+      },
+      {
+        "lat": 22.4825,
+        "lng": 73.0385,
+        "worldX": -2555.83,
+        "worldY": 0.28,
+        "worldZ": -4172.3
+      },
+      {
+        "lat": 22.4525,
+        "lng": 73.0685,
+        "worldX": -2542.97,
+        "worldY": 0.26,
+        "worldZ": -4159.1
+      },
+      {
+        "lat": 22.3825,
+        "lng": 73.1255,
+        "worldX": -2518.53,
+        "worldY": 0.28,
+        "worldZ": -4128.3
+      },
+      {
+        "lat": 22.3106,
+        "lng": 73.1812,
+        "worldX": -2494.65,
+        "worldY": 0.29,
+        "worldZ": -4096.66
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "BJD",
+      "name": "Barejadi Nandej",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.9025,
+      "lng": 72.6825,
+      "elevationM": 44
+    },
+    {
+      "code": "MHD",
+      "name": "Mahemdavad Kheda Road",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.8255,
+      "lng": 72.7615,
+      "elevationM": 39
+    },
+    {
+      "code": "GTD",
+      "name": "Gothaj",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.7485,
+      "lng": 72.8185,
+      "elevationM": 37
+    },
+    {
+      "code": "ND",
+      "name": "Nadiad Junction",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.6955,
+      "lng": 72.8615,
+      "elevationM": 36
+    },
+    {
+      "code": "ANND",
+      "name": "Anand Junction",
+      "distanceKm": 63,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.556,
+      "lng": 72.9636,
+      "elevationM": 39
+    },
+    {
+      "code": "ADD",
+      "name": "Adas Road",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.4825,
+      "lng": 73.0385,
+      "elevationM": 38
+    },
+    {
+      "code": "VSD",
+      "name": "Vasad Junction",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.4525,
+      "lng": 73.0685,
+      "elevationM": 35
+    },
+    {
+      "code": "BRC",
+      "name": "Vadodara Junction",
+      "distanceKm": 99,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.3106,
+      "lng": 73.1812,
+      "elevationM": 39
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20903",
+      "name": "Ahmedabad–Vadodara Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "06:54",
+          "dep": "06:56",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "07:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20904",
+      "name": "Vadodara–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "17:45",
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "18:08",
+          "dep": "18:10",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "18:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22953",
+      "name": "Ahmedabad–Vadodara Gujarat Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "01:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22954",
+      "name": "Vadodara–Ahmedabad Gujarat Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 4
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "00:18",
+          "dep": "00:20",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "01:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19033",
+      "name": "Ahmedabad–Vadodara Gujarat Queen Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BJD",
+          "arr": "23:31",
+          "dep": "23:33",
+          "haltMins": 2,
+          "distanceKm": 18,
+          "platform": 1
+        },
+        {
+          "stationCode": "MHD",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTD",
+          "arr": "23:56",
+          "dep": "23:58",
+          "haltMins": 2,
+          "distanceKm": 39,
+          "platform": 1
+        },
+        {
+          "stationCode": "ND",
+          "arr": "00:08",
+          "dep": "00:10",
+          "haltMins": 2,
+          "distanceKm": 49,
+          "platform": 1
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADD",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 74,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSD",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 84,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRC",
+          "arr": "01:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19034",
+      "name": "Vadodara–Ahmedabad Sayaji Nagari Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BRC",
+          "arr": null,
+          "dep": "23:20",
+          "haltMins": 0,
+          "distanceKm": 99,
+          "platform": 6
+        },
+        {
+          "stationCode": "VSD",
+          "arr": "23:36",
+          "dep": "23:38",
+          "haltMins": 2,
+          "distanceKm": 84,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADD",
+          "arr": "23:48",
+          "dep": "23:50",
+          "haltMins": 2,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "ANND",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 63,
+          "platform": 2
+        },
+        {
+          "stationCode": "ND",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 49,
+          "platform": 2
+        },
+        {
+          "stationCode": "GTD",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 39,
+          "platform": 2
+        },
+        {
+          "stationCode": "MHD",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 2
+        },
+        {
+          "stationCode": "BJD",
+          "arr": "01:21",
+          "dep": "01:23",
+          "haltMins": 2,
+          "distanceKm": 18,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

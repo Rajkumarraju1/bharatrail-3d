@@ -7,21 +7,29 @@ import type {
   TrainTelemetry,
 } from '../types/railway';
 import {
+  DEFAULT_BERTH_FOULING_MARGIN_KM,
+  resolveCorridorPlatformAssignments,
+} from './platformConflict';
+import {
   MINUTES_PER_DAY,
+  computeStationTrackLayout,
   formatMinutesToTime,
   interpolateScheduledState,
+  parseTimeToMinutes,
   resolveScheduleTimeline,
 } from './routeMath';
 import {
   type CorridorSignalsByDirection,
   SIGNAL_HOLD_STOP_KM,
   buildCorridorSignals,
+  checkStationThroatPathClear,
   evaluateBlockSignals,
   evaluateTrainSignalControl,
 } from './signaling';
 import { type RunDayOffset, resolveTrainRunMetadata } from './trainSearch';
 
-export type SimSpeed = 0 | 1 | 10 | 60;
+export type SimSpeed = 1;
+export const REAL_TIME_SIM_SPEED: SimSpeed = 1;
 export const MAX_FRAME_DELTA_SECONDS = 0.05;
 export const IST_UTC_OFFSET_MINUTES = 330;
 export const DEFAULT_SIM_BASE_CLOCK_MINS = 9 * 60;
@@ -128,13 +136,6 @@ export function clampSimDeltaSeconds(
   return Math.min(rawDeltaSeconds, maxStep);
 }
 
-export const SIM_SPEED_OPTIONS: { speed: SimSpeed; label: string }[] = [
-  { speed: 0, label: 'Pause' },
-  { speed: 1, label: '1x' },
-  { speed: 10, label: '10x' },
-  { speed: 60, label: '60x' },
-];
-
 export interface TrainSimProfile {
   startMinutes: number;
   endMinutes: number;
@@ -196,19 +197,29 @@ const DEFAULT_DELAY_BY_CATEGORY: Record<Train['category'], number> = {
   'Mail/Express': 8,
 };
 
+function parseAnchorDate(nowDateOrIso: Date | string): Date {
+  if (nowDateOrIso instanceof Date) {
+    return Number.isFinite(nowDateOrIso.getTime()) ? nowDateOrIso : new Date();
+  }
+  const parsed = new Date(nowDateOrIso);
+  return Number.isFinite(parsed.getTime()) ? parsed : new Date();
+}
+
 /**
- * Initializes simulation state for a loaded corridor dataset, phase-offsetting each train
- * into its active run so both UP and DOWN tracks show concurrent live movements and halts.
+ * Initializes real-time (1x IST) telemetry state for a loaded corridor dataset,
+ * anchored to current India Standard Time (UTC+05:30).
  */
 export function createSimulationState(
   dataset: CorridorDataset,
-  initialSpeed: SimSpeed = 10,
-  nowIso: string = new Date().toISOString()
+  nowDateOrIso: Date | string = new Date()
 ): SimulationState {
+  const anchorDate = parseAnchorDate(nowDateOrIso);
+  const nowIso = anchorDate.toISOString();
+  const istMins = getIstMinutesOfDay(anchorDate);
+
   const profilesByTrain: Record<string, TrainSimProfile> = {};
   const lastLivePingIsoByTrain: Record<string, string> = {};
   const speedKmphByTrain: Record<string, number> = {};
-
   const holdShiftMinsByTrain: Record<string, number> = {};
 
   dataset.trains.forEach((train, idx) => {
@@ -229,9 +240,7 @@ export function createSimulationState(
     lastLivePingIsoByTrain[train.trainNumber] = nowIso;
     holdShiftMinsByTrain[train.trainNumber] = 0;
 
-    const totalWindow = durationMinutes + delayMins;
-    const actualClockMins = startMinutes + (initialPhaseMinutes % totalWindow);
-    const scheduleEvalMins = (actualClockMins - delayMins + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+    const scheduleEvalMins = (istMins - delayMins + MINUTES_PER_DAY) % MINUTES_PER_DAY;
     const initialSched = interpolateScheduledState(
       train,
       scheduleEvalMins,
@@ -244,10 +253,10 @@ export function createSimulationState(
 
   return {
     elapsedSimMins: 0,
-    simSpeed: initialSpeed,
+    simSpeed: REAL_TIME_SIM_SPEED,
     deadZoneActive: false,
-    baseClockMins: DEFAULT_SIM_BASE_CLOCK_MINS,
-    istSynced: false,
+    baseClockMins: istMins,
+    istSynced: true,
     profilesByTrain,
     lastLivePingIsoByTrain,
     speedKmphByTrain,
@@ -302,34 +311,11 @@ export function syncSimulationToRealIst(
   return {
     ...state,
     elapsedSimMins: 0,
-    simSpeed: 1,
+    simSpeed: REAL_TIME_SIM_SPEED,
     baseClockMins: istMins,
     istSynced: true,
     holdShiftMinsByTrain: resetHolds,
     speedKmphByTrain: nextSpeeds,
-  };
-}
-
-/**
- * Returns the simulation to a custom simulation rate while keeping clock continuity
- * when toggling off Real IST Sync.
- */
-export function setSimulationSpeedWithClockMode(
-  state: SimulationState,
-  nextSpeed: SimSpeed
-): SimulationState {
-  if (state.istSynced && nextSpeed !== 1) {
-    return {
-      ...state,
-      simSpeed: nextSpeed,
-      istSynced: false,
-      baseClockMins: getCorridorClockMinutes(state),
-      elapsedSimMins: 0,
-    };
-  }
-  return {
-    ...state,
-    simSpeed: nextSpeed,
   };
 }
 
@@ -416,22 +402,21 @@ function evaluateTargetSpeedKmph(
 }
 
 /**
- * Advances simulation time based on real-time delta seconds and current speed multiplier,
- * smoothly ramping each train's instantaneous speed (km/h/s limits) and enforcing 4-aspect
- * Automatic Block Signaling speed restrictions and red-signal holding.
+ * Advances real-time (1x IST) corridor progression from delta seconds, smoothly ramping
+ * each train's real schedule/live speed (km/h/s limits) and enforcing 4-aspect ABS signal holds.
  */
 export function advanceSimulation(
   state: SimulationState,
   deltaSeconds: number,
   nowIso: string = new Date().toISOString()
 ): SimulationState {
-  if (!Number.isFinite(deltaSeconds) || state.simSpeed === 0 || deltaSeconds <= 0) {
+  if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) {
     return state;
   }
 
-  const deltaSimMins = (deltaSeconds / 60) * state.simSpeed;
+  const deltaSimMins = (deltaSeconds / 60) * REAL_TIME_SIM_SPEED;
   const nextElapsedSimMins = state.elapsedSimMins + deltaSimMins;
-  const simDeltaSeconds = deltaSeconds * state.simSpeed;
+  const simDeltaSeconds = deltaSeconds * REAL_TIME_SIM_SPEED;
 
   const nextLastPing = state.deadZoneActive
     ? state.lastLivePingIsoByTrain
@@ -495,6 +480,12 @@ export function advanceSimulation(
       preStepPositions,
       totalDistanceKm
     );
+    const contextStations = state.corridorContext.stations ?? [];
+    const preAssignedPlatforms =
+      contextStations.length > 0
+        ? resolveCorridorPlatformAssignments(contextStations, trains, preStepPositions)
+        : {};
+    const stationByCode = new Map(contextStations.map((s) => [s.code, s]));
 
     trains.forEach((train, idx) => {
       const profile = state.profilesByTrain[train.trainNumber];
@@ -516,7 +507,36 @@ export function advanceSimulation(
         baseClockMins
       );
 
-      const sigCtrl = evaluateTrainSignalControl(train, curKm, nominalTarget, evaluatedSignals);
+      const baseSigCtrl = evaluateTrainSignalControl(train, curKm, nominalTarget, evaluatedSignals);
+      let approachClearance: { clear: boolean } | undefined;
+      if (
+        (baseSigCtrl.nextSignal?.kind === 'HOME' || baseSigCtrl.nextSignal?.kind === 'STARTER') &&
+        baseSigCtrl.nextSignal.stationCode
+      ) {
+        const homeStation = stationByCode.get(baseSigCtrl.nextSignal.stationCode);
+        if (homeStation && homeStation.platforms > 2) {
+          const layout = computeStationTrackLayout(homeStation, totalDistanceKm, contextStations);
+          approachClearance = checkStationThroatPathClear(
+            layout,
+            homeStation,
+            train,
+            trains,
+            preStepPositions,
+            preAssignedPlatforms,
+            totalDistanceKm,
+            DEFAULT_BERTH_FOULING_MARGIN_KM,
+            baseSigCtrl.nextSignal.kind
+          );
+        }
+      }
+
+      const sigCtrl = evaluateTrainSignalControl(
+        train,
+        curKm,
+        nominalTarget,
+        evaluatedSignals,
+        approachClearance
+      );
       const effectiveTarget =
         nominalTarget <= 0.5 ? nominalTarget : Math.min(nominalTarget, sigCtrl.speedCapKmph);
       const prevSpeed = nextSpeedByTrain[train.trainNumber] ?? nominalTarget;
@@ -642,6 +662,7 @@ export interface FleetTelemetrySnapshot {
   telemetryByTrain: Record<string, TrainTelemetry>;
   nextStationByTrain: Record<string, NextStationInfo>;
   clockMinsByTrain: Record<string, number>;
+  assignedPlatformsByTrain?: Record<string, Record<string, number>>;
 }
 
 /**
@@ -758,5 +779,126 @@ export function computeFleetTelemetry(
         : scheduleEvalMins;
   });
 
-  return { telemetryByTrain, nextStationByTrain, clockMinsByTrain };
+  // Same-Platform Conflict Guard across all stations: reassign colliding trains when free platforms exist
+  const assignedPlatformsByTrain = resolveCorridorPlatformAssignments(
+    dataset.stations,
+    dataset.trains,
+    telemetryByTrain
+  );
+  const sortedStations = [...dataset.stations].sort((a, b) => a.distanceKm - b.distanceKm);
+  for (const train of dataset.trains) {
+    const trainNumber = train.trainNumber;
+    const nextInfo = nextStationByTrain[trainNumber];
+    const tel = telemetryByTrain[trainNumber];
+    if (!nextInfo || !tel) continue;
+
+    // Resolve intermediate corridor station ahead when schedule only encodes origin->terminus endpoints
+    if (train.stops.length <= 2 && !nextInfo.currentStationCode && tel.status !== 'HALTED') {
+      const aheadStation =
+        train.direction === 'DOWN'
+          ? sortedStations.find((s) => s.distanceKm > tel.currentKm + 0.35)
+          : [...sortedStations].reverse().find((s) => s.distanceKm < tel.currentKm - 0.35);
+      if (aheadStation) {
+        const distAheadKm = Math.abs(aheadStation.distanceKm - tel.currentKm);
+        const effSpeedKmph = Math.max(42, tel.speedKmph >= 15 ? tel.speedKmph : 58);
+        const defaultPf = Math.min(
+          Math.max(1, Math.round(aheadStation.platforms)),
+          train.direction === 'DOWN' ? 1 : 2
+        );
+        nextInfo.code = aheadStation.code;
+        nextInfo.platform =
+          assignedPlatformsByTrain[trainNumber]?.[aheadStation.code] ?? defaultPf;
+        nextInfo.etaMins = Math.max(1, Math.round((distAheadKm / effSpeedKmph) * 60));
+      }
+    }
+
+    const trainOverrides = assignedPlatformsByTrain[trainNumber];
+    if (!trainOverrides) continue;
+    if (nextInfo.currentStationCode && trainOverrides[nextInfo.currentStationCode] !== undefined) {
+      nextInfo.currentPlatform = trainOverrides[nextInfo.currentStationCode]!;
+    }
+    if (nextInfo.code && trainOverrides[nextInfo.code] !== undefined) {
+      nextInfo.platform = trainOverrides[nextInfo.code]!;
+    }
+  }
+
+  return {
+    telemetryByTrain,
+    nextStationByTrain,
+    clockMinsByTrain,
+    assignedPlatformsByTrain,
+  };
+}
+
+export interface FleetActivitySummary {
+  totalTrains: number;
+  runningCount: number;
+  haltedCount: number;
+  estimatedCount: number;
+  activeTrainNumbers: string[];
+  nextDepartureTrainNumber: string | null;
+  nextDepartureTime: string | null;
+  nextDepartureInMins: number | null;
+}
+
+/**
+ * Summarizes live corridor fleet activity vs. scheduled terminal halts for clear HUD visibility.
+ */
+export function summarizeFleetActivity(
+  trains: Train[],
+  telemetryByTrain: Record<string, TrainTelemetry>,
+  corridorClockMins?: number
+): FleetActivitySummary {
+  let runningCount = 0;
+  let haltedCount = 0;
+  let estimatedCount = 0;
+  const activeTrainNumbers: string[] = [];
+
+  let nextDepartureTrainNumber: string | null = null;
+  let nextDepartureTime: string | null = null;
+  let nextDepartureInMins: number | null = null;
+
+  const normalizedClock =
+    typeof corridorClockMins === 'number' && Number.isFinite(corridorClockMins)
+      ? ((corridorClockMins % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY
+      : null;
+
+  for (const train of trains) {
+    const tel = telemetryByTrain[train.trainNumber];
+    const status = tel?.status ?? 'HALTED';
+
+    if (status === 'RUNNING') {
+      runningCount += 1;
+      activeTrainNumbers.push(train.trainNumber);
+    } else if (status === 'SIGNAL_ESTIMATED') {
+      estimatedCount += 1;
+      activeTrainNumbers.push(train.trainNumber);
+    } else {
+      haltedCount += 1;
+
+      if (normalizedClock !== null) {
+        const depTimeStr = train.stops[0]?.dep ?? null;
+        if (depTimeStr) {
+          const depMins = parseTimeToMinutes(depTimeStr);
+          const waitMins = ((depMins - normalizedClock) % MINUTES_PER_DAY + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+          if (waitMins > 0 && (nextDepartureInMins === null || waitMins < nextDepartureInMins)) {
+            nextDepartureInMins = waitMins;
+            nextDepartureTrainNumber = train.trainNumber;
+            nextDepartureTime = depTimeStr;
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    totalTrains: trains.length,
+    runningCount,
+    haltedCount,
+    estimatedCount,
+    activeTrainNumbers,
+    nextDepartureTrainNumber,
+    nextDepartureTime,
+    nextDepartureInMins,
+  };
 }

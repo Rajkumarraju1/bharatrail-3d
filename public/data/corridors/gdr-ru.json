@@ -1,0 +1,286 @@
+{
+  "corridor": {
+    "id": "GDR-RU",
+    "name": "Gudur – Renigunta Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 84,
+    "waypoints": [
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      },
+      {
+        "lat": 14.0845,
+        "lng": 79.8045,
+        "worldX": 344.91,
+        "worldY": 0.21,
+        "worldZ": -477.18
+      },
+      {
+        "lat": 14.0285,
+        "lng": 79.7645,
+        "worldX": 327.76,
+        "worldY": 0.32,
+        "worldZ": -452.54
+      },
+      {
+        "lat": 13.9885,
+        "lng": 79.7345,
+        "worldX": 314.9,
+        "worldY": 0.41,
+        "worldZ": -434.94
+      },
+      {
+        "lat": 13.9565,
+        "lng": 79.6895,
+        "worldX": 295.6,
+        "worldY": 0.51,
+        "worldZ": -420.86
+      },
+      {
+        "lat": 13.8685,
+        "lng": 79.7085,
+        "worldX": 303.75,
+        "worldY": 0.57,
+        "worldZ": -382.14
+      },
+      {
+        "lat": 13.7535,
+        "lng": 79.6965,
+        "worldX": 298.61,
+        "worldY": 0.61,
+        "worldZ": -331.54
+      },
+      {
+        "lat": 13.7115,
+        "lng": 79.6345,
+        "worldX": 272.02,
+        "worldY": 0.69,
+        "worldZ": -313.06
+      },
+      {
+        "lat": 13.6815,
+        "lng": 79.5745,
+        "worldX": 246.3,
+        "worldY": 0.75,
+        "worldZ": -299.86
+      },
+      {
+        "lat": 13.6354,
+        "lng": 79.5063,
+        "worldX": 217.06,
+        "worldY": 0.82,
+        "worldZ": -279.58
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    },
+    {
+      "code": "VDE",
+      "name": "Vendodu",
+      "distanceKm": 19,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 14.0285,
+      "lng": 79.7645,
+      "elevationM": 42
+    },
+    {
+      "code": "VKI",
+      "name": "Venkatagiri",
+      "distanceKm": 35,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.9565,
+      "lng": 79.6895,
+      "elevationM": 68
+    },
+    {
+      "code": "KHT",
+      "name": "Sri Kalahasti",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.7535,
+      "lng": 79.6965,
+      "elevationM": 82
+    },
+    {
+      "code": "RU",
+      "name": "Renigunta Junction",
+      "distanceKm": 84,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.6354,
+      "lng": 79.5063,
+      "elevationM": 109
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12734",
+      "name": "Secunderabad–Tirupati Narayanadri SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RU",
+          "arr": "07:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12733",
+      "name": "Tirupati–Secunderabad Narayanadri SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RU",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 2
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "17:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17406",
+      "name": "Adilabad–Tirupati Krishna Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RU",
+          "arr": "01:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17405",
+      "name": "Tirupati–Adilabad Krishna Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RU",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 4
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "01:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17250",
+      "name": "Machilipatnam–Tirupati Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "RU",
+          "arr": "01:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17249",
+      "name": "Tirupati–Machilipatnam Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 84,
+          "platform": 1
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "01:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

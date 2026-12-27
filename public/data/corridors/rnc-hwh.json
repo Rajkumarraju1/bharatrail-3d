@@ -1,0 +1,309 @@
+{
+  "corridor": {
+    "id": "RNC-HWH",
+    "name": "Ranchi – Howrah Corridor",
+    "zones": [
+      "SER"
+    ],
+    "totalDistanceKm": 465,
+    "waypoints": [
+      {
+        "lat": 23.3526,
+        "lng": 85.3206,
+        "worldX": 2709.79,
+        "worldY": 4.88,
+        "worldZ": -4555.14
+      },
+      {
+        "lat": 23.3702,
+        "lng": 85.8598,
+        "worldX": 2940.95,
+        "worldY": 1.78,
+        "worldZ": -4562.89
+      },
+      {
+        "lat": 23.3401,
+        "lng": 86.3649,
+        "worldX": 3157.5,
+        "worldY": 1.71,
+        "worldZ": -4549.64
+      },
+      {
+        "lat": 22.9614,
+        "lng": 86.0586,
+        "worldX": 3026.18,
+        "worldY": 1.44,
+        "worldZ": -4383.02
+      },
+      {
+        "lat": 22.7689,
+        "lng": 86.1972,
+        "worldX": 3085.6,
+        "worldY": 1.19,
+        "worldZ": -4298.32
+      },
+      {
+        "lat": 22.5877,
+        "lng": 86.4805,
+        "worldX": 3207.06,
+        "worldY": 0.77,
+        "worldZ": -4218.59
+      },
+      {
+        "lat": 22.4827,
+        "lng": 86.7209,
+        "worldX": 3310.13,
+        "worldY": 0.76,
+        "worldZ": -4172.39
+      },
+      {
+        "lat": 22.4449,
+        "lng": 86.9936,
+        "worldX": 3427.04,
+        "worldY": 0.61,
+        "worldZ": -4155.76
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.41,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.4005,
+        "lng": 87.7429,
+        "worldX": 3748.28,
+        "worldY": 0.09,
+        "worldZ": -4136.22
+      },
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RNC",
+      "name": "Ranchi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3526,
+      "lng": 85.3206,
+      "elevationM": 651
+    },
+    {
+      "code": "MURI",
+      "name": "Muri Junction",
+      "distanceKm": 64,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3702,
+      "lng": 85.8598,
+      "elevationM": 237
+    },
+    {
+      "code": "PRR",
+      "name": "Purulia Junction",
+      "distanceKm": 125,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3401,
+      "lng": 86.3649,
+      "elevationM": 228
+    },
+    {
+      "code": "CNI",
+      "name": "Chandil Junction",
+      "distanceKm": 180,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.9614,
+      "lng": 86.0586,
+      "elevationM": 192
+    },
+    {
+      "code": "TATA",
+      "name": "Tatanagar Junction",
+      "distanceKm": 215,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7689,
+      "lng": 86.1972,
+      "elevationM": 159
+    },
+    {
+      "code": "GTS",
+      "name": "Ghatsila",
+      "distanceKm": 252,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.5877,
+      "lng": 86.4805,
+      "elevationM": 103
+    },
+    {
+      "code": "CKU",
+      "name": "Chakulia",
+      "distanceKm": 282,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.4827,
+      "lng": 86.7209,
+      "elevationM": 101
+    },
+    {
+      "code": "JGM",
+      "name": "Jhargram",
+      "distanceKm": 311,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.4449,
+      "lng": 86.9936,
+      "elevationM": 81
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 350,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "PKU",
+      "name": "Panskura Junction",
+      "distanceKm": 394,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.4005,
+      "lng": 87.7429,
+      "elevationM": 12
+    },
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 465,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20897",
+      "name": "Ranchi–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "RNC", "arr": null, "dep": "05:15", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "MURI", "arr": "06:12", "dep": "06:14", "haltMins": 2, "distanceKm": 64, "platform": 1 },
+        { "stationCode": "PRR", "arr": "07:05", "dep": "07:07", "haltMins": 2, "distanceKm": 125, "platform": 1 },
+        { "stationCode": "TATA", "arr": "08:30", "dep": "08:35", "haltMins": 5, "distanceKm": 215, "platform": 1 },
+        { "stationCode": "KGP", "arr": "10:25", "dep": "10:28", "haltMins": 3, "distanceKm": 350, "platform": 1 },
+        { "stationCode": "HWH", "arr": "12:20", "dep": null, "haltMins": 0, "distanceKm": 465, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20898",
+      "name": "Howrah–Ranchi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "15:45", "haltMins": 0, "distanceKm": 465, "platform": 2 },
+        { "stationCode": "KGP", "arr": "17:20", "dep": "17:23", "haltMins": 3, "distanceKm": 350, "platform": 2 },
+        { "stationCode": "TATA", "arr": "19:15", "dep": "19:20", "haltMins": 5, "distanceKm": 215, "platform": 2 },
+        { "stationCode": "PRR", "arr": "20:45", "dep": "20:47", "haltMins": 2, "distanceKm": 125, "platform": 2 },
+        { "stationCode": "MURI", "arr": "21:42", "dep": "21:44", "haltMins": 2, "distanceKm": 64, "platform": 2 },
+        { "stationCode": "RNC", "arr": "22:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12019",
+      "name": "Ranchi–Howrah Steel Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "RNC", "arr": null, "dep": "19:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "MURI", "arr": "20:02", "dep": "20:04", "haltMins": 2, "distanceKm": 64, "platform": 3 },
+        { "stationCode": "PRR", "arr": "21:00", "dep": "21:03", "haltMins": 3, "distanceKm": 125, "platform": 3 },
+        { "stationCode": "TATA", "arr": "22:25", "dep": "22:30", "haltMins": 5, "distanceKm": 215, "platform": 3 },
+        { "stationCode": "GTS", "arr": "23:05", "dep": "23:07", "haltMins": 2, "distanceKm": 252, "platform": 1 },
+        { "stationCode": "KGP", "arr": "00:20", "dep": "00:26", "haltMins": 6, "distanceKm": 350, "platform": 3 },
+        { "stationCode": "HWH", "arr": "02:20", "dep": null, "haltMins": 0, "distanceKm": 465, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "22891",
+      "name": "Ranchi–Howrah Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "RNC", "arr": null, "dep": "18:00", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "MURI", "arr": "19:02", "dep": "19:05", "haltMins": 3, "distanceKm": 64, "platform": 4 },
+        { "stationCode": "PRR", "arr": "20:05", "dep": "20:08", "haltMins": 3, "distanceKm": 125, "platform": 4 },
+        { "stationCode": "CNI", "arr": "21:02", "dep": "21:04", "haltMins": 2, "distanceKm": 180, "platform": 1 },
+        { "stationCode": "TATA", "arr": "21:42", "dep": "21:50", "haltMins": 8, "distanceKm": 215, "platform": 4 },
+        { "stationCode": "GTS", "arr": "22:30", "dep": "22:32", "haltMins": 2, "distanceKm": 252, "platform": 2 },
+        { "stationCode": "CKU", "arr": "23:06", "dep": "23:08", "haltMins": 2, "distanceKm": 282, "platform": 1 },
+        { "stationCode": "JGM", "arr": "23:40", "dep": "23:42", "haltMins": 2, "distanceKm": 311, "platform": 1 },
+        { "stationCode": "KGP", "arr": "00:22", "dep": "00:28", "haltMins": 6, "distanceKm": 350, "platform": 4 },
+        { "stationCode": "PKU", "arr": "01:12", "dep": "01:15", "haltMins": 3, "distanceKm": 394, "platform": 1 },
+        { "stationCode": "HWH", "arr": "02:40", "dep": null, "haltMins": 0, "distanceKm": 465, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "18615",
+      "name": "Ranchi–Howrah Kriya Yoga SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "RNC", "arr": null, "dep": "21:15", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "MURI", "arr": "22:22", "dep": "22:25", "haltMins": 3, "distanceKm": 64, "platform": 5 },
+        { "stationCode": "PRR", "arr": "23:32", "dep": "23:36", "haltMins": 4, "distanceKm": 125, "platform": 5 },
+        { "stationCode": "CNI", "arr": "00:30", "dep": "00:32", "haltMins": 2, "distanceKm": 180, "platform": 2 },
+        { "stationCode": "TATA", "arr": "01:15", "dep": "01:22", "haltMins": 7, "distanceKm": 215, "platform": 5 },
+        { "stationCode": "GTS", "arr": "02:02", "dep": "02:04", "haltMins": 2, "distanceKm": 252, "platform": 3 },
+        { "stationCode": "CKU", "arr": "02:38", "dep": "02:40", "haltMins": 2, "distanceKm": 282, "platform": 2 },
+        { "stationCode": "JGM", "arr": "03:12", "dep": "03:14", "haltMins": 2, "distanceKm": 311, "platform": 2 },
+        { "stationCode": "KGP", "arr": "03:58", "dep": "04:05", "haltMins": 7, "distanceKm": 350, "platform": 5 },
+        { "stationCode": "PKU", "arr": "04:50", "dep": "04:52", "haltMins": 2, "distanceKm": 394, "platform": 2 },
+        { "stationCode": "HWH", "arr": "06:15", "dep": null, "haltMins": 0, "distanceKm": 465, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "18616",
+      "name": "Howrah–Ranchi Kriya Yoga SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "21:00", "haltMins": 0, "distanceKm": 465, "platform": 6 },
+        { "stationCode": "PKU", "arr": "22:15", "dep": "22:17", "haltMins": 2, "distanceKm": 394, "platform": 3 },
+        { "stationCode": "KGP", "arr": "23:02", "dep": "23:10", "haltMins": 8, "distanceKm": 350, "platform": 6 },
+        { "stationCode": "JGM", "arr": "23:52", "dep": "23:54", "haltMins": 2, "distanceKm": 311, "platform": 3 },
+        { "stationCode": "CKU", "arr": "00:26", "dep": "00:28", "haltMins": 2, "distanceKm": 282, "platform": 3 },
+        { "stationCode": "GTS", "arr": "01:08", "dep": "01:10", "haltMins": 2, "distanceKm": 252, "platform": 4 },
+        { "stationCode": "TATA", "arr": "01:55", "dep": "02:02", "haltMins": 7, "distanceKm": 215, "platform": 6 },
+        { "stationCode": "CNI", "arr": "02:45", "dep": "02:47", "haltMins": 2, "distanceKm": 180, "platform": 3 },
+        { "stationCode": "PRR", "arr": "03:45", "dep": "03:48", "haltMins": 3, "distanceKm": 125, "platform": 6 },
+        { "stationCode": "MURI", "arr": "04:50", "dep": "04:53", "haltMins": 3, "distanceKm": 64, "platform": 6 },
+        { "stationCode": "RNC", "arr": "06:00", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

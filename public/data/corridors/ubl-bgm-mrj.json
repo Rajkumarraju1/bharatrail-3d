@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "UBL-BGM-MRJ",
+    "name": "SSS Hubballi Jn – Belagavi – Miraj Jn Corridor",
+    "zones": [
+      "SWR",
+      "CR"
+    ],
+    "totalDistanceKm": 279,
+    "waypoints": [
+      {
+        "lat": 15.3458,
+        "lng": 75.1494,
+        "worldX": -1650.84,
+        "worldY": 4.81,
+        "worldZ": -1032.15
+      },
+      {
+        "lat": 15.4525,
+        "lng": 75.0068,
+        "worldX": -1711.98,
+        "worldY": 5.47,
+        "worldZ": -1079.1
+      },
+      {
+        "lat": 15.4318,
+        "lng": 74.7422,
+        "worldX": -1825.42,
+        "worldY": 4.76,
+        "worldZ": -1069.99
+      },
+      {
+        "lat": 15.4694,
+        "lng": 74.5186,
+        "worldX": -1921.28,
+        "worldY": 4.89,
+        "worldZ": -1086.54
+      },
+      {
+        "lat": 15.6368,
+        "lng": 74.5082,
+        "worldX": -1925.74,
+        "worldY": 5.17,
+        "worldZ": -1160.19
+      },
+      {
+        "lat": 15.8497,
+        "lng": 74.5138,
+        "worldX": -1923.34,
+        "worldY": 5.66,
+        "worldZ": -1253.87
+      },
+      {
+        "lat": 16.082,
+        "lng": 74.668,
+        "worldX": -1857.23,
+        "worldY": 4.84,
+        "worldZ": -1356.08
+      },
+      {
+        "lat": 16.2312,
+        "lng": 74.7825,
+        "worldX": -1808.14,
+        "worldY": 4.63,
+        "worldZ": -1421.73
+      },
+      {
+        "lat": 16.4892,
+        "lng": 74.7735,
+        "worldX": -1812,
+        "worldY": 4.39,
+        "worldZ": -1535.25
+      },
+      {
+        "lat": 16.632,
+        "lng": 74.8325,
+        "worldX": -1786.7,
+        "worldY": 4.21,
+        "worldZ": -1598.08
+      },
+      {
+        "lat": 16.8222,
+        "lng": 74.6458,
+        "worldX": -1866.74,
+        "worldY": 4.16,
+        "worldZ": -1681.77
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UBL",
+      "name": "SSS Hubballi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 15.3458,
+      "lng": 75.1494,
+      "elevationM": 641
+    },
+    {
+      "code": "DWR",
+      "name": "Dharwad",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4525,
+      "lng": 75.0068,
+      "elevationM": 730
+    },
+    {
+      "code": "LWR",
+      "name": "Alnavar Junction",
+      "distanceKm": 56,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 15.4318,
+      "lng": 74.7422,
+      "elevationM": 635
+    },
+    {
+      "code": "LD",
+      "name": "Londa Junction",
+      "distanceKm": 90,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.4694,
+      "lng": 74.5186,
+      "elevationM": 652
+    },
+    {
+      "code": "KNP",
+      "name": "Khanapur",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6368,
+      "lng": 74.5082,
+      "elevationM": 690
+    },
+    {
+      "code": "BGM",
+      "name": "Belagavi",
+      "distanceKm": 141,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 15.8497,
+      "lng": 74.5138,
+      "elevationM": 755
+    },
+    {
+      "code": "PABC",
+      "name": "Pachhapur",
+      "distanceKm": 174,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.082,
+      "lng": 74.668,
+      "elevationM": 645
+    },
+    {
+      "code": "GPB",
+      "name": "Ghataprabha",
+      "distanceKm": 199,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.2312,
+      "lng": 74.7825,
+      "elevationM": 618
+    },
+    {
+      "code": "RBG",
+      "name": "Raybag",
+      "distanceKm": 230,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.4892,
+      "lng": 74.7735,
+      "elevationM": 585
+    },
+    {
+      "code": "KUD",
+      "name": "Kudachi",
+      "distanceKm": 247,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.632,
+      "lng": 74.8325,
+      "elevationM": 562
+    },
+    {
+      "code": "MRJ",
+      "name": "Miraj Junction",
+      "distanceKm": 279,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.8222,
+      "lng": 74.6458,
+      "elevationM": 554
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17317",
+      "name": "SSS Hubballi–Dadar Central Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "10:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17318",
+      "name": "Dadar Central–SSS Hubballi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "20:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17321",
+      "name": "Vasco-da-Gama–Jasidih Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "04:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17322",
+      "name": "Jasidih–Vasco-da-Gama Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "04:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56903",
+      "name": "SSS Hubballi–Miraj Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "05:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56904",
+      "name": "Miraj–SSS Hubballi Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 4
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "05:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

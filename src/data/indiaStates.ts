@@ -25,6 +25,11 @@ export const STATE_LABEL_ALTITUDE_THRESHOLDS = {
   panIndiaMinAltitude: 2800,
 } as const;
 
+export const STATE_LABEL_ALTITUDE_HYSTERESIS = {
+  midMapExitOffset: 80,
+  panIndiaExitOffset: 220,
+} as const;
+
 export const INDIA_STATES_AND_UTS: readonly IndiaStateCapital[] = [
   // Tier 1: Major & geographically well-spaced states visible across pan-India zoom
   {
@@ -354,17 +359,19 @@ export function getProjectedIndiaStates(): ProjectedIndiaStateCapital[] {
 
 /**
  * Gates State & Capital label density strictly by active camera mode and camera altitude:
- * - Hidden whenever corridor labels are suppressed (Rake/Interior/Seat POV), outside OVERVIEW,
- *   or zoomed down to track/corridor level (< midMapMinAltitude).
- * - Shows all States & UTs at mid-map altitude and only Tier 1 major/regional capitals at
- *   pan-India overview altitude to prevent label overlap.
+ * - Hidden whenever corridor labels are suppressed (Rake/Interior/Seat POV), inside close-in
+ *   first-person modes (CAB / SEAT_POV), or zoomed down to track/corridor level (< midMapMinAltitude).
+ * - Unlocks in OVERVIEW, STATION, and FOLLOW modes when the user zooms out past midMapMinAltitude
+ *   (all States & UTs) and trims to Tier 1 major/regional capitals at panIndiaMinAltitude.
  */
 export function computeStateLabelVisibilityTier(
   cameraMode: CameraMode,
   altitude: number,
   showCorridorLabels = true
 ): StateLabelVisibilityTier {
-  if (!showCorridorLabels || cameraMode !== 'OVERVIEW') {
+  const supportsAltitudeStateLabels =
+    cameraMode === 'OVERVIEW' || cameraMode === 'STATION' || cameraMode === 'FOLLOW';
+  if (!showCorridorLabels || !supportsAltitudeStateLabels) {
     return 'HIDDEN';
   }
   if (!Number.isFinite(altitude) || altitude < STATE_LABEL_ALTITUDE_THRESHOLDS.midMapMinAltitude) {
@@ -376,6 +383,42 @@ export function computeStateLabelVisibilityTier(
   return 'MAJOR_STATES';
 }
 
+/**
+ * Hysteresis-stabilized version of `computeStateLabelVisibilityTier` so panning/zooming
+ * around tier altitude boundaries (`midMapMinAltitude` / `panIndiaMinAltitude`) cannot
+ * rapidly flip between `HIDDEN`, `ALL_STATES`, and `MAJOR_STATES`.
+ */
+export function computeStateLabelVisibilityTierWithHysteresis(
+  cameraMode: CameraMode,
+  altitude: number,
+  previousTier: StateLabelVisibilityTier,
+  showCorridorLabels = true
+): StateLabelVisibilityTier {
+  const supportsAltitudeStateLabels =
+    cameraMode === 'OVERVIEW' || cameraMode === 'STATION' || cameraMode === 'FOLLOW';
+  if (!showCorridorLabels || !supportsAltitudeStateLabels || !Number.isFinite(altitude)) {
+    return 'HIDDEN';
+  }
+  const midEnter = STATE_LABEL_ALTITUDE_THRESHOLDS.midMapMinAltitude;
+  const panEnter = STATE_LABEL_ALTITUDE_THRESHOLDS.panIndiaMinAltitude;
+  const midExit = midEnter - STATE_LABEL_ALTITUDE_HYSTERESIS.midMapExitOffset;
+  const panExit = panEnter - STATE_LABEL_ALTITUDE_HYSTERESIS.panIndiaExitOffset;
+
+  if (previousTier === 'MAJOR_STATES') {
+    if (altitude >= panExit) return 'MAJOR_STATES';
+    if (altitude >= midExit) return 'ALL_STATES';
+    return 'HIDDEN';
+  }
+  if (previousTier === 'ALL_STATES') {
+    if (altitude >= panEnter) return 'MAJOR_STATES';
+    if (altitude >= midExit) return 'ALL_STATES';
+    return 'HIDDEN';
+  }
+  if (altitude >= panEnter) return 'MAJOR_STATES';
+  if (altitude >= midEnter) return 'ALL_STATES';
+  return 'HIDDEN';
+}
+
 export function isStateCapitalVisibleForTier(
   entry: Pick<IndiaStateCapital, 'tier'>,
   visibilityTier: StateLabelVisibilityTier
@@ -383,4 +426,46 @@ export function isStateCapitalVisibleForTier(
   if (visibilityTier === 'HIDDEN') return false;
   if (visibilityTier === 'MAJOR_STATES') return entry.tier === 1;
   return true;
+}
+
+/**
+ * Prevents State & Capital map labels (e.g. "Karnataka · Bengaluru", "Telangana · Hyderabad")
+ * from overlapping nearby corridor station markers/labels in close/mid views.
+ */
+export function isStateCapitalClearOfStations(
+  entry: Pick<ProjectedIndiaStateCapital, 'worldX' | 'worldZ'>,
+  stationPositions: readonly (readonly [number, number, number])[],
+  minClearanceWorld = 65
+): boolean {
+  const minDistSq = minClearanceWorld * minClearanceWorld;
+  for (const pos of stationPositions) {
+    const dx = entry.worldX - pos[0];
+    const dz = entry.worldZ - pos[2];
+    if (dx * dx + dz * dz < minDistSq) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Tier-aware state label visibility check:
+ * - In mid-map views (ALL_STATES), hides capitals within `minClearanceWorld` of corridor stations.
+ * - In pan-India zoom (MAJOR_STATES), unlocks Tier-1 terminus home states (Bengaluru, Chennai,
+ *   Hyderabad, Thiruvananthapuram, Mumbai) cleanly while CorridorTrack hides overlapping station pills.
+ */
+export function shouldRenderStateLabelAtZoom(
+  entry: Pick<ProjectedIndiaStateCapital, 'worldX' | 'worldZ' | 'tier'>,
+  stationPositions: readonly (readonly [number, number, number])[],
+  stateLabelTier: StateLabelVisibilityTier,
+  showStationLabels: boolean,
+  minClearanceWorld = 65
+): boolean {
+  if (!isStateCapitalVisibleForTier(entry, stateLabelTier)) {
+    return false;
+  }
+  if (stateLabelTier === 'MAJOR_STATES' || !showStationLabels) {
+    return true;
+  }
+  return isStateCapitalClearOfStations(entry, stationPositions, minClearanceWorld);
 }

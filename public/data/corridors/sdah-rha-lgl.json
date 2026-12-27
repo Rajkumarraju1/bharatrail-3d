@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "SDAH-RHA-LGL",
+    "name": "Sealdah – Ranaghat Jn – Krishnanagar – Lalgola Corridor",
+    "zones": [
+      "ER"
+    ],
+    "totalDistanceKm": 228,
+    "waypoints": [
+      {
+        "lat": 22.567,
+        "lng": 88.37,
+        "worldX": 4017.13,
+        "worldY": 0.07,
+        "worldZ": -4209.48
+      },
+      {
+        "lat": 22.895,
+        "lng": 88.42,
+        "worldX": 4038.57,
+        "worldY": 0.09,
+        "worldZ": -4353.8
+      },
+      {
+        "lat": 23.08,
+        "lng": 88.52,
+        "worldX": 4081.44,
+        "worldY": 0.1,
+        "worldZ": -4435.2
+      },
+      {
+        "lat": 23.175,
+        "lng": 88.565,
+        "worldX": 4100.73,
+        "worldY": 0.11,
+        "worldZ": -4477
+      },
+      {
+        "lat": 23.405,
+        "lng": 88.498,
+        "worldX": 4072.01,
+        "worldY": 0.12,
+        "worldZ": -4578.2
+      },
+      {
+        "lat": 23.61,
+        "lng": 88.38,
+        "worldX": 4021.42,
+        "worldY": 0.14,
+        "worldZ": -4668.4
+      },
+      {
+        "lat": 23.802,
+        "lng": 88.255,
+        "worldX": 3967.83,
+        "worldY": 0.14,
+        "worldZ": -4752.88
+      },
+      {
+        "lat": 23.925,
+        "lng": 88.248,
+        "worldX": 3964.83,
+        "worldY": 0.16,
+        "worldZ": -4807
+      },
+      {
+        "lat": 24.09,
+        "lng": 88.255,
+        "worldX": 3967.83,
+        "worldY": 0.16,
+        "worldZ": -4879.6
+      },
+      {
+        "lat": 24.185,
+        "lng": 88.272,
+        "worldX": 3975.12,
+        "worldY": 0.18,
+        "worldZ": -4921.4
+      },
+      {
+        "lat": 24.415,
+        "lng": 88.255,
+        "worldX": 3967.83,
+        "worldY": 0.2,
+        "worldZ": -5022.6
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SDAH",
+      "name": "Sealdah",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 14,
+      "lat": 22.567,
+      "lng": 88.37,
+      "elevationM": 10
+    },
+    {
+      "code": "NH",
+      "name": "Naihati Junction",
+      "distanceKm": 38,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.895,
+      "lng": 88.42,
+      "elevationM": 12
+    },
+    {
+      "code": "CDH",
+      "name": "Chakdaha",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.08,
+      "lng": 88.52,
+      "elevationM": 14
+    },
+    {
+      "code": "RHA",
+      "name": "Ranaghat Junction",
+      "distanceKm": 74,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.175,
+      "lng": 88.565,
+      "elevationM": 15
+    },
+    {
+      "code": "KNJ",
+      "name": "Krishnanagar City Junction",
+      "distanceKm": 100,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.405,
+      "lng": 88.498,
+      "elevationM": 16
+    },
+    {
+      "code": "BTY",
+      "name": "Bethuadahari",
+      "distanceKm": 130,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.61,
+      "lng": 88.38,
+      "elevationM": 18
+    },
+    {
+      "code": "PLY",
+      "name": "Plassey",
+      "distanceKm": 151,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.802,
+      "lng": 88.255,
+      "elevationM": 19
+    },
+    {
+      "code": "BHB",
+      "name": "Beldanga",
+      "distanceKm": 169,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.925,
+      "lng": 88.248,
+      "elevationM": 21
+    },
+    {
+      "code": "BPC",
+      "name": "Berhampore Court",
+      "distanceKm": 186,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.09,
+      "lng": 88.255,
+      "elevationM": 22
+    },
+    {
+      "code": "MBB",
+      "name": "Murshidabad",
+      "distanceKm": 203,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.185,
+      "lng": 88.272,
+      "elevationM": 24
+    },
+    {
+      "code": "LLG",
+      "name": "Lalgola",
+      "distanceKm": 228,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.415,
+      "lng": 88.255,
+      "elevationM": 26
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13113",
+      "name": "Kolkata–Lalgola Hazarduari Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SDAH",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LLG",
+          "arr": "19:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 228,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13114",
+      "name": "Lalgola–Kolkata Hazarduari Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LLG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 228,
+          "platform": 2
+        },
+        {
+          "stationCode": "SDAH",
+          "arr": "19:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13117",
+      "name": "Kolkata–Lalgola Dhano Dhanye Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SDAH",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LLG",
+          "arr": "03:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 228,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13118",
+      "name": "Lalgola–Kolkata Dhano Dhanye Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LLG",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 228,
+          "platform": 2
+        },
+        {
+          "stationCode": "SDAH",
+          "arr": "03:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13103",
+      "name": "Sealdah–Lalgola Bhagirathi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SDAH",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "LLG",
+          "arr": "03:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 228,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13104",
+      "name": "Lalgola–Sealdah Bhagirathi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LLG",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 228,
+          "platform": 3
+        },
+        {
+          "stationCode": "SDAH",
+          "arr": "03:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

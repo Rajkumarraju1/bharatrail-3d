@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "GHY-MEND",
+    "name": "Guwahati – Dudhnoi – Mendipathar Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 115,
+    "waypoints": [
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      },
+      {
+        "lat": 26.1343,
+        "lng": 91.6263,
+        "worldX": 5413.18,
+        "worldY": 0.4,
+        "worldZ": -5779.09
+      },
+      {
+        "lat": 26.0872,
+        "lng": 91.5032,
+        "worldX": 5360.41,
+        "worldY": 0.39,
+        "worldZ": -5758.37
+      },
+      {
+        "lat": 26.04,
+        "lng": 91.38,
+        "worldX": 5307.59,
+        "worldY": 0.38,
+        "worldZ": -5737.6
+      },
+      {
+        "lat": 26.02,
+        "lng": 91.33,
+        "worldX": 5286.15,
+        "worldY": 0.37,
+        "worldZ": -5728.8
+      },
+      {
+        "lat": 26,
+        "lng": 91.28,
+        "worldX": 5264.72,
+        "worldY": 0.37,
+        "worldZ": -5720
+      },
+      {
+        "lat": 25.98,
+        "lng": 91.23,
+        "worldX": 5243.28,
+        "worldY": 0.36,
+        "worldZ": -5711.2
+      },
+      {
+        "lat": 25.99,
+        "lng": 91.1,
+        "worldX": 5187.55,
+        "worldY": 0.35,
+        "worldZ": -5715.6
+      },
+      {
+        "lat": 26,
+        "lng": 90.97,
+        "worldX": 5131.81,
+        "worldY": 0.34,
+        "worldZ": -5720
+      },
+      {
+        "lat": 26.01,
+        "lng": 90.84,
+        "worldX": 5076.08,
+        "worldY": 0.34,
+        "worldZ": -5724.4
+      },
+      {
+        "lat": 25.9767,
+        "lng": 90.7767,
+        "worldX": 5048.94,
+        "worldY": 0.38,
+        "worldZ": -5709.75
+      },
+      {
+        "lat": 25.9433,
+        "lng": 90.7133,
+        "worldX": 5021.76,
+        "worldY": 0.42,
+        "worldZ": -5695.05
+      },
+      {
+        "lat": 25.91,
+        "lng": 90.65,
+        "worldX": 4994.62,
+        "worldY": 0.46,
+        "worldZ": -5680.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    },
+    {
+      "code": "CYN",
+      "name": "Chhaygaon",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.04,
+      "lng": 91.38,
+      "elevationM": 50
+    },
+    {
+      "code": "BOKO",
+      "name": "Boko",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.98,
+      "lng": 91.23,
+      "elevationM": 48
+    },
+    {
+      "code": "DDNI",
+      "name": "Dudhnoi",
+      "distanceKm": 91,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.01,
+      "lng": 90.84,
+      "elevationM": 45
+    },
+    {
+      "code": "MEND",
+      "name": "Mendipathar",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.91,
+      "lng": 90.65,
+      "elevationM": 62
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15601",
+      "name": "Silchar–Guwahati Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MEND",
+          "arr": "17:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15602",
+      "name": "Guwahati–Silchar Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MEND",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "18:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15603",
+      "name": "Guwahati–Ledo Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MEND",
+          "arr": "01:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15604",
+      "name": "Ledo–Guwahati Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MEND",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "01:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15811",
+      "name": "Dhubri–Guwahati Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MEND",
+          "arr": "02:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15812",
+      "name": "Guwahati–Dhubri Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MEND",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 115,
+          "platform": 3
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "02:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

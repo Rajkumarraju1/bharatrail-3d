@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "PTK-KTHU-JAT",
+    "name": "Pathankot Jn – Kathua – Hiranagar – Samba – Jammu Tawi Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 103,
+    "waypoints": [
+      {
+        "lat": 32.273,
+        "lng": 75.652,
+        "worldX": -1435.36,
+        "worldY": 2.49,
+        "worldZ": -8480.12
+      },
+      {
+        "lat": 32.3126,
+        "lng": 75.6023,
+        "worldX": -1456.67,
+        "worldY": 2.43,
+        "worldZ": -8497.54
+      },
+      {
+        "lat": 32.3521,
+        "lng": 75.5526,
+        "worldX": -1477.98,
+        "worldY": 2.37,
+        "worldZ": -8514.92
+      },
+      {
+        "lat": 32.3917,
+        "lng": 75.5029,
+        "worldX": -1499.29,
+        "worldY": 2.31,
+        "worldZ": -8532.35
+      },
+      {
+        "lat": 32.4128,
+        "lng": 75.4269,
+        "worldX": -1531.87,
+        "worldY": 2.38,
+        "worldZ": -8541.63
+      },
+      {
+        "lat": 32.4339,
+        "lng": 75.351,
+        "worldX": -1564.41,
+        "worldY": 2.44,
+        "worldZ": -8550.92
+      },
+      {
+        "lat": 32.455,
+        "lng": 75.275,
+        "worldX": -1596.99,
+        "worldY": 2.51,
+        "worldZ": -8560.2
+      },
+      {
+        "lat": 32.4878,
+        "lng": 75.2231,
+        "worldX": -1619.24,
+        "worldY": 2.63,
+        "worldZ": -8574.63
+      },
+      {
+        "lat": 32.5207,
+        "lng": 75.1713,
+        "worldX": -1641.45,
+        "worldY": 2.76,
+        "worldZ": -8589.11
+      },
+      {
+        "lat": 32.5535,
+        "lng": 75.1194,
+        "worldX": -1663.7,
+        "worldY": 2.88,
+        "worldZ": -8603.54
+      },
+      {
+        "lat": 32.6046,
+        "lng": 75.0396,
+        "worldX": -1697.91,
+        "worldY": 2.74,
+        "worldZ": -8626.02
+      },
+      {
+        "lat": 32.6558,
+        "lng": 74.9599,
+        "worldX": -1732.08,
+        "worldY": 2.59,
+        "worldZ": -8648.55
+      },
+      {
+        "lat": 32.7069,
+        "lng": 74.8801,
+        "worldX": -1766.3,
+        "worldY": 2.45,
+        "worldZ": -8671.04
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PTK",
+      "name": "Pathankot Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 32.273,
+      "lng": 75.652,
+      "elevationM": 332
+    },
+    {
+      "code": "KTHU",
+      "name": "Kathua",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.3917,
+      "lng": 75.5029,
+      "elevationM": 308
+    },
+    {
+      "code": "HRNR",
+      "name": "Hiranagar",
+      "distanceKm": 51,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 32.455,
+      "lng": 75.275,
+      "elevationM": 335
+    },
+    {
+      "code": "SMBX",
+      "name": "Samba",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 32.5535,
+      "lng": 75.1194,
+      "elevationM": 384
+    },
+    {
+      "code": "JAT",
+      "name": "Jammu Tawi",
+      "distanceKm": 103,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.7069,
+      "lng": 74.8801,
+      "elevationM": 327
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "04611",
+      "name": "Banaras–SMVD Katra Special",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTK",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "17:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 103,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04612",
+      "name": "SMVD Katra–Banaras Special",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 103,
+          "platform": 2
+        },
+        {
+          "stationCode": "PTK",
+          "arr": "17:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04627",
+      "name": "Pathankot–Udhampur DEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PTK",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 103,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04628",
+      "name": "Udhampur–Pathankot DEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 103,
+          "platform": 2
+        },
+        {
+          "stationCode": "PTK",
+          "arr": "01:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04631",
+      "name": "Pathankot–Jammu Tawi Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PTK",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "01:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 103,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "04632",
+      "name": "Jammu Tawi–Pathankot Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 103,
+          "platform": 4
+        },
+        {
+          "stationCode": "PTK",
+          "arr": "01:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

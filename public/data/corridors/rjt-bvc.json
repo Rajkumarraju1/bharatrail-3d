@@ -1,0 +1,536 @@
+{
+  "corridor": {
+    "id": "RJT-BVC",
+    "name": "Rajkot – Bhavnagar Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 279,
+    "waypoints": [
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      },
+      {
+        "lat": 22.6164,
+        "lng": 70.9502,
+        "worldX": -3451.13,
+        "worldY": 0.65,
+        "worldZ": -4231.22
+      },
+      {
+        "lat": 22.5738,
+        "lng": 71.2025,
+        "worldX": -3342.97,
+        "worldY": 1.07,
+        "worldZ": -4212.47
+      },
+      {
+        "lat": 22.6345,
+        "lng": 71.4548,
+        "worldX": -3234.8,
+        "worldY": 0.71,
+        "worldZ": -4239.18
+      },
+      {
+        "lat": 22.7285,
+        "lng": 71.6378,
+        "worldX": -3156.34,
+        "worldY": 0.55,
+        "worldZ": -4280.54
+      },
+      {
+        "lat": 22.5675,
+        "lng": 71.8105,
+        "worldX": -3082.3,
+        "worldY": 0.39,
+        "worldZ": -4209.7
+      },
+      {
+        "lat": 22.1716,
+        "lng": 71.6626,
+        "worldX": -3145.71,
+        "worldY": 0.55,
+        "worldZ": -4035.5
+      },
+      {
+        "lat": 21.8832,
+        "lng": 71.7712,
+        "worldX": -3099.15,
+        "worldY": 0.42,
+        "worldZ": -3908.61
+      },
+      {
+        "lat": 21.7204,
+        "lng": 71.9585,
+        "worldX": -3018.85,
+        "worldY": 0.39,
+        "worldZ": -3836.98
+      },
+      {
+        "lat": 21.7685,
+        "lng": 72.1265,
+        "worldX": -2946.83,
+        "worldY": 0.11,
+        "worldZ": -3858.14
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    },
+    {
+      "code": "WKR",
+      "name": "Wankaner Junction",
+      "distanceKm": 40,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.6164,
+      "lng": 70.9502,
+      "elevationM": 86
+    },
+    {
+      "code": "THAN",
+      "name": "Than Junction",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.5738,
+      "lng": 71.2025,
+      "elevationM": 142
+    },
+    {
+      "code": "MOL",
+      "name": "Muli Road",
+      "distanceKm": 91,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.6345,
+      "lng": 71.4548,
+      "elevationM": 94
+    },
+    {
+      "code": "SUNR",
+      "name": "Surendranagar Junction",
+      "distanceKm": 116,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7285,
+      "lng": 71.6378,
+      "elevationM": 73
+    },
+    {
+      "code": "LM",
+      "name": "Limbdi",
+      "distanceKm": 142,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.5675,
+      "lng": 71.8105,
+      "elevationM": 52
+    },
+    {
+      "code": "BTD",
+      "name": "Botad Junction",
+      "distanceKm": 190,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.1716,
+      "lng": 71.6626,
+      "elevationM": 74
+    },
+    {
+      "code": "DLJ",
+      "name": "Dhola Junction",
+      "distanceKm": 224,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.8832,
+      "lng": 71.7712,
+      "elevationM": 56
+    },
+    {
+      "code": "SOJN",
+      "name": "Sihor Junction",
+      "distanceKm": 253,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 21.7204,
+      "lng": 71.9585,
+      "elevationM": 52
+    },
+    {
+      "code": "BVC",
+      "name": "Bhavnagar Terminus",
+      "distanceKm": 279,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 21.7685,
+      "lng": 72.1265,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20925",
+      "name": "Rajkot–Bhavnagar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "06:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "06:42",
+          "dep": "06:44",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "07:40",
+          "dep": "07:43",
+          "haltMins": 3,
+          "distanceKm": 116,
+          "platform": 1
+        },
+        {
+          "stationCode": "BTD",
+          "arr": "08:42",
+          "dep": "08:44",
+          "haltMins": 2,
+          "distanceKm": 190,
+          "platform": 1
+        },
+        {
+          "stationCode": "DLJ",
+          "arr": "09:14",
+          "dep": "09:16",
+          "haltMins": 2,
+          "distanceKm": 224,
+          "platform": 1
+        },
+        {
+          "stationCode": "BVC",
+          "arr": "10:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20926",
+      "name": "Bhavnagar–Rajkot Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BVC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "DLJ",
+          "arr": "16:44",
+          "dep": "16:46",
+          "haltMins": 2,
+          "distanceKm": 224,
+          "platform": 2
+        },
+        {
+          "stationCode": "BTD",
+          "arr": "17:16",
+          "dep": "17:18",
+          "haltMins": 2,
+          "distanceKm": 190,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "18:16",
+          "dep": "18:19",
+          "haltMins": 3,
+          "distanceKm": 116,
+          "platform": 2
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "19:16",
+          "dep": "19:18",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "20:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12971",
+      "name": "Rajkot–Bhavnagar Saurashtra Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "22:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "23:18",
+          "dep": "23:20",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 3
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "01:06",
+          "dep": "01:09",
+          "haltMins": 3,
+          "distanceKm": 116,
+          "platform": 3
+        },
+        {
+          "stationCode": "BTD",
+          "arr": "02:08",
+          "dep": "02:10",
+          "haltMins": 2,
+          "distanceKm": 190,
+          "platform": 3
+        },
+        {
+          "stationCode": "BVC",
+          "arr": "03:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12972",
+      "name": "Bhavnagar–Rajkot Saurashtra Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BVC",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 4
+        },
+        {
+          "stationCode": "BTD",
+          "arr": "23:36",
+          "dep": "23:38",
+          "haltMins": 2,
+          "distanceKm": 190,
+          "platform": 4
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "01:06",
+          "dep": "01:09",
+          "haltMins": 3,
+          "distanceKm": 116,
+          "platform": 4
+        },
+        {
+          "stationCode": "WKR",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 4
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19209",
+      "name": "Rajkot–Bhavnagar Gohilwad Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "THAN",
+          "arr": "22:54",
+          "dep": "22:56",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 1
+        },
+        {
+          "stationCode": "MOL",
+          "arr": "23:20",
+          "dep": "23:22",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUNR",
+          "arr": "23:44",
+          "dep": "23:47",
+          "haltMins": 3,
+          "distanceKm": 116,
+          "platform": 5
+        },
+        {
+          "stationCode": "LM",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 142,
+          "platform": 1
+        },
+        {
+          "stationCode": "DLJ",
+          "arr": "02:18",
+          "dep": "02:20",
+          "haltMins": 2,
+          "distanceKm": 224,
+          "platform": 3
+        },
+        {
+          "stationCode": "SOJN",
+          "arr": "02:48",
+          "dep": "02:50",
+          "haltMins": 2,
+          "distanceKm": 253,
+          "platform": 1
+        },
+        {
+          "stationCode": "BVC",
+          "arr": "03:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19204",
+      "name": "Bhavnagar–Rajkot Shetrunjay Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "BVC",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 279,
+          "platform": 6
+        },
+        {
+          "stationCode": "SOJN",
+          "arr": "22:06",
+          "dep": "22:08",
+          "haltMins": 2,
+          "distanceKm": 253,
+          "platform": 2
+        },
+        {
+          "stationCode": "DLJ",
+          "arr": "22:36",
+          "dep": "22:38",
+          "haltMins": 2,
+          "distanceKm": 224,
+          "platform": 4
+        },
+        {
+          "stationCode": "LM",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 142,
+          "platform": 2
+        },
+        {
+          "stationCode": "MOL",
+          "arr": "01:10",
+          "dep": "01:12",
+          "haltMins": 2,
+          "distanceKm": 91,
+          "platform": 2
+        },
+        {
+          "stationCode": "THAN",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 65,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "02:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

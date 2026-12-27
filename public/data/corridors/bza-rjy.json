@@ -1,0 +1,316 @@
+{
+  "corridor": {
+    "id": "BZA-RJY",
+    "name": "Vijayawada – Eluru – Rajahmundry Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 149,
+    "waypoints": [
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.5415,
+        "lng": 80.8035,
+        "worldX": 773.2,
+        "worldY": 0.18,
+        "worldZ": -1558.26
+      },
+      {
+        "lat": 16.6315,
+        "lng": 80.9315,
+        "worldX": 828.08,
+        "worldY": 0.19,
+        "worldZ": -1597.86
+      },
+      {
+        "lat": 16.6915,
+        "lng": 81.0315,
+        "worldX": 870.95,
+        "worldY": 0.17,
+        "worldZ": -1624.26
+      },
+      {
+        "lat": 16.7107,
+        "lng": 81.1031,
+        "worldX": 901.65,
+        "worldY": 0.16,
+        "worldZ": -1632.71
+      },
+      {
+        "lat": 16.7685,
+        "lng": 81.2785,
+        "worldX": 976.84,
+        "worldY": 0.15,
+        "worldZ": -1658.14
+      },
+      {
+        "lat": 16.8145,
+        "lng": 81.5271,
+        "worldX": 1083.43,
+        "worldY": 0.12,
+        "worldZ": -1678.38
+      },
+      {
+        "lat": 16.9052,
+        "lng": 81.6688,
+        "worldX": 1144.18,
+        "worldY": 0.1,
+        "worldZ": -1718.29
+      },
+      {
+        "lat": 16.9935,
+        "lng": 81.7295,
+        "worldX": 1170.2,
+        "worldY": 0.12,
+        "worldZ": -1757.14
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "GWM",
+      "name": "Gannavaram",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.5415,
+      "lng": 80.8035,
+      "elevationM": 24
+    },
+    {
+      "code": "NZD",
+      "name": "Nuzvid",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.6315,
+      "lng": 80.9315,
+      "elevationM": 25
+    },
+    {
+      "code": "EE",
+      "name": "Eluru",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7107,
+      "lng": 81.1031,
+      "elevationM": 22
+    },
+    {
+      "code": "BMD",
+      "name": "Bhimadole",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.7685,
+      "lng": 81.2785,
+      "elevationM": 20
+    },
+    {
+      "code": "TDD",
+      "name": "Tadepalligudem",
+      "distanceKm": 106,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.8145,
+      "lng": 81.5271,
+      "elevationM": 16
+    },
+    {
+      "code": "NDD",
+      "name": "Nidadavolu Junction",
+      "distanceKm": 126,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 16.9052,
+      "lng": 81.6688,
+      "elevationM": 14
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 149,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12738",
+      "name": "Lingampalli–Kakinada Port Gautami SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "07:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12737",
+      "name": "Kakinada Port–Lingampalli Gautami SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJY",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 2
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "18:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18520",
+      "name": "Mumbai LTT–Visakhapatnam Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "01:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18519",
+      "name": "Visakhapatnam–Mumbai LTT Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJY",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 4
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "01:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "22708",
+      "name": "Tirupati–Visakhapatnam AC Double Decker Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "RJY",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "22707",
+      "name": "Visakhapatnam–Tirupati AC Double Decker Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RJY",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 149,
+          "platform": 1
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "01:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

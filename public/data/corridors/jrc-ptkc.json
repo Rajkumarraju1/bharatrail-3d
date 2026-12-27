@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "JRC-PTKC",
+    "name": "Jalandhar Cantt Jn – Tanda Urmar – Mukerian – Pathankot Cantt Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 117,
+    "waypoints": [
+      {
+        "lat": 31.3095,
+        "lng": 75.6194,
+        "worldX": -1449.34,
+        "worldY": 1.72,
+        "worldZ": -8056.18
+      },
+      {
+        "lat": 31.4322,
+        "lng": 75.6272,
+        "worldX": -1446,
+        "worldY": 1.75,
+        "worldZ": -8110.17
+      },
+      {
+        "lat": 31.555,
+        "lng": 75.635,
+        "worldX": -1442.65,
+        "worldY": 1.76,
+        "worldZ": -8164.2
+      },
+      {
+        "lat": 31.6118,
+        "lng": 75.6329,
+        "worldX": -1443.55,
+        "worldY": 1.78,
+        "worldZ": -8189.19
+      },
+      {
+        "lat": 31.6685,
+        "lng": 75.6308,
+        "worldX": -1444.45,
+        "worldY": 1.78,
+        "worldZ": -8214.14
+      },
+      {
+        "lat": 31.7418,
+        "lng": 75.6429,
+        "worldX": -1439.27,
+        "worldY": 1.81,
+        "worldZ": -8246.39
+      },
+      {
+        "lat": 31.815,
+        "lng": 75.655,
+        "worldX": -1434.08,
+        "worldY": 1.83,
+        "worldZ": -8278.6
+      },
+      {
+        "lat": 31.885,
+        "lng": 75.635,
+        "worldX": -1442.65,
+        "worldY": 1.88,
+        "worldZ": -8309.4
+      },
+      {
+        "lat": 31.955,
+        "lng": 75.615,
+        "worldX": -1451.23,
+        "worldY": 1.93,
+        "worldZ": -8340.2
+      },
+      {
+        "lat": 32.0999,
+        "lng": 75.6313,
+        "worldX": -1444.24,
+        "worldY": 2.21,
+        "worldZ": -8403.96
+      },
+      {
+        "lat": 32.2449,
+        "lng": 75.6476,
+        "worldX": -1437.25,
+        "worldY": 2.49,
+        "worldZ": -8467.76
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JRC",
+      "name": "Jalandhar Cantt Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.3095,
+      "lng": 75.6194,
+      "elevationM": 230
+    },
+    {
+      "code": "BHOG",
+      "name": "Bhogpur Sirwal",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 31.555,
+      "lng": 75.635,
+      "elevationM": 235
+    },
+    {
+      "code": "TDO",
+      "name": "Tanda Urmar",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.6685,
+      "lng": 75.6308,
+      "elevationM": 238
+    },
+    {
+      "code": "DZA",
+      "name": "Dasuya",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 31.815,
+      "lng": 75.655,
+      "elevationM": 244
+    },
+    {
+      "code": "MKX",
+      "name": "Mukerian",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.955,
+      "lng": 75.615,
+      "elevationM": 258
+    },
+    {
+      "code": "PTKC",
+      "name": "Pathankot Cantt",
+      "distanceKm": 117,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.2449,
+      "lng": 75.6476,
+      "elevationM": 332
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12473",
+      "name": "Gandhidham–SMVD Katra Sarvodaya SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JRC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "17:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 117,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12474",
+      "name": "SMVD Katra–Gandhidham Sarvodaya SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTKC",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 117,
+          "platform": 2
+        },
+        {
+          "stationCode": "JRC",
+          "arr": "18:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12475",
+      "name": "Hapa–SMVD Katra SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JRC",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "01:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 117,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12476",
+      "name": "SMVD Katra–Hapa SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTKC",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 117,
+          "platform": 2
+        },
+        {
+          "stationCode": "JRC",
+          "arr": "01:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12477",
+      "name": "Jamnagar–SMVD Katra SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JRC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 117,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12478",
+      "name": "SMVD Katra–Jamnagar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PTKC",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 117,
+          "platform": 4
+        },
+        {
+          "stationCode": "JRC",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

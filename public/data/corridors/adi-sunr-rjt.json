@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "ADI-SUNR-RJT",
+    "name": "Ahmedabad Jn – Surendranagar Jn – Rajkot Jn Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 247,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 23.009,
+        "lng": 72.4893,
+        "worldX": -2791.29,
+        "worldY": 0.34,
+        "worldZ": -4403.96
+      },
+      {
+        "lat": 22.9922,
+        "lng": 72.3782,
+        "worldX": -2838.92,
+        "worldY": 0.28,
+        "worldZ": -4396.57
+      },
+      {
+        "lat": 23.0575,
+        "lng": 72.2164,
+        "worldX": -2908.28,
+        "worldY": 0.25,
+        "worldZ": -4425.3
+      },
+      {
+        "lat": 23.1229,
+        "lng": 72.0545,
+        "worldX": -2977.69,
+        "worldY": 0.21,
+        "worldZ": -4454.08
+      },
+      {
+        "lat": 22.9879,
+        "lng": 71.921,
+        "worldX": -3034.93,
+        "worldY": 0.28,
+        "worldZ": -4394.68
+      },
+      {
+        "lat": 22.8528,
+        "lng": 71.7875,
+        "worldX": -3092.16,
+        "worldY": 0.36,
+        "worldZ": -4335.23
+      },
+      {
+        "lat": 22.7906,
+        "lng": 71.7126,
+        "worldX": -3124.27,
+        "worldY": 0.46,
+        "worldZ": -4307.86
+      },
+      {
+        "lat": 22.7285,
+        "lng": 71.6378,
+        "worldX": -3156.34,
+        "worldY": 0.55,
+        "worldZ": -4280.54
+      },
+      {
+        "lat": 22.6815,
+        "lng": 71.5463,
+        "worldX": -3195.57,
+        "worldY": 0.63,
+        "worldZ": -4259.86
+      },
+      {
+        "lat": 22.6345,
+        "lng": 71.4548,
+        "worldX": -3234.8,
+        "worldY": 0.7,
+        "worldZ": -4239.18
+      },
+      {
+        "lat": 22.6041,
+        "lng": 71.3287,
+        "worldX": -3288.86,
+        "worldY": 0.89,
+        "worldZ": -4225.8
+      },
+      {
+        "lat": 22.5738,
+        "lng": 71.2025,
+        "worldX": -3342.97,
+        "worldY": 1.06,
+        "worldZ": -4212.47
+      },
+      {
+        "lat": 22.5951,
+        "lng": 71.0763,
+        "worldX": -3397.07,
+        "worldY": 0.85,
+        "worldZ": -4221.84
+      },
+      {
+        "lat": 22.6164,
+        "lng": 70.9502,
+        "worldX": -3451.13,
+        "worldY": 0.65,
+        "worldZ": -4231.22
+      },
+      {
+        "lat": 22.4647,
+        "lng": 70.8762,
+        "worldX": -3482.86,
+        "worldY": 0.82,
+        "worldZ": -4164.47
+      },
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "SNLR",
+      "name": "Sanand Road",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9922,
+      "lng": 72.3782,
+      "elevationM": 37
+    },
+    {
+      "code": "VG",
+      "name": "Viramgam Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1229,
+      "lng": 72.0545,
+      "elevationM": 28
+    },
+    {
+      "code": "LTR",
+      "name": "Lakhtar",
+      "distanceKm": 98,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.8528,
+      "lng": 71.7875,
+      "elevationM": 48
+    },
+    {
+      "code": "SUNR",
+      "name": "Surendranagar Junction",
+      "distanceKm": 131,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7285,
+      "lng": 71.6378,
+      "elevationM": 73
+    },
+    {
+      "code": "MOL",
+      "name": "Muli Road",
+      "distanceKm": 156,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.6345,
+      "lng": 71.4548,
+      "elevationM": 94
+    },
+    {
+      "code": "THAN",
+      "name": "Than Junction",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.5738,
+      "lng": 71.2025,
+      "elevationM": 142
+    },
+    {
+      "code": "WKR",
+      "name": "Wankaner Junction",
+      "distanceKm": 207,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.6164,
+      "lng": 70.9502,
+      "elevationM": 86
+    },
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 247,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22957",
+      "name": "Gandhinagar Capital–Veraval Somnath SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22958",
+      "name": "Veraval–Gandhinagar Capital Somnath SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "20:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19217",
+      "name": "Bandra Terminus–Veraval Saurashtra Janata Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "03:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19218",
+      "name": "Veraval–Bandra Terminus Saurashtra Janata Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "03:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22937",
+      "name": "Rajkot–Rewa SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "04:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22938",
+      "name": "Rewa–Rajkot SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 247,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "04:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

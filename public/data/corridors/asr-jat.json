@@ -1,0 +1,550 @@
+{
+  "corridor": {
+    "id": "ASR-JAT",
+    "name": "Amritsar – Jammu Tawi Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 292,
+    "waypoints": [
+      {
+        "lat": 31.634,
+        "lng": 74.8648,
+        "worldX": -1772.85,
+        "worldY": 1.76,
+        "worldZ": -8198.96
+      },
+      {
+        "lat": 31.5146,
+        "lng": 75.2912,
+        "worldX": -1590.05,
+        "worldY": 1.69,
+        "worldZ": -8146.42
+      },
+      {
+        "lat": 31.326,
+        "lng": 75.5762,
+        "worldX": -1467.86,
+        "worldY": 1.71,
+        "worldZ": -8063.44
+      },
+      {
+        "lat": 31.6685,
+        "lng": 75.6308,
+        "worldX": -1444.45,
+        "worldY": 1.79,
+        "worldZ": -8214.14
+      },
+      {
+        "lat": 31.8165,
+        "lng": 75.6562,
+        "worldX": -1433.56,
+        "worldY": 1.8,
+        "worldZ": -8279.26
+      },
+      {
+        "lat": 31.9532,
+        "lng": 75.6152,
+        "worldX": -1451.14,
+        "worldY": 1.92,
+        "worldZ": -8339.41
+      },
+      {
+        "lat": 32.2449,
+        "lng": 75.6476,
+        "worldX": -1437.25,
+        "worldY": 2.49,
+        "worldZ": -8467.76
+      },
+      {
+        "lat": 32.3917,
+        "lng": 75.5029,
+        "worldX": -1499.29,
+        "worldY": 2.31,
+        "worldZ": -8532.35
+      },
+      {
+        "lat": 32.5535,
+        "lng": 75.1194,
+        "worldX": -1663.7,
+        "worldY": 2.88,
+        "worldZ": -8603.54
+      },
+      {
+        "lat": 32.7069,
+        "lng": 74.8801,
+        "worldX": -1766.3,
+        "worldY": 2.45,
+        "worldZ": -8671.04
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ASR",
+      "name": "Amritsar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.634,
+      "lng": 74.8648,
+      "elevationM": 234
+    },
+    {
+      "code": "BEAS",
+      "name": "Beas Junction",
+      "distanceKm": 44,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 31.5146,
+      "lng": 75.2912,
+      "elevationM": 225
+    },
+    {
+      "code": "JUC",
+      "name": "Jalandhar City Junction",
+      "distanceKm": 80,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 31.326,
+      "lng": 75.5762,
+      "elevationM": 228
+    },
+    {
+      "code": "TDO",
+      "name": "Tanda Urmar",
+      "distanceKm": 125,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.6685,
+      "lng": 75.6308,
+      "elevationM": 238
+    },
+    {
+      "code": "MEX",
+      "name": "Mukerian",
+      "distanceKm": 162,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 31.9532,
+      "lng": 75.6152,
+      "elevationM": 256
+    },
+    {
+      "code": "PTKC",
+      "name": "Pathankot Cantt",
+      "distanceKm": 192,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.2449,
+      "lng": 75.6476,
+      "elevationM": 332
+    },
+    {
+      "code": "KTHU",
+      "name": "Kathua",
+      "distanceKm": 218,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 32.3917,
+      "lng": 75.5029,
+      "elevationM": 308
+    },
+    {
+      "code": "SMBX",
+      "name": "Samba",
+      "distanceKm": 257,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 32.5535,
+      "lng": 75.1194,
+      "elevationM": 384
+    },
+    {
+      "code": "JAT",
+      "name": "Jammu Tawi",
+      "distanceKm": 292,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 32.7069,
+      "lng": 74.8801,
+      "elevationM": 327
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22489",
+      "name": "Amritsar–Jammu Tawi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BEAS",
+          "arr": "06:48",
+          "dep": "06:50",
+          "haltMins": 2,
+          "distanceKm": 44,
+          "platform": 1
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "07:18",
+          "dep": "07:21",
+          "haltMins": 3,
+          "distanceKm": 80,
+          "platform": 1
+        },
+        {
+          "stationCode": "MEX",
+          "arr": "08:22",
+          "dep": "08:24",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 1
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "08:50",
+          "dep": "08:53",
+          "haltMins": 3,
+          "distanceKm": 192,
+          "platform": 1
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "10:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22490",
+      "name": "Jammu Tawi–Amritsar Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "15:45",
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "17:04",
+          "dep": "17:07",
+          "haltMins": 3,
+          "distanceKm": 192,
+          "platform": 2
+        },
+        {
+          "stationCode": "MEX",
+          "arr": "17:34",
+          "dep": "17:36",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 2
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "18:36",
+          "dep": "18:39",
+          "haltMins": 3,
+          "distanceKm": 80,
+          "platform": 2
+        },
+        {
+          "stationCode": "BEAS",
+          "arr": "19:06",
+          "dep": "19:08",
+          "haltMins": 2,
+          "distanceKm": 44,
+          "platform": 2
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19415",
+      "name": "Amritsar–Jammu Tawi Trikuta Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "23:38",
+          "dep": "23:40",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 3
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 3
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "01:40",
+          "dep": "01:42",
+          "haltMins": 2,
+          "distanceKm": 218,
+          "platform": 1
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "03:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19416",
+      "name": "Jammu Tawi–Amritsar Trikuta Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 4
+        },
+        {
+          "stationCode": "SMBX",
+          "arr": "23:06",
+          "dep": "23:08",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 1
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "23:42",
+          "dep": "23:44",
+          "haltMins": 2,
+          "distanceKm": 218,
+          "platform": 2
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 4
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "02:26",
+          "dep": "02:28",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 4
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14803",
+      "name": "Amritsar–Jammu Tawi Ravi Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASR",
+          "arr": null,
+          "dep": "21:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "23:04",
+          "dep": "23:06",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 5
+        },
+        {
+          "stationCode": "TDO",
+          "arr": "23:44",
+          "dep": "23:46",
+          "haltMins": 2,
+          "distanceKm": 125,
+          "platform": 1
+        },
+        {
+          "stationCode": "MEX",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 3
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "01:38",
+          "dep": "01:40",
+          "haltMins": 2,
+          "distanceKm": 192,
+          "platform": 5
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "02:08",
+          "dep": "02:10",
+          "haltMins": 2,
+          "distanceKm": 218,
+          "platform": 3
+        },
+        {
+          "stationCode": "SMBX",
+          "arr": "02:48",
+          "dep": "02:50",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 2
+        },
+        {
+          "stationCode": "JAT",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19224",
+      "name": "Jammu Tawi–Amritsar Tawi Doaba Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "JAT",
+          "arr": null,
+          "dep": "21:45",
+          "haltMins": 0,
+          "distanceKm": 292,
+          "platform": 6
+        },
+        {
+          "stationCode": "SMBX",
+          "arr": "22:22",
+          "dep": "22:24",
+          "haltMins": 2,
+          "distanceKm": 257,
+          "platform": 3
+        },
+        {
+          "stationCode": "KTHU",
+          "arr": "23:04",
+          "dep": "23:06",
+          "haltMins": 2,
+          "distanceKm": 218,
+          "platform": 4
+        },
+        {
+          "stationCode": "PTKC",
+          "arr": "23:34",
+          "dep": "23:38",
+          "haltMins": 4,
+          "distanceKm": 192,
+          "platform": 6
+        },
+        {
+          "stationCode": "MEX",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 4
+        },
+        {
+          "stationCode": "TDO",
+          "arr": "01:44",
+          "dep": "01:46",
+          "haltMins": 2,
+          "distanceKm": 125,
+          "platform": 2
+        },
+        {
+          "stationCode": "JUC",
+          "arr": "02:28",
+          "dep": "02:32",
+          "haltMins": 4,
+          "distanceKm": 80,
+          "platform": 6
+        },
+        {
+          "stationCode": "BEAS",
+          "arr": "03:06",
+          "dep": "03:08",
+          "haltMins": 2,
+          "distanceKm": 44,
+          "platform": 3
+        },
+        {
+          "stationCode": "ASR",
+          "arr": "03:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

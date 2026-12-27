@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "ROK-JIND-NRW",
+    "name": "Rohtak Jn – Julana – Jind Jn – Narwana Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 92,
+    "waypoints": [
+      {
+        "lat": 28.895,
+        "lng": 76.585,
+        "worldX": -1035.37,
+        "worldY": 1.67,
+        "worldZ": -6993.8
+      },
+      {
+        "lat": 28.97,
+        "lng": 76.525,
+        "worldX": -1061.09,
+        "worldY": 1.67,
+        "worldZ": -7026.8
+      },
+      {
+        "lat": 29.045,
+        "lng": 76.465,
+        "worldX": -1086.81,
+        "worldY": 1.67,
+        "worldZ": -7059.8
+      },
+      {
+        "lat": 29.12,
+        "lng": 76.405,
+        "worldX": -1112.54,
+        "worldY": 1.68,
+        "worldZ": -7092.8
+      },
+      {
+        "lat": 29.185,
+        "lng": 76.3717,
+        "worldX": -1126.81,
+        "worldY": 1.69,
+        "worldZ": -7121.4
+      },
+      {
+        "lat": 29.25,
+        "lng": 76.3383,
+        "worldX": -1141.13,
+        "worldY": 1.69,
+        "worldZ": -7150
+      },
+      {
+        "lat": 29.315,
+        "lng": 76.305,
+        "worldX": -1155.41,
+        "worldY": 1.7,
+        "worldZ": -7178.6
+      },
+      {
+        "lat": 29.4117,
+        "lng": 76.2417,
+        "worldX": -1182.55,
+        "worldY": 1.71,
+        "worldZ": -7221.15
+      },
+      {
+        "lat": 29.5083,
+        "lng": 76.1783,
+        "worldX": -1209.73,
+        "worldY": 1.72,
+        "worldZ": -7263.65
+      },
+      {
+        "lat": 29.605,
+        "lng": 76.115,
+        "worldX": -1236.87,
+        "worldY": 1.72,
+        "worldZ": -7306.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ROK",
+      "name": "Rohtak Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 28.895,
+      "lng": 76.585,
+      "elevationM": 222
+    },
+    {
+      "code": "JLN",
+      "name": "Julana",
+      "distanceKm": 31,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.12,
+      "lng": 76.405,
+      "elevationM": 224
+    },
+    {
+      "code": "JIND",
+      "name": "Jind Junction",
+      "distanceKm": 58,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.315,
+      "lng": 76.305,
+      "elevationM": 227
+    },
+    {
+      "code": "NRW",
+      "name": "Narwana Junction",
+      "distanceKm": 92,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 29.605,
+      "lng": 76.115,
+      "elevationM": 230
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14625",
+      "name": "Chhindwara–Firozpur Patalkot Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROK",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NRW",
+          "arr": "17:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 92,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14626",
+      "name": "Firozpur–Chhindwara Patalkot Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NRW",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 92,
+          "platform": 2
+        },
+        {
+          "stationCode": "ROK",
+          "arr": "17:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14737",
+      "name": "Bhiwani–Tilak Bridge Ekta Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ROK",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NRW",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 92,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14738",
+      "name": "Tilak Bridge–Bhiwani Ekta Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NRW",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 92,
+          "platform": 2
+        },
+        {
+          "stationCode": "ROK",
+          "arr": "01:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14727",
+      "name": "Sri Ganganagar–Tilak Bridge Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROK",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NRW",
+          "arr": "01:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 92,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14728",
+      "name": "Tilak Bridge–Sri Ganganagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NRW",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 92,
+          "platform": 3
+        },
+        {
+          "stationCode": "ROK",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

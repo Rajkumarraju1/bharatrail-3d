@@ -1,0 +1,308 @@
+{
+  "corridor": {
+    "id": "VSG-QLM-CLR",
+    "name": "Vasco-da-Gama – Madgaon Jn – Kulem – Castle Rock Corridor",
+    "zones": [
+      "SWR",
+      "KR"
+    ],
+    "totalDistanceKm": 87,
+    "waypoints": [
+      {
+        "lat": 15.3982,
+        "lng": 73.87,
+        "worldX": -2199.35,
+        "worldY": 0.09,
+        "worldZ": -1055.21
+      },
+      {
+        "lat": 15.3596,
+        "lng": 73.904,
+        "worldX": -2184.77,
+        "worldY": 0.11,
+        "worldZ": -1038.22
+      },
+      {
+        "lat": 15.321,
+        "lng": 73.938,
+        "worldX": -2170.19,
+        "worldY": 0.14,
+        "worldZ": -1021.24
+      },
+      {
+        "lat": 15.2947,
+        "lng": 73.9537,
+        "worldX": -2163.46,
+        "worldY": 0.15,
+        "worldZ": -1009.67
+      },
+      {
+        "lat": 15.2683,
+        "lng": 73.9693,
+        "worldX": -2156.78,
+        "worldY": 0.16,
+        "worldZ": -998.05
+      },
+      {
+        "lat": 15.2649,
+        "lng": 74.0414,
+        "worldX": -2125.87,
+        "worldY": 0.22,
+        "worldZ": -996.56
+      },
+      {
+        "lat": 15.2615,
+        "lng": 74.1135,
+        "worldX": -2094.95,
+        "worldY": 0.28,
+        "worldZ": -995.06
+      },
+      {
+        "lat": 15.2987,
+        "lng": 74.181,
+        "worldX": -2066.02,
+        "worldY": 0.5,
+        "worldZ": -1011.43
+      },
+      {
+        "lat": 15.3358,
+        "lng": 74.2485,
+        "worldX": -2037.08,
+        "worldY": 0.71,
+        "worldZ": -1027.75
+      },
+      {
+        "lat": 15.3489,
+        "lng": 74.2668,
+        "worldX": -2029.23,
+        "worldY": 1.46,
+        "worldZ": -1033.52
+      },
+      {
+        "lat": 15.362,
+        "lng": 74.285,
+        "worldX": -2021.43,
+        "worldY": 2.21,
+        "worldZ": -1039.28
+      },
+      {
+        "lat": 15.3804,
+        "lng": 74.3083,
+        "worldX": -2011.44,
+        "worldY": 3.34,
+        "worldZ": -1047.38
+      },
+      {
+        "lat": 15.3988,
+        "lng": 74.3315,
+        "worldX": -2001.49,
+        "worldY": 4.46,
+        "worldZ": -1055.47
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VSG",
+      "name": "Vasco-da-Gama",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.3982,
+      "lng": 73.87,
+      "elevationM": 12
+    },
+    {
+      "code": "MAO",
+      "name": "Madgaon Junction",
+      "distanceKm": 27,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 15.2683,
+      "lng": 73.9693,
+      "elevationM": 21
+    },
+    {
+      "code": "SVM",
+      "name": "Sanvordem Curchorem",
+      "distanceKm": 44,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.2615,
+      "lng": 74.1135,
+      "elevationM": 38
+    },
+    {
+      "code": "QLM",
+      "name": "Kulem",
+      "distanceKm": 61,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.3358,
+      "lng": 74.2485,
+      "elevationM": 95
+    },
+    {
+      "code": "CLR",
+      "name": "Castle Rock",
+      "distanceKm": 87,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 15.3988,
+      "lng": 74.3315,
+      "elevationM": 595
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17309",
+      "name": "Yesvantpur–Vasco-da-Gama Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLR",
+          "arr": "07:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 87,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17310",
+      "name": "Vasco-da-Gama–Yesvantpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CLR",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 87,
+          "platform": 2
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "17:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "07341",
+      "name": "Vasco-da-Gama–Kulem DEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLR",
+          "arr": "01:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 87,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "07342",
+      "name": "Kulem–Vasco-da-Gama DEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CLR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 87,
+          "platform": 2
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "01:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "07379",
+      "name": "Kulem–Vasco-da-Gama Express Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CLR",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 87,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "07380",
+      "name": "Vasco-da-Gama–Kulem Express Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CLR",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 87,
+          "platform": 3
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "01:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

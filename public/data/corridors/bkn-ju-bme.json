@@ -1,0 +1,377 @@
+{
+  "corridor": {
+    "id": "BKN-JU-BME",
+    "name": "Bikaner – Merta Road – Jodhpur – Barmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 486,
+    "waypoints": [
+      {
+        "lat": 28.0159,
+        "lng": 73.3185,
+        "worldX": -2435.79,
+        "worldY": 1.78,
+        "worldZ": -6607
+      },
+      {
+        "lat": 27.5585,
+        "lng": 73.4725,
+        "worldX": -2369.77,
+        "worldY": 2.11,
+        "worldZ": -6405.74
+      },
+      {
+        "lat": 27.2025,
+        "lng": 73.7365,
+        "worldX": -2256.58,
+        "worldY": 2.27,
+        "worldZ": -6249.1
+      },
+      {
+        "lat": 26.7161,
+        "lng": 73.9242,
+        "worldX": -2176.11,
+        "worldY": 2.38,
+        "worldZ": -6035.08
+      },
+      {
+        "lat": 26.655,
+        "lng": 73.905,
+        "worldX": -2184.34,
+        "worldY": 2.36,
+        "worldZ": -6008.2
+      },
+      {
+        "lat": 26.6472,
+        "lng": 73.7294,
+        "worldX": -2259.63,
+        "worldY": 2.21,
+        "worldZ": -6004.77
+      },
+      {
+        "lat": 26.3847,
+        "lng": 73.5398,
+        "worldX": -2340.91,
+        "worldY": 2.01,
+        "worldZ": -5889.27
+      },
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      },
+      {
+        "lat": 25.9955,
+        "lng": 73.0055,
+        "worldX": -2569.98,
+        "worldY": 1.47,
+        "worldZ": -5718.02
+      },
+      {
+        "lat": 25.9085,
+        "lng": 72.7755,
+        "worldX": -2668.59,
+        "worldY": 1.26,
+        "worldZ": -5679.74
+      },
+      {
+        "lat": 25.8315,
+        "lng": 72.2415,
+        "worldX": -2897.52,
+        "worldY": 0.81,
+        "worldZ": -5645.86
+      },
+      {
+        "lat": 25.815,
+        "lng": 71.785,
+        "worldX": -3093.24,
+        "worldY": 1.09,
+        "worldZ": -5638.6
+      },
+      {
+        "lat": 25.7521,
+        "lng": 71.3967,
+        "worldX": -3259.71,
+        "worldY": 1.7,
+        "worldZ": -5610.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BKN",
+      "name": "Bikaner Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.0159,
+      "lng": 73.3185,
+      "elevationM": 237
+    },
+    {
+      "code": "NOK",
+      "name": "Nokha",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.5585,
+      "lng": 73.4725,
+      "elevationM": 282
+    },
+    {
+      "code": "NGO",
+      "name": "Nagaur",
+      "distanceKm": 117,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 27.2025,
+      "lng": 73.7365,
+      "elevationM": 302
+    },
+    {
+      "code": "MTD",
+      "name": "Merta Road Junction",
+      "distanceKm": 174,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.7161,
+      "lng": 73.9242,
+      "elevationM": 318
+    },
+    {
+      "code": "GOTN",
+      "name": "Gotan",
+      "distanceKm": 205,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.6472,
+      "lng": 73.7294,
+      "elevationM": 294
+    },
+    {
+      "code": "PPR",
+      "name": "Pipar Road Junction",
+      "distanceKm": 232,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.3847,
+      "lng": 73.5398,
+      "elevationM": 268
+    },
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 277,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    },
+    {
+      "code": "LUNI",
+      "name": "Luni Junction",
+      "distanceKm": 309,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.9955,
+      "lng": 73.0055,
+      "elevationM": 196
+    },
+    {
+      "code": "DND",
+      "name": "Dundara",
+      "distanceKm": 339,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.9085,
+      "lng": 72.7755,
+      "elevationM": 168
+    },
+    {
+      "code": "BLT",
+      "name": "Balotra Junction",
+      "distanceKm": 390,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8315,
+      "lng": 72.2415,
+      "elevationM": 108
+    },
+    {
+      "code": "BTU",
+      "name": "Baytu",
+      "distanceKm": 444,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.815,
+      "lng": 71.785,
+      "elevationM": 145
+    },
+    {
+      "code": "BME",
+      "name": "Barmer",
+      "distanceKm": 486,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 25.7521,
+      "lng": 71.3967,
+      "elevationM": 227
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14889",
+      "name": "Bhagat Ki Kothi–Munabao Thar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "23:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 486,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14890",
+      "name": "Munabao–Bhagat Ki Kothi Thar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 486,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "23:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14897",
+      "name": "Bikaner–Hisar Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "07:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 486,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14898",
+      "name": "Hisar–Bikaner Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 486,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "07:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20483",
+      "name": "Bhagat Ki Kothi–Dadar SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BME",
+          "arr": "08:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 486,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20484",
+      "name": "Dadar–Bhagat Ki Kothi SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 486,
+          "platform": 4
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "08:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

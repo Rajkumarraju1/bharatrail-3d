@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "SWV-RN-CHI",
+    "name": "Sawantwadi Road – Ratnagiri – Chiplun Corridor",
+    "zones": [
+      "KR"
+    ],
+    "totalDistanceKm": 261,
+    "waypoints": [
+      {
+        "lat": 15.8995,
+        "lng": 73.8355,
+        "worldX": -2214.14,
+        "worldY": 0.21,
+        "worldZ": -1275.78
+      },
+      {
+        "lat": 15.957,
+        "lng": 73.765,
+        "worldX": -2244.36,
+        "worldY": 0.22,
+        "worldZ": -1301.08
+      },
+      {
+        "lat": 16.0145,
+        "lng": 73.6945,
+        "worldX": -2274.59,
+        "worldY": 0.24,
+        "worldZ": -1326.38
+      },
+      {
+        "lat": 16.14,
+        "lng": 73.703,
+        "worldX": -2270.94,
+        "worldY": 0.26,
+        "worldZ": -1381.6
+      },
+      {
+        "lat": 16.2655,
+        "lng": 73.7115,
+        "worldX": -2267.3,
+        "worldY": 0.28,
+        "worldZ": -1436.82
+      },
+      {
+        "lat": 16.38,
+        "lng": 73.735,
+        "worldX": -2257.23,
+        "worldY": 0.34,
+        "worldZ": -1487.2
+      },
+      {
+        "lat": 16.4945,
+        "lng": 73.7585,
+        "worldX": -2247.15,
+        "worldY": 0.39,
+        "worldZ": -1537.58
+      },
+      {
+        "lat": 16.572,
+        "lng": 73.667,
+        "worldX": -2286.38,
+        "worldY": 0.36,
+        "worldZ": -1571.68
+      },
+      {
+        "lat": 16.6495,
+        "lng": 73.5755,
+        "worldX": -2325.61,
+        "worldY": 0.33,
+        "worldZ": -1605.78
+      },
+      {
+        "lat": 16.7458,
+        "lng": 73.5353,
+        "worldX": -2342.84,
+        "worldY": 0.3,
+        "worldZ": -1648.15
+      },
+      {
+        "lat": 16.842,
+        "lng": 73.495,
+        "worldX": -2360.12,
+        "worldY": 0.27,
+        "worldZ": -1690.48
+      },
+      {
+        "lat": 16.9183,
+        "lng": 73.4218,
+        "worldX": -2391.5,
+        "worldY": 0.25,
+        "worldZ": -1724.05
+      },
+      {
+        "lat": 16.9945,
+        "lng": 73.3485,
+        "worldX": -2422.93,
+        "worldY": 0.22,
+        "worldZ": -1757.58
+      },
+      {
+        "lat": 17.088,
+        "lng": 73.445,
+        "worldX": -2381.56,
+        "worldY": 0.25,
+        "worldZ": -1798.72
+      },
+      {
+        "lat": 17.1815,
+        "lng": 73.5415,
+        "worldX": -2340.18,
+        "worldY": 0.27,
+        "worldZ": -1839.86
+      },
+      {
+        "lat": 17.357,
+        "lng": 73.533,
+        "worldX": -2343.83,
+        "worldY": 0.19,
+        "worldZ": -1917.08
+      },
+      {
+        "lat": 17.5325,
+        "lng": 73.5245,
+        "worldX": -2347.47,
+        "worldY": 0.1,
+        "worldZ": -1994.3
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SWV",
+      "name": "Sawantwadi Road",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8995,
+      "lng": 73.8355,
+      "elevationM": 28
+    },
+    {
+      "code": "KUDL",
+      "name": "Kudal",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.0145,
+      "lng": 73.6945,
+      "elevationM": 32
+    },
+    {
+      "code": "KKW",
+      "name": "Kankavli",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.2655,
+      "lng": 73.7115,
+      "elevationM": 38
+    },
+    {
+      "code": "VBW",
+      "name": "Vaibhavwadi Road",
+      "distanceKm": 93,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.4945,
+      "lng": 73.7585,
+      "elevationM": 52
+    },
+    {
+      "code": "RAJP",
+      "name": "Rajapur Road",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.6495,
+      "lng": 73.5755,
+      "elevationM": 44
+    },
+    {
+      "code": "ADVI",
+      "name": "Adavali",
+      "distanceKm": 144,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.842,
+      "lng": 73.495,
+      "elevationM": 36
+    },
+    {
+      "code": "RN",
+      "name": "Ratnagiri",
+      "distanceKm": 169,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.9945,
+      "lng": 73.3485,
+      "elevationM": 30
+    },
+    {
+      "code": "SGR",
+      "name": "Sangameshwar Road",
+      "distanceKm": 203,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.1815,
+      "lng": 73.5415,
+      "elevationM": 36
+    },
+    {
+      "code": "CHI",
+      "name": "Chiplun",
+      "distanceKm": 261,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.5325,
+      "lng": 73.5245,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22119",
+      "name": "CSMT Mumbai–Madgaon Tejas Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SWV",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "19:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 261,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22120",
+      "name": "Madgaon–CSMT Mumbai Tejas Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CHI",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 261,
+          "platform": 2
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "20:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12617",
+      "name": "Ernakulam–Hazrat Nizamuddin Mangala Lakshadweep SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SWV",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "03:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 261,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12618",
+      "name": "Hazrat Nizamuddin–Ernakulam Mangala Lakshadweep SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CHI",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 261,
+          "platform": 2
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11003",
+      "name": "Dadar–Sawantwadi Road Tutari Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SWV",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "04:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 261,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "11004",
+      "name": "Sawantwadi Road–Dadar Tutari Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CHI",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 261,
+          "platform": 3
+        },
+        {
+          "stationCode": "SWV",
+          "arr": "04:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

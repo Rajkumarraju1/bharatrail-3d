@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "KOTA-NAD-BPL",
+    "name": "Kota Jn – Nagda Jn – Ujjain Jn – Bhopal Jn Corridor",
+    "zones": [
+      "WCR",
+      "WR"
+    ],
+    "totalDistanceKm": 477,
+    "waypoints": [
+      {
+        "lat": 25.2237,
+        "lng": 75.8819,
+        "worldX": -1336.8,
+        "worldY": 1.9,
+        "worldZ": -5378.43
+      },
+      {
+        "lat": 24.648,
+        "lng": 75.948,
+        "worldX": -1308.46,
+        "worldY": 2.79,
+        "worldZ": -5125.12
+      },
+      {
+        "lat": 24.422,
+        "lng": 75.828,
+        "worldX": -1359.91,
+        "worldY": 2.89,
+        "worldZ": -5025.68
+      },
+      {
+        "lat": 24.186,
+        "lng": 75.642,
+        "worldX": -1439.65,
+        "worldY": 3.4,
+        "worldZ": -4921.84
+      },
+      {
+        "lat": 23.758,
+        "lng": 75.545,
+        "worldX": -1481.24,
+        "worldY": 3.51,
+        "worldZ": -4733.52
+      },
+      {
+        "lat": 23.4583,
+        "lng": 75.4176,
+        "worldX": -1535.86,
+        "worldY": 3.49,
+        "worldZ": -4601.65
+      },
+      {
+        "lat": 23.1785,
+        "lng": 75.7798,
+        "worldX": -1380.57,
+        "worldY": 3.69,
+        "worldZ": -4478.54
+      },
+      {
+        "lat": 23.2591,
+        "lng": 76.1528,
+        "worldX": -1220.66,
+        "worldY": 3.51,
+        "worldZ": -4514
+      },
+      {
+        "lat": 23.3949,
+        "lng": 76.7162,
+        "worldX": -979.12,
+        "worldY": 3.36,
+        "worldZ": -4573.76
+      },
+      {
+        "lat": 23.2035,
+        "lng": 77.0846,
+        "worldX": -821.18,
+        "worldY": 3.76,
+        "worldZ": -4489.54
+      },
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KOTA",
+      "name": "Kota Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.2237,
+      "lng": 75.8819,
+      "elevationM": 253
+    },
+    {
+      "code": "RMA",
+      "name": "Ramganj Mandi",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.648,
+      "lng": 75.948,
+      "elevationM": 372
+    },
+    {
+      "code": "BWM",
+      "name": "Bhawani Mandi",
+      "distanceKm": 101,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.422,
+      "lng": 75.828,
+      "elevationM": 385
+    },
+    {
+      "code": "SGZ",
+      "name": "Shamgarh",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.186,
+      "lng": 75.642,
+      "elevationM": 454
+    },
+    {
+      "code": "VMA",
+      "name": "Vikramgarh Alot",
+      "distanceKm": 184,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.758,
+      "lng": 75.545,
+      "elevationM": 468
+    },
+    {
+      "code": "NAD",
+      "name": "Nagda Junction",
+      "distanceKm": 225,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.4583,
+      "lng": 75.4176,
+      "elevationM": 465
+    },
+    {
+      "code": "UJN",
+      "name": "Ujjain Junction",
+      "distanceKm": 280,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.1785,
+      "lng": 75.7798,
+      "elevationM": 492
+    },
+    {
+      "code": "MKC",
+      "name": "Maksi Junction",
+      "distanceKm": 321,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.2591,
+      "lng": 76.1528,
+      "elevationM": 468
+    },
+    {
+      "code": "SJP",
+      "name": "Shujalpur",
+      "distanceKm": 380,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.3949,
+      "lng": 76.7162,
+      "elevationM": 448
+    },
+    {
+      "code": "SEH",
+      "name": "Sehore",
+      "distanceKm": 438,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.2035,
+      "lng": 77.0846,
+      "elevationM": 502
+    },
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 477,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12967",
+      "name": "MGR Chennai Central–Jaipur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOTA",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "23:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 477,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12968",
+      "name": "Jaipur–MGR Chennai Central SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 477,
+          "platform": 2
+        },
+        {
+          "stationCode": "KOTA",
+          "arr": "23:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12969",
+      "name": "Coimbatore–Jaipur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOTA",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "07:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 477,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12970",
+      "name": "Jaipur–Coimbatore SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 477,
+          "platform": 2
+        },
+        {
+          "stationCode": "KOTA",
+          "arr": "07:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20813",
+      "name": "Puri–Jodhpur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KOTA",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "08:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 477,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20814",
+      "name": "Jodhpur–Puri SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 477,
+          "platform": 4
+        },
+        {
+          "stationCode": "KOTA",
+          "arr": "08:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

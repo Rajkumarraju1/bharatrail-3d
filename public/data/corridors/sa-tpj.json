@@ -1,0 +1,528 @@
+{
+  "corridor": {
+    "id": "SA-TPJ",
+    "name": "Salem – Tiruchchirappalli Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 138,
+    "waypoints": [
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      },
+      {
+        "lat": 11.5542,
+        "lng": 78.1365,
+        "worldX": -370.2,
+        "worldY": 1.96,
+        "worldZ": 636.15
+      },
+      {
+        "lat": 11.4604,
+        "lng": 78.1818,
+        "worldX": -350.78,
+        "worldY": 1.91,
+        "worldZ": 677.42
+      },
+      {
+        "lat": 11.3485,
+        "lng": 78.1712,
+        "worldX": -355.33,
+        "worldY": 1.75,
+        "worldZ": 726.66
+      },
+      {
+        "lat": 11.2189,
+        "lng": 78.1674,
+        "worldX": -356.95,
+        "worldY": 1.64,
+        "worldZ": 783.68
+      },
+      {
+        "lat": 11.0595,
+        "lng": 78.1415,
+        "worldX": -368.06,
+        "worldY": 1.19,
+        "worldZ": 853.82
+      },
+      {
+        "lat": 10.9585,
+        "lng": 78.0815,
+        "worldX": -393.78,
+        "worldY": 0.91,
+        "worldZ": 898.26
+      },
+      {
+        "lat": 10.9465,
+        "lng": 78.2685,
+        "worldX": -313.61,
+        "worldY": 0.84,
+        "worldZ": 903.54
+      },
+      {
+        "lat": 10.9332,
+        "lng": 78.4145,
+        "worldX": -251.02,
+        "worldY": 0.77,
+        "worldZ": 909.39
+      },
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SA",
+      "name": "Salem Jn",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    },
+    {
+      "code": "MALR",
+      "name": "Mallur",
+      "distanceKm": 15,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5542,
+      "lng": 78.1365,
+      "elevationM": 262
+    },
+    {
+      "code": "RASP",
+      "name": "Rasipuram",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.4604,
+      "lng": 78.1818,
+      "elevationM": 254
+    },
+    {
+      "code": "KLGN",
+      "name": "Kalangani",
+      "distanceKm": 40,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.3485,
+      "lng": 78.1712,
+      "elevationM": 234
+    },
+    {
+      "code": "NMKL",
+      "name": "Namakkal",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 11.2189,
+      "lng": 78.1674,
+      "elevationM": 218
+    },
+    {
+      "code": "MONR",
+      "name": "Mohanur",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.0595,
+      "lng": 78.1415,
+      "elevationM": 158
+    },
+    {
+      "code": "KRR",
+      "name": "Karur Junction",
+      "distanceKm": 85,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.9585,
+      "lng": 78.0815,
+      "elevationM": 122
+    },
+    {
+      "code": "MYU",
+      "name": "Mayanoor",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.9465,
+      "lng": 78.2685,
+      "elevationM": 112
+    },
+    {
+      "code": "KLT",
+      "name": "Kulitalai",
+      "distanceKm": 116,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.9332,
+      "lng": 78.4145,
+      "elevationM": 102
+    },
+    {
+      "code": "TPJ",
+      "name": "Tiruchirappalli Junction",
+      "distanceKm": 138,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20729",
+      "name": "Salem–Tiruchirappalli Cauvery Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "06:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "06:58",
+          "dep": "07:00",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "07:17",
+          "dep": "07:19",
+          "haltMins": 2,
+          "distanceKm": 85,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "07:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20730",
+      "name": "Tiruchirappalli–Salem Cauvery Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "17:05",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "17:34",
+          "dep": "17:36",
+          "haltMins": 2,
+          "distanceKm": 85,
+          "platform": 2
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "17:54",
+          "dep": "17:56",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "18:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12069",
+      "name": "Salem–Tiruchirappalli Kollimalai Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 3
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 85,
+          "platform": 3
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12070",
+      "name": "Tiruchirappalli–Salem Kollimalai Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 4
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "00:35",
+          "dep": "00:37",
+          "haltMins": 2,
+          "distanceKm": 85,
+          "platform": 4
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "00:55",
+          "dep": "00:57",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 4
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12685",
+      "name": "Salem–Tiruchirappalli Rockfort Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "MALR",
+          "arr": "00:01",
+          "dep": "00:03",
+          "haltMins": 2,
+          "distanceKm": 15,
+          "platform": 1
+        },
+        {
+          "stationCode": "RASP",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLGN",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 1
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 1
+        },
+        {
+          "stationCode": "MONR",
+          "arr": "00:50",
+          "dep": "00:52",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 85,
+          "platform": 5
+        },
+        {
+          "stationCode": "MYU",
+          "arr": "01:16",
+          "dep": "01:18",
+          "haltMins": 2,
+          "distanceKm": 102,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLT",
+          "arr": "01:28",
+          "dep": "01:30",
+          "haltMins": 2,
+          "distanceKm": 116,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "01:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "12686",
+      "name": "Tiruchirappalli–Salem Pallavan Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "23:40",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 6
+        },
+        {
+          "stationCode": "KLT",
+          "arr": "23:55",
+          "dep": "23:57",
+          "haltMins": 2,
+          "distanceKm": 116,
+          "platform": 2
+        },
+        {
+          "stationCode": "MYU",
+          "arr": "00:07",
+          "dep": "00:09",
+          "haltMins": 2,
+          "distanceKm": 102,
+          "platform": 2
+        },
+        {
+          "stationCode": "KRR",
+          "arr": "00:21",
+          "dep": "00:23",
+          "haltMins": 2,
+          "distanceKm": 85,
+          "platform": 6
+        },
+        {
+          "stationCode": "MONR",
+          "arr": "00:34",
+          "dep": "00:36",
+          "haltMins": 2,
+          "distanceKm": 70,
+          "platform": 2
+        },
+        {
+          "stationCode": "NMKL",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLGN",
+          "arr": "01:03",
+          "dep": "01:05",
+          "haltMins": 2,
+          "distanceKm": 40,
+          "platform": 2
+        },
+        {
+          "stationCode": "RASP",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 2
+        },
+        {
+          "stationCode": "MALR",
+          "arr": "01:25",
+          "dep": "01:27",
+          "haltMins": 2,
+          "distanceKm": 15,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        }
+      ]
+    }
+  ]
+}

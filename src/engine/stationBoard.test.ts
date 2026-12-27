@@ -294,5 +294,31 @@ describe('Station Board Telemetry & ETA helpers', () => {
     expect(dwellEntries[0]!.dwellRole).toBe('DWELLING');
     expect(dwellEntries[0]!.departsInMins).toBe(2);
     expect(dwellEntries[0]!.departureNote).toBe('Departs 02:07 · in 2 min');
+
+    // Same-Platform Conflict Guard prevents duplicate active platforms on Station Board
+    const kpd = dataset.stations.find((s) => s.code === 'KPD')!; // 12007 and 20608 both request PF 4
+    const kpdEntries = computeStationBoardEntries(kpd, dataset.trains, {
+      '12007': {
+        trainNumber: '12007',
+        currentKm: 232,
+        speedKmph: 0,
+        delayMins: 0,
+        status: 'HALTED',
+        signalSource: 'CELL_TOWER',
+        lastUpdated: '2026-12-16T18:00:00.000Z',
+      },
+      '20608': {
+        trainNumber: '20608',
+        currentKm: 226,
+        speedKmph: 120,
+        delayMins: 0,
+        status: 'RUNNING',
+        signalSource: 'GPS',
+        lastUpdated: '2026-12-16T18:00:00.000Z',
+      },
+    });
+    const pfs = kpdEntries.map((e) => e.platform).filter((pf): pf is number => pf !== null);
+    expect(pfs).toHaveLength(2);
+    expect(new Set(pfs).size).toBe(2);
   });
 });

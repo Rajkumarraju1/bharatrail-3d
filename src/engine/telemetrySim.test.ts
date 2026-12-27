@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
+import sbcTkAskRaw from '../../public/data/corridors/sbc-tk-ask.json';
 import { interpolateScheduledState, parseTimeToMinutes } from './routeMath';
 import type { CorridorDataset } from '../types/railway';
 import {
   ACCEL_LIMIT_KMPH_PER_SEC,
   DECEL_LIMIT_KMPH_PER_SEC,
+  REAL_TIME_SIM_SPEED,
   advanceSimulation,
   applyLiveFeedOverridesToSimulation,
   clampSimDeltaSeconds,
@@ -16,30 +18,29 @@ import {
   getTrainEffectiveClockMinutes,
   rampSpeedKmph,
   resolveLiveSignalSource,
-  setSimulationSpeedWithClockMode,
+  summarizeFleetActivity,
   syncSimulationToRealIst,
 } from './telemetrySim';
 
 const dataset = rawDataset as CorridorDataset;
+const sbcTkAskDataset = sbcTkAskRaw as CorridorDataset;
 
 describe('telemetrySim', () => {
-  it('advances simulation time proportionally to Pause, 1x, 10x, and 60x', () => {
-    const initial = createSimulationState(dataset, 1, '2026-12-14T09:00:00.000Z');
+  it('advances clock strictly in real-time (1x IST) without custom speed multipliers', () => {
+    const initial = createSimulationState(dataset, '2026-12-14T03:30:00.000Z'); // 09:00 IST
+    expect(initial.simSpeed).toBe(REAL_TIME_SIM_SPEED);
+    expect(initial.istSynced).toBe(true);
+    expect(getCorridorClockMinutes(initial)).toBe(9 * 60);
 
-    const paused = advanceSimulation({ ...initial, simSpeed: 0 }, 60);
-    expect(paused.elapsedSimMins).toBe(0);
+    const noStep = advanceSimulation(initial, 0);
+    expect(noStep.elapsedSimMins).toBe(0);
     expect(clampSimDeltaSeconds(0.5)).toBe(0.05);
     expect(clampSimDeltaSeconds(-1)).toBe(0);
     expect(clampSimDeltaSeconds(0.016)).toBeCloseTo(0.016, 6);
 
-    const x1 = advanceSimulation({ ...initial, simSpeed: 1 }, 60);
-    expect(x1.elapsedSimMins).toBeCloseTo(1, 6);
-
-    const x10 = advanceSimulation({ ...initial, simSpeed: 10 }, 60);
-    expect(x10.elapsedSimMins).toBeCloseTo(10, 6);
-
-    const x60 = advanceSimulation({ ...initial, simSpeed: 60 }, 60);
-    expect(x60.elapsedSimMins).toBeCloseTo(60, 6);
+    const afterOneMin = advanceSimulation(initial, 60);
+    expect(afterOneMin.elapsedSimMins).toBeCloseTo(1, 6);
+    expect(getCorridorClockMinutes(afterOneMin)).toBeCloseTo(9 * 60 + 1, 6);
   });
 
   it('assigns GPS and CELL_TOWER live signal sources outside dead zones', () => {
@@ -50,7 +51,7 @@ describe('telemetrySim', () => {
   });
 
   it('falls back to SCHEDULE_INTERPOLATED and SIGNAL_ESTIMATED when Dead Zone is active', () => {
-    const initial = createSimulationState(dataset, 10, '2026-12-14T09:00:00.000Z');
+    const initial = createSimulationState(dataset, '2026-12-14T09:00:00.000Z');
     const liveSnap = computeFleetTelemetry(dataset, initial, '2026-12-14T09:00:00.000Z');
     for (const train of dataset.trains) {
       const tel = liveSnap.telemetryByTrain[train.trainNumber]!;
@@ -106,8 +107,8 @@ describe('telemetrySim', () => {
       5
     );
 
-    // Multi-step 1x advanceSimulation ramps train speed gradually instead of jumping instantaneously
-    let state = createSimulationState(dataset, 1, '2026-12-14T09:00:00.000Z');
+    // Multi-step real-time 1x advanceSimulation ramps train speed gradually (20608 live at 16:30 IST / 11:00 UTC)
+    let state = createSimulationState(dataset, '2026-12-14T11:00:00.000Z');
     state = {
       ...state,
       speedKmphByTrain: {
@@ -141,34 +142,108 @@ describe('telemetrySim', () => {
     expect(formatted.timeWithSeconds).toBe('00:01:45 IST');
     expect(formatted.dateString).toBe('17 Dec 2026');
 
-    const base = createSimulationState(dataset, 10, '2026-12-16T09:00:00.000Z');
-    expect(base.istSynced).toBe(false);
+    const base = createSimulationState(dataset, '2026-12-16T03:30:00.000Z');
+    expect(base.istSynced).toBe(true);
 
-    // Syncing to real IST 23:10 sets speed 1x, baseClockMins = 1390, and tracks real IST clock
+    // Re-syncing to real IST 23:10 sets speed 1x, baseClockMins = 1390, and tracks real IST clock
     const istDate = new Date('2026-12-16T17:40:00.000Z'); // 23:10 IST
     const synced = syncSimulationToRealIst(base, istDate);
     expect(synced.istSynced).toBe(true);
-    expect(synced.simSpeed).toBe(1);
+    expect(synced.simSpeed).toBe(REAL_TIME_SIM_SPEED);
     expect(getCorridorClockMinutes(synced)).toBe(23 * 60 + 10);
 
     const train12658 = dataset.trains.find((t) => t.trainNumber === '12658')!;
     expect(getTrainEffectiveClockMinutes(synced, train12658)).toBe(23 * 60 + 10);
 
-    // Advancing 5 minutes at 1x keeps Real IST synced; changing to 10x flips to custom rate seamlessly
+    // Advancing 5 minutes at real-time 1x advances corridor IST clock to 23:15
     const advancedIst = advanceSimulation(synced, 300, '2026-12-16T17:45:00.000Z');
     expect(advancedIst.istSynced).toBe(true);
     expect(getCorridorClockMinutes(advancedIst)).toBe(23 * 60 + 15);
 
-    const customRate = setSimulationSpeedWithClockMode(advancedIst, 10);
-    expect(customRate.istSynced).toBe(false);
-    expect(customRate.simSpeed).toBe(10);
-    expect(getCorridorClockMinutes(customRate)).toBe(23 * 60 + 15);
-
     // Live feed delay overrides apply cleanly to matching trains only
-    const withDelay = applyLiveFeedOverridesToSimulation(customRate, {
+    const withDelay = applyLiveFeedOverridesToSimulation(advancedIst, {
       '12658': { delayMins: 19 },
       UNKNOWN: { delayMins: 42 },
     });
     expect(withDelay.profilesByTrain['12658']!.delayMins).toBe(19);
+  });
+
+  it('summarizes active vs. terminal-halted corridor trains accurately across late-night and daytime IST windows', () => {
+    // 00:37 IST = 19:07 UTC previous day -> overnight 12658 Chennai Mail is RUNNING; 5 daytime trains are HALTED
+    const nightState = createSimulationState(dataset, '2026-12-16T19:07:00.000Z');
+    const nightSnapshot = computeFleetTelemetry(dataset, nightState, '2026-12-16T19:07:00.000Z');
+    const nightSummary = summarizeFleetActivity(
+      dataset.trains,
+      nightSnapshot.telemetryByTrain,
+      getCorridorClockMinutes(nightState)
+    );
+
+    expect(nightSummary.totalTrains).toBe(6);
+    expect(nightSummary.runningCount).toBe(1);
+    expect(nightSummary.haltedCount).toBe(5);
+    expect(nightSummary.estimatedCount).toBe(0);
+    expect(nightSummary.activeTrainNumbers).toEqual(['12658']);
+    expect(nightSummary.nextDepartureTrainNumber).toBe('12007');
+    expect(nightSummary.nextDepartureTime).toBe('06:00');
+    expect(nightSummary.nextDepartureInMins).toBe(5 * 60 + 23);
+
+    // Midnight continuity: 23:55 IST advancing 10 minutes into 00:05 IST keeps 12658 active
+    const beforeMidnight = createSimulationState(dataset, '2026-12-16T18:25:00.000Z'); // 23:55 IST
+    const afterMidnight = advanceSimulation(beforeMidnight, 600, '2026-12-16T18:35:00.000Z'); // 00:05 IST
+    const postMidnightSnapshot = computeFleetTelemetry(
+      dataset,
+      afterMidnight,
+      '2026-12-16T18:35:00.000Z'
+    );
+    const postMidnightSummary = summarizeFleetActivity(
+      dataset.trains,
+      postMidnightSnapshot.telemetryByTrain,
+      getCorridorClockMinutes(afterMidnight)
+    );
+    expect(postMidnightSummary.activeTrainNumbers).toEqual(['12658']);
+
+    // Daytime window: 17:15 IST (11:45 UTC) has multiple active trains simultaneously mid-run
+    const dayState = createSimulationState(dataset, '2026-12-16T11:45:00.000Z');
+    const daySnapshot = computeFleetTelemetry(dataset, dayState, '2026-12-16T11:45:00.000Z');
+    const daySummary = summarizeFleetActivity(
+      dataset.trains,
+      daySnapshot.telemetryByTrain,
+      getCorridorClockMinutes(dayState)
+    );
+    expect(daySummary.totalTrains).toBe(6);
+    expect(daySummary.runningCount).toBeGreaterThanOrEqual(3);
+    expect(daySummary.activeTrainNumbers).toEqual(
+      expect.arrayContaining(['12609', '20608', '12008'])
+    );
+  });
+
+  it('resolves the real upcoming station on SBC-TK-ASK instead of defaulting to ASK PF 1 at Km 31', () => {
+    // At 00:31 IST (~19:01 UTC prior day) 16579 is running near Km 31 after GHL (25 km), ahead of DBL (41 km)
+    const state = createSimulationState(sbcTkAskDataset, '2026-12-25T19:01:00.000Z');
+    const snap = computeFleetTelemetry(sbcTkAskDataset, state, '2026-12-25T19:01:00.000Z');
+    const tel16579 = snap.telemetryByTrain['16579']!;
+    const next16579 = snap.nextStationByTrain['16579']!;
+    expect(tel16579.currentKm).toBeGreaterThan(25);
+    expect(tel16579.currentKm).toBeLessThan(41);
+    expect(next16579.code).toBe('DBL');
+    expect(next16579.code).not.toBe('ASK');
+
+    // Also verifies 2-stop origin->terminus fallback picks upcoming corridor station DBL instead of ASK
+    const twoStopDataset: CorridorDataset = {
+      ...sbcTkAskDataset,
+      trains: sbcTkAskDataset.trains.map((t) =>
+        t.trainNumber === '16579'
+          ? { ...t, stops: [t.stops[0]!, t.stops[t.stops.length - 1]!] }
+          : t
+      ),
+    };
+    const fallbackSnap = computeFleetTelemetry(
+      twoStopDataset,
+      createSimulationState(twoStopDataset, '2026-12-25T19:15:00.000Z'),
+      '2026-12-25T19:15:00.000Z'
+    );
+    expect(fallbackSnap.telemetryByTrain['16579']!.currentKm).toBeGreaterThan(25);
+    expect(fallbackSnap.telemetryByTrain['16579']!.currentKm).toBeLessThan(41);
+    expect(fallbackSnap.nextStationByTrain['16579']!.code).toBe('DBL');
   });
 });

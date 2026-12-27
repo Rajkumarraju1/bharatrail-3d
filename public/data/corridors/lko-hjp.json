@@ -1,0 +1,314 @@
+{
+  "corridor": {
+    "id": "LKO-HJP",
+    "name": "Lucknow – Gorakhpur – Hajipur Corridor",
+    "zones": [
+      "NR",
+      "NER",
+      "ECR"
+    ],
+    "totalDistanceKm": 515,
+    "waypoints": [
+      {
+        "lat": 26.8317,
+        "lng": 80.9206,
+        "worldX": 823.41,
+        "worldY": 0.92,
+        "worldZ": -6085.95
+      },
+      {
+        "lat": 26.9239,
+        "lng": 81.1965,
+        "worldX": 941.69,
+        "worldY": 0.94,
+        "worldZ": -6126.52
+      },
+      {
+        "lat": 27.1338,
+        "lng": 81.9619,
+        "worldX": 1269.83,
+        "worldY": 0.84,
+        "worldZ": -6218.87
+      },
+      {
+        "lat": 27.0439,
+        "lng": 82.2281,
+        "worldX": 1383.96,
+        "worldY": 0.77,
+        "worldZ": -6179.32
+      },
+      {
+        "lat": 26.8012,
+        "lng": 82.7245,
+        "worldX": 1596.78,
+        "worldY": 0.69,
+        "worldZ": -6072.53
+      },
+      {
+        "lat": 26.7745,
+        "lng": 83.0725,
+        "worldX": 1745.97,
+        "worldY": 0.64,
+        "worldZ": -6060.78
+      },
+      {
+        "lat": 26.7591,
+        "lng": 83.3812,
+        "worldX": 1878.32,
+        "worldY": 0.61,
+        "worldZ": -6054
+      },
+      {
+        "lat": 26.5015,
+        "lng": 83.7789,
+        "worldX": 2048.82,
+        "worldY": 0.57,
+        "worldZ": -5940.66
+      },
+      {
+        "lat": 26.2241,
+        "lng": 84.3565,
+        "worldX": 2296.45,
+        "worldY": 0.52,
+        "worldZ": -5818.6
+      },
+      {
+        "lat": 25.7848,
+        "lng": 84.7453,
+        "worldX": 2463.14,
+        "worldY": 0.42,
+        "worldZ": -5625.31
+      },
+      {
+        "lat": 25.6897,
+        "lng": 85.2094,
+        "worldX": 2662.11,
+        "worldY": 0.39,
+        "worldZ": -5583.47
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LKO",
+      "name": "Lucknow Charbagh",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 26.8317,
+      "lng": 80.9206,
+      "elevationM": 123
+    },
+    {
+      "code": "BBK",
+      "name": "Barabanki Junction",
+      "distanceKm": 29,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.9239,
+      "lng": 81.1965,
+      "elevationM": 126
+    },
+    {
+      "code": "GD",
+      "name": "Gonda Junction",
+      "distanceKm": 117,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1338,
+      "lng": 81.9619,
+      "elevationM": 112
+    },
+    {
+      "code": "MUR",
+      "name": "Mankapur Junction",
+      "distanceKm": 145,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 27.0439,
+      "lng": 82.2281,
+      "elevationM": 102
+    },
+    {
+      "code": "BST",
+      "name": "Basti",
+      "distanceKm": 206,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 26.8012,
+      "lng": 82.7245,
+      "elevationM": 92
+    },
+    {
+      "code": "KLD",
+      "name": "Khalilabad",
+      "distanceKm": 243,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.7745,
+      "lng": 83.0725,
+      "elevationM": 85
+    },
+    {
+      "code": "GKP",
+      "name": "Gorakhpur Junction",
+      "distanceKm": 276,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 26.7591,
+      "lng": 83.3812,
+      "elevationM": 81
+    },
+    {
+      "code": "DEOS",
+      "name": "Deoria Sadar",
+      "distanceKm": 326,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.5015,
+      "lng": 83.7789,
+      "elevationM": 76
+    },
+    {
+      "code": "SV",
+      "name": "Siwan Junction",
+      "distanceKm": 396,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2241,
+      "lng": 84.3565,
+      "elevationM": 69
+    },
+    {
+      "code": "CPR",
+      "name": "Chhapra Junction",
+      "distanceKm": 456,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.7848,
+      "lng": 84.7453,
+      "elevationM": 56
+    },
+    {
+      "code": "HJP",
+      "name": "Hajipur Junction",
+      "distanceKm": 515,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.6897,
+      "lng": 85.2094,
+      "elevationM": 52
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22549",
+      "name": "Lucknow–Gorakhpur–Hajipur Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "06:05", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "GD", "arr": "07:25", "dep": "07:28", "haltMins": 3, "distanceKm": 117, "platform": 1 },
+        { "stationCode": "BST", "arr": "08:25", "dep": "08:27", "haltMins": 2, "distanceKm": 206, "platform": 1 },
+        { "stationCode": "GKP", "arr": "09:20", "dep": "09:25", "haltMins": 5, "distanceKm": 276, "platform": 1 },
+        { "stationCode": "SV", "arr": "10:55", "dep": "10:58", "haltMins": 3, "distanceKm": 396, "platform": 1 },
+        { "stationCode": "CPR", "arr": "11:45", "dep": "11:50", "haltMins": 5, "distanceKm": 456, "platform": 1 },
+        { "stationCode": "HJP", "arr": "12:45", "dep": null, "haltMins": 0, "distanceKm": 515, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22550",
+      "name": "Hajipur–Gorakhpur–Lucknow Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HJP", "arr": null, "dep": "15:10", "haltMins": 0, "distanceKm": 515, "platform": 2 },
+        { "stationCode": "CPR", "arr": "16:02", "dep": "16:07", "haltMins": 5, "distanceKm": 456, "platform": 2 },
+        { "stationCode": "SV", "arr": "16:55", "dep": "16:58", "haltMins": 3, "distanceKm": 396, "platform": 2 },
+        { "stationCode": "GKP", "arr": "18:25", "dep": "18:30", "haltMins": 5, "distanceKm": 276, "platform": 2 },
+        { "stationCode": "BST", "arr": "19:22", "dep": "19:24", "haltMins": 2, "distanceKm": 206, "platform": 2 },
+        { "stationCode": "GD", "arr": "20:22", "dep": "20:25", "haltMins": 3, "distanceKm": 117, "platform": 2 },
+        { "stationCode": "LKO", "arr": "21:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12553",
+      "name": "Lucknow–Hajipur Vaishali Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "19:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "GD", "arr": "20:28", "dep": "20:32", "haltMins": 4, "distanceKm": 117, "platform": 3 },
+        { "stationCode": "BST", "arr": "21:42", "dep": "21:45", "haltMins": 3, "distanceKm": 206, "platform": 3 },
+        { "stationCode": "GKP", "arr": "22:45", "dep": "22:55", "haltMins": 10, "distanceKm": 276, "platform": 3 },
+        { "stationCode": "DEOS", "arr": "23:38", "dep": "23:40", "haltMins": 2, "distanceKm": 326, "platform": 1 },
+        { "stationCode": "SV", "arr": "00:35", "dep": "00:38", "haltMins": 3, "distanceKm": 396, "platform": 3 },
+        { "stationCode": "CPR", "arr": "01:28", "dep": "01:33", "haltMins": 5, "distanceKm": 456, "platform": 3 },
+        { "stationCode": "HJP", "arr": "02:30", "dep": null, "haltMins": 0, "distanceKm": 515, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12531",
+      "name": "Lucknow–Hajipur Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 115,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "18:10", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "BBK", "arr": "18:45", "dep": "18:47", "haltMins": 2, "distanceKm": 29, "platform": 1 },
+        { "stationCode": "GD", "arr": "20:15", "dep": "20:20", "haltMins": 5, "distanceKm": 117, "platform": 4 },
+        { "stationCode": "MUR", "arr": "20:52", "dep": "20:54", "haltMins": 2, "distanceKm": 145, "platform": 1 },
+        { "stationCode": "BST", "arr": "21:50", "dep": "21:53", "haltMins": 3, "distanceKm": 206, "platform": 4 },
+        { "stationCode": "KLD", "arr": "22:24", "dep": "22:26", "haltMins": 2, "distanceKm": 243, "platform": 1 },
+        { "stationCode": "GKP", "arr": "22:58", "dep": "23:05", "haltMins": 7, "distanceKm": 276, "platform": 4 },
+        { "stationCode": "DEOS", "arr": "23:52", "dep": "23:54", "haltMins": 2, "distanceKm": 326, "platform": 2 },
+        { "stationCode": "SV", "arr": "00:58", "dep": "01:02", "haltMins": 4, "distanceKm": 396, "platform": 4 },
+        { "stationCode": "CPR", "arr": "02:00", "dep": "02:05", "haltMins": 5, "distanceKm": 456, "platform": 4 },
+        { "stationCode": "HJP", "arr": "03:05", "dep": null, "haltMins": 0, "distanceKm": 515, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12566",
+      "name": "Lucknow–Hajipur Bihar Sampark Kranti SF",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "20:15", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BBK", "arr": "20:52", "dep": "20:54", "haltMins": 2, "distanceKm": 29, "platform": 2 },
+        { "stationCode": "GD", "arr": "22:15", "dep": "22:20", "haltMins": 5, "distanceKm": 117, "platform": 5 },
+        { "stationCode": "MUR", "arr": "22:48", "dep": "22:50", "haltMins": 2, "distanceKm": 145, "platform": 2 },
+        { "stationCode": "BST", "arr": "23:35", "dep": "23:38", "haltMins": 3, "distanceKm": 206, "platform": 5 },
+        { "stationCode": "KLD", "arr": "00:15", "dep": "00:17", "haltMins": 2, "distanceKm": 243, "platform": 2 },
+        { "stationCode": "GKP", "arr": "00:55", "dep": "01:05", "haltMins": 10, "distanceKm": 276, "platform": 5 },
+        { "stationCode": "DEOS", "arr": "01:55", "dep": "01:57", "haltMins": 2, "distanceKm": 326, "platform": 3 },
+        { "stationCode": "SV", "arr": "03:02", "dep": "03:05", "haltMins": 3, "distanceKm": 396, "platform": 5 },
+        { "stationCode": "CPR", "arr": "04:05", "dep": "04:10", "haltMins": 5, "distanceKm": 456, "platform": 5 },
+        { "stationCode": "HJP", "arr": "05:15", "dep": null, "haltMins": 0, "distanceKm": 515, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12565",
+      "name": "Hajipur–Lucknow Bihar Sampark Kranti SF",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HJP", "arr": null, "dep": "20:00", "haltMins": 0, "distanceKm": 515, "platform": 6 },
+        { "stationCode": "CPR", "arr": "21:05", "dep": "21:12", "haltMins": 7, "distanceKm": 456, "platform": 6 },
+        { "stationCode": "SV", "arr": "22:15", "dep": "22:18", "haltMins": 3, "distanceKm": 396, "platform": 6 },
+        { "stationCode": "DEOS", "arr": "23:25", "dep": "23:27", "haltMins": 2, "distanceKm": 326, "platform": 4 },
+        { "stationCode": "GKP", "arr": "00:20", "dep": "00:30", "haltMins": 10, "distanceKm": 276, "platform": 6 },
+        { "stationCode": "KLD", "arr": "01:08", "dep": "01:10", "haltMins": 2, "distanceKm": 243, "platform": 3 },
+        { "stationCode": "BST", "arr": "01:48", "dep": "01:51", "haltMins": 3, "distanceKm": 206, "platform": 6 },
+        { "stationCode": "MUR", "arr": "02:46", "dep": "02:48", "haltMins": 2, "distanceKm": 145, "platform": 3 },
+        { "stationCode": "GD", "arr": "03:20", "dep": "03:25", "haltMins": 5, "distanceKm": 117, "platform": 6 },
+        { "stationCode": "BBK", "arr": "04:40", "dep": "04:42", "haltMins": 2, "distanceKm": 29, "platform": 3 },
+        { "stationCode": "LKO", "arr": "05:20", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

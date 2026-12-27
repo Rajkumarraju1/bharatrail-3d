@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "MAQ-CAN-CLT",
+    "name": "Mangaluru Central – Kannur – Kozhikode Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 221,
+    "waypoints": [
+      {
+        "lat": 12.8632,
+        "lng": 74.843,
+        "worldX": -1782.2,
+        "worldY": 0.1,
+        "worldZ": 60.19
+      },
+      {
+        "lat": 12.71,
+        "lng": 74.918,
+        "worldX": -1750.05,
+        "worldY": 0.1,
+        "worldZ": 127.6
+      },
+      {
+        "lat": 12.5015,
+        "lng": 75.015,
+        "worldX": -1708.46,
+        "worldY": 0.12,
+        "worldZ": 219.34
+      },
+      {
+        "lat": 12.3135,
+        "lng": 75.118,
+        "worldX": -1664.3,
+        "worldY": 0.14,
+        "worldZ": 302.06
+      },
+      {
+        "lat": 12.1045,
+        "lng": 75.235,
+        "worldX": -1614.14,
+        "worldY": 0.12,
+        "worldZ": 394.02
+      },
+      {
+        "lat": 11.8745,
+        "lng": 75.3745,
+        "worldX": -1554.33,
+        "worldY": 0.15,
+        "worldZ": 495.22
+      },
+      {
+        "lat": 11.7495,
+        "lng": 75.4925,
+        "worldX": -1503.75,
+        "worldY": 0.12,
+        "worldZ": 550.22
+      },
+      {
+        "lat": 11.5945,
+        "lng": 75.5925,
+        "worldX": -1460.87,
+        "worldY": 0.1,
+        "worldZ": 618.42
+      },
+      {
+        "lat": 11.441,
+        "lng": 75.695,
+        "worldX": -1416.93,
+        "worldY": 0.1,
+        "worldZ": 685.96
+      },
+      {
+        "lat": 11.2478,
+        "lng": 75.812,
+        "worldX": -1366.77,
+        "worldY": 0.09,
+        "worldZ": 770.97
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAQ",
+      "name": "Mangaluru Central",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 12.8632,
+      "lng": 74.843,
+      "elevationM": 14
+    },
+    {
+      "code": "MJS",
+      "name": "Manjeshwar",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.71,
+      "lng": 74.918,
+      "elevationM": 14
+    },
+    {
+      "code": "KGQ",
+      "name": "Kasaragod",
+      "distanceKm": 46,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 12.5015,
+      "lng": 75.015,
+      "elevationM": 16
+    },
+    {
+      "code": "KZE",
+      "name": "Kanhangad",
+      "distanceKm": 69,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.3135,
+      "lng": 75.118,
+      "elevationM": 18
+    },
+    {
+      "code": "PAY",
+      "name": "Payyanur",
+      "distanceKm": 98,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 12.1045,
+      "lng": 75.235,
+      "elevationM": 16
+    },
+    {
+      "code": "CAN",
+      "name": "Kannur",
+      "distanceKm": 132,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.8745,
+      "lng": 75.3745,
+      "elevationM": 20
+    },
+    {
+      "code": "TLY",
+      "name": "Thalassery",
+      "distanceKm": 153,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.7495,
+      "lng": 75.4925,
+      "elevationM": 16
+    },
+    {
+      "code": "BDJ",
+      "name": "Vadakara",
+      "distanceKm": 175,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5945,
+      "lng": 75.5925,
+      "elevationM": 14
+    },
+    {
+      "code": "QLD",
+      "name": "Koyilandi",
+      "distanceKm": 197,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.441,
+      "lng": 75.695,
+      "elevationM": 14
+    },
+    {
+      "code": "CLT",
+      "name": "Kozhikode",
+      "distanceKm": 221,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.2478,
+      "lng": 75.812,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16603",
+      "name": "Mangaluru Central–Thiruvananthapuram Maveli Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAQ",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "09:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16604",
+      "name": "Thiruvananthapuram–Mangaluru Central Maveli Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAQ",
+          "arr": "20:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16629",
+      "name": "Thiruvananthapuram–Mangaluru Central Malabar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAQ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "03:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16630",
+      "name": "Mangaluru Central–Thiruvananthapuram Malabar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAQ",
+          "arr": "03:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16649",
+      "name": "Mangaluru Central–Nagercoil Parasuram Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MAQ",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CLT",
+          "arr": "04:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16650",
+      "name": "Nagercoil–Mangaluru Central Parasuram Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CLT",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 221,
+          "platform": 4
+        },
+        {
+          "stationCode": "MAQ",
+          "arr": "04:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

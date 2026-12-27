@@ -1,0 +1,568 @@
+{
+  "corridor": {
+    "id": "BKN-JSM",
+    "name": "Bikaner – Jaisalmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 332,
+    "waypoints": [
+      {
+        "lat": 28.0159,
+        "lng": 73.3185,
+        "worldX": -2435.79,
+        "worldY": 1.78,
+        "worldZ": -6607
+      },
+      {
+        "lat": 27.9585,
+        "lng": 73.0625,
+        "worldX": -2545.54,
+        "worldY": 1.69,
+        "worldZ": -6581.74
+      },
+      {
+        "lat": 27.8385,
+        "lng": 72.9565,
+        "worldX": -2590.99,
+        "worldY": 1.64,
+        "worldZ": -6528.94
+      },
+      {
+        "lat": 27.3725,
+        "lng": 72.345,
+        "worldX": -2853.15,
+        "worldY": 1.53,
+        "worldZ": -6323.9
+      },
+      {
+        "lat": 27.131,
+        "lng": 72.368,
+        "worldX": -2843.29,
+        "worldY": 1.73,
+        "worldZ": -6217.64
+      },
+      {
+        "lat": 27.0085,
+        "lng": 71.915,
+        "worldX": -3037.5,
+        "worldY": 1.78,
+        "worldZ": -6163.74
+      },
+      {
+        "lat": 26.92,
+        "lng": 71.9185,
+        "worldX": -3036,
+        "worldY": 1.81,
+        "worldZ": -6124.8
+      },
+      {
+        "lat": 26.9125,
+        "lng": 71.615,
+        "worldX": -3166.12,
+        "worldY": 1.84,
+        "worldZ": -6121.5
+      },
+      {
+        "lat": 26.9425,
+        "lng": 71.365,
+        "worldX": -3273.3,
+        "worldY": 1.76,
+        "worldZ": -6134.7
+      },
+      {
+        "lat": 26.9157,
+        "lng": 70.9083,
+        "worldX": -3469.1,
+        "worldY": 1.72,
+        "worldZ": -6122.91
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BKN",
+      "name": "Bikaner Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.0159,
+      "lng": 73.3185,
+      "elevationM": 237
+    },
+    {
+      "code": "GJN",
+      "name": "Gajner",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.9585,
+      "lng": 73.0625,
+      "elevationM": 226
+    },
+    {
+      "code": "KLYT",
+      "name": "Kolayat",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.8385,
+      "lng": 72.9565,
+      "elevationM": 218
+    },
+    {
+      "code": "BAP",
+      "name": "Bap",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.3725,
+      "lng": 72.345,
+      "elevationM": 204
+    },
+    {
+      "code": "PLCJ",
+      "name": "Phalodi Junction",
+      "distanceKm": 162,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.131,
+      "lng": 72.368,
+      "elevationM": 231
+    },
+    {
+      "code": "RDRA",
+      "name": "Ramdevra",
+      "distanceKm": 206,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.0085,
+      "lng": 71.915,
+      "elevationM": 238
+    },
+    {
+      "code": "POK",
+      "name": "Pokhran",
+      "distanceKm": 236,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.92,
+      "lng": 71.9185,
+      "elevationM": 242
+    },
+    {
+      "code": "ODN",
+      "name": "Odhaniya Chacha",
+      "distanceKm": 265,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9125,
+      "lng": 71.615,
+      "elevationM": 246
+    },
+    {
+      "code": "SHRD",
+      "name": "Shribhadriya Lathi",
+      "distanceKm": 292,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9425,
+      "lng": 71.365,
+      "elevationM": 235
+    },
+    {
+      "code": "JSM",
+      "name": "Jaisalmer",
+      "distanceKm": 332,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.9157,
+      "lng": 70.9083,
+      "elevationM": 229
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20491",
+      "name": "Bikaner–Jaisalmer Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "08:04",
+          "dep": "08:06",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 1
+        },
+        {
+          "stationCode": "POK",
+          "arr": "08:56",
+          "dep": "08:58",
+          "haltMins": 2,
+          "distanceKm": 236,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "10:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20492",
+      "name": "Jaisalmer–Bikaner Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 2
+        },
+        {
+          "stationCode": "POK",
+          "arr": "17:18",
+          "dep": "17:20",
+          "haltMins": 2,
+          "distanceKm": 236,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "18:10",
+          "dep": "18:12",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "20:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12469",
+      "name": "Bikaner–Jaisalmer Thar Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KLYT",
+          "arr": "23:12",
+          "dep": "23:14",
+          "haltMins": 2,
+          "distanceKm": 54,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "00:24",
+          "dep": "00:26",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 3
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 206,
+          "platform": 1
+        },
+        {
+          "stationCode": "POK",
+          "arr": "01:28",
+          "dep": "01:30",
+          "haltMins": 2,
+          "distanceKm": 236,
+          "platform": 3
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12470",
+      "name": "Jaisalmer–Bikaner Thar Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 4
+        },
+        {
+          "stationCode": "POK",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 236,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "23:52",
+          "dep": "23:54",
+          "haltMins": 2,
+          "distanceKm": 206,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 4
+        },
+        {
+          "stationCode": "BAP",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLYT",
+          "arr": "01:52",
+          "dep": "01:54",
+          "haltMins": 2,
+          "distanceKm": 54,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14703",
+      "name": "Bikaner–Jaisalmer Maru Sagar Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BKN",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "GJN",
+          "arr": "22:06",
+          "dep": "22:08",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLYT",
+          "arr": "22:32",
+          "dep": "22:34",
+          "haltMins": 2,
+          "distanceKm": 54,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAP",
+          "arr": "23:24",
+          "dep": "23:26",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "00:08",
+          "dep": "00:10",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 1
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 206,
+          "platform": 2
+        },
+        {
+          "stationCode": "POK",
+          "arr": "01:20",
+          "dep": "01:22",
+          "haltMins": 2,
+          "distanceKm": 236,
+          "platform": 2
+        },
+        {
+          "stationCode": "ODN",
+          "arr": "01:48",
+          "dep": "01:50",
+          "haltMins": 2,
+          "distanceKm": 265,
+          "platform": 1
+        },
+        {
+          "stationCode": "SHRD",
+          "arr": "02:14",
+          "dep": "02:16",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSM",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "14810",
+      "name": "Jaisalmer–Bikaner Swarnanagari Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "JSM",
+          "arr": null,
+          "dep": "21:30",
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 1
+        },
+        {
+          "stationCode": "SHRD",
+          "arr": "22:08",
+          "dep": "22:10",
+          "haltMins": 2,
+          "distanceKm": 292,
+          "platform": 2
+        },
+        {
+          "stationCode": "ODN",
+          "arr": "22:36",
+          "dep": "22:38",
+          "haltMins": 2,
+          "distanceKm": 265,
+          "platform": 2
+        },
+        {
+          "stationCode": "POK",
+          "arr": "23:04",
+          "dep": "23:06",
+          "haltMins": 2,
+          "distanceKm": 236,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDRA",
+          "arr": "23:34",
+          "dep": "23:36",
+          "haltMins": 2,
+          "distanceKm": 206,
+          "platform": 1
+        },
+        {
+          "stationCode": "PLCJ",
+          "arr": "00:14",
+          "dep": "00:16",
+          "haltMins": 2,
+          "distanceKm": 162,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAP",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLYT",
+          "arr": "01:42",
+          "dep": "01:44",
+          "haltMins": 2,
+          "distanceKm": 54,
+          "platform": 1
+        },
+        {
+          "stationCode": "GJN",
+          "arr": "02:08",
+          "dep": "02:10",
+          "haltMins": 2,
+          "distanceKm": 28,
+          "platform": 2
+        },
+        {
+          "stationCode": "BKN",
+          "arr": "02:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

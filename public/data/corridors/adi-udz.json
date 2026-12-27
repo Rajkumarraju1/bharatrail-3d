@@ -1,0 +1,269 @@
+{
+  "corridor": {
+    "id": "ADI-UDZ",
+    "name": "Ahmedabad – Udaipur Corridor",
+    "zones": [
+      "WR",
+      "NWR"
+    ],
+    "totalDistanceKm": 298,
+    "waypoints": [
+      {
+        "lat": 23.0265,
+        "lng": 72.6006,
+        "worldX": -2743.57,
+        "worldY": 0.4,
+        "worldZ": -4411.66
+      },
+      {
+        "lat": 23.1645,
+        "lng": 72.8165,
+        "worldX": -2651.01,
+        "worldY": 0.55,
+        "worldZ": -4472.38
+      },
+      {
+        "lat": 23.4357,
+        "lng": 72.8594,
+        "worldX": -2632.62,
+        "worldY": 0.84,
+        "worldZ": -4591.71
+      },
+      {
+        "lat": 23.5993,
+        "lng": 72.9665,
+        "worldX": -2586.7,
+        "worldY": 1.1,
+        "worldZ": -4663.69
+      },
+      {
+        "lat": 23.7024,
+        "lng": 73.3765,
+        "worldX": -2410.92,
+        "worldY": 1.61,
+        "worldZ": -4709.06
+      },
+      {
+        "lat": 23.8414,
+        "lng": 73.7153,
+        "worldX": -2265.67,
+        "worldY": 2.17,
+        "worldZ": -4770.22
+      },
+      {
+        "lat": 24.0846,
+        "lng": 73.6881,
+        "worldX": -2277.33,
+        "worldY": 2.74,
+        "worldZ": -4877.22
+      },
+      {
+        "lat": 24.3547,
+        "lng": 73.7125,
+        "worldX": -2266.87,
+        "worldY": 3.34,
+        "worldZ": -4996.07
+      },
+      {
+        "lat": 24.5186,
+        "lng": 73.7589,
+        "worldX": -2246.98,
+        "worldY": 4.21,
+        "worldZ": -5068.18
+      },
+      {
+        "lat": 24.5712,
+        "lng": 73.7001,
+        "worldX": -2272.19,
+        "worldY": 4.48,
+        "worldZ": -5091.33
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0265,
+      "lng": 72.6006,
+      "elevationM": 53
+    },
+    {
+      "code": "DHG",
+      "name": "Dehgam",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.1645,
+      "lng": 72.8165,
+      "elevationM": 74
+    },
+    {
+      "code": "PRJ",
+      "name": "Prantij",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.4357,
+      "lng": 72.8594,
+      "elevationM": 112
+    },
+    {
+      "code": "HMT",
+      "name": "Himmatnagar Junction",
+      "distanceKm": 87,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.5993,
+      "lng": 72.9665,
+      "elevationM": 147
+    },
+    {
+      "code": "SHZ",
+      "name": "Shamlaji Road",
+      "distanceKm": 135,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.7024,
+      "lng": 73.3765,
+      "elevationM": 215
+    },
+    {
+      "code": "DNRP",
+      "name": "Dungarpur",
+      "distanceKm": 178,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 23.8414,
+      "lng": 73.7153,
+      "elevationM": 289
+    },
+    {
+      "code": "RKW",
+      "name": "Rikhabdev Road",
+      "distanceKm": 210,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.0846,
+      "lng": 73.6881,
+      "elevationM": 365
+    },
+    {
+      "code": "JAW",
+      "name": "Jawar",
+      "distanceKm": 246,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.3547,
+      "lng": 73.7125,
+      "elevationM": 445
+    },
+    {
+      "code": "UDZ",
+      "name": "Udaipur City",
+      "distanceKm": 298,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.5712,
+      "lng": 73.7001,
+      "elevationM": 598
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20987",
+      "name": "Ahmedabad–Udaipur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "HMT", "arr": "07:22", "dep": "07:25", "haltMins": 3, "distanceKm": 87, "platform": 1 },
+        { "stationCode": "DNRP", "arr": "08:40", "dep": "08:43", "haltMins": 3, "distanceKm": 178, "platform": 1 },
+        { "stationCode": "UDZ", "arr": "10:40", "dep": null, "haltMins": 0, "distanceKm": 298, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20988",
+      "name": "Udaipur–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "UDZ", "arr": null, "dep": "15:30", "haltMins": 0, "distanceKm": 298, "platform": 2 },
+        { "stationCode": "DNRP", "arr": "17:18", "dep": "17:21", "haltMins": 3, "distanceKm": 178, "platform": 2 },
+        { "stationCode": "HMT", "arr": "18:36", "dep": "18:39", "haltMins": 3, "distanceKm": 87, "platform": 2 },
+        { "stationCode": "ADI", "arr": "19:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12991",
+      "name": "Ahmedabad–Udaipur Aravalli Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "17:10", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "HMT", "arr": "18:22", "dep": "18:25", "haltMins": 3, "distanceKm": 87, "platform": 3 },
+        { "stationCode": "SHZ", "arr": "19:08", "dep": "19:10", "haltMins": 2, "distanceKm": 135, "platform": 1 },
+        { "stationCode": "DNRP", "arr": "19:48", "dep": "19:52", "haltMins": 4, "distanceKm": 178, "platform": 3 },
+        { "stationCode": "UDZ", "arr": "21:45", "dep": null, "haltMins": 0, "distanceKm": 298, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "19822",
+      "name": "Udaipur–Ahmedabad Mewar Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "UDZ", "arr": null, "dep": "22:45", "haltMins": 0, "distanceKm": 298, "platform": 4 },
+        { "stationCode": "JAW", "arr": "23:32", "dep": "23:34", "haltMins": 2, "distanceKm": 246, "platform": 1 },
+        { "stationCode": "RKW", "arr": "00:10", "dep": "00:12", "haltMins": 2, "distanceKm": 210, "platform": 1 },
+        { "stationCode": "DNRP", "arr": "00:55", "dep": "01:00", "haltMins": 5, "distanceKm": 178, "platform": 4 },
+        { "stationCode": "SHZ", "arr": "01:45", "dep": "01:47", "haltMins": 2, "distanceKm": 135, "platform": 2 },
+        { "stationCode": "HMT", "arr": "02:38", "dep": "02:43", "haltMins": 5, "distanceKm": 87, "platform": 4 },
+        { "stationCode": "PRJ", "arr": "03:12", "dep": "03:14", "haltMins": 2, "distanceKm": 62, "platform": 1 },
+        { "stationCode": "DHG", "arr": "03:50", "dep": "03:52", "haltMins": 2, "distanceKm": 29, "platform": 1 },
+        { "stationCode": "ADI", "arr": "04:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "19703",
+      "name": "Ahmedabad–Udaipur Asarva Overnight Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "22:30", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "DHG", "arr": "23:02", "dep": "23:04", "haltMins": 2, "distanceKm": 29, "platform": 2 },
+        { "stationCode": "PRJ", "arr": "23:38", "dep": "23:40", "haltMins": 2, "distanceKm": 62, "platform": 2 },
+        { "stationCode": "HMT", "arr": "00:10", "dep": "00:15", "haltMins": 5, "distanceKm": 87, "platform": 5 },
+        { "stationCode": "SHZ", "arr": "01:05", "dep": "01:07", "haltMins": 2, "distanceKm": 135, "platform": 3 },
+        { "stationCode": "DNRP", "arr": "01:52", "dep": "01:56", "haltMins": 4, "distanceKm": 178, "platform": 5 },
+        { "stationCode": "RKW", "arr": "02:32", "dep": "02:34", "haltMins": 2, "distanceKm": 210, "platform": 2 },
+        { "stationCode": "JAW", "arr": "03:12", "dep": "03:14", "haltMins": 2, "distanceKm": 246, "platform": 2 },
+        { "stationCode": "UDZ", "arr": "04:15", "dep": null, "haltMins": 0, "distanceKm": 298, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "19704",
+      "name": "Udaipur–Ahmedabad Asarva Overnight Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "UDZ", "arr": null, "dep": "23:10", "haltMins": 0, "distanceKm": 298, "platform": 6 },
+        { "stationCode": "JAW", "arr": "23:55", "dep": "23:57", "haltMins": 2, "distanceKm": 246, "platform": 3 },
+        { "stationCode": "RKW", "arr": "00:30", "dep": "00:32", "haltMins": 2, "distanceKm": 210, "platform": 3 },
+        { "stationCode": "DNRP", "arr": "01:12", "dep": "01:16", "haltMins": 4, "distanceKm": 178, "platform": 6 },
+        { "stationCode": "PRJ", "arr": "03:18", "dep": "03:20", "haltMins": 2, "distanceKm": 62, "platform": 3 },
+        { "stationCode": "DHG", "arr": "03:56", "dep": "03:58", "haltMins": 2, "distanceKm": 29, "platform": 3 },
+        { "stationCode": "ADI", "arr": "04:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

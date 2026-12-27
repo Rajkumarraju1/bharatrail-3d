@@ -1,0 +1,438 @@
+{
+  "corridor": {
+    "id": "LKO-BE-MB-GZB",
+    "name": "Lucknow NR – Bareilly Jn – Moradabad Jn – Ghaziabad Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 468,
+    "waypoints": [
+      {
+        "lat": 26.8317,
+        "lng": 80.9206,
+        "worldX": 823.41,
+        "worldY": 0.92,
+        "worldZ": -6085.95
+      },
+      {
+        "lat": 26.925,
+        "lng": 80.715,
+        "worldX": 735.26,
+        "worldY": 0.96,
+        "worldZ": -6127
+      },
+      {
+        "lat": 27.0751,
+        "lng": 80.5179,
+        "worldX": 650.76,
+        "worldY": 1.02,
+        "worldZ": -6193.04
+      },
+      {
+        "lat": 27.185,
+        "lng": 80.32,
+        "worldX": 565.91,
+        "worldY": 1.03,
+        "worldZ": -6241.4
+      },
+      {
+        "lat": 27.3944,
+        "lng": 80.1311,
+        "worldX": 484.93,
+        "worldY": 1.06,
+        "worldZ": -6333.54
+      },
+      {
+        "lat": 27.64,
+        "lng": 79.955,
+        "worldX": 409.43,
+        "worldY": 1.11,
+        "worldZ": -6441.6
+      },
+      {
+        "lat": 27.8819,
+        "lng": 79.9114,
+        "worldX": 390.74,
+        "worldY": 1.16,
+        "worldZ": -6548.04
+      },
+      {
+        "lat": 27.975,
+        "lng": 79.735,
+        "worldX": 315.11,
+        "worldY": 1.2,
+        "worldZ": -6589
+      },
+      {
+        "lat": 28.347,
+        "lng": 79.415,
+        "worldX": 177.92,
+        "worldY": 1.29,
+        "worldZ": -6752.68
+      },
+      {
+        "lat": 28.8031,
+        "lng": 79.0255,
+        "worldX": 10.93,
+        "worldY": 1.44,
+        "worldZ": -6953.36
+      },
+      {
+        "lat": 28.8317,
+        "lng": 78.7738,
+        "worldX": -96.98,
+        "worldY": 1.48,
+        "worldZ": -6965.95
+      },
+      {
+        "lat": 28.9031,
+        "lng": 78.4672,
+        "worldX": -228.42,
+        "worldY": 1.58,
+        "worldZ": -6997.36
+      },
+      {
+        "lat": 28.845,
+        "lng": 78.235,
+        "worldX": -327.97,
+        "worldY": 1.56,
+        "worldZ": -6971.8
+      },
+      {
+        "lat": 28.785,
+        "lng": 78.085,
+        "worldX": -392.28,
+        "worldY": 1.57,
+        "worldZ": -6945.4
+      },
+      {
+        "lat": 28.7306,
+        "lng": 77.7758,
+        "worldX": -524.84,
+        "worldY": 1.59,
+        "worldZ": -6921.46
+      },
+      {
+        "lat": 28.6512,
+        "lng": 77.4326,
+        "worldX": -671.98,
+        "worldY": 1.6,
+        "worldZ": -6886.53
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LKO",
+      "name": "Lucknow Charbagh NR",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 26.8317,
+      "lng": 80.9206,
+      "elevationM": 123
+    },
+    {
+      "code": "MLJ",
+      "name": "Malihabad",
+      "distanceKm": 24,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.925,
+      "lng": 80.715,
+      "elevationM": 128
+    },
+    {
+      "code": "SAN",
+      "name": "Sandila",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 27.0751,
+      "lng": 80.5179,
+      "elevationM": 136
+    },
+    {
+      "code": "BLM",
+      "name": "Balamau Junction",
+      "distanceKm": 69,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.185,
+      "lng": 80.32,
+      "elevationM": 138
+    },
+    {
+      "code": "HRI",
+      "name": "Hardoi",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 27.3944,
+      "lng": 80.1311,
+      "elevationM": 141
+    },
+    {
+      "code": "AJI",
+      "name": "Anjhi Shahabad",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.64,
+      "lng": 79.955,
+      "elevationM": 148
+    },
+    {
+      "code": "SPN",
+      "name": "Shahjahanpur",
+      "distanceKm": 164,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 27.8819,
+      "lng": 79.9114,
+      "elevationM": 155
+    },
+    {
+      "code": "TLH",
+      "name": "Tilhar",
+      "distanceKm": 183,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.975,
+      "lng": 79.735,
+      "elevationM": 160
+    },
+    {
+      "code": "BE",
+      "name": "Bareilly Junction",
+      "distanceKm": 235,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.347,
+      "lng": 79.415,
+      "elevationM": 172
+    },
+    {
+      "code": "RMU",
+      "name": "Rampur Junction",
+      "distanceKm": 298,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 28.8031,
+      "lng": 79.0255,
+      "elevationM": 192
+    },
+    {
+      "code": "MB",
+      "name": "Moradabad Junction",
+      "distanceKm": 326,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.8317,
+      "lng": 78.7738,
+      "elevationM": 198
+    },
+    {
+      "code": "AMRO",
+      "name": "Amroha",
+      "distanceKm": 356,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.9031,
+      "lng": 78.4672,
+      "elevationM": 211
+    },
+    {
+      "code": "GJL",
+      "name": "Gajraula Junction",
+      "distanceKm": 379,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 28.845,
+      "lng": 78.235,
+      "elevationM": 208
+    },
+    {
+      "code": "GMS",
+      "name": "Garhmuktesar",
+      "distanceKm": 400,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.785,
+      "lng": 78.085,
+      "elevationM": 209
+    },
+    {
+      "code": "HPU",
+      "name": "Hapur Junction",
+      "distanceKm": 431,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.7306,
+      "lng": 77.7758,
+      "elevationM": 212
+    },
+    {
+      "code": "GZB",
+      "name": "Ghaziabad Junction",
+      "distanceKm": 468,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.6512,
+      "lng": 77.4326,
+      "elevationM": 214
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14205",
+      "name": "Ayodhya Cantt–Delhi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKO",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GZB",
+          "arr": "23:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 468,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14206",
+      "name": "Delhi–Ayodhya Cantt Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GZB",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 468,
+          "platform": 2
+        },
+        {
+          "stationCode": "LKO",
+          "arr": "23:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14207",
+      "name": "Maa Belha Devi–Delhi Padmavat Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKO",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GZB",
+          "arr": "07:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 468,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14208",
+      "name": "Delhi–Maa Belha Devi Padmavat Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GZB",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 468,
+          "platform": 2
+        },
+        {
+          "stationCode": "LKO",
+          "arr": "07:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12225",
+      "name": "Azamgarh–Delhi Kaifiyat SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKO",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GZB",
+          "arr": "08:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 468,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12226",
+      "name": "Delhi–Azamgarh Kaifiyat SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GZB",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 468,
+          "platform": 4
+        },
+        {
+          "stationCode": "LKO",
+          "arr": "08:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

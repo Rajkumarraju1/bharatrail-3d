@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "SINA-BDGM-SPR-BRML",
+    "name": "Srinagar – Budgam – Sopore – Baramulla Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 59,
+    "waypoints": [
+      {
+        "lat": 34.045,
+        "lng": 74.805,
+        "worldX": -1798.49,
+        "worldY": 11.89,
+        "worldZ": -9259.8
+      },
+      {
+        "lat": 34.0367,
+        "lng": 74.775,
+        "worldX": -1811.35,
+        "worldY": 11.89,
+        "worldZ": -9256.15
+      },
+      {
+        "lat": 34.0283,
+        "lng": 74.745,
+        "worldX": -1824.22,
+        "worldY": 11.89,
+        "worldZ": -9252.45
+      },
+      {
+        "lat": 34.02,
+        "lng": 74.715,
+        "worldX": -1837.08,
+        "worldY": 11.9,
+        "worldZ": -9248.8
+      },
+      {
+        "lat": 34.1083,
+        "lng": 74.635,
+        "worldX": -1871.38,
+        "worldY": 11.89,
+        "worldZ": -9287.65
+      },
+      {
+        "lat": 34.1967,
+        "lng": 74.555,
+        "worldX": -1905.67,
+        "worldY": 11.87,
+        "worldZ": -9326.55
+      },
+      {
+        "lat": 34.285,
+        "lng": 74.475,
+        "worldX": -1939.97,
+        "worldY": 11.86,
+        "worldZ": -9365.4
+      },
+      {
+        "lat": 34.2583,
+        "lng": 74.4317,
+        "worldX": -1958.53,
+        "worldY": 11.85,
+        "worldZ": -9353.65
+      },
+      {
+        "lat": 34.2317,
+        "lng": 74.3883,
+        "worldX": -1977.14,
+        "worldY": 11.85,
+        "worldZ": -9341.95
+      },
+      {
+        "lat": 34.205,
+        "lng": 74.345,
+        "worldX": -1995.7,
+        "worldY": 11.84,
+        "worldZ": -9330.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SINA",
+      "name": "Srinagar",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 34.045,
+      "lng": 74.805,
+      "elevationM": 1585
+    },
+    {
+      "code": "BDGM",
+      "name": "Budgam",
+      "distanceKm": 15,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 34.02,
+      "lng": 74.715,
+      "elevationM": 1587
+    },
+    {
+      "code": "SPR",
+      "name": "Sopore",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 34.285,
+      "lng": 74.475,
+      "elevationM": 1581
+    },
+    {
+      "code": "BRML",
+      "name": "Baramulla",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 34.205,
+      "lng": 74.345,
+      "elevationM": 1579
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "04625",
+      "name": "Budgam–Baramulla DEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SINA",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRML",
+          "arr": "17:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 59,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04626",
+      "name": "Baramulla–Budgam DEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRML",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 59,
+          "platform": 2
+        },
+        {
+          "stationCode": "SINA",
+          "arr": "17:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04639",
+      "name": "Budgam–Baramulla Morning Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SINA",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BRML",
+          "arr": "01:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 59,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04640",
+      "name": "Baramulla–Budgam Morning Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRML",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 59,
+          "platform": 2
+        },
+        {
+          "stationCode": "SINA",
+          "arr": "01:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04641",
+      "name": "Budgam–Baramulla Evening DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SINA",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BRML",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 59,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "04642",
+      "name": "Baramulla–Budgam Evening DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BRML",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 59,
+          "platform": 3
+        },
+        {
+          "stationCode": "SINA",
+          "arr": "01:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

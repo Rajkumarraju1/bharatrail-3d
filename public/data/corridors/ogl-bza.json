@@ -1,0 +1,306 @@
+{
+  "corridor": {
+    "id": "OGL-BZA",
+    "name": "Ongole – Tenali – Vijayawada Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 139,
+    "waypoints": [
+      {
+        "lat": 15.5057,
+        "lng": 80.0499,
+        "worldX": 450.12,
+        "worldY": 0.09,
+        "worldZ": -1102.51
+      },
+      {
+        "lat": 15.6115,
+        "lng": 80.1385,
+        "worldX": 488.1,
+        "worldY": 0.08,
+        "worldZ": -1149.06
+      },
+      {
+        "lat": 15.6995,
+        "lng": 80.2265,
+        "worldX": 525.83,
+        "worldY": 0.07,
+        "worldZ": -1187.78
+      },
+      {
+        "lat": 15.7785,
+        "lng": 80.3085,
+        "worldX": 560.98,
+        "worldY": 0.07,
+        "worldZ": -1222.54
+      },
+      {
+        "lat": 15.8255,
+        "lng": 80.3522,
+        "worldX": 579.72,
+        "worldY": 0.07,
+        "worldZ": -1243.22
+      },
+      {
+        "lat": 15.9042,
+        "lng": 80.4675,
+        "worldX": 629.15,
+        "worldY": 0.09,
+        "worldZ": -1277.85
+      },
+      {
+        "lat": 16.0645,
+        "lng": 80.5625,
+        "worldX": 669.88,
+        "worldY": 0.1,
+        "worldZ": -1348.38
+      },
+      {
+        "lat": 16.2428,
+        "lng": 80.64,
+        "worldX": 703.11,
+        "worldY": 0.12,
+        "worldZ": -1426.83
+      },
+      {
+        "lat": 16.4625,
+        "lng": 80.6125,
+        "worldX": 691.32,
+        "worldY": 0.16,
+        "worldZ": -1523.5
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "OGL",
+      "name": "Ongole",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.5057,
+      "lng": 80.0499,
+      "elevationM": 12
+    },
+    {
+      "code": "ANB",
+      "name": "Ammanabrolu",
+      "distanceKm": 15,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6115,
+      "lng": 80.1385,
+      "elevationM": 11
+    },
+    {
+      "code": "CLX",
+      "name": "Chirala",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8255,
+      "lng": 80.3522,
+      "elevationM": 10
+    },
+    {
+      "code": "BPP",
+      "name": "Bapatla",
+      "distanceKm": 66,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.9042,
+      "lng": 80.4675,
+      "elevationM": 12
+    },
+    {
+      "code": "NDO",
+      "name": "Nidubrolu",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.0645,
+      "lng": 80.5625,
+      "elevationM": 14
+    },
+    {
+      "code": "TEL",
+      "name": "Tenali Junction",
+      "distanceKm": 106,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.2428,
+      "lng": 80.64,
+      "elevationM": 16
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 139,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12707",
+      "name": "Tirupati–Hazrat Nizamuddin AP Sampark Kranti SF",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OGL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "07:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12708",
+      "name": "Hazrat Nizamuddin–Tirupati AP Sampark Kranti SF",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 2
+        },
+        {
+          "stationCode": "OGL",
+          "arr": "18:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17480",
+      "name": "Tirupati–Puri Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "OGL",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "01:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17479",
+      "name": "Puri–Tirupati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 4
+        },
+        {
+          "stationCode": "OGL",
+          "arr": "01:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17401",
+      "name": "Tirupati–Machilipatnam Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "OGL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17402",
+      "name": "Machilipatnam–Tirupati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 139,
+          "platform": 6
+        },
+        {
+          "stationCode": "OGL",
+          "arr": "01:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    }
+  ]
+}

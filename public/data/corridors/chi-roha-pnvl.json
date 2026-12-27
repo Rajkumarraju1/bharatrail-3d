@@ -1,0 +1,376 @@
+{
+  "corridor": {
+    "id": "CHI-ROHA-PNVL",
+    "name": "Chiplun – Roha – Panvel Jn Corridor",
+    "zones": [
+      "KR",
+      "CR"
+    ],
+    "totalDistanceKm": 229,
+    "waypoints": [
+      {
+        "lat": 17.5325,
+        "lng": 73.5245,
+        "worldX": -2347.47,
+        "worldY": 0.1,
+        "worldZ": -1994.3
+      },
+      {
+        "lat": 17.5722,
+        "lng": 73.4963,
+        "worldX": -2359.56,
+        "worldY": 0.16,
+        "worldZ": -2011.77
+      },
+      {
+        "lat": 17.612,
+        "lng": 73.468,
+        "worldX": -2371.69,
+        "worldY": 0.21,
+        "worldZ": -2029.28
+      },
+      {
+        "lat": 17.6647,
+        "lng": 73.4348,
+        "worldX": -2385.93,
+        "worldY": 0.2,
+        "worldZ": -2052.47
+      },
+      {
+        "lat": 17.7175,
+        "lng": 73.4015,
+        "worldX": -2400.2,
+        "worldY": 0.19,
+        "worldZ": -2075.7
+      },
+      {
+        "lat": 17.8062,
+        "lng": 73.3932,
+        "worldX": -2403.76,
+        "worldY": 0.22,
+        "worldZ": -2114.73
+      },
+      {
+        "lat": 17.895,
+        "lng": 73.385,
+        "worldX": -2407.28,
+        "worldY": 0.24,
+        "worldZ": -2153.8
+      },
+      {
+        "lat": 18.0083,
+        "lng": 73.3787,
+        "worldX": -2409.98,
+        "worldY": 0.2,
+        "worldZ": -2203.65
+      },
+      {
+        "lat": 18.1215,
+        "lng": 73.3725,
+        "worldX": -2412.64,
+        "worldY": 0.16,
+        "worldZ": -2253.46
+      },
+      {
+        "lat": 18.178,
+        "lng": 73.329,
+        "worldX": -2431.29,
+        "worldY": 0.15,
+        "worldZ": -2278.32
+      },
+      {
+        "lat": 18.2345,
+        "lng": 73.2855,
+        "worldX": -2449.94,
+        "worldY": 0.14,
+        "worldZ": -2303.18
+      },
+      {
+        "lat": 18.3365,
+        "lng": 73.202,
+        "worldX": -2485.73,
+        "worldY": 0.13,
+        "worldZ": -2348.06
+      },
+      {
+        "lat": 18.4385,
+        "lng": 73.1185,
+        "worldX": -2521.53,
+        "worldY": 0.11,
+        "worldZ": -2392.94
+      },
+      {
+        "lat": 18.5885,
+        "lng": 73.107,
+        "worldX": -2526.46,
+        "worldY": 0.12,
+        "worldZ": -2458.94
+      },
+      {
+        "lat": 18.7385,
+        "lng": 73.0955,
+        "worldX": -2531.39,
+        "worldY": 0.12,
+        "worldZ": -2524.94
+      },
+      {
+        "lat": 18.8639,
+        "lng": 73.1065,
+        "worldX": -2526.68,
+        "worldY": 0.11,
+        "worldZ": -2580.12
+      },
+      {
+        "lat": 18.9894,
+        "lng": 73.1175,
+        "worldX": -2521.96,
+        "worldY": 0.1,
+        "worldZ": -2635.34
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CHI",
+      "name": "Chiplun",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.5325,
+      "lng": 73.5245,
+      "elevationM": 14
+    },
+    {
+      "code": "ANJ",
+      "name": "Anjani",
+      "distanceKm": 17,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.612,
+      "lng": 73.468,
+      "elevationM": 28
+    },
+    {
+      "code": "KHED",
+      "name": "Khed",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.7175,
+      "lng": 73.4015,
+      "elevationM": 25
+    },
+    {
+      "code": "DWV",
+      "name": "Diwan Khavati",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.895,
+      "lng": 73.385,
+      "elevationM": 32
+    },
+    {
+      "code": "VEER",
+      "name": "Veer",
+      "distanceKm": 89,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.1215,
+      "lng": 73.3725,
+      "elevationM": 22
+    },
+    {
+      "code": "MNI",
+      "name": "Mangaon",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2345,
+      "lng": 73.2855,
+      "elevationM": 18
+    },
+    {
+      "code": "ROHA",
+      "name": "Roha",
+      "distanceKm": 154,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.4385,
+      "lng": 73.1185,
+      "elevationM": 15
+    },
+    {
+      "code": "PEN",
+      "name": "Pen",
+      "distanceKm": 191,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.7385,
+      "lng": 73.0955,
+      "elevationM": 16
+    },
+    {
+      "code": "PNVL",
+      "name": "Panvel Junction",
+      "distanceKm": 229,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.9894,
+      "lng": 73.1175,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12619",
+      "name": "Lokmanya Tilak (T)–Mangaluru Central Matsyagandha SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CHI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "19:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12620",
+      "name": "Mangaluru Central–Lokmanya Tilak (T) Matsyagandha SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 2
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "19:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22113",
+      "name": "Lokmanya Tilak (T)–Kochuveli SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CHI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "03:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22114",
+      "name": "Kochuveli–Lokmanya Tilak (T) SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 2
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "03:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22149",
+      "name": "Ernakulam–Pune SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CHI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PNVL",
+          "arr": "03:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22150",
+      "name": "Pune–Ernakulam SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNVL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 229,
+          "platform": 4
+        },
+        {
+          "stationCode": "CHI",
+          "arr": "03:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

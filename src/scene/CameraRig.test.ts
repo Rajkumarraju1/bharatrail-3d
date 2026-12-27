@@ -11,22 +11,40 @@ import {
 import { buildCorridorCurve } from '../engine/routeMath';
 import type { CorridorDataset } from '../types/railway';
 import {
+  CAMERA_CLIP_PLANES,
   CAMERA_FLOOR_CLEARANCE,
   CAMERA_ZOOM_BOUNDS,
+  DOUBLE_TAP_ROTATE_CONFIG,
   HORIZONTAL_INTERIOR_CAMERA,
   HORIZONTAL_INTERIOR_ZOOM_BOUNDS,
   HORIZONTAL_RAKE_CAMERA,
   HORIZONTAL_SEAT_POV_ZOOM_BOUNDS,
+  LOOK_AROUND_MOUSE_BUTTONS,
+  LOOK_AROUND_TOUCHES,
+  MAP_ORBIT_MOUSE_BUTTONS,
+  MAP_ORBIT_TOUCHES,
+  PAN_INDIA_OVERVIEW_ANCHORS,
+  SEAT_POV_MOUSE_BUTTONS,
+  SEAT_POV_TOUCHES,
   applyFollowDisplacement,
   buildCorridorFloorSamples,
   clampCameraAboveFloor,
   clampHorizontalSeatPovInsideCabin,
+  computeAdaptiveCameraNear,
   computeDoubleClickFocusState,
   computeHorizontalRakeCameraPose,
   computeHorizontalSeatPovPose,
+  computeOverviewCameraAnchors,
   computeSeatPovTargets,
+  createDoubleTapRotateState,
   getHorizontalCabinClearanceBounds,
+  getOrbitControlsInteractionConfig,
+  handleDoubleTapRotatePointerDown,
+  handleDoubleTapRotatePointerEnd,
+  handleDoubleTapRotatePointerMove,
+  isMapOrbitMode,
   sampleLocalFloorY,
+  toggleDragInteractionMode,
 } from './CameraRig';
 
 const dataset = rawDataset as CorridorDataset;
@@ -124,6 +142,13 @@ describe('CameraRig zoom bounds, non-fighting follow delta, and double-click foc
     const newDist = camGoal.distanceTo(targetGoal);
     expect(newDist).toBeGreaterThanOrEqual(8);
     expect(newDist).toBeLessThanOrEqual(24.001);
+
+    // Map/terrain double-click with preserveDistance=true: re-centers without lunging forward
+    computeDoubleClickFocusState(farCam, farTarget, clickedStation, camGoal, targetGoal, true);
+    expect(targetGoal.distanceTo(clickedStation)).toBeLessThan(1e-6);
+    expect(camGoal.clone().sub(targetGoal).distanceTo(farCam.clone().sub(farTarget))).toBeLessThan(
+      1e-6
+    );
   });
 
   it('computes passenger eye-level Seat POV camera and target safely above local floor clearance', () => {
@@ -312,5 +337,167 @@ describe('CameraRig zoom bounds, non-fighting follow delta, and double-click foc
     expect(outSlCam.x).toBeGreaterThanOrEqual(4.2 - slBounds.maxLocalZ * zStretch - 1e-6);
     expect(outSlCam.x).toBeLessThanOrEqual(4.2 - slBounds.minLocalZ * zStretch + 1e-6);
     expect(outSlCam.y).toBeLessThanOrEqual(1000 + slBounds.maxLocalY * HORIZONTAL_SELECTED_SCALE + 1e-6);
+  });
+
+  it('maps OVERVIEW, STATION, and FOLLOW to Google Maps left-drag ground pan while keeping SEAT_POV rotate and CAB disabled', () => {
+    for (const mapMode of ['OVERVIEW', 'STATION', 'FOLLOW'] as const) {
+      const cfg = getOrbitControlsInteractionConfig(mapMode);
+      expect(cfg.enabled).toBe(true);
+      expect(cfg.screenSpacePanning).toBe(false);
+      expect(cfg.mouseButtons).toBe(MAP_ORBIT_MOUSE_BUTTONS);
+      expect(cfg.touches).toBe(MAP_ORBIT_TOUCHES);
+      expect(cfg.mouseButtons.LEFT).toBe(THREE.MOUSE.PAN);
+      expect(cfg.mouseButtons.MIDDLE).toBe(THREE.MOUSE.DOLLY);
+      expect(cfg.mouseButtons.RIGHT).toBe(THREE.MOUSE.ROTATE);
+      expect(cfg.touches.ONE).toBe(THREE.TOUCH.PAN);
+      expect(cfg.touches.TWO).toBe(THREE.TOUCH.DOLLY_ROTATE);
+    }
+
+    const seatCfg = getOrbitControlsInteractionConfig('SEAT_POV');
+    expect(seatCfg.enabled).toBe(true);
+    expect(seatCfg.screenSpacePanning).toBe(true);
+    expect(seatCfg.mouseButtons).toBe(SEAT_POV_MOUSE_BUTTONS);
+    expect(seatCfg.touches).toBe(SEAT_POV_TOUCHES);
+    expect(seatCfg.mouseButtons.LEFT).toBe(THREE.MOUSE.ROTATE);
+    expect(seatCfg.mouseButtons.RIGHT).toBe(THREE.MOUSE.PAN);
+    expect(seatCfg.touches.ONE).toBe(THREE.TOUCH.ROTATE);
+    expect(seatCfg.touches.TWO).toBe(THREE.TOUCH.DOLLY_PAN);
+
+    const cabCfg = getOrbitControlsInteractionConfig('CAB');
+    expect(cabCfg.enabled).toBe(false);
+  });
+
+  it('switches OVERVIEW, STATION, and FOLLOW between Pan and Look Around without affecting SEAT_POV or CAB', () => {
+    expect(toggleDragInteractionMode('PAN')).toBe('LOOK_AROUND');
+    expect(toggleDragInteractionMode('LOOK_AROUND')).toBe('PAN');
+
+    for (const mapMode of ['OVERVIEW', 'STATION', 'FOLLOW'] as const) {
+      expect(isMapOrbitMode(mapMode)).toBe(true);
+      const lookCfg = getOrbitControlsInteractionConfig(mapMode, 'LOOK_AROUND');
+      expect(lookCfg.enabled).toBe(true);
+      expect(lookCfg.screenSpacePanning).toBe(true);
+      expect(lookCfg.mouseButtons).toBe(LOOK_AROUND_MOUSE_BUTTONS);
+      expect(lookCfg.touches).toBe(LOOK_AROUND_TOUCHES);
+      expect(lookCfg.mouseButtons.LEFT).toBe(THREE.MOUSE.ROTATE);
+      expect(lookCfg.mouseButtons.RIGHT).toBe(THREE.MOUSE.PAN);
+      expect(lookCfg.mouseButtons.MIDDLE).toBe(THREE.MOUSE.DOLLY);
+      expect(lookCfg.touches.ONE).toBe(THREE.TOUCH.ROTATE);
+      expect(lookCfg.touches.TWO).toBe(THREE.TOUCH.DOLLY_PAN);
+    }
+
+    expect(isMapOrbitMode('SEAT_POV')).toBe(false);
+    expect(isMapOrbitMode('CAB')).toBe(false);
+
+    // SEAT_POV remains unaffected regardless of dragMode
+    const seatPanCfg = getOrbitControlsInteractionConfig('SEAT_POV', 'PAN');
+    const seatLookCfg = getOrbitControlsInteractionConfig('SEAT_POV', 'LOOK_AROUND');
+    expect(seatPanCfg.mouseButtons).toBe(SEAT_POV_MOUSE_BUTTONS);
+    expect(seatLookCfg.mouseButtons).toBe(SEAT_POV_MOUSE_BUTTONS);
+    expect(seatPanCfg.screenSpacePanning).toBe(true);
+
+    // CAB remains disabled regardless of dragMode
+    expect(getOrbitControlsInteractionConfig('CAB', 'PAN').enabled).toBe(false);
+    expect(getOrbitControlsInteractionConfig('CAB', 'LOOK_AROUND').enabled).toBe(false);
+  });
+
+  it('activates temporary Rotate on double-tap + hold-and-drag across OVERVIEW / STATION / FOLLOW and restores prior mode on release', () => {
+    const state = createDoubleTapRotateState();
+
+    // Tap 1 down & quick release -> AWAITING_SECOND (no temp rotate yet)
+    expect(
+      handleDoubleTapRotatePointerDown(state, 'STATION', 1, 0, true, 240, 300, 1000).activateTempRotate
+    ).toBe(false);
+    expect(state.phase).toBe('FIRST_DOWN');
+    expect(
+      handleDoubleTapRotatePointerEnd(state, 1, 241, 301, 1060).restorePriorMode
+    ).toBe(false);
+    expect(state.phase).toBe('AWAITING_SECOND');
+
+    // Tap 2 press within window -> arms temp rotate synchronously before OrbitControls latches
+    expect(
+      handleDoubleTapRotatePointerDown(state, 'STATION', 1, 0, true, 246, 305, 1180).activateTempRotate
+    ).toBe(true);
+    expect(state.phase).toBe('HOLD_SECOND');
+
+    // Hold + drag > threshold -> transitions into ROTATING and suppresses stray dblclick on release
+    expect(
+      handleDoubleTapRotatePointerMove(state, 1, 270, 315).transitionedToRotating
+    ).toBe(true);
+    expect(state.phase).toBe('ROTATING');
+    expect(
+      handleDoubleTapRotatePointerEnd(state, 1, 270, 315, 1450).restorePriorMode
+    ).toBe(true);
+    expect(state.phase).toBe('IDLE');
+    expect(state.suppressFocusUntilMs).toBe(
+      1450 + DOUBLE_TAP_ROTATE_CONFIG.suppressPostDragFocusMs
+    );
+
+    // Quick double-tap without drag -> restores prior mode AND allows focus/re-center immediately
+    const quickState = createDoubleTapRotateState();
+    handleDoubleTapRotatePointerDown(quickState, 'OVERVIEW', 2, 0, true, 100, 100, 2000);
+    handleDoubleTapRotatePointerEnd(quickState, 2, 101, 100, 2050);
+    expect(
+      handleDoubleTapRotatePointerDown(quickState, 'OVERVIEW', 2, 0, true, 102, 101, 2170).activateTempRotate
+    ).toBe(true);
+    expect(
+      handleDoubleTapRotatePointerMove(quickState, 2, 103, 102).transitionedToRotating
+    ).toBe(false);
+    expect(
+      handleDoubleTapRotatePointerEnd(quickState, 2, 103, 102, 2220).restorePriorMode
+    ).toBe(true);
+    expect(quickState.suppressFocusUntilMs).toBe(0);
+
+    // Normal single pan drag -> never arms AWAITING_SECOND or temp rotate
+    const panState = createDoubleTapRotateState();
+    handleDoubleTapRotatePointerDown(panState, 'FOLLOW', 3, 0, true, 50, 50, 3000);
+    handleDoubleTapRotatePointerMove(panState, 3, 95, 55);
+    handleDoubleTapRotatePointerEnd(panState, 3, 95, 55, 3120);
+    expect(panState.phase).toBe('IDLE');
+    expect(
+      handleDoubleTapRotatePointerDown(panState, 'FOLLOW', 3, 0, true, 96, 56, 3200).activateTempRotate
+    ).toBe(false);
+
+    // SEAT_POV & CAB remain excluded from tap-tap-rotate state transitions
+    const excludedState = createDoubleTapRotateState();
+    expect(
+      handleDoubleTapRotatePointerDown(excludedState, 'SEAT_POV', 4, 0, true, 200, 200, 4000).activateTempRotate
+    ).toBe(false);
+    expect(excludedState.phase).toBe('IDLE');
+    expect(
+      handleDoubleTapRotatePointerDown(excludedState, 'CAB', 4, 0, true, 200, 200, 4020).activateTempRotate
+    ).toBe(false);
+  });
+
+  it('scales camera near plane smoothly for high-altitude depth stability while preserving close-up near clip', () => {
+    expect(computeAdaptiveCameraNear('CAB', 1000, false)).toBe(CAMERA_CLIP_PLANES.closeNear);
+    expect(computeAdaptiveCameraNear('SEAT_POV', 1000, false)).toBe(CAMERA_CLIP_PLANES.closeNear);
+    expect(computeAdaptiveCameraNear('OVERVIEW', 5000, true)).toBe(CAMERA_CLIP_PLANES.closeNear);
+
+    expect(computeAdaptiveCameraNear('STATION', 1.5, false)).toBe(CAMERA_CLIP_PLANES.minMapNear);
+    const panIndiaNear = computeAdaptiveCameraNear('OVERVIEW', 9000, false);
+    expect(panIndiaNear).toBe(CAMERA_CLIP_PLANES.maxMapNear);
+    expect(CAMERA_CLIP_PLANES.far / panIndiaNear).toBeLessThan(2000);
+  });
+
+  it('computes calm pan-India overview anchors on landing and frames both legs for 1-transfer corridors', () => {
+    const landingAnchors = computeOverviewCameraAnchors(dataset.corridor.waypoints, true);
+    expect(landingAnchors.target.toArray()).toEqual([...PAN_INDIA_OVERVIEW_ANCHORS.target]);
+    expect(landingAnchors.position.toArray()).toEqual([...PAN_INDIA_OVERVIEW_ANCHORS.position]);
+    expect(
+      landingAnchors.position.distanceTo(landingAnchors.target)
+    ).toBeLessThan(CAMERA_ZOOM_BOUNDS.maxDistance);
+
+    const singleCorridor = computeOverviewCameraAnchors(dataset.corridor.waypoints, false);
+    const farSecondaryWaypoints = [
+      { lat: 15.2683, lng: 73.9693, elevationM: 12, worldX: -2200, worldY: 0.2, worldZ: -1000 },
+      { lat: 15.3982, lng: 73.87, elevationM: 10, worldX: -2250, worldY: 0.2, worldZ: -1060 },
+    ];
+    const dualCorridor = computeOverviewCameraAnchors(
+      dataset.corridor.waypoints,
+      false,
+      farSecondaryWaypoints
+    );
+    expect(dualCorridor.position.y).toBeGreaterThan(singleCorridor.position.y);
+    expect(dualCorridor.target.x).toBeLessThan(singleCorridor.target.x);
   });
 });

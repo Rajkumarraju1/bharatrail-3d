@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "LUNI-BME",
+    "name": "Luni Jn – Samdari Jn – Balotra Jn – Barmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 180,
+    "waypoints": [
+      {
+        "lat": 25.9955,
+        "lng": 73.0055,
+        "worldX": -2569.98,
+        "worldY": 1.47,
+        "worldZ": -5718.02
+      },
+      {
+        "lat": 25.952,
+        "lng": 72.8905,
+        "worldX": -2619.28,
+        "worldY": 1.36,
+        "worldZ": -5698.88
+      },
+      {
+        "lat": 25.9085,
+        "lng": 72.7755,
+        "worldX": -2668.59,
+        "worldY": 1.26,
+        "worldZ": -5679.74
+      },
+      {
+        "lat": 25.8605,
+        "lng": 72.677,
+        "worldX": -2710.81,
+        "worldY": 1.16,
+        "worldZ": -5658.62
+      },
+      {
+        "lat": 25.8125,
+        "lng": 72.5785,
+        "worldX": -2753.04,
+        "worldY": 1.06,
+        "worldZ": -5637.5
+      },
+      {
+        "lat": 25.8173,
+        "lng": 72.4942,
+        "worldX": -2789.18,
+        "worldY": 1,
+        "worldZ": -5639.61
+      },
+      {
+        "lat": 25.822,
+        "lng": 72.41,
+        "worldX": -2825.28,
+        "worldY": 0.93,
+        "worldZ": -5641.68
+      },
+      {
+        "lat": 25.8267,
+        "lng": 72.3257,
+        "worldX": -2861.42,
+        "worldY": 0.87,
+        "worldZ": -5643.75
+      },
+      {
+        "lat": 25.8315,
+        "lng": 72.2415,
+        "worldX": -2897.52,
+        "worldY": 0.81,
+        "worldZ": -5645.86
+      },
+      {
+        "lat": 25.8385,
+        "lng": 72.16,
+        "worldX": -2932.46,
+        "worldY": 0.85,
+        "worldZ": -5648.94
+      },
+      {
+        "lat": 25.8455,
+        "lng": 72.0785,
+        "worldX": -2967.41,
+        "worldY": 0.89,
+        "worldZ": -5652.02
+      },
+      {
+        "lat": 25.872,
+        "lng": 71.927,
+        "worldX": -3032.36,
+        "worldY": 1.01,
+        "worldZ": -5663.68
+      },
+      {
+        "lat": 25.8985,
+        "lng": 71.7755,
+        "worldX": -3097.31,
+        "worldY": 1.14,
+        "worldZ": -5675.34
+      },
+      {
+        "lat": 25.887,
+        "lng": 71.664,
+        "worldX": -3145.11,
+        "worldY": 1.22,
+        "worldZ": -5670.28
+      },
+      {
+        "lat": 25.8755,
+        "lng": 71.5525,
+        "worldX": -3192.91,
+        "worldY": 1.3,
+        "worldZ": -5665.22
+      },
+      {
+        "lat": 25.8138,
+        "lng": 71.4746,
+        "worldX": -3226.31,
+        "worldY": 1.51,
+        "worldZ": -5638.07
+      },
+      {
+        "lat": 25.7521,
+        "lng": 71.3967,
+        "worldX": -3259.71,
+        "worldY": 1.7,
+        "worldZ": -5610.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LUNI",
+      "name": "Luni Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.9955,
+      "lng": 73.0055,
+      "elevationM": 196
+    },
+    {
+      "code": "DND",
+      "name": "Dundara",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.9085,
+      "lng": 72.7755,
+      "elevationM": 168
+    },
+    {
+      "code": "SMR",
+      "name": "Samdari Junction",
+      "distanceKm": 48,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8125,
+      "lng": 72.5785,
+      "elevationM": 142
+    },
+    {
+      "code": "PARU",
+      "name": "Parlu",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.822,
+      "lng": 72.41,
+      "elevationM": 124
+    },
+    {
+      "code": "BLT",
+      "name": "Balotra Junction",
+      "distanceKm": 80,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8315,
+      "lng": 72.2415,
+      "elevationM": 108
+    },
+    {
+      "code": "TIL",
+      "name": "Tilwara",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8455,
+      "lng": 72.0785,
+      "elevationM": 118
+    },
+    {
+      "code": "BUT",
+      "name": "Baitu",
+      "distanceKm": 130,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8985,
+      "lng": 71.7755,
+      "elevationM": 152
+    },
+    {
+      "code": "KVA",
+      "name": "Kavass",
+      "distanceKm": 155,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.8755,
+      "lng": 71.5525,
+      "elevationM": 174
+    },
+    {
+      "code": "BME",
+      "name": "Barmer",
+      "distanceKm": 180,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 25.7521,
+      "lng": 71.3967,
+      "elevationM": 227
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20487",
+      "name": "Barmer–Delhi Sarai Rohilla Malani SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LUNI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "18:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 180,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20488",
+      "name": "Delhi Sarai Rohilla–Barmer Malani SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 180,
+          "platform": 2
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "19:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "54881",
+      "name": "Barmer–Jodhpur Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LUNI",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BME",
+          "arr": "02:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 180,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "54882",
+      "name": "Jodhpur–Barmer Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 180,
+          "platform": 2
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "02:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22483",
+      "name": "Jodhpur–Gandhidham SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LUNI",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BME",
+          "arr": "02:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 180,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22484",
+      "name": "Gandhidham–Jodhpur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 180,
+          "platform": 4
+        },
+        {
+          "stationCode": "LUNI",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

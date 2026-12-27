@@ -1,0 +1,943 @@
+{
+  "corridor": {
+    "id": "HWH-GHY",
+    "name": "Howrah – Guwahati Corridor",
+    "zones": [
+      "ER",
+      "NFR"
+    ],
+    "totalDistanceKm": 977,
+    "waypoints": [
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      },
+      {
+        "lat": 23.2496,
+        "lng": 87.8696,
+        "worldX": 3802.6,
+        "worldY": 0.24,
+        "worldZ": -4509.82
+      },
+      {
+        "lat": 23.6688,
+        "lng": 87.6815,
+        "worldX": 3721.96,
+        "worldY": 0.32,
+        "worldZ": -4694.27
+      },
+      {
+        "lat": 24.1695,
+        "lng": 87.7825,
+        "worldX": 3765.26,
+        "worldY": 0.34,
+        "worldZ": -4914.58
+      },
+      {
+        "lat": 24.7991,
+        "lng": 87.9212,
+        "worldX": 3824.72,
+        "worldY": 0.23,
+        "worldZ": -5191.6
+      },
+      {
+        "lat": 25.0029,
+        "lng": 88.1332,
+        "worldX": 3915.61,
+        "worldY": 0.21,
+        "worldZ": -5281.28
+      },
+      {
+        "lat": 25.6391,
+        "lng": 87.8614,
+        "worldX": 3799.08,
+        "worldY": 0.26,
+        "worldZ": -5561.2
+      },
+      {
+        "lat": 26.098,
+        "lng": 87.9465,
+        "worldX": 3835.57,
+        "worldY": 0.41,
+        "worldZ": -5763.12
+      },
+      {
+        "lat": 26.6836,
+        "lng": 88.4437,
+        "worldX": 4048.73,
+        "worldY": 0.89,
+        "worldZ": -6020.78
+      },
+      {
+        "lat": 26.5825,
+        "lng": 88.9182,
+        "worldX": 4252.16,
+        "worldY": 0.65,
+        "worldZ": -5976.3
+      },
+      {
+        "lat": 26.3228,
+        "lng": 89.4526,
+        "worldX": 4481.27,
+        "worldY": 0.35,
+        "worldZ": -5862.03
+      },
+      {
+        "lat": 26.4041,
+        "lng": 90.2647,
+        "worldX": 4829.43,
+        "worldY": 0.39,
+        "worldZ": -5897.8
+      },
+      {
+        "lat": 26.4697,
+        "lng": 90.5435,
+        "worldX": 4948.96,
+        "worldY": 0.44,
+        "worldZ": -5926.67
+      },
+      {
+        "lat": 26.3652,
+        "lng": 90.9612,
+        "worldX": 5128.04,
+        "worldY": 0.38,
+        "worldZ": -5880.69
+      },
+      {
+        "lat": 26.4398,
+        "lng": 91.6177,
+        "worldX": 5409.5,
+        "worldY": 0.41,
+        "worldZ": -5913.51
+      },
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 15,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    },
+    {
+      "code": "BWN",
+      "name": "Barddhaman Junction",
+      "distanceKm": 95,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.2496,
+      "lng": 87.8696,
+      "elevationM": 32
+    },
+    {
+      "code": "BHP",
+      "name": "Bolpur Shantiniketan",
+      "distanceKm": 146,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.6688,
+      "lng": 87.6815,
+      "elevationM": 42
+    },
+    {
+      "code": "RPH",
+      "name": "Rampurhat Junction",
+      "distanceKm": 207,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.1695,
+      "lng": 87.7825,
+      "elevationM": 45
+    },
+    {
+      "code": "NFK",
+      "name": "New Farakka Junction",
+      "distanceKm": 286,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.7991,
+      "lng": 87.9212,
+      "elevationM": 31
+    },
+    {
+      "code": "MLDT",
+      "name": "Malda Town",
+      "distanceKm": 321,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 25.0029,
+      "lng": 88.1332,
+      "elevationM": 28
+    },
+    {
+      "code": "BOE",
+      "name": "Barsoi Junction",
+      "distanceKm": 410,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.6391,
+      "lng": 87.8614,
+      "elevationM": 35
+    },
+    {
+      "code": "KNE",
+      "name": "Kishanganj",
+      "distanceKm": 467,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.098,
+      "lng": 87.9465,
+      "elevationM": 55
+    },
+    {
+      "code": "NJP",
+      "name": "New Jalpaiguri Jn",
+      "distanceKm": 554,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.6836,
+      "lng": 88.4437,
+      "elevationM": 118
+    },
+    {
+      "code": "DQG",
+      "name": "Dhupguri",
+      "distanceKm": 621,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.5825,
+      "lng": 88.9182,
+      "elevationM": 86
+    },
+    {
+      "code": "NCB",
+      "name": "New Cooch Behar",
+      "distanceKm": 680,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.3228,
+      "lng": 89.4526,
+      "elevationM": 46
+    },
+    {
+      "code": "KOJ",
+      "name": "Kokrajhar",
+      "distanceKm": 780,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.4041,
+      "lng": 90.2647,
+      "elevationM": 52
+    },
+    {
+      "code": "NBQ",
+      "name": "New Bongaigaon Jn",
+      "distanceKm": 820,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4697,
+      "lng": 90.5435,
+      "elevationM": 58
+    },
+    {
+      "code": "BPRD",
+      "name": "Barpeta Road",
+      "distanceKm": 865,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.3652,
+      "lng": 90.9612,
+      "elevationM": 51
+    },
+    {
+      "code": "RNY",
+      "name": "Rangiya Junction",
+      "distanceKm": 929,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4398,
+      "lng": 91.6177,
+      "elevationM": 54
+    },
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 977,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22303",
+      "name": "Howrah–Guwahati Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "06:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "07:02",
+          "dep": "07:04",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHP",
+          "arr": "07:38",
+          "dep": "07:40",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 1
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "09:42",
+          "dep": "09:47",
+          "haltMins": 5,
+          "distanceKm": 321,
+          "platform": 1
+        },
+        {
+          "stationCode": "KNE",
+          "arr": "11:28",
+          "dep": "11:30",
+          "haltMins": 2,
+          "distanceKm": 467,
+          "platform": 1
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "12:38",
+          "dep": "12:45",
+          "haltMins": 7,
+          "distanceKm": 554,
+          "platform": 1
+        },
+        {
+          "stationCode": "NCB",
+          "arr": "14:18",
+          "dep": "14:20",
+          "haltMins": 2,
+          "distanceKm": 680,
+          "platform": 1
+        },
+        {
+          "stationCode": "NBQ",
+          "arr": "16:02",
+          "dep": "16:05",
+          "haltMins": 3,
+          "distanceKm": 820,
+          "platform": 1
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "17:22",
+          "dep": "17:24",
+          "haltMins": 2,
+          "distanceKm": 929,
+          "platform": 1
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "18:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 977,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22304",
+      "name": "Guwahati–Howrah Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "14:15",
+          "haltMins": 0,
+          "distanceKm": 977,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "14:52",
+          "dep": "14:54",
+          "haltMins": 2,
+          "distanceKm": 929,
+          "platform": 2
+        },
+        {
+          "stationCode": "NBQ",
+          "arr": "16:16",
+          "dep": "16:19",
+          "haltMins": 3,
+          "distanceKm": 820,
+          "platform": 2
+        },
+        {
+          "stationCode": "NCB",
+          "arr": "18:04",
+          "dep": "18:06",
+          "haltMins": 2,
+          "distanceKm": 680,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "19:40",
+          "dep": "19:47",
+          "haltMins": 7,
+          "distanceKm": 554,
+          "platform": 2
+        },
+        {
+          "stationCode": "KNE",
+          "arr": "20:52",
+          "dep": "20:54",
+          "haltMins": 2,
+          "distanceKm": 467,
+          "platform": 2
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "22:40",
+          "dep": "22:45",
+          "haltMins": 5,
+          "distanceKm": 321,
+          "platform": 2
+        },
+        {
+          "stationCode": "BHP",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 2
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "01:30",
+          "dep": "01:32",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 2
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "02:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12041",
+      "name": "Howrah–Guwahati Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "18:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "19:52",
+          "dep": "19:54",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 3
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "21:18",
+          "dep": "21:20",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 1
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "22:50",
+          "dep": "22:55",
+          "haltMins": 5,
+          "distanceKm": 321,
+          "platform": 3
+        },
+        {
+          "stationCode": "BOE",
+          "arr": "00:05",
+          "dep": "00:07",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 1
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "01:58",
+          "dep": "02:06",
+          "haltMins": 8,
+          "distanceKm": 554,
+          "platform": 3
+        },
+        {
+          "stationCode": "DQG",
+          "arr": "02:56",
+          "dep": "02:58",
+          "haltMins": 2,
+          "distanceKm": 621,
+          "platform": 1
+        },
+        {
+          "stationCode": "NCB",
+          "arr": "03:45",
+          "dep": "03:47",
+          "haltMins": 2,
+          "distanceKm": 680,
+          "platform": 3
+        },
+        {
+          "stationCode": "KOJ",
+          "arr": "05:02",
+          "dep": "05:04",
+          "haltMins": 2,
+          "distanceKm": 780,
+          "platform": 1
+        },
+        {
+          "stationCode": "NBQ",
+          "arr": "05:35",
+          "dep": "05:38",
+          "haltMins": 3,
+          "distanceKm": 820,
+          "platform": 3
+        },
+        {
+          "stationCode": "BPRD",
+          "arr": "06:12",
+          "dep": "06:14",
+          "haltMins": 2,
+          "distanceKm": 865,
+          "platform": 1
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "07:02",
+          "dep": "07:04",
+          "haltMins": 2,
+          "distanceKm": 929,
+          "platform": 3
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "07:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 977,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12042",
+      "name": "Guwahati–Howrah Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "18:30",
+          "haltMins": 0,
+          "distanceKm": 977,
+          "platform": 4
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "19:10",
+          "dep": "19:12",
+          "haltMins": 2,
+          "distanceKm": 929,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPRD",
+          "arr": "20:00",
+          "dep": "20:02",
+          "haltMins": 2,
+          "distanceKm": 865,
+          "platform": 2
+        },
+        {
+          "stationCode": "NBQ",
+          "arr": "20:36",
+          "dep": "20:39",
+          "haltMins": 3,
+          "distanceKm": 820,
+          "platform": 4
+        },
+        {
+          "stationCode": "KOJ",
+          "arr": "21:10",
+          "dep": "21:12",
+          "haltMins": 2,
+          "distanceKm": 780,
+          "platform": 2
+        },
+        {
+          "stationCode": "NCB",
+          "arr": "22:28",
+          "dep": "22:30",
+          "haltMins": 2,
+          "distanceKm": 680,
+          "platform": 4
+        },
+        {
+          "stationCode": "DQG",
+          "arr": "23:16",
+          "dep": "23:18",
+          "haltMins": 2,
+          "distanceKm": 621,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "00:08",
+          "dep": "00:16",
+          "haltMins": 8,
+          "distanceKm": 554,
+          "platform": 4
+        },
+        {
+          "stationCode": "BOE",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 2
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "03:20",
+          "dep": "03:25",
+          "haltMins": 5,
+          "distanceKm": 321,
+          "platform": 4
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "04:56",
+          "dep": "04:58",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 2
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "06:24",
+          "dep": "06:26",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 4
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "07:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12345",
+      "name": "Howrah–Guwahati Saraighat Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "17:16",
+          "dep": "17:18",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 5
+        },
+        {
+          "stationCode": "BHP",
+          "arr": "17:58",
+          "dep": "18:00",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 3
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "18:50",
+          "dep": "18:52",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 3
+        },
+        {
+          "stationCode": "NFK",
+          "arr": "19:56",
+          "dep": "19:58",
+          "haltMins": 2,
+          "distanceKm": 286,
+          "platform": 1
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "20:30",
+          "dep": "20:40",
+          "haltMins": 10,
+          "distanceKm": 321,
+          "platform": 5
+        },
+        {
+          "stationCode": "BOE",
+          "arr": "21:54",
+          "dep": "21:56",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 3
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "23:55",
+          "dep": "00:05",
+          "haltMins": 10,
+          "distanceKm": 554,
+          "platform": 5
+        },
+        {
+          "stationCode": "DQG",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 621,
+          "platform": 3
+        },
+        {
+          "stationCode": "NCB",
+          "arr": "01:54",
+          "dep": "01:57",
+          "haltMins": 3,
+          "distanceKm": 680,
+          "platform": 5
+        },
+        {
+          "stationCode": "KOJ",
+          "arr": "03:22",
+          "dep": "03:24",
+          "haltMins": 2,
+          "distanceKm": 780,
+          "platform": 3
+        },
+        {
+          "stationCode": "BPRD",
+          "arr": "04:36",
+          "dep": "04:38",
+          "haltMins": 2,
+          "distanceKm": 865,
+          "platform": 3
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "06:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 977,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "15960",
+      "name": "Guwahati–Howrah Kamrup Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 977,
+          "platform": 6
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "17:08",
+          "dep": "17:10",
+          "haltMins": 2,
+          "distanceKm": 929,
+          "platform": 5
+        },
+        {
+          "stationCode": "BPRD",
+          "arr": "18:08",
+          "dep": "18:10",
+          "haltMins": 2,
+          "distanceKm": 865,
+          "platform": 4
+        },
+        {
+          "stationCode": "NBQ",
+          "arr": "18:52",
+          "dep": "18:56",
+          "haltMins": 4,
+          "distanceKm": 820,
+          "platform": 5
+        },
+        {
+          "stationCode": "KOJ",
+          "arr": "19:32",
+          "dep": "19:34",
+          "haltMins": 2,
+          "distanceKm": 780,
+          "platform": 4
+        },
+        {
+          "stationCode": "NCB",
+          "arr": "21:04",
+          "dep": "21:07",
+          "haltMins": 3,
+          "distanceKm": 680,
+          "platform": 6
+        },
+        {
+          "stationCode": "DQG",
+          "arr": "22:02",
+          "dep": "22:04",
+          "haltMins": 2,
+          "distanceKm": 621,
+          "platform": 4
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "23:05",
+          "dep": "23:15",
+          "haltMins": 10,
+          "distanceKm": 554,
+          "platform": 6
+        },
+        {
+          "stationCode": "KNE",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 467,
+          "platform": 3
+        },
+        {
+          "stationCode": "BOE",
+          "arr": "01:26",
+          "dep": "01:28",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 4
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "02:50",
+          "dep": "03:00",
+          "haltMins": 10,
+          "distanceKm": 321,
+          "platform": 6
+        },
+        {
+          "stationCode": "NFK",
+          "arr": "03:32",
+          "dep": "03:34",
+          "haltMins": 2,
+          "distanceKm": 286,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "04:42",
+          "dep": "04:44",
+          "haltMins": 2,
+          "distanceKm": 207,
+          "platform": 4
+        },
+        {
+          "stationCode": "BHP",
+          "arr": "05:36",
+          "dep": "05:38",
+          "haltMins": 2,
+          "distanceKm": 146,
+          "platform": 4
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "06:22",
+          "dep": "06:24",
+          "haltMins": 2,
+          "distanceKm": 95,
+          "platform": 6
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "07:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

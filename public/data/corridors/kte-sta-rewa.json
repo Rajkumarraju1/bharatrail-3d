@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "KTE-STA-REWA",
+    "name": "Katni Jn – Maihar – Satna Jn – Rewa Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 148,
+    "waypoints": [
+      {
+        "lat": 23.835,
+        "lng": 80.405,
+        "worldX": 602.36,
+        "worldY": 2.94,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.95,
+        "lng": 80.505,
+        "worldX": 645.23,
+        "worldY": 2.88,
+        "worldZ": -4818
+      },
+      {
+        "lat": 24.065,
+        "lng": 80.605,
+        "worldX": 688.1,
+        "worldY": 2.82,
+        "worldZ": -4868.6
+      },
+      {
+        "lat": 24.165,
+        "lng": 80.6815,
+        "worldX": 720.9,
+        "worldY": 2.75,
+        "worldZ": -4912.6
+      },
+      {
+        "lat": 24.265,
+        "lng": 80.758,
+        "worldX": 753.69,
+        "worldY": 2.69,
+        "worldZ": -4956.6
+      },
+      {
+        "lat": 24.33,
+        "lng": 80.78,
+        "worldX": 763.13,
+        "worldY": 2.63,
+        "worldZ": -4985.2
+      },
+      {
+        "lat": 24.395,
+        "lng": 80.802,
+        "worldX": 772.56,
+        "worldY": 2.56,
+        "worldZ": -5013.8
+      },
+      {
+        "lat": 24.486,
+        "lng": 80.817,
+        "worldX": 778.99,
+        "worldY": 2.48,
+        "worldZ": -5053.84
+      },
+      {
+        "lat": 24.577,
+        "lng": 80.832,
+        "worldX": 785.42,
+        "worldY": 2.38,
+        "worldZ": -5093.88
+      },
+      {
+        "lat": 24.5795,
+        "lng": 80.946,
+        "worldX": 834.29,
+        "worldY": 2.36,
+        "worldZ": -5094.98
+      },
+      {
+        "lat": 24.582,
+        "lng": 81.06,
+        "worldX": 883.17,
+        "worldY": 2.34,
+        "worldZ": -5096.08
+      },
+      {
+        "lat": 24.559,
+        "lng": 81.174,
+        "worldX": 932.04,
+        "worldY": 2.31,
+        "worldZ": -5085.96
+      },
+      {
+        "lat": 24.536,
+        "lng": 81.288,
+        "worldX": 980.92,
+        "worldY": 2.28,
+        "worldZ": -5075.84
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KTE",
+      "name": "Katni Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.835,
+      "lng": 80.405,
+      "elevationM": 392
+    },
+    {
+      "code": "AMD",
+      "name": "Amdara",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.065,
+      "lng": 80.605,
+      "elevationM": 376
+    },
+    {
+      "code": "MYR",
+      "name": "Maihar",
+      "distanceKm": 63,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.265,
+      "lng": 80.758,
+      "elevationM": 358
+    },
+    {
+      "code": "UHR",
+      "name": "Unchhera",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.395,
+      "lng": 80.802,
+      "elevationM": 342
+    },
+    {
+      "code": "STA",
+      "name": "Satna Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.577,
+      "lng": 80.832,
+      "elevationM": 318
+    },
+    {
+      "code": "HNT",
+      "name": "Hinauta Ramban",
+      "distanceKm": 122,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.582,
+      "lng": 81.06,
+      "elevationM": 312
+    },
+    {
+      "code": "REWA",
+      "name": "Rewa",
+      "distanceKm": 148,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.536,
+      "lng": 81.288,
+      "elevationM": 304
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "11703",
+      "name": "Rewa–Dr. Ambedkar Nagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "REWA",
+          "arr": "18:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11704",
+      "name": "Dr. Ambedkar Nagar–Rewa Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "REWA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 2
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "18:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11705",
+      "name": "Jabalpur–Rewa Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "REWA",
+          "arr": "02:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11706",
+      "name": "Rewa–Jabalpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "REWA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 2
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "02:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22189",
+      "name": "Rewa–Jabalpur Intercity SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KTE",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "REWA",
+          "arr": "02:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22190",
+      "name": "Jabalpur–Rewa Intercity SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "REWA",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 148,
+          "platform": 3
+        },
+        {
+          "stationCode": "KTE",
+          "arr": "02:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

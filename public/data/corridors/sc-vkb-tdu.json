@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "SC-VKB-TDU",
+    "name": "Secunderabad Jn – Vikarabad Jn – Tandur Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 113,
+    "waypoints": [
+      {
+        "lat": 17.4344,
+        "lng": 78.5013,
+        "worldX": -213.8,
+        "worldY": 4.02,
+        "worldZ": -1951.14
+      },
+      {
+        "lat": 17.4592,
+        "lng": 78.4096,
+        "worldX": -253.12,
+        "worldY": 4.12,
+        "worldZ": -1962.05
+      },
+      {
+        "lat": 17.484,
+        "lng": 78.318,
+        "worldX": -292.39,
+        "worldY": 4.21,
+        "worldZ": -1972.96
+      },
+      {
+        "lat": 17.47,
+        "lng": 78.223,
+        "worldX": -333.12,
+        "worldY": 4.35,
+        "worldZ": -1966.8
+      },
+      {
+        "lat": 17.456,
+        "lng": 78.128,
+        "worldX": -373.85,
+        "worldY": 4.48,
+        "worldZ": -1960.64
+      },
+      {
+        "lat": 17.397,
+        "lng": 78.0162,
+        "worldX": -421.78,
+        "worldY": 4.63,
+        "worldZ": -1934.68
+      },
+      {
+        "lat": 17.338,
+        "lng": 77.9044,
+        "worldX": -469.71,
+        "worldY": 4.79,
+        "worldZ": -1908.72
+      },
+      {
+        "lat": 17.315,
+        "lng": 77.8232,
+        "worldX": -504.52,
+        "worldY": 4.49,
+        "worldZ": -1898.6
+      },
+      {
+        "lat": 17.292,
+        "lng": 77.742,
+        "worldX": -539.33,
+        "worldY": 4.2,
+        "worldZ": -1888.48
+      },
+      {
+        "lat": 17.269,
+        "lng": 77.6585,
+        "worldX": -575.13,
+        "worldY": 3.79,
+        "worldZ": -1878.36
+      },
+      {
+        "lat": 17.246,
+        "lng": 77.575,
+        "worldX": -610.93,
+        "worldY": 3.39,
+        "worldZ": -1868.24
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SC",
+      "name": "Secunderabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 17.4344,
+      "lng": 78.5013,
+      "elevationM": 536
+    },
+    {
+      "code": "LPI",
+      "name": "Lingampalli",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.484,
+      "lng": 78.318,
+      "elevationM": 562
+    },
+    {
+      "code": "SKP",
+      "name": "Shankarpalli",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.456,
+      "lng": 78.128,
+      "elevationM": 598
+    },
+    {
+      "code": "VKB",
+      "name": "Vikarabad Junction",
+      "distanceKm": 72,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.338,
+      "lng": 77.9044,
+      "elevationM": 638
+    },
+    {
+      "code": "DRR",
+      "name": "Dharur",
+      "distanceKm": 92,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.292,
+      "lng": 77.742,
+      "elevationM": 560
+    },
+    {
+      "code": "TDU",
+      "name": "Tandur",
+      "distanceKm": 113,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.246,
+      "lng": 77.575,
+      "elevationM": 452
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17009",
+      "name": "Bidar–Hyderabad Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TDU",
+          "arr": "08:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 113,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17010",
+      "name": "Hyderabad–Bidar Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TDU",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 113,
+          "platform": 2
+        },
+        {
+          "stationCode": "SC",
+          "arr": "18:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17031",
+      "name": "CSMT Mumbai–Hyderabad Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TDU",
+          "arr": "01:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 113,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17032",
+      "name": "Hyderabad–CSMT Mumbai Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TDU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 113,
+          "platform": 2
+        },
+        {
+          "stationCode": "SC",
+          "arr": "01:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17029",
+      "name": "Vijapura–Hyderabad Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SC",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TDU",
+          "arr": "02:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 113,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17030",
+      "name": "Hyderabad–Vijapura Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TDU",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 113,
+          "platform": 4
+        },
+        {
+          "stationCode": "SC",
+          "arr": "02:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

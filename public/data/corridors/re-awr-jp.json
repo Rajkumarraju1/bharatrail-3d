@@ -1,0 +1,326 @@
+{
+  "corridor": {
+    "id": "RE-AWR-JP",
+    "name": "Rewari – Alwar – Bandikui – Dausa – Jaipur Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 225,
+    "waypoints": [
+      {
+        "lat": 28.199,
+        "lng": 76.612,
+        "worldX": -1023.79,
+        "worldY": 1.84,
+        "worldZ": -6687.56
+      },
+      {
+        "lat": 27.805,
+        "lng": 76.635,
+        "worldX": -1013.93,
+        "worldY": 2.01,
+        "worldZ": -6514.2
+      },
+      {
+        "lat": 27.553,
+        "lng": 76.612,
+        "worldX": -1023.79,
+        "worldY": 2.03,
+        "worldZ": -6403.32
+      },
+      {
+        "lat": 27.235,
+        "lng": 76.625,
+        "worldX": -1018.22,
+        "worldY": 2.36,
+        "worldZ": -6263.4
+      },
+      {
+        "lat": 27.053,
+        "lng": 76.572,
+        "worldX": -1040.94,
+        "worldY": 2.19,
+        "worldZ": -6183.32
+      },
+      {
+        "lat": 26.91,
+        "lng": 76.338,
+        "worldX": -1141.26,
+        "worldY": 2.49,
+        "worldZ": -6120.4
+      },
+      {
+        "lat": 26.905,
+        "lng": 76.22,
+        "worldX": -1191.85,
+        "worldY": 2.63,
+        "worldZ": -6118.2
+      },
+      {
+        "lat": 26.915,
+        "lng": 76.105,
+        "worldX": -1241.15,
+        "worldY": 2.81,
+        "worldZ": -6122.6
+      },
+      {
+        "lat": 26.89,
+        "lng": 75.825,
+        "worldX": -1361.19,
+        "worldY": 3.13,
+        "worldZ": -6111.6
+      },
+      {
+        "lat": 26.9196,
+        "lng": 75.7878,
+        "worldX": -1377.14,
+        "worldY": 3.23,
+        "worldZ": -6124.62
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RE",
+      "name": "Rewari Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 28.199,
+      "lng": 76.612,
+      "elevationM": 245
+    },
+    {
+      "code": "KHL",
+      "name": "Khairthal",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 27.805,
+      "lng": 76.635,
+      "elevationM": 268
+    },
+    {
+      "code": "AWR",
+      "name": "Alwar Junction",
+      "distanceKm": 75,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.553,
+      "lng": 76.612,
+      "elevationM": 271
+    },
+    {
+      "code": "RHG",
+      "name": "Rajgarh",
+      "distanceKm": 111,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 27.235,
+      "lng": 76.625,
+      "elevationM": 315
+    },
+    {
+      "code": "BKI",
+      "name": "Bandikui Junction",
+      "distanceKm": 135,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.053,
+      "lng": 76.572,
+      "elevationM": 292
+    },
+    {
+      "code": "DO",
+      "name": "Dausa",
+      "distanceKm": 164,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.91,
+      "lng": 76.338,
+      "elevationM": 332
+    },
+    {
+      "code": "BKR",
+      "name": "Bassi",
+      "distanceKm": 185,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.915,
+      "lng": 76.105,
+      "elevationM": 375
+    },
+    {
+      "code": "GTJT",
+      "name": "Getor Jagatpura",
+      "distanceKm": 205,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.89,
+      "lng": 75.825,
+      "elevationM": 418
+    },
+    {
+      "code": "JP",
+      "name": "Jaipur Junction",
+      "distanceKm": 225,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.9196,
+      "lng": 75.7878,
+      "elevationM": 431
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12479",
+      "name": "Jodhpur–Bandra Terminus Suryanagari SF Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "RE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JP",
+          "arr": "18:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12480",
+      "name": "Bandra Terminus–Jodhpur Suryanagari SF Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 2
+        },
+        {
+          "stationCode": "RE",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22421",
+      "name": "Delhi Sarai Rohilla–Jodhpur Salasar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RE",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JP",
+          "arr": "03:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22422",
+      "name": "Jodhpur–Delhi Sarai Rohilla Salasar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 2
+        },
+        {
+          "stationCode": "RE",
+          "arr": "03:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19717",
+      "name": "Jaipur–Daulatpur Chowk Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RE",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JP",
+          "arr": "03:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19718",
+      "name": "Daulatpur Chowk–Jaipur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 225,
+          "platform": 4
+        },
+        {
+          "stationCode": "RE",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "GNT-NDL-DHNE",
+    "name": "Guntur – Nandyal – Dhone Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 302,
+    "waypoints": [
+      {
+        "lat": 16.3008,
+        "lng": 80.4428,
+        "worldX": 618.56,
+        "worldY": 0.24,
+        "worldZ": -1452.35
+      },
+      {
+        "lat": 16.2355,
+        "lng": 80.0485,
+        "worldX": 449.52,
+        "worldY": 0.43,
+        "worldZ": -1423.62
+      },
+      {
+        "lat": 16.0515,
+        "lng": 79.7385,
+        "worldX": 316.61,
+        "worldY": 0.7,
+        "worldZ": -1342.66
+      },
+      {
+        "lat": 15.8445,
+        "lng": 79.4845,
+        "worldX": 207.72,
+        "worldY": 1.03,
+        "worldZ": -1251.58
+      },
+      {
+        "lat": 15.7365,
+        "lng": 79.2715,
+        "worldX": 116.4,
+        "worldY": 1.21,
+        "worldZ": -1204.06
+      },
+      {
+        "lat": 15.5815,
+        "lng": 79.1115,
+        "worldX": 47.8,
+        "worldY": 1.39,
+        "worldZ": -1135.86
+      },
+      {
+        "lat": 15.3745,
+        "lng": 78.9215,
+        "worldX": -33.65,
+        "worldY": 1.92,
+        "worldZ": -1044.78
+      },
+      {
+        "lat": 15.4775,
+        "lng": 78.4835,
+        "worldX": -221.44,
+        "worldY": 1.59,
+        "worldZ": -1090.1
+      },
+      {
+        "lat": 15.4515,
+        "lng": 78.1645,
+        "worldX": -358.2,
+        "worldY": 2.59,
+        "worldZ": -1078.66
+      },
+      {
+        "lat": 15.3948,
+        "lng": 77.8732,
+        "worldX": -483.08,
+        "worldY": 3.28,
+        "worldZ": -1053.71
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GNT",
+      "name": "Guntur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 16.3008,
+      "lng": 80.4428,
+      "elevationM": 32
+    },
+    {
+      "code": "NRT",
+      "name": "Narasaraopet",
+      "distanceKm": 45,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.2355,
+      "lng": 80.0485,
+      "elevationM": 58
+    },
+    {
+      "code": "VKN",
+      "name": "Vinukonda",
+      "distanceKm": 85,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.0515,
+      "lng": 79.7385,
+      "elevationM": 94
+    },
+    {
+      "code": "DKD",
+      "name": "Donakonda",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.8445,
+      "lng": 79.4845,
+      "elevationM": 138
+    },
+    {
+      "code": "MRK",
+      "name": "Markapur Road",
+      "distanceKm": 136,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.7365,
+      "lng": 79.2715,
+      "elevationM": 162
+    },
+    {
+      "code": "CBM",
+      "name": "Cumbum",
+      "distanceKm": 162,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.5815,
+      "lng": 79.1115,
+      "elevationM": 185
+    },
+    {
+      "code": "GDD",
+      "name": "Giddalur",
+      "distanceKm": 196,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.3745,
+      "lng": 78.9215,
+      "elevationM": 256
+    },
+    {
+      "code": "NDL",
+      "name": "Nandyal Junction",
+      "distanceKm": 226,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.4775,
+      "lng": 78.4835,
+      "elevationM": 212
+    },
+    {
+      "code": "BMH",
+      "name": "Betamcherla",
+      "distanceKm": 266,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4515,
+      "lng": 78.1645,
+      "elevationM": 345
+    },
+    {
+      "code": "DHNE",
+      "name": "Dhone Junction",
+      "distanceKm": 302,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.3948,
+      "lng": 77.8732,
+      "elevationM": 438
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17225",
+      "name": "Vijayawada–Hubballi Amaravati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GNT",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DHNE",
+          "arr": "08:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 302,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17226",
+      "name": "Hubballi–Vijayawada Amaravati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHNE",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 302,
+          "platform": 2
+        },
+        {
+          "stationCode": "GNT",
+          "arr": "19:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17211",
+      "name": "Machilipatnam–Yesvantpur Kondaveedu Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GNT",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DHNE",
+          "arr": "03:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 302,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17212",
+      "name": "Yesvantpur–Machilipatnam Kondaveedu Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DHNE",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 302,
+          "platform": 4
+        },
+        {
+          "stationCode": "GNT",
+          "arr": "03:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "57271",
+      "name": "Vijayawada–Dhone Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GNT",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "DHNE",
+          "arr": "03:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 302,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "57272",
+      "name": "Dhone–Vijayawada Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DHNE",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 302,
+          "platform": 2
+        },
+        {
+          "stationCode": "GNT",
+          "arr": "03:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

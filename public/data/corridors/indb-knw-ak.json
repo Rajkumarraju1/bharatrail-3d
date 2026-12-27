@@ -1,0 +1,362 @@
+{
+  "corridor": {
+    "id": "INDB-KNW-AK",
+    "name": "Indore – Dr. Ambedkar Nagar – Khandwa – Akot – Akola Corridor",
+    "zones": [
+      "WR",
+      "SCR",
+      "CR"
+    ],
+    "totalDistanceKm": 306,
+    "waypoints": [
+      {
+        "lat": 22.7176,
+        "lng": 75.8698,
+        "worldX": -1341.99,
+        "worldY": 4.15,
+        "worldZ": -4275.74
+      },
+      {
+        "lat": 22.555,
+        "lng": 75.765,
+        "worldX": -1386.92,
+        "worldY": 4.2,
+        "worldZ": -4204.2
+      },
+      {
+        "lat": 22.46,
+        "lng": 75.84,
+        "worldX": -1354.76,
+        "worldY": 3.15,
+        "worldZ": -4162.4
+      },
+      {
+        "lat": 22.39,
+        "lng": 75.95,
+        "worldX": -1307.6,
+        "worldY": 2.1,
+        "worldZ": -4131.6
+      },
+      {
+        "lat": 22.24,
+        "lng": 76.08,
+        "worldX": -1251.87,
+        "worldY": 1.46,
+        "worldZ": -4065.6
+      },
+      {
+        "lat": 22.17,
+        "lng": 76.07,
+        "worldX": -1256.16,
+        "worldY": 1.36,
+        "worldZ": -4034.8
+      },
+      {
+        "lat": 22.02,
+        "lng": 76.22,
+        "worldX": -1191.85,
+        "worldY": 1.91,
+        "worldZ": -3968.8
+      },
+      {
+        "lat": 21.8256,
+        "lng": 76.3526,
+        "worldX": -1135,
+        "worldY": 2.35,
+        "worldZ": -3883.26
+      },
+      {
+        "lat": 21.48,
+        "lng": 76.48,
+        "worldX": -1080.38,
+        "worldY": 2.81,
+        "worldZ": -3731.2
+      },
+      {
+        "lat": 21.18,
+        "lng": 76.72,
+        "worldX": -977.49,
+        "worldY": 2.56,
+        "worldZ": -3599.2
+      },
+      {
+        "lat": 21.095,
+        "lng": 77.055,
+        "worldX": -833.87,
+        "worldY": 2.36,
+        "worldZ": -3561.8
+      },
+      {
+        "lat": 20.7069,
+        "lng": 77.0079,
+        "worldX": -854.06,
+        "worldY": 2.11,
+        "worldZ": -3391.04
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "INDB",
+      "name": "Indore Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7176,
+      "lng": 75.8698,
+      "elevationM": 553
+    },
+    {
+      "code": "MHOW",
+      "name": "Dr. Ambedkar Nagar (Mhow)",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.555,
+      "lng": 75.765,
+      "elevationM": 560
+    },
+    {
+      "code": "MUK",
+      "name": "Mukhtiara Balwada",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.39,
+      "lng": 75.95,
+      "elevationM": 280
+    },
+    {
+      "code": "OM",
+      "name": "Omkareshwar Road",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.24,
+      "lng": 76.08,
+      "elevationM": 195
+    },
+    {
+      "code": "SNW",
+      "name": "Sanawad",
+      "distanceKm": 80,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.17,
+      "lng": 76.07,
+      "elevationM": 182
+    },
+    {
+      "code": "NMK",
+      "name": "Nimar Kheri",
+      "distanceKm": 100,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.02,
+      "lng": 76.22,
+      "elevationM": 255
+    },
+    {
+      "code": "KNW",
+      "name": "Khandwa Junction",
+      "distanceKm": 126,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8256,
+      "lng": 76.3526,
+      "elevationM": 313
+    },
+    {
+      "code": "AMLK",
+      "name": "Amlakhurd",
+      "distanceKm": 175,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.48,
+      "lng": 76.48,
+      "elevationM": 375
+    },
+    {
+      "code": "HIW",
+      "name": "Hiwarkhed",
+      "distanceKm": 222,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.18,
+      "lng": 76.72,
+      "elevationM": 342
+    },
+    {
+      "code": "AKOT",
+      "name": "Akot",
+      "distanceKm": 260,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.095,
+      "lng": 77.055,
+      "elevationM": 315
+    },
+    {
+      "code": "AK",
+      "name": "Akola Junction",
+      "distanceKm": 306,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.7069,
+      "lng": 77.0079,
+      "elevationM": 282
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19315",
+      "name": "Lingampalli–Indore Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AK",
+          "arr": "20:38",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 306,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19316",
+      "name": "Indore–Lingampalli Humsafar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AK",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 306,
+          "platform": 2
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "20:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19321",
+      "name": "Indore–Patna Rajendra Nagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AK",
+          "arr": "04:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 306,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19322",
+      "name": "Patna Rajendra Nagar–Indore Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AK",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 306,
+          "platform": 2
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "04:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "20915",
+      "name": "Lingampalli–Indore Weekly SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "AK",
+          "arr": "05:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 306,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "20916",
+      "name": "Indore–Lingampalli Weekly SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AK",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 306,
+          "platform": 4
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "05:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

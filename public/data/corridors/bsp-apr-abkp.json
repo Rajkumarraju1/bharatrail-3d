@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "BSP-APR-ABKP",
+    "name": "Bilaspur Jn – Pendra Road – Anuppur Jn – Ambikapur Corridor",
+    "zones": [
+      "SECR"
+    ],
+    "totalDistanceKm": 322,
+    "waypoints": [
+      {
+        "lat": 22.0626,
+        "lng": 82.1642,
+        "worldX": 1356.56,
+        "worldY": 1.96,
+        "worldZ": -3987.54
+      },
+      {
+        "lat": 22.305,
+        "lng": 82.035,
+        "worldX": 1301.17,
+        "worldY": 2.34,
+        "worldZ": -4094.2
+      },
+      {
+        "lat": 22.465,
+        "lng": 81.995,
+        "worldX": 1284.02,
+        "worldY": 2.98,
+        "worldZ": -4164.6
+      },
+      {
+        "lat": 22.772,
+        "lng": 81.945,
+        "worldX": 1262.59,
+        "worldY": 4.63,
+        "worldZ": -4299.68
+      },
+      {
+        "lat": 23.105,
+        "lng": 81.692,
+        "worldX": 1154.12,
+        "worldY": 3.78,
+        "worldZ": -4446.2
+      },
+      {
+        "lat": 23.185,
+        "lng": 81.725,
+        "worldX": 1168.27,
+        "worldY": 3.82,
+        "worldZ": -4481.4
+      },
+      {
+        "lat": 23.205,
+        "lng": 81.965,
+        "worldX": 1271.16,
+        "worldY": 3.88,
+        "worldZ": -4490.2
+      },
+      {
+        "lat": 23.265,
+        "lng": 82.118,
+        "worldX": 1336.76,
+        "worldY": 4.11,
+        "worldZ": -4516.6
+      },
+      {
+        "lat": 23.255,
+        "lng": 82.558,
+        "worldX": 1525.4,
+        "worldY": 4.06,
+        "worldZ": -4512.2
+      },
+      {
+        "lat": 23.175,
+        "lng": 82.978,
+        "worldX": 1705.46,
+        "worldY": 4.21,
+        "worldZ": -4477
+      },
+      {
+        "lat": 23.122,
+        "lng": 83.195,
+        "worldX": 1798.49,
+        "worldY": 4.56,
+        "worldZ": -4453.68
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BSP",
+      "name": "Bilaspur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.0626,
+      "lng": 82.1642,
+      "elevationM": 262
+    },
+    {
+      "code": "KGB",
+      "name": "Kargi Road",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.305,
+      "lng": 82.035,
+      "elevationM": 312
+    },
+    {
+      "code": "BGS",
+      "name": "Belgahna",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.465,
+      "lng": 81.995,
+      "elevationM": 398
+    },
+    {
+      "code": "PND",
+      "name": "Pendra Road",
+      "distanceKm": 101,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.772,
+      "lng": 81.945,
+      "elevationM": 618
+    },
+    {
+      "code": "APR",
+      "name": "Anuppur Junction",
+      "distanceKm": 151,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.105,
+      "lng": 81.692,
+      "elevationM": 504
+    },
+    {
+      "code": "KTMA",
+      "name": "Kotma",
+      "distanceKm": 184,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.205,
+      "lng": 81.965,
+      "elevationM": 518
+    },
+    {
+      "code": "BJRI",
+      "name": "Bijuri",
+      "distanceKm": 209,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 23.265,
+      "lng": 82.118,
+      "elevationM": 548
+    },
+    {
+      "code": "BRS",
+      "name": "Baikunthpur Road",
+      "distanceKm": 259,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.255,
+      "lng": 82.558,
+      "elevationM": 542
+    },
+    {
+      "code": "BJO",
+      "name": "Bishrampur",
+      "distanceKm": 302,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.175,
+      "lng": 82.978,
+      "elevationM": 562
+    },
+    {
+      "code": "ABKP",
+      "name": "Ambikapur",
+      "distanceKm": 322,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.122,
+      "lng": 83.195,
+      "elevationM": 608
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18241",
+      "name": "Durg–Ambikapur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ABKP",
+          "arr": "20:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 322,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18242",
+      "name": "Ambikapur–Durg Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ABKP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 322,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "21:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11265",
+      "name": "Jabalpur–Ambikapur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ABKP",
+          "arr": "04:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 322,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11266",
+      "name": "Ambikapur–Jabalpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ABKP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 322,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "04:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18235",
+      "name": "Bhopal–Bilaspur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ABKP",
+          "arr": "05:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 322,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18236",
+      "name": "Bilaspur–Bhopal Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ABKP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 322,
+          "platform": 3
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "05:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "corridor": {
+    "id": "JBP-NDLS",
+    "name": "Jabalpur – New Delhi Corridor",
+    "zones": [
+      "WCR",
+      "NCR",
+      "NR"
+    ],
+    "totalDistanceKm": 829,
+    "waypoints": [
+      {
+        "lat": 23.1656,
+        "lng": 79.951,
+        "worldX": 407.72,
+        "worldY": 3.09,
+        "worldZ": -4472.86
+      },
+      {
+        "lat": 23.8358,
+        "lng": 80.3885,
+        "worldX": 595.28,
+        "worldY": 2.94,
+        "worldZ": -4767.75
+      },
+      {
+        "lat": 23.8342,
+        "lng": 79.4422,
+        "worldX": 189.58,
+        "worldY": 2.77,
+        "worldZ": -4767.05
+      },
+      {
+        "lat": 23.8482,
+        "lng": 78.738,
+        "worldX": -112.33,
+        "worldY": 3.93,
+        "worldZ": -4773.21
+      },
+      {
+        "lat": 24.1844,
+        "lng": 78.2031,
+        "worldX": -341.65,
+        "worldY": 3.09,
+        "worldZ": -4921.14
+      },
+      {
+        "lat": 24.6881,
+        "lng": 78.4142,
+        "worldX": -251.15,
+        "worldY": 2.56,
+        "worldZ": -5142.76
+      },
+      {
+        "lat": 25.4484,
+        "lng": 78.5567,
+        "worldX": -190.05,
+        "worldY": 2.13,
+        "worldZ": -5477.3
+      },
+      {
+        "lat": 26.2183,
+        "lng": 78.1828,
+        "worldX": -350.35,
+        "worldY": 1.59,
+        "worldZ": -5816.05
+      },
+      {
+        "lat": 27.1591,
+        "lng": 77.9899,
+        "worldX": -433.05,
+        "worldY": 1.28,
+        "worldZ": -6230
+      },
+      {
+        "lat": 27.4793,
+        "lng": 77.6736,
+        "worldX": -568.66,
+        "worldY": 1.3,
+        "worldZ": -6370.89
+      },
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JBP",
+      "name": "Jabalpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1656,
+      "lng": 79.951,
+      "elevationM": 412
+    },
+    {
+      "code": "KMZ",
+      "name": "Katni Murwara",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.8358,
+      "lng": 80.3885,
+      "elevationM": 392
+    },
+    {
+      "code": "DMO",
+      "name": "Damoh",
+      "distanceKm": 200,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.8342,
+      "lng": 79.4422,
+      "elevationM": 369
+    },
+    {
+      "code": "SGO",
+      "name": "Saugor",
+      "distanceKm": 278,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.8482,
+      "lng": 78.738,
+      "elevationM": 524
+    },
+    {
+      "code": "BINA",
+      "name": "Bina Junction",
+      "distanceKm": 353,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.1844,
+      "lng": 78.2031,
+      "elevationM": 412
+    },
+    {
+      "code": "LAR",
+      "name": "Lalitpur Junction",
+      "distanceKm": 416,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.6881,
+      "lng": 78.4142,
+      "elevationM": 341
+    },
+    {
+      "code": "VGLJ",
+      "name": "Virangana Lakshmibai Jhansi",
+      "distanceKm": 505,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4484,
+      "lng": 78.5567,
+      "elevationM": 284
+    },
+    {
+      "code": "GWL",
+      "name": "Gwalior Junction",
+      "distanceKm": 602,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.2183,
+      "lng": 78.1828,
+      "elevationM": 212
+    },
+    {
+      "code": "AGC",
+      "name": "Agra Cantt",
+      "distanceKm": 720,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 27.1591,
+      "lng": 77.9899,
+      "elevationM": 171
+    },
+    {
+      "code": "MTJ",
+      "name": "Mathura Junction",
+      "distanceKm": 774,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 27.4793,
+      "lng": 77.6736,
+      "elevationM": 174
+    },
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 829,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20173",
+      "name": "Jabalpur–New Delhi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "JBP", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KMZ", "arr": "06:35", "dep": "06:38", "haltMins": 3, "distanceKm": 91, "platform": 1 },
+        { "stationCode": "BINA", "arr": "09:20", "dep": "09:23", "haltMins": 3, "distanceKm": 353, "platform": 1 },
+        { "stationCode": "VGLJ", "arr": "11:00", "dep": "11:05", "haltMins": 5, "distanceKm": 505, "platform": 1 },
+        { "stationCode": "GWL", "arr": "12:02", "dep": "12:05", "haltMins": 3, "distanceKm": 602, "platform": 1 },
+        { "stationCode": "AGC", "arr": "13:18", "dep": "13:20", "haltMins": 2, "distanceKm": 720, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "14:40", "dep": null, "haltMins": 0, "distanceKm": 829, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20174",
+      "name": "New Delhi–Jabalpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "15:25", "haltMins": 0, "distanceKm": 829, "platform": 2 },
+        { "stationCode": "AGC", "arr": "17:02", "dep": "17:04", "haltMins": 2, "distanceKm": 720, "platform": 2 },
+        { "stationCode": "GWL", "arr": "18:18", "dep": "18:21", "haltMins": 3, "distanceKm": 602, "platform": 2 },
+        { "stationCode": "VGLJ", "arr": "19:20", "dep": "19:25", "haltMins": 5, "distanceKm": 505, "platform": 2 },
+        { "stationCode": "BINA", "arr": "21:05", "dep": "21:08", "haltMins": 3, "distanceKm": 353, "platform": 2 },
+        { "stationCode": "KMZ", "arr": "23:45", "dep": "23:48", "haltMins": 3, "distanceKm": 91, "platform": 2 },
+        { "stationCode": "JBP", "arr": "00:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12059",
+      "name": "Jabalpur–New Delhi Jan Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "JBP", "arr": null, "dep": "14:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "SGO", "arr": "17:45", "dep": "17:48", "haltMins": 3, "distanceKm": 278, "platform": 1 },
+        { "stationCode": "BINA", "arr": "18:50", "dep": "18:55", "haltMins": 5, "distanceKm": 353, "platform": 3 },
+        { "stationCode": "LAR", "arr": "19:45", "dep": "19:47", "haltMins": 2, "distanceKm": 416, "platform": 1 },
+        { "stationCode": "VGLJ", "arr": "21:05", "dep": "21:10", "haltMins": 5, "distanceKm": 505, "platform": 3 },
+        { "stationCode": "AGC", "arr": "23:55", "dep": "23:58", "haltMins": 3, "distanceKm": 720, "platform": 3 },
+        { "stationCode": "MTJ", "arr": "00:38", "dep": "00:40", "haltMins": 2, "distanceKm": 774, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "01:55", "dep": null, "haltMins": 0, "distanceKm": 829, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "22181",
+      "name": "Jabalpur–New Delhi Gondwana Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "JBP", "arr": null, "dep": "15:30", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "KMZ", "arr": "16:45", "dep": "16:50", "haltMins": 5, "distanceKm": 91, "platform": 3 },
+        { "stationCode": "DMO", "arr": "18:20", "dep": "18:22", "haltMins": 2, "distanceKm": 200, "platform": 1 },
+        { "stationCode": "SGO", "arr": "19:25", "dep": "19:28", "haltMins": 3, "distanceKm": 278, "platform": 2 },
+        { "stationCode": "BINA", "arr": "20:40", "dep": "20:45", "haltMins": 5, "distanceKm": 353, "platform": 4 },
+        { "stationCode": "LAR", "arr": "21:40", "dep": "21:42", "haltMins": 2, "distanceKm": 416, "platform": 2 },
+        { "stationCode": "VGLJ", "arr": "23:10", "dep": "23:20", "haltMins": 10, "distanceKm": 505, "platform": 4 },
+        { "stationCode": "AGC", "arr": "02:15", "dep": "02:20", "haltMins": 5, "distanceKm": 720, "platform": 4 },
+        { "stationCode": "MTJ", "arr": "03:05", "dep": "03:07", "haltMins": 2, "distanceKm": 774, "platform": 2 },
+        { "stationCode": "NDLS", "arr": "04:30", "dep": null, "haltMins": 0, "distanceKm": 829, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12192",
+      "name": "Jabalpur–New Delhi Shridham SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "JBP", "arr": null, "dep": "17:45", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "KMZ", "arr": "19:00", "dep": "19:05", "haltMins": 5, "distanceKm": 91, "platform": 4 },
+        { "stationCode": "DMO", "arr": "20:35", "dep": "20:37", "haltMins": 2, "distanceKm": 200, "platform": 2 },
+        { "stationCode": "SGO", "arr": "21:42", "dep": "21:45", "haltMins": 3, "distanceKm": 278, "platform": 3 },
+        { "stationCode": "BINA", "arr": "23:05", "dep": "23:10", "haltMins": 5, "distanceKm": 353, "platform": 5 },
+        { "stationCode": "LAR", "arr": "00:05", "dep": "00:07", "haltMins": 2, "distanceKm": 416, "platform": 3 },
+        { "stationCode": "VGLJ", "arr": "01:30", "dep": "01:40", "haltMins": 10, "distanceKm": 505, "platform": 5 },
+        { "stationCode": "GWL", "arr": "03:05", "dep": "03:10", "haltMins": 5, "distanceKm": 602, "platform": 3 },
+        { "stationCode": "AGC", "arr": "04:55", "dep": "05:00", "haltMins": 5, "distanceKm": 720, "platform": 5 },
+        { "stationCode": "MTJ", "arr": "05:45", "dep": "05:48", "haltMins": 3, "distanceKm": 774, "platform": 3 },
+        { "stationCode": "NDLS", "arr": "07:20", "dep": null, "haltMins": 0, "distanceKm": 829, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12191",
+      "name": "New Delhi–Jabalpur Shridham SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "18:15", "haltMins": 0, "distanceKm": 829, "platform": 6 },
+        { "stationCode": "MTJ", "arr": "19:35", "dep": "19:38", "haltMins": 3, "distanceKm": 774, "platform": 4 },
+        { "stationCode": "AGC", "arr": "20:25", "dep": "20:30", "haltMins": 5, "distanceKm": 720, "platform": 6 },
+        { "stationCode": "GWL", "arr": "22:12", "dep": "22:17", "haltMins": 5, "distanceKm": 602, "platform": 4 },
+        { "stationCode": "VGLJ", "arr": "23:45", "dep": "23:55", "haltMins": 10, "distanceKm": 505, "platform": 6 },
+        { "stationCode": "LAR", "arr": "01:12", "dep": "01:14", "haltMins": 2, "distanceKm": 416, "platform": 4 },
+        { "stationCode": "BINA", "arr": "02:20", "dep": "02:25", "haltMins": 5, "distanceKm": 353, "platform": 6 },
+        { "stationCode": "SGO", "arr": "03:35", "dep": "03:38", "haltMins": 3, "distanceKm": 278, "platform": 4 },
+        { "stationCode": "DMO", "arr": "04:42", "dep": "04:44", "haltMins": 2, "distanceKm": 200, "platform": 3 },
+        { "stationCode": "KMZ", "arr": "06:15", "dep": "06:20", "haltMins": 5, "distanceKm": 91, "platform": 5 },
+        { "stationCode": "JBP", "arr": "07:50", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

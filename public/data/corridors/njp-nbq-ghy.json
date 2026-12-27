@@ -1,0 +1,401 @@
+{
+  "corridor": {
+    "id": "NJP-NBQ-GHY",
+    "name": "New Jalpaiguri – New Cooch Behar – New Bongaigaon – Goalpara – Guwahati Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 425,
+    "waypoints": [
+      {
+        "lat": 26.6836,
+        "lng": 88.4437,
+        "worldX": 4048.73,
+        "worldY": 0.89,
+        "worldZ": -6020.78
+      },
+      {
+        "lat": 26.575,
+        "lng": 88.685,
+        "worldX": 4152.18,
+        "worldY": 0.67,
+        "worldZ": -5973
+      },
+      {
+        "lat": 26.5825,
+        "lng": 88.9182,
+        "worldX": 4252.16,
+        "worldY": 0.65,
+        "worldZ": -5976.3
+      },
+      {
+        "lat": 26.52,
+        "lng": 89.2,
+        "worldX": 4372.97,
+        "worldY": 0.48,
+        "worldZ": -5948.8
+      },
+      {
+        "lat": 26.3228,
+        "lng": 89.4526,
+        "worldX": 4481.27,
+        "worldY": 0.34,
+        "worldZ": -5862.03
+      },
+      {
+        "lat": 26.305,
+        "lng": 89.58,
+        "worldX": 4535.89,
+        "worldY": 0.33,
+        "worldZ": -5854.2
+      },
+      {
+        "lat": 26.315,
+        "lng": 89.7,
+        "worldX": 4587.33,
+        "worldY": 0.34,
+        "worldZ": -5858.6
+      },
+      {
+        "lat": 26.37,
+        "lng": 90.06,
+        "worldX": 4741.67,
+        "worldY": 0.32,
+        "worldZ": -5882.8
+      },
+      {
+        "lat": 26.4041,
+        "lng": 90.2683,
+        "worldX": 4830.98,
+        "worldY": 0.35,
+        "worldZ": -5897.8
+      },
+      {
+        "lat": 26.4697,
+        "lng": 90.5435,
+        "worldX": 4948.96,
+        "worldY": 0.43,
+        "worldZ": -5926.67
+      },
+      {
+        "lat": 26.32,
+        "lng": 90.59,
+        "worldX": 4968.9,
+        "worldY": 0.36,
+        "worldZ": -5860.8
+      },
+      {
+        "lat": 26.16,
+        "lng": 90.62,
+        "worldX": 4981.76,
+        "worldY": 0.28,
+        "worldZ": -5790.4
+      },
+      {
+        "lat": 26.01,
+        "lng": 90.84,
+        "worldX": 5076.08,
+        "worldY": 0.34,
+        "worldZ": -5724.4
+      },
+      {
+        "lat": 26.04,
+        "lng": 91.38,
+        "worldX": 5307.59,
+        "worldY": 0.38,
+        "worldZ": -5737.6
+      },
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NJP",
+      "name": "New Jalpaiguri Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.6836,
+      "lng": 88.4437,
+      "elevationM": 118
+    },
+    {
+      "code": "JPE",
+      "name": "Jalpaiguri Road",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.575,
+      "lng": 88.685,
+      "elevationM": 89
+    },
+    {
+      "code": "DQG",
+      "name": "Dhupguri",
+      "distanceKm": 65,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.5825,
+      "lng": 88.9182,
+      "elevationM": 86
+    },
+    {
+      "code": "FLC",
+      "name": "Falakata",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.52,
+      "lng": 89.2,
+      "elevationM": 64
+    },
+    {
+      "code": "NCB",
+      "name": "New Cooch Behar",
+      "distanceKm": 126,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.3228,
+      "lng": 89.4526,
+      "elevationM": 46
+    },
+    {
+      "code": "TOF",
+      "name": "Tufanganj",
+      "distanceKm": 152,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.315,
+      "lng": 89.7,
+      "elevationM": 45
+    },
+    {
+      "code": "FKM",
+      "name": "Fakiragram Junction",
+      "distanceKm": 187,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.37,
+      "lng": 90.06,
+      "elevationM": 42
+    },
+    {
+      "code": "KOJ",
+      "name": "Kokrajhar",
+      "distanceKm": 220,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.4041,
+      "lng": 90.2683,
+      "elevationM": 47
+    },
+    {
+      "code": "NBQ",
+      "name": "New Bongaigaon Junction",
+      "distanceKm": 250,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4697,
+      "lng": 90.5435,
+      "elevationM": 58
+    },
+    {
+      "code": "GLPT",
+      "name": "Goalpara Town",
+      "distanceKm": 302,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.16,
+      "lng": 90.62,
+      "elevationM": 38
+    },
+    {
+      "code": "DDNI",
+      "name": "Dudhnoi",
+      "distanceKm": 334,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.01,
+      "lng": 90.84,
+      "elevationM": 45
+    },
+    {
+      "code": "CYN",
+      "name": "Chhaygaon",
+      "distanceKm": 388,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.04,
+      "lng": 91.38,
+      "elevationM": 50
+    },
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 425,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22503",
+      "name": "Kanniyakumari–Dibrugarh Vivek SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "22:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 425,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22504",
+      "name": "Dibrugarh–Kanniyakumari Vivek SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 425,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "22:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12515",
+      "name": "Coimbatore–Silchar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "06:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 425,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12516",
+      "name": "Silchar–Coimbatore SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 425,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "06:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22511",
+      "name": "LTT–Kamakhya Karmabhoomi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "07:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 425,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22512",
+      "name": "Kamakhya–LTT Karmabhoomi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 425,
+          "platform": 4
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "07:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

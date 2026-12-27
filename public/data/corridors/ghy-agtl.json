@@ -1,0 +1,641 @@
+{
+  "corridor": {
+    "id": "GHY-AGTL",
+    "name": "Guwahati – Agartala Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 549,
+    "waypoints": [
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      },
+      {
+        "lat": 26.1135,
+        "lng": 92.1862,
+        "worldX": 5653.22,
+        "worldY": 0.46,
+        "worldZ": -5769.94
+      },
+      {
+        "lat": 26.2089,
+        "lng": 92.5173,
+        "worldX": 5795.18,
+        "worldY": 0.5,
+        "worldZ": -5811.92
+      },
+      {
+        "lat": 26.0044,
+        "lng": 92.8511,
+        "worldX": 5938.28,
+        "worldY": 0.61,
+        "worldZ": -5721.94
+      },
+      {
+        "lat": 25.7524,
+        "lng": 93.1731,
+        "worldX": 6076.33,
+        "worldY": 1.03,
+        "worldZ": -5611.06
+      },
+      {
+        "lat": 25.1711,
+        "lng": 93.0205,
+        "worldX": 6010.91,
+        "worldY": 5.1,
+        "worldZ": -5355.28
+      },
+      {
+        "lat": 24.8644,
+        "lng": 92.5964,
+        "worldX": 5829.09,
+        "worldY": 0.16,
+        "worldZ": -5220.34
+      },
+      {
+        "lat": 24.3747,
+        "lng": 92.1642,
+        "worldX": 5643.79,
+        "worldY": 0.18,
+        "worldZ": -5004.87
+      },
+      {
+        "lat": 24.1619,
+        "lng": 92.0439,
+        "worldX": 5592.22,
+        "worldY": 0.26,
+        "worldZ": -4911.24
+      },
+      {
+        "lat": 23.9278,
+        "lng": 91.8551,
+        "worldX": 5511.27,
+        "worldY": 0.49,
+        "worldZ": -4808.23
+      },
+      {
+        "lat": 23.7972,
+        "lng": 91.2782,
+        "worldX": 5263.94,
+        "worldY": 0.11,
+        "worldZ": -4750.77
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    },
+    {
+      "code": "JID",
+      "name": "Jagi Road",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.1135,
+      "lng": 92.1862,
+      "elevationM": 62
+    },
+    {
+      "code": "CPK",
+      "name": "Chaparmukh Junction",
+      "distanceKm": 90,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.2089,
+      "lng": 92.5173,
+      "elevationM": 67
+    },
+    {
+      "code": "HJI",
+      "name": "Hojai",
+      "distanceKm": 136,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.0044,
+      "lng": 92.8511,
+      "elevationM": 82
+    },
+    {
+      "code": "LMG",
+      "name": "Lumding Junction",
+      "distanceKm": 181,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7524,
+      "lng": 93.1731,
+      "elevationM": 138
+    },
+    {
+      "code": "NHLG",
+      "name": "New Haflong",
+      "distanceKm": 279,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.1711,
+      "lng": 93.0205,
+      "elevationM": 680
+    },
+    {
+      "code": "BPB",
+      "name": "Badarpur Junction",
+      "distanceKm": 347,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.8644,
+      "lng": 92.5964,
+      "elevationM": 21
+    },
+    {
+      "code": "DMR",
+      "name": "Dharmanagar",
+      "distanceKm": 411,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 24.3747,
+      "lng": 92.1642,
+      "elevationM": 24
+    },
+    {
+      "code": "KUGT",
+      "name": "Kumarghat",
+      "distanceKm": 438,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.1619,
+      "lng": 92.0439,
+      "elevationM": 34
+    },
+    {
+      "code": "ABSA",
+      "name": "Ambassa",
+      "distanceKm": 482,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.9278,
+      "lng": 91.8551,
+      "elevationM": 66
+    },
+    {
+      "code": "AGTL",
+      "name": "Agartala",
+      "distanceKm": 549,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.7972,
+      "lng": 91.2782,
+      "elevationM": 15
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20503",
+      "name": "Guwahati–Agartala Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "06:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "08:02",
+          "dep": "08:07",
+          "haltMins": 5,
+          "distanceKm": 181,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "10:08",
+          "dep": "10:13",
+          "haltMins": 5,
+          "distanceKm": 347,
+          "platform": 1
+        },
+        {
+          "stationCode": "AGTL",
+          "arr": "12:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 549,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20504",
+      "name": "Agartala–Guwahati Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "AGTL",
+          "arr": null,
+          "dep": "14:00",
+          "haltMins": 0,
+          "distanceKm": 549,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "16:16",
+          "dep": "16:21",
+          "haltMins": 5,
+          "distanceKm": 347,
+          "platform": 2
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "18:22",
+          "dep": "18:27",
+          "haltMins": 5,
+          "distanceKm": 181,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "20:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12501",
+      "name": "Guwahati–Agartala Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "19:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JID",
+          "arr": "20:14",
+          "dep": "20:16",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 1
+        },
+        {
+          "stationCode": "CPK",
+          "arr": "20:46",
+          "dep": "20:48",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 1
+        },
+        {
+          "stationCode": "HJI",
+          "arr": "21:24",
+          "dep": "21:26",
+          "haltMins": 2,
+          "distanceKm": 136,
+          "platform": 1
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "22:08",
+          "dep": "22:14",
+          "haltMins": 6,
+          "distanceKm": 181,
+          "platform": 3
+        },
+        {
+          "stationCode": "NHLG",
+          "arr": "00:02",
+          "dep": "00:08",
+          "haltMins": 6,
+          "distanceKm": 279,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "01:12",
+          "dep": "01:18",
+          "haltMins": 6,
+          "distanceKm": 347,
+          "platform": 3
+        },
+        {
+          "stationCode": "DMR",
+          "arr": "02:02",
+          "dep": "02:04",
+          "haltMins": 2,
+          "distanceKm": 411,
+          "platform": 1
+        },
+        {
+          "stationCode": "ABSA",
+          "arr": "02:44",
+          "dep": "02:46",
+          "haltMins": 2,
+          "distanceKm": 482,
+          "platform": 1
+        },
+        {
+          "stationCode": "AGTL",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 549,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12502",
+      "name": "Agartala–Guwahati Jan Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AGTL",
+          "arr": null,
+          "dep": "19:45",
+          "haltMins": 0,
+          "distanceKm": 549,
+          "platform": 4
+        },
+        {
+          "stationCode": "KUGT",
+          "arr": "21:08",
+          "dep": "21:10",
+          "haltMins": 2,
+          "distanceKm": 438,
+          "platform": 1
+        },
+        {
+          "stationCode": "DMR",
+          "arr": "21:42",
+          "dep": "21:44",
+          "haltMins": 2,
+          "distanceKm": 411,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "23:12",
+          "dep": "23:20",
+          "haltMins": 8,
+          "distanceKm": 347,
+          "platform": 4
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "01:20",
+          "dep": "01:26",
+          "haltMins": 6,
+          "distanceKm": 181,
+          "platform": 4
+        },
+        {
+          "stationCode": "HJI",
+          "arr": "02:06",
+          "dep": "02:08",
+          "haltMins": 2,
+          "distanceKm": 136,
+          "platform": 2
+        },
+        {
+          "stationCode": "CPK",
+          "arr": "02:42",
+          "dep": "02:44",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "03:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "15665",
+      "name": "Guwahati–Agartala Barak Valley Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "18:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "JID",
+          "arr": "19:22",
+          "dep": "19:24",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "CPK",
+          "arr": "20:00",
+          "dep": "20:02",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 3
+        },
+        {
+          "stationCode": "HJI",
+          "arr": "20:46",
+          "dep": "20:48",
+          "haltMins": 2,
+          "distanceKm": 136,
+          "platform": 3
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "21:38",
+          "dep": "21:44",
+          "haltMins": 6,
+          "distanceKm": 181,
+          "platform": 5
+        },
+        {
+          "stationCode": "NHLG",
+          "arr": "23:16",
+          "dep": "23:20",
+          "haltMins": 4,
+          "distanceKm": 279,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "00:02",
+          "dep": "00:08",
+          "haltMins": 6,
+          "distanceKm": 347,
+          "platform": 5
+        },
+        {
+          "stationCode": "DMR",
+          "arr": "01:08",
+          "dep": "01:10",
+          "haltMins": 2,
+          "distanceKm": 411,
+          "platform": 3
+        },
+        {
+          "stationCode": "KUGT",
+          "arr": "01:40",
+          "dep": "01:42",
+          "haltMins": 2,
+          "distanceKm": 438,
+          "platform": 2
+        },
+        {
+          "stationCode": "ABSA",
+          "arr": "02:26",
+          "dep": "02:28",
+          "haltMins": 2,
+          "distanceKm": 482,
+          "platform": 2
+        },
+        {
+          "stationCode": "AGTL",
+          "arr": "03:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 549,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "13174",
+      "name": "Agartala–Guwahati Kanchanjungha Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "AGTL",
+          "arr": null,
+          "dep": "18:15",
+          "haltMins": 0,
+          "distanceKm": 549,
+          "platform": 6
+        },
+        {
+          "stationCode": "ABSA",
+          "arr": "19:18",
+          "dep": "19:20",
+          "haltMins": 2,
+          "distanceKm": 482,
+          "platform": 3
+        },
+        {
+          "stationCode": "KUGT",
+          "arr": "20:04",
+          "dep": "20:06",
+          "haltMins": 2,
+          "distanceKm": 438,
+          "platform": 3
+        },
+        {
+          "stationCode": "DMR",
+          "arr": "20:36",
+          "dep": "20:38",
+          "haltMins": 2,
+          "distanceKm": 411,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "21:44",
+          "dep": "21:52",
+          "haltMins": 8,
+          "distanceKm": 347,
+          "platform": 6
+        },
+        {
+          "stationCode": "NHLG",
+          "arr": "00:04",
+          "dep": "00:10",
+          "haltMins": 6,
+          "distanceKm": 279,
+          "platform": 3
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "01:35",
+          "dep": "01:41",
+          "haltMins": 6,
+          "distanceKm": 181,
+          "platform": 6
+        },
+        {
+          "stationCode": "HJI",
+          "arr": "02:28",
+          "dep": "02:30",
+          "haltMins": 2,
+          "distanceKm": 136,
+          "platform": 4
+        },
+        {
+          "stationCode": "CPK",
+          "arr": "03:16",
+          "dep": "03:18",
+          "haltMins": 2,
+          "distanceKm": 90,
+          "platform": 4
+        },
+        {
+          "stationCode": "JID",
+          "arr": "03:54",
+          "dep": "03:56",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 3
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "04:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

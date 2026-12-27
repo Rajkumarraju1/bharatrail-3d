@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "KIUL-JMP-BGP",
+    "name": "Kiul Jn – Jamalpur Jn – Bhagalpur Jn Corridor",
+    "zones": [
+      "ER"
+    ],
+    "totalDistanceKm": 98,
+    "waypoints": [
+      {
+        "lat": 25.1743,
+        "lng": 86.1035,
+        "worldX": 3045.43,
+        "worldY": 0.37,
+        "worldZ": -5356.69
+      },
+      {
+        "lat": 25.1962,
+        "lng": 86.1657,
+        "worldX": 3072.1,
+        "worldY": 0.37,
+        "worldZ": -5366.33
+      },
+      {
+        "lat": 25.2181,
+        "lng": 86.2278,
+        "worldX": 3098.72,
+        "worldY": 0.36,
+        "worldZ": -5375.96
+      },
+      {
+        "lat": 25.24,
+        "lng": 86.29,
+        "worldX": 3125.39,
+        "worldY": 0.36,
+        "worldZ": -5385.6
+      },
+      {
+        "lat": 25.2627,
+        "lng": 86.3573,
+        "worldX": 3154.24,
+        "worldY": 0.35,
+        "worldZ": -5395.59
+      },
+      {
+        "lat": 25.2853,
+        "lng": 86.4247,
+        "worldX": 3183.14,
+        "worldY": 0.35,
+        "worldZ": -5405.53
+      },
+      {
+        "lat": 25.308,
+        "lng": 86.492,
+        "worldX": 3211.99,
+        "worldY": 0.34,
+        "worldZ": -5415.52
+      },
+      {
+        "lat": 25.287,
+        "lng": 86.573,
+        "worldX": 3246.72,
+        "worldY": 0.34,
+        "worldZ": -5406.28
+      },
+      {
+        "lat": 25.266,
+        "lng": 86.654,
+        "worldX": 3281.44,
+        "worldY": 0.34,
+        "worldZ": -5397.04
+      },
+      {
+        "lat": 25.245,
+        "lng": 86.735,
+        "worldX": 3316.17,
+        "worldY": 0.33,
+        "worldZ": -5387.8
+      },
+      {
+        "lat": 25.244,
+        "lng": 86.8183,
+        "worldX": 3351.88,
+        "worldY": 0.33,
+        "worldZ": -5387.36
+      },
+      {
+        "lat": 25.243,
+        "lng": 86.9017,
+        "worldX": 3387.64,
+        "worldY": 0.34,
+        "worldZ": -5386.92
+      },
+      {
+        "lat": 25.242,
+        "lng": 86.985,
+        "worldX": 3423.35,
+        "worldY": 0.34,
+        "worldZ": -5386.48
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KIUL",
+      "name": "Kiul Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.1743,
+      "lng": 86.1035,
+      "elevationM": 49
+    },
+    {
+      "code": "ABH",
+      "name": "Abhaipur",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.24,
+      "lng": 86.29,
+      "elevationM": 48
+    },
+    {
+      "code": "JMP",
+      "name": "Jamalpur Junction",
+      "distanceKm": 45,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.308,
+      "lng": 86.492,
+      "elevationM": 46
+    },
+    {
+      "code": "SGG",
+      "name": "Sultanganj",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.245,
+      "lng": 86.735,
+      "elevationM": 44
+    },
+    {
+      "code": "BGPJ",
+      "name": "Bhagalpur Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.242,
+      "lng": 86.985,
+      "elevationM": 45
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12367",
+      "name": "Bhagalpur–Anand Vihar Vikramshila SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BGPJ",
+          "arr": "17:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12368",
+      "name": "Anand Vihar–Bhagalpur Vikramshila SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BGPJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "17:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13401",
+      "name": "Bhagalpur–Danapur Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BGPJ",
+          "arr": "01:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13402",
+      "name": "Danapur–Bhagalpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BGPJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "01:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13413",
+      "name": "Malda Town–Old Delhi Farakka Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BGPJ",
+          "arr": "01:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13414",
+      "name": "Old Delhi–Malda Town Farakka Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BGPJ",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 4
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "01:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "corridor": {
+    "id": "KIUL-GAYA-DDU",
+    "name": "Kiul Jn – Nawada – Gaya Jn – Pt. DD Upadhyaya Jn Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 332,
+    "waypoints": [
+      {
+        "lat": 25.1743,
+        "lng": 86.1035,
+        "worldX": 3045.43,
+        "worldY": 0.37,
+        "worldZ": -5356.69
+      },
+      {
+        "lat": 25.14,
+        "lng": 85.84,
+        "worldX": 2932.46,
+        "worldY": 0.48,
+        "worldZ": -5341.6
+      },
+      {
+        "lat": 25.01,
+        "lng": 85.63,
+        "worldX": 2842.43,
+        "worldY": 0.57,
+        "worldZ": -5284.4
+      },
+      {
+        "lat": 24.885,
+        "lng": 85.545,
+        "worldX": 2805.99,
+        "worldY": 0.7,
+        "worldZ": -5229.4
+      },
+      {
+        "lat": 24.825,
+        "lng": 85.355,
+        "worldX": 2724.53,
+        "worldY": 0.77,
+        "worldZ": -5203
+      },
+      {
+        "lat": 24.805,
+        "lng": 85.215,
+        "worldX": 2664.51,
+        "worldY": 0.81,
+        "worldZ": -5194.2
+      },
+      {
+        "lat": 24.8041,
+        "lng": 84.9994,
+        "worldX": 2572.08,
+        "worldY": 0.86,
+        "worldZ": -5193.8
+      },
+      {
+        "lat": 24.82,
+        "lng": 84.64,
+        "worldX": 2418,
+        "worldY": 0.81,
+        "worldZ": -5200.8
+      },
+      {
+        "lat": 24.825,
+        "lng": 84.35,
+        "worldX": 2293.67,
+        "worldY": 0.78,
+        "worldZ": -5203
+      },
+      {
+        "lat": 24.9,
+        "lng": 84.18,
+        "worldX": 2220.78,
+        "worldY": 0.79,
+        "worldZ": -5236
+      },
+      {
+        "lat": 24.9502,
+        "lng": 84.0148,
+        "worldX": 2149.96,
+        "worldY": 0.78,
+        "worldZ": -5258.09
+      },
+      {
+        "lat": 25.12,
+        "lng": 83.62,
+        "worldX": 1980.7,
+        "worldY": 0.69,
+        "worldZ": -5332.8
+      },
+      {
+        "lat": 25.2804,
+        "lng": 83.1195,
+        "worldX": 1766.12,
+        "worldY": 0.61,
+        "worldZ": -5403.38
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KIUL",
+      "name": "Kiul Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.1743,
+      "lng": 86.1035,
+      "elevationM": 49
+    },
+    {
+      "code": "SHK",
+      "name": "Sheikhpura",
+      "distanceKm": 26,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 25.14,
+      "lng": 85.84,
+      "elevationM": 64
+    },
+    {
+      "code": "WRS",
+      "name": "Warisaliganj",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.01,
+      "lng": 85.63,
+      "elevationM": 76
+    },
+    {
+      "code": "NWD",
+      "name": "Nawada",
+      "distanceKm": 69,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.885,
+      "lng": 85.545,
+      "elevationM": 94
+    },
+    {
+      "code": "TIA",
+      "name": "Tilaiya Junction",
+      "distanceKm": 88,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 24.825,
+      "lng": 85.355,
+      "elevationM": 102
+    },
+    {
+      "code": "WZR",
+      "name": "Wazirganj",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.805,
+      "lng": 85.215,
+      "elevationM": 108
+    },
+    {
+      "code": "GAYA",
+      "name": "Gaya Junction",
+      "distanceKm": 130,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 24.8041,
+      "lng": 84.9994,
+      "elevationM": 115
+    },
+    {
+      "code": "RFJ",
+      "name": "Rafiganj",
+      "distanceKm": 168,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.82,
+      "lng": 84.64,
+      "elevationM": 108
+    },
+    {
+      "code": "AUBR",
+      "name": "Anugraha Narayan Road",
+      "distanceKm": 200,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.825,
+      "lng": 84.35,
+      "elevationM": 104
+    },
+    {
+      "code": "DOS",
+      "name": "Dehri On Sone",
+      "distanceKm": 215,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.9,
+      "lng": 84.18,
+      "elevationM": 106
+    },
+    {
+      "code": "SSM",
+      "name": "Sasaram Junction",
+      "distanceKm": 233,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.9502,
+      "lng": 84.0148,
+      "elevationM": 104
+    },
+    {
+      "code": "BBU",
+      "name": "Bhabua Road",
+      "distanceKm": 281,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.12,
+      "lng": 83.62,
+      "elevationM": 92
+    },
+    {
+      "code": "DDU",
+      "name": "Pt. DD Upadhyaya Junction",
+      "distanceKm": 332,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.2804,
+      "lng": 83.1195,
+      "elevationM": 81
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13023",
+      "name": "Howrah–Gaya Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "21:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13024",
+      "name": "Gaya–Howrah Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "21:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12323",
+      "name": "Howrah–Barmer SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "04:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12324",
+      "name": "Barmer–Howrah SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 2
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "04:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12307",
+      "name": "Howrah–Jodhpur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIUL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "05:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12308",
+      "name": "Jodhpur–Howrah SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 332,
+          "platform": 4
+        },
+        {
+          "stationCode": "KIUL",
+          "arr": "05:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

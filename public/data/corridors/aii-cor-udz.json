@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "AII-COR-UDZ",
+    "name": "Ajmer Jn – Chittaurgarh Jn – Udaipur City Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 301,
+    "waypoints": [
+      {
+        "lat": 26.4563,
+        "lng": 74.6376,
+        "worldX": -1870.26,
+        "worldY": 3.65,
+        "worldZ": -5920.77
+      },
+      {
+        "lat": 26.2985,
+        "lng": 74.7325,
+        "worldX": -1829.57,
+        "worldY": 3.22,
+        "worldZ": -5851.34
+      },
+      {
+        "lat": 25.9225,
+        "lng": 74.6425,
+        "worldX": -1868.16,
+        "worldY": 3.24,
+        "worldZ": -5685.9
+      },
+      {
+        "lat": 25.635,
+        "lng": 74.635,
+        "worldX": -1871.38,
+        "worldY": 3.19,
+        "worldZ": -5559.4
+      },
+      {
+        "lat": 25.3407,
+        "lng": 74.6313,
+        "worldX": -1872.96,
+        "worldY": 3.16,
+        "worldZ": -5429.91
+      },
+      {
+        "lat": 25.0525,
+        "lng": 74.6215,
+        "worldX": -1877.16,
+        "worldY": 3.12,
+        "worldZ": -5303.1
+      },
+      {
+        "lat": 24.8798,
+        "lng": 74.6238,
+        "worldX": -1876.18,
+        "worldY": 3.06,
+        "worldZ": -5227.11
+      },
+      {
+        "lat": 24.835,
+        "lng": 74.51,
+        "worldX": -1924.97,
+        "worldY": 3.17,
+        "worldZ": -5207.4
+      },
+      {
+        "lat": 24.8855,
+        "lng": 74.316,
+        "worldX": -2008.14,
+        "worldY": 3.34,
+        "worldZ": -5229.62
+      },
+      {
+        "lat": 24.7855,
+        "lng": 73.9825,
+        "worldX": -2151.12,
+        "worldY": 3.69,
+        "worldZ": -5185.62
+      },
+      {
+        "lat": 24.5712,
+        "lng": 73.7001,
+        "worldX": -2272.19,
+        "worldY": 4.48,
+        "worldZ": -5091.33
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "AII",
+      "name": "Ajmer Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.4563,
+      "lng": 74.6376,
+      "elevationM": 486
+    },
+    {
+      "code": "NSD",
+      "name": "Nasirabad",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.2985,
+      "lng": 74.7325,
+      "elevationM": 429
+    },
+    {
+      "code": "VYN",
+      "name": "Vijainagar",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 25.9225,
+      "lng": 74.6425,
+      "elevationM": 432
+    },
+    {
+      "code": "LMB",
+      "name": "Lambiya",
+      "distanceKm": 99,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.635,
+      "lng": 74.635,
+      "elevationM": 426
+    },
+    {
+      "code": "BHL",
+      "name": "Bhilwara",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 25.3407,
+      "lng": 74.6313,
+      "elevationM": 421
+    },
+    {
+      "code": "GGR",
+      "name": "Gangrar",
+      "distanceKm": 161,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.0525,
+      "lng": 74.6215,
+      "elevationM": 416
+    },
+    {
+      "code": "COR",
+      "name": "Chittaurgarh Junction",
+      "distanceKm": 187,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.8798,
+      "lng": 74.6238,
+      "elevationM": 408
+    },
+    {
+      "code": "KIN",
+      "name": "Kapasan",
+      "distanceKm": 224,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.8855,
+      "lng": 74.316,
+      "elevationM": 446
+    },
+    {
+      "code": "MVJ",
+      "name": "Mavli Junction",
+      "distanceKm": 259,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.7855,
+      "lng": 73.9825,
+      "elevationM": 492
+    },
+    {
+      "code": "UDZ",
+      "name": "Udaipur City",
+      "distanceKm": 301,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.5712,
+      "lng": 73.7001,
+      "elevationM": 598
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12981",
+      "name": "Jaipur–Asarva SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UDZ",
+          "arr": "20:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12982",
+      "name": "Asarva–Jaipur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UDZ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "20:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19665",
+      "name": "Khajuraho–Udaipur City Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UDZ",
+          "arr": "04:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19666",
+      "name": "Udaipur City–Khajuraho Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UDZ",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "04:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19653",
+      "name": "Ratlam–Ajmer Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "UDZ",
+          "arr": "05:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19654",
+      "name": "Ajmer–Ratlam Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UDZ",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 4
+        },
+        {
+          "stationCode": "AII",
+          "arr": "05:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

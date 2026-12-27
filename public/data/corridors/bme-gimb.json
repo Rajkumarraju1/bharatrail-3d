@@ -1,0 +1,691 @@
+{
+  "corridor": {
+    "id": "BME-GIMB",
+    "name": "Barmer – Gandhidham Corridor",
+    "zones": [
+      "NWR",
+      "WR"
+    ],
+    "totalDistanceKm": 602,
+    "waypoints": [
+      {
+        "lat": 25.7521,
+        "lng": 71.3967,
+        "worldX": -3259.71,
+        "worldY": 1.7,
+        "worldZ": -5610.92
+      },
+      {
+        "lat": 25.8315,
+        "lng": 72.2415,
+        "worldX": -2897.52,
+        "worldY": 0.81,
+        "worldZ": -5645.86
+      },
+      {
+        "lat": 25.8125,
+        "lng": 72.5785,
+        "worldX": -2753.04,
+        "worldY": 1.06,
+        "worldZ": -5637.5
+      },
+      {
+        "lat": 25.349,
+        "lng": 72.62,
+        "worldX": -2735.25,
+        "worldY": 1.33,
+        "worldZ": -5433.56
+      },
+      {
+        "lat": 25.0085,
+        "lng": 72.2685,
+        "worldX": -2885.95,
+        "worldY": 1.09,
+        "worldZ": -5283.74
+      },
+      {
+        "lat": 24.7625,
+        "lng": 72.2125,
+        "worldX": -2909.96,
+        "worldY": 0.93,
+        "worldZ": -5175.5
+      },
+      {
+        "lat": 24.2225,
+        "lng": 71.9585,
+        "worldX": -3018.85,
+        "worldY": 0.81,
+        "worldZ": -4937.9
+      },
+      {
+        "lat": 23.8315,
+        "lng": 71.6085,
+        "worldX": -3168.9,
+        "worldY": 0.21,
+        "worldZ": -4765.86
+      },
+      {
+        "lat": 23.5625,
+        "lng": 70.985,
+        "worldX": -3436.21,
+        "worldY": 0.18,
+        "worldZ": -4647.5
+      },
+      {
+        "lat": 23.3016,
+        "lng": 70.506,
+        "worldX": -3641.57,
+        "worldY": 0.16,
+        "worldZ": -4532.7
+      },
+      {
+        "lat": 23.2952,
+        "lng": 70.3418,
+        "worldX": -3711.97,
+        "worldY": 0.32,
+        "worldZ": -4529.89
+      },
+      {
+        "lat": 23.0753,
+        "lng": 70.1337,
+        "worldX": -3801.19,
+        "worldY": 0.2,
+        "worldZ": -4433.13
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BME",
+      "name": "Barmer",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 25.7521,
+      "lng": 71.3967,
+      "elevationM": 227
+    },
+    {
+      "code": "BLT",
+      "name": "Balotra Junction",
+      "distanceKm": 100,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8315,
+      "lng": 72.2415,
+      "elevationM": 108
+    },
+    {
+      "code": "SMR",
+      "name": "Samdari Junction",
+      "distanceKm": 130,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.8125,
+      "lng": 72.5785,
+      "elevationM": 142
+    },
+    {
+      "code": "JOR",
+      "name": "Jalor",
+      "distanceKm": 189,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.349,
+      "lng": 72.62,
+      "elevationM": 178
+    },
+    {
+      "code": "MBNL",
+      "name": "Bhinmal",
+      "distanceKm": 253,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.0085,
+      "lng": 72.2685,
+      "elevationM": 146
+    },
+    {
+      "code": "RNV",
+      "name": "Raniwara",
+      "distanceKm": 285,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.7625,
+      "lng": 72.2125,
+      "elevationM": 124
+    },
+    {
+      "code": "BLDI",
+      "name": "Bhildi Junction",
+      "distanceKm": 355,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.2225,
+      "lng": 71.9585,
+      "elevationM": 108
+    },
+    {
+      "code": "RDHP",
+      "name": "Radhanpur",
+      "distanceKm": 410,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.8315,
+      "lng": 71.6085,
+      "elevationM": 28
+    },
+    {
+      "code": "ADSR",
+      "name": "Adesar",
+      "distanceKm": 484,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.5625,
+      "lng": 70.985,
+      "elevationM": 24
+    },
+    {
+      "code": "SIOB",
+      "name": "Samakhiali Junction",
+      "distanceKm": 540,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.3016,
+      "lng": 70.506,
+      "elevationM": 22
+    },
+    {
+      "code": "BCOB",
+      "name": "Bhachau",
+      "distanceKm": 566,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.2952,
+      "lng": 70.3418,
+      "elevationM": 42
+    },
+    {
+      "code": "GIMB",
+      "name": "Gandhidham Junction",
+      "distanceKm": 602,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.0753,
+      "lng": 70.1337,
+      "elevationM": 27
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20921",
+      "name": "Barmer–Gandhidham Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "07:18",
+          "dep": "07:20",
+          "haltMins": 2,
+          "distanceKm": 100,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "07:40",
+          "dep": "07:42",
+          "haltMins": 2,
+          "distanceKm": 130,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "10:04",
+          "dep": "10:08",
+          "haltMins": 4,
+          "distanceKm": 355,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "12:04",
+          "dep": "12:06",
+          "haltMins": 2,
+          "distanceKm": 540,
+          "platform": 1
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "12:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 602,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20922",
+      "name": "Gandhidham–Barmer Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "14:00",
+          "haltMins": 0,
+          "distanceKm": 602,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "14:44",
+          "dep": "14:46",
+          "haltMins": 2,
+          "distanceKm": 540,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "16:44",
+          "dep": "16:48",
+          "haltMins": 4,
+          "distanceKm": 355,
+          "platform": 2
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "19:10",
+          "dep": "19:12",
+          "haltMins": 2,
+          "distanceKm": 130,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "19:32",
+          "dep": "19:34",
+          "haltMins": 2,
+          "distanceKm": 100,
+          "platform": 2
+        },
+        {
+          "stationCode": "BME",
+          "arr": "20:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12997",
+      "name": "Barmer–Gandhidham Thar-Kutch Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "20:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "21:24",
+          "dep": "21:26",
+          "haltMins": 2,
+          "distanceKm": 100,
+          "platform": 3
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "21:50",
+          "dep": "21:52",
+          "haltMins": 2,
+          "distanceKm": 130,
+          "platform": 3
+        },
+        {
+          "stationCode": "JOR",
+          "arr": "22:38",
+          "dep": "22:40",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "00:28",
+          "dep": "00:32",
+          "haltMins": 4,
+          "distanceKm": 355,
+          "platform": 3
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "02:56",
+          "dep": "02:58",
+          "haltMins": 2,
+          "distanceKm": 540,
+          "platform": 3
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "03:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 602,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12998",
+      "name": "Gandhidham–Barmer Thar-Kutch Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "20:00",
+          "haltMins": 0,
+          "distanceKm": 602,
+          "platform": 4
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "20:52",
+          "dep": "20:54",
+          "haltMins": 2,
+          "distanceKm": 540,
+          "platform": 4
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "22:34",
+          "dep": "22:36",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "23:20",
+          "dep": "23:24",
+          "haltMins": 4,
+          "distanceKm": 355,
+          "platform": 4
+        },
+        {
+          "stationCode": "JOR",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 2
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "02:02",
+          "dep": "02:04",
+          "haltMins": 2,
+          "distanceKm": 130,
+          "platform": 4
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "02:28",
+          "dep": "02:30",
+          "haltMins": 2,
+          "distanceKm": 100,
+          "platform": 4
+        },
+        {
+          "stationCode": "BME",
+          "arr": "03:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "14895",
+      "name": "Barmer–Gandhidham Rann Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BME",
+          "arr": null,
+          "dep": "19:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "20:40",
+          "dep": "20:42",
+          "haltMins": 2,
+          "distanceKm": 100,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "21:08",
+          "dep": "21:10",
+          "haltMins": 2,
+          "distanceKm": 130,
+          "platform": 1
+        },
+        {
+          "stationCode": "JOR",
+          "arr": "22:00",
+          "dep": "22:02",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 2
+        },
+        {
+          "stationCode": "MBNL",
+          "arr": "22:54",
+          "dep": "22:56",
+          "haltMins": 2,
+          "distanceKm": 253,
+          "platform": 1
+        },
+        {
+          "stationCode": "RNV",
+          "arr": "23:22",
+          "dep": "23:24",
+          "haltMins": 2,
+          "distanceKm": 285,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "00:16",
+          "dep": "00:20",
+          "haltMins": 4,
+          "distanceKm": 355,
+          "platform": 1
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "01:06",
+          "dep": "01:08",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "02:10",
+          "dep": "02:12",
+          "haltMins": 2,
+          "distanceKm": 484,
+          "platform": 1
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "02:58",
+          "dep": "03:00",
+          "haltMins": 2,
+          "distanceKm": 540,
+          "platform": 1
+        },
+        {
+          "stationCode": "BCOB",
+          "arr": "03:24",
+          "dep": "03:26",
+          "haltMins": 2,
+          "distanceKm": 566,
+          "platform": 1
+        },
+        {
+          "stationCode": "GIMB",
+          "arr": "04:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 602,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19264",
+      "name": "Gandhidham–Barmer Marwar-Kutch Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "GIMB",
+          "arr": null,
+          "dep": "19:10",
+          "haltMins": 0,
+          "distanceKm": 602,
+          "platform": 6
+        },
+        {
+          "stationCode": "BCOB",
+          "arr": "19:44",
+          "dep": "19:46",
+          "haltMins": 2,
+          "distanceKm": 566,
+          "platform": 2
+        },
+        {
+          "stationCode": "SIOB",
+          "arr": "20:10",
+          "dep": "20:12",
+          "haltMins": 2,
+          "distanceKm": 540,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADSR",
+          "arr": "21:02",
+          "dep": "21:04",
+          "haltMins": 2,
+          "distanceKm": 484,
+          "platform": 2
+        },
+        {
+          "stationCode": "RDHP",
+          "arr": "22:08",
+          "dep": "22:10",
+          "haltMins": 2,
+          "distanceKm": 410,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLDI",
+          "arr": "22:58",
+          "dep": "23:02",
+          "haltMins": 4,
+          "distanceKm": 355,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNV",
+          "arr": "00:02",
+          "dep": "00:04",
+          "haltMins": 2,
+          "distanceKm": 285,
+          "platform": 2
+        },
+        {
+          "stationCode": "MBNL",
+          "arr": "00:30",
+          "dep": "00:32",
+          "haltMins": 2,
+          "distanceKm": 253,
+          "platform": 2
+        },
+        {
+          "stationCode": "JOR",
+          "arr": "01:28",
+          "dep": "01:30",
+          "haltMins": 2,
+          "distanceKm": 189,
+          "platform": 1
+        },
+        {
+          "stationCode": "SMR",
+          "arr": "02:22",
+          "dep": "02:24",
+          "haltMins": 2,
+          "distanceKm": 130,
+          "platform": 2
+        },
+        {
+          "stationCode": "BLT",
+          "arr": "02:50",
+          "dep": "02:52",
+          "haltMins": 2,
+          "distanceKm": 100,
+          "platform": 2
+        },
+        {
+          "stationCode": "BME",
+          "arr": "04:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

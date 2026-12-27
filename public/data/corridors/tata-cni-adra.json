@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "TATA-CNI-ADRA",
+    "name": "Tatanagar Jn – Chandil Jn – Purulia Jn – Adra Jn Corridor",
+    "zones": [
+      "SER"
+    ],
+    "totalDistanceKm": 132,
+    "waypoints": [
+      {
+        "lat": 22.7689,
+        "lng": 86.1972,
+        "worldX": 3085.6,
+        "worldY": 1.19,
+        "worldZ": -4298.32
+      },
+      {
+        "lat": 22.8651,
+        "lng": 86.1279,
+        "worldX": 3055.89,
+        "worldY": 1.32,
+        "worldZ": -4340.64
+      },
+      {
+        "lat": 22.9614,
+        "lng": 86.0586,
+        "worldX": 3026.18,
+        "worldY": 1.44,
+        "worldZ": -4383.02
+      },
+      {
+        "lat": 23.0082,
+        "lng": 86.0893,
+        "worldX": 3039.34,
+        "worldY": 1.55,
+        "worldZ": -4403.61
+      },
+      {
+        "lat": 23.055,
+        "lng": 86.12,
+        "worldX": 3052.51,
+        "worldY": 1.67,
+        "worldZ": -4424.2
+      },
+      {
+        "lat": 23.11,
+        "lng": 86.1875,
+        "worldX": 3081.45,
+        "worldY": 1.72,
+        "worldZ": -4448.4
+      },
+      {
+        "lat": 23.165,
+        "lng": 86.255,
+        "worldX": 3110.38,
+        "worldY": 1.76,
+        "worldZ": -4472.6
+      },
+      {
+        "lat": 23.2525,
+        "lng": 86.31,
+        "worldX": 3133.96,
+        "worldY": 1.74,
+        "worldZ": -4511.1
+      },
+      {
+        "lat": 23.3401,
+        "lng": 86.3649,
+        "worldX": 3157.5,
+        "worldY": 1.71,
+        "worldZ": -4549.64
+      },
+      {
+        "lat": 23.4175,
+        "lng": 86.525,
+        "worldX": 3226.14,
+        "worldY": 1.45,
+        "worldZ": -4583.7
+      },
+      {
+        "lat": 23.495,
+        "lng": 86.685,
+        "worldX": 3294.73,
+        "worldY": 1.19,
+        "worldZ": -4617.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TATA",
+      "name": "Tatanagar Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7689,
+      "lng": 86.1972,
+      "elevationM": 159
+    },
+    {
+      "code": "CNI",
+      "name": "Chandil Junction",
+      "distanceKm": 35,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.9614,
+      "lng": 86.0586,
+      "elevationM": 192
+    },
+    {
+      "code": "NIM",
+      "name": "Nimdih",
+      "distanceKm": 52,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.055,
+      "lng": 86.12,
+      "elevationM": 222
+    },
+    {
+      "code": "BBM",
+      "name": "Barabhum",
+      "distanceKm": 72,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.165,
+      "lng": 86.255,
+      "elevationM": 235
+    },
+    {
+      "code": "PRR",
+      "name": "Purulia Junction",
+      "distanceKm": 93,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3401,
+      "lng": 86.3649,
+      "elevationM": 228
+    },
+    {
+      "code": "ADRA",
+      "name": "Adra Junction",
+      "distanceKm": 132,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.495,
+      "lng": 86.685,
+      "elevationM": 158
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18601",
+      "name": "Tatanagar–Hatia Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TATA",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "18:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18602",
+      "name": "Hatia–Tatanagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 2
+        },
+        {
+          "stationCode": "TATA",
+          "arr": "18:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13511",
+      "name": "Tatanagar–Asansol Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TATA",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "02:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13512",
+      "name": "Asansol–Tatanagar Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 2
+        },
+        {
+          "stationCode": "TATA",
+          "arr": "02:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18183",
+      "name": "Tatanagar–Danapur Super Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TATA",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "02:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18184",
+      "name": "Danapur–Tatanagar Super Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 4
+        },
+        {
+          "stationCode": "TATA",
+          "arr": "02:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

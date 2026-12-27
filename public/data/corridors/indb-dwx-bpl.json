@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "INDB-DWX-BPL",
+    "name": "Indore – Dewas – Maksi – Shujalpur – Sehore – Bhopal Corridor",
+    "zones": [
+      "WR",
+      "WCR"
+    ],
+    "totalDistanceKm": 226,
+    "waypoints": [
+      {
+        "lat": 22.7176,
+        "lng": 75.8698,
+        "worldX": -1341.99,
+        "worldY": 4.15,
+        "worldZ": -4275.74
+      },
+      {
+        "lat": 22.84,
+        "lng": 75.97,
+        "worldX": -1299.03,
+        "worldY": 4.09,
+        "worldZ": -4329.6
+      },
+      {
+        "lat": 22.9676,
+        "lng": 76.0534,
+        "worldX": -1263.27,
+        "worldY": 4.01,
+        "worldZ": -4385.74
+      },
+      {
+        "lat": 23.2591,
+        "lng": 76.1528,
+        "worldX": -1220.66,
+        "worldY": 3.51,
+        "worldZ": -4514
+      },
+      {
+        "lat": 23.32,
+        "lng": 76.345,
+        "worldX": -1138.26,
+        "worldY": 3.41,
+        "worldZ": -4540.8
+      },
+      {
+        "lat": 23.385,
+        "lng": 76.595,
+        "worldX": -1031.08,
+        "worldY": 3.38,
+        "worldZ": -4569.4
+      },
+      {
+        "lat": 23.3949,
+        "lng": 76.7162,
+        "worldX": -979.12,
+        "worldY": 3.36,
+        "worldZ": -4573.76
+      },
+      {
+        "lat": 23.1336,
+        "lng": 76.8358,
+        "worldX": -927.84,
+        "worldY": 3.69,
+        "worldZ": -4458.78
+      },
+      {
+        "lat": 23.2035,
+        "lng": 77.0846,
+        "worldX": -821.18,
+        "worldY": 3.76,
+        "worldZ": -4489.54
+      },
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "INDB",
+      "name": "Indore Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.7176,
+      "lng": 75.8698,
+      "elevationM": 553
+    },
+    {
+      "code": "DWX",
+      "name": "Dewas Junction",
+      "distanceKm": 40,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 22.9676,
+      "lng": 76.0534,
+      "elevationM": 535
+    },
+    {
+      "code": "MKC",
+      "name": "Maksi Junction",
+      "distanceKm": 76,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.2591,
+      "lng": 76.1528,
+      "elevationM": 468
+    },
+    {
+      "code": "BCK",
+      "name": "Berchha",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.32,
+      "lng": 76.345,
+      "elevationM": 455
+    },
+    {
+      "code": "AKD",
+      "name": "Akodia",
+      "distanceKm": 128,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.385,
+      "lng": 76.595,
+      "elevationM": 450
+    },
+    {
+      "code": "SJP",
+      "name": "Shujalpur",
+      "distanceKm": 146,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.3949,
+      "lng": 76.7162,
+      "elevationM": 448
+    },
+    {
+      "code": "KPP",
+      "name": "Kalapipal",
+      "distanceKm": 165,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.1336,
+      "lng": 76.8358,
+      "elevationM": 492
+    },
+    {
+      "code": "SEH",
+      "name": "Sehore",
+      "distanceKm": 189,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.2035,
+      "lng": 77.0846,
+      "elevationM": 502
+    },
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 226,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19311",
+      "name": "Pune–Indore Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19312",
+      "name": "Indore–Pune Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 2
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19313",
+      "name": "Indore–Patna Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "03:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19314",
+      "name": "Patna–Indore Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 2
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "03:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12923",
+      "name": "Dr. Ambedkar Nagar–Nagpur SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "INDB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "03:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12924",
+      "name": "Nagpur–Dr. Ambedkar Nagar SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 4
+        },
+        {
+          "stationCode": "INDB",
+          "arr": "03:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "corridor": {
+    "id": "SBC-HYB",
+    "name": "Bengaluru – Hyderabad Corridor",
+    "zones": [
+      "SWR",
+      "SCR"
+    ],
+    "totalDistanceKm": 618,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 12.9938,
+        "lng": 77.598,
+        "worldX": -601.07,
+        "worldY": 6.85,
+        "worldZ": 2.73
+      },
+      {
+        "lat": 13.1007,
+        "lng": 77.5963,
+        "worldX": -601.8,
+        "worldY": 6.73,
+        "worldZ": -44.31
+      },
+      {
+        "lat": 13.2935,
+        "lng": 77.537,
+        "worldX": -627.22,
+        "worldY": 6.64,
+        "worldZ": -129.14
+      },
+      {
+        "lat": 13.6112,
+        "lng": 77.515,
+        "worldX": -636.65,
+        "worldY": 5.44,
+        "worldZ": -268.93
+      },
+      {
+        "lat": 13.8295,
+        "lng": 77.4932,
+        "worldX": -646,
+        "worldY": 4.76,
+        "worldZ": -364.98
+      },
+      {
+        "lat": 14.122,
+        "lng": 77.604,
+        "worldX": -598.5,
+        "worldY": 3.84,
+        "worldZ": -493.68
+      },
+      {
+        "lat": 14.4135,
+        "lng": 77.7212,
+        "worldX": -548.25,
+        "worldY": 2.83,
+        "worldZ": -621.94
+      },
+      {
+        "lat": 14.6824,
+        "lng": 77.6006,
+        "worldX": -599.95,
+        "worldY": 2.52,
+        "worldZ": -740.26
+      },
+      {
+        "lat": 15.143,
+        "lng": 77.652,
+        "worldX": -577.92,
+        "worldY": 3.09,
+        "worldZ": -942.92
+      },
+      {
+        "lat": 15.3948,
+        "lng": 77.8732,
+        "worldX": -483.08,
+        "worldY": 3.28,
+        "worldZ": -1053.71
+      },
+      {
+        "lat": 15.8281,
+        "lng": 78.0373,
+        "worldX": -412.73,
+        "worldY": 2.11,
+        "worldZ": -1244.36
+      },
+      {
+        "lat": 16.2367,
+        "lng": 77.807,
+        "worldX": -511.47,
+        "worldY": 2.44,
+        "worldZ": -1424.15
+      },
+      {
+        "lat": 16.7375,
+        "lng": 77.9882,
+        "worldX": -433.78,
+        "worldY": 3.73,
+        "worldZ": -1644.5
+      },
+      {
+        "lat": 17.072,
+        "lng": 78.204,
+        "worldX": -341.26,
+        "worldY": 4.2,
+        "worldZ": -1791.68
+      },
+      {
+        "lat": 17.275,
+        "lng": 78.375,
+        "worldX": -267.95,
+        "worldY": 4.05,
+        "worldZ": -1881
+      },
+      {
+        "lat": 17.345,
+        "lng": 78.432,
+        "worldX": -243.51,
+        "worldY": 3.93,
+        "worldZ": -1911.8
+      },
+      {
+        "lat": 17.392,
+        "lng": 78.4673,
+        "worldX": -228.38,
+        "worldY": 3.86,
+        "worldZ": -1932.48
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "YNK",
+      "name": "Yelahanka Junction",
+      "distanceKm": 23,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.1007,
+      "lng": 77.5963,
+      "elevationM": 898
+    },
+    {
+      "code": "DBU",
+      "name": "Doddaballapur",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.2935,
+      "lng": 77.537,
+      "elevationM": 885
+    },
+    {
+      "code": "GBD",
+      "name": "Gauribidanur",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.6112,
+      "lng": 77.515,
+      "elevationM": 725
+    },
+    {
+      "code": "HUP",
+      "name": "Hindupur",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8295,
+      "lng": 77.4932,
+      "elevationM": 635
+    },
+    {
+      "code": "DMM",
+      "name": "Dharmavaram Junction",
+      "distanceKm": 179,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.4135,
+      "lng": 77.7212,
+      "elevationM": 378
+    },
+    {
+      "code": "ATP",
+      "name": "Anantapur",
+      "distanceKm": 212,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.6824,
+      "lng": 77.6006,
+      "elevationM": 336
+    },
+    {
+      "code": "DHNE",
+      "name": "Dhone Junction",
+      "distanceKm": 306,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.3948,
+      "lng": 77.8732,
+      "elevationM": 438
+    },
+    {
+      "code": "KRNT",
+      "name": "Kurnool City",
+      "distanceKm": 360,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8281,
+      "lng": 78.0373,
+      "elevationM": 282
+    },
+    {
+      "code": "GWD",
+      "name": "Gadwal Junction",
+      "distanceKm": 416,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 16.2367,
+      "lng": 77.807,
+      "elevationM": 326
+    },
+    {
+      "code": "MBNR",
+      "name": "Mahabubnagar",
+      "distanceKm": 496,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7375,
+      "lng": 77.9882,
+      "elevationM": 498
+    },
+    {
+      "code": "SHNR",
+      "name": "Shadnagar",
+      "distanceKm": 552,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.072,
+      "lng": 78.204,
+      "elevationM": 560
+    },
+    {
+      "code": "KCG",
+      "name": "Kacheguda",
+      "distanceKm": 604,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.345,
+      "lng": 78.432,
+      "elevationM": 524
+    },
+    {
+      "code": "HYB",
+      "name": "Hyderabad Deccan",
+      "distanceKm": 618,
+      "isJunction": false,
+      "platforms": 8,
+      "lat": 17.392,
+      "lng": 78.4673,
+      "elevationM": 515
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12785",
+      "name": "Bengaluru–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "18:20", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "YNK", "arr": "18:48", "dep": "18:50", "haltMins": 2, "distanceKm": 23, "platform": 1 },
+        { "stationCode": "HUP", "arr": "20:03", "dep": "20:05", "haltMins": 2, "distanceKm": 108, "platform": 1 },
+        { "stationCode": "DMM", "arr": "21:20", "dep": "21:25", "haltMins": 5, "distanceKm": 179, "platform": 1 },
+        { "stationCode": "ATP", "arr": "22:03", "dep": "22:05", "haltMins": 2, "distanceKm": 212, "platform": 1 },
+        { "stationCode": "DHNE", "arr": "23:45", "dep": "23:50", "haltMins": 5, "distanceKm": 306, "platform": 1 },
+        { "stationCode": "KRNT", "arr": "00:48", "dep": "00:50", "haltMins": 2, "distanceKm": 360, "platform": 1 },
+        { "stationCode": "GWD", "arr": "01:48", "dep": "01:50", "haltMins": 2, "distanceKm": 416, "platform": 1 },
+        { "stationCode": "MBNR", "arr": "03:13", "dep": "03:15", "haltMins": 2, "distanceKm": 496, "platform": 1 },
+        { "stationCode": "KCG", "arr": "05:25", "dep": "05:30", "haltMins": 5, "distanceKm": 604, "platform": 1 },
+        { "stationCode": "HYB", "arr": "06:10", "dep": null, "haltMins": 0, "distanceKm": 618, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12786",
+      "name": "Hyderabad–Bengaluru Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "19:05", "haltMins": 0, "distanceKm": 618, "platform": 2 },
+        { "stationCode": "KCG", "arr": "19:35", "dep": "19:40", "haltMins": 5, "distanceKm": 604, "platform": 2 },
+        { "stationCode": "MBNR", "arr": "21:18", "dep": "21:20", "haltMins": 2, "distanceKm": 496, "platform": 2 },
+        { "stationCode": "GWD", "arr": "22:38", "dep": "22:40", "haltMins": 2, "distanceKm": 416, "platform": 2 },
+        { "stationCode": "KRNT", "arr": "23:38", "dep": "23:40", "haltMins": 2, "distanceKm": 360, "platform": 2 },
+        { "stationCode": "DHNE", "arr": "00:40", "dep": "00:45", "haltMins": 5, "distanceKm": 306, "platform": 2 },
+        { "stationCode": "ATP", "arr": "02:13", "dep": "02:15", "haltMins": 2, "distanceKm": 212, "platform": 2 },
+        { "stationCode": "DMM", "arr": "02:55", "dep": "03:00", "haltMins": 5, "distanceKm": 179, "platform": 2 },
+        { "stationCode": "HUP", "arr": "04:13", "dep": "04:15", "haltMins": 2, "distanceKm": 108, "platform": 2 },
+        { "stationCode": "YNK", "arr": "05:28", "dep": "05:30", "haltMins": 2, "distanceKm": 23, "platform": 2 },
+        { "stationCode": "SBC", "arr": "06:25", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "20703",
+      "name": "Bengaluru–Hyderabad Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "DMM", "arr": "07:58", "dep": "08:00", "haltMins": 2, "distanceKm": 179, "platform": 3 },
+        { "stationCode": "DHNE", "arr": "09:28", "dep": "09:30", "haltMins": 2, "distanceKm": 306, "platform": 3 },
+        { "stationCode": "KRNT", "arr": "10:12", "dep": "10:14", "haltMins": 2, "distanceKm": 360, "platform": 3 },
+        { "stationCode": "MBNR", "arr": "11:48", "dep": "11:50", "haltMins": 2, "distanceKm": 496, "platform": 3 },
+        { "stationCode": "KCG", "arr": "13:18", "dep": "13:20", "haltMins": 2, "distanceKm": 604, "platform": 3 },
+        { "stationCode": "HYB", "arr": "13:45", "dep": null, "haltMins": 0, "distanceKm": 618, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20704",
+      "name": "Hyderabad–Bengaluru Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "14:40", "haltMins": 0, "distanceKm": 618, "platform": 4 },
+        { "stationCode": "KCG", "arr": "15:02", "dep": "15:05", "haltMins": 3, "distanceKm": 604, "platform": 4 },
+        { "stationCode": "MBNR", "arr": "16:28", "dep": "16:30", "haltMins": 2, "distanceKm": 496, "platform": 4 },
+        { "stationCode": "KRNT", "arr": "18:02", "dep": "18:04", "haltMins": 2, "distanceKm": 360, "platform": 2 },
+        { "stationCode": "DHNE", "arr": "18:48", "dep": "18:50", "haltMins": 2, "distanceKm": 306, "platform": 4 },
+        { "stationCode": "DMM", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 179, "platform": 4 },
+        { "stationCode": "SBC", "arr": "22:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12735",
+      "name": "Bengaluru–Hyderabad Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "08:15", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "YNK", "arr": "08:40", "dep": "08:42", "haltMins": 2, "distanceKm": 23, "platform": 3 },
+        { "stationCode": "ATP", "arr": "11:13", "dep": "11:15", "haltMins": 2, "distanceKm": 212, "platform": 3 },
+        { "stationCode": "KRNT", "arr": "13:08", "dep": "13:10", "haltMins": 2, "distanceKm": 360, "platform": 1 },
+        { "stationCode": "MBNR", "arr": "14:53", "dep": "14:55", "haltMins": 2, "distanceKm": 496, "platform": 1 },
+        { "stationCode": "KCG", "arr": "16:28", "dep": "16:30", "haltMins": 2, "distanceKm": 604, "platform": 5 },
+        { "stationCode": "HYB", "arr": "16:55", "dep": null, "haltMins": 0, "distanceKm": 618, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12798",
+      "name": "Deccan Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "06:30", "haltMins": 0, "distanceKm": 618, "platform": 6 },
+        { "stationCode": "KCG", "arr": "06:55", "dep": "06:58", "haltMins": 3, "distanceKm": 604, "platform": 2 },
+        { "stationCode": "MBNR", "arr": "08:33", "dep": "08:35", "haltMins": 2, "distanceKm": 496, "platform": 2 },
+        { "stationCode": "GWD", "arr": "09:48", "dep": "09:50", "haltMins": 2, "distanceKm": 416, "platform": 2 },
+        { "stationCode": "DHNE", "arr": "11:28", "dep": "11:30", "haltMins": 2, "distanceKm": 306, "platform": 2 },
+        { "stationCode": "ATP", "arr": "12:53", "dep": "12:55", "haltMins": 2, "distanceKm": 212, "platform": 2 },
+        { "stationCode": "DMM", "arr": "13:38", "dep": "13:40", "haltMins": 2, "distanceKm": 179, "platform": 2 },
+        { "stationCode": "HUP", "arr": "14:48", "dep": "14:50", "haltMins": 2, "distanceKm": 108, "platform": 2 },
+        { "stationCode": "SBC", "arr": "16:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

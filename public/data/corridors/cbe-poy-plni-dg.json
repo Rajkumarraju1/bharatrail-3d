@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "CBE-POY-PLNI-DG",
+    "name": "Coimbatore Jn – Pollachi Jn – Palani – Dindigul Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 157,
+    "waypoints": [
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      },
+      {
+        "lat": 10.8842,
+        "lng": 76.9806,
+        "worldX": -865.76,
+        "worldY": 2.79,
+        "worldZ": 930.95
+      },
+      {
+        "lat": 10.7716,
+        "lng": 76.9943,
+        "worldX": -859.89,
+        "worldY": 2.5,
+        "worldZ": 980.5
+      },
+      {
+        "lat": 10.659,
+        "lng": 77.008,
+        "worldX": -854.02,
+        "worldY": 2.21,
+        "worldZ": 1030.04
+      },
+      {
+        "lat": 10.6323,
+        "lng": 77.088,
+        "worldX": -819.72,
+        "worldY": 2.39,
+        "worldZ": 1041.79
+      },
+      {
+        "lat": 10.6057,
+        "lng": 77.168,
+        "worldX": -785.42,
+        "worldY": 2.57,
+        "worldZ": 1053.49
+      },
+      {
+        "lat": 10.579,
+        "lng": 77.248,
+        "worldX": -751.12,
+        "worldY": 2.76,
+        "worldZ": 1065.24
+      },
+      {
+        "lat": 10.537,
+        "lng": 77.339,
+        "worldX": -712.11,
+        "worldY": 2.65,
+        "worldZ": 1083.72
+      },
+      {
+        "lat": 10.495,
+        "lng": 77.43,
+        "worldX": -673.09,
+        "worldY": 2.53,
+        "worldZ": 1102.2
+      },
+      {
+        "lat": 10.453,
+        "lng": 77.521,
+        "worldX": -634.08,
+        "worldY": 2.42,
+        "worldZ": 1120.68
+      },
+      {
+        "lat": 10.4202,
+        "lng": 77.6732,
+        "worldX": -568.83,
+        "worldY": 2.31,
+        "worldZ": 1135.11
+      },
+      {
+        "lat": 10.3875,
+        "lng": 77.8254,
+        "worldX": -503.58,
+        "worldY": 2.21,
+        "worldZ": 1149.5
+      },
+      {
+        "lat": 10.3547,
+        "lng": 77.9776,
+        "worldX": -438.33,
+        "worldY": 2.1,
+        "worldZ": 1163.93
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CBE",
+      "name": "Coimbatore Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    },
+    {
+      "code": "POY",
+      "name": "Pollachi Junction",
+      "distanceKm": 41,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 10.659,
+      "lng": 77.008,
+      "elevationM": 294
+    },
+    {
+      "code": "UDT",
+      "name": "Udumalaipettai",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.579,
+      "lng": 77.248,
+      "elevationM": 368
+    },
+    {
+      "code": "PLNI",
+      "name": "Palani",
+      "distanceKm": 103,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 10.453,
+      "lng": 77.521,
+      "elevationM": 322
+    },
+    {
+      "code": "DG",
+      "name": "Dindigul Junction",
+      "distanceKm": 157,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.3547,
+      "lng": 77.9776,
+      "elevationM": 280
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "56707",
+      "name": "Madurai–Pollachi Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DG",
+          "arr": "08:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "56708",
+      "name": "Pollachi–Madurai Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DG",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 2
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "19:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16791",
+      "name": "Tirunelveli–Palakkad Palaruvi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DG",
+          "arr": "02:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16792",
+      "name": "Palakkad–Tirunelveli Palaruvi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DG",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 2
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16721",
+      "name": "Coimbatore–Madurai Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DG",
+          "arr": "02:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16722",
+      "name": "Madurai–Coimbatore Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DG",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 157,
+          "platform": 4
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "03:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

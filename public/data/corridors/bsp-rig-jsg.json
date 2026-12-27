@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "BSP-RIG-JSG",
+    "name": "Bilaspur Jn – Champa Jn – Raigarh – Jharsuguda Jn Corridor",
+    "zones": [
+      "SECR"
+    ],
+    "totalDistanceKm": 204,
+    "waypoints": [
+      {
+        "lat": 22.0626,
+        "lng": 82.1642,
+        "worldX": 1356.56,
+        "worldY": 1.96,
+        "worldZ": -3987.54
+      },
+      {
+        "lat": 22.018,
+        "lng": 82.428,
+        "worldX": 1469.66,
+        "worldY": 2.08,
+        "worldZ": -3967.92
+      },
+      {
+        "lat": 22.035,
+        "lng": 82.652,
+        "worldX": 1565.7,
+        "worldY": 1.92,
+        "worldZ": -3975.4
+      },
+      {
+        "lat": 22.012,
+        "lng": 82.825,
+        "worldX": 1639.86,
+        "worldY": 1.81,
+        "worldZ": -3965.28
+      },
+      {
+        "lat": 22.025,
+        "lng": 82.962,
+        "worldX": 1698.6,
+        "worldY": 1.78,
+        "worldZ": -3971
+      },
+      {
+        "lat": 21.992,
+        "lng": 83.102,
+        "worldX": 1758.62,
+        "worldY": 1.77,
+        "worldZ": -3956.48
+      },
+      {
+        "lat": 21.898,
+        "lng": 83.396,
+        "worldX": 1884.67,
+        "worldY": 1.61,
+        "worldZ": -3915.12
+      },
+      {
+        "lat": 21.855,
+        "lng": 83.628,
+        "worldX": 1984.13,
+        "worldY": 1.65,
+        "worldZ": -3896.2
+      },
+      {
+        "lat": 21.825,
+        "lng": 83.855,
+        "worldX": 2081.45,
+        "worldY": 1.68,
+        "worldZ": -3883
+      },
+      {
+        "lat": 21.8559,
+        "lng": 84.0273,
+        "worldX": 2155.32,
+        "worldY": 1.65,
+        "worldZ": -3896.6
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BSP",
+      "name": "Bilaspur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.0626,
+      "lng": 82.1642,
+      "elevationM": 262
+    },
+    {
+      "code": "AKT",
+      "name": "Akaltara",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.018,
+      "lng": 82.428,
+      "elevationM": 278
+    },
+    {
+      "code": "CPH",
+      "name": "Champa Junction",
+      "distanceKm": 53,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.035,
+      "lng": 82.652,
+      "elevationM": 256
+    },
+    {
+      "code": "BPH",
+      "name": "Baradwar",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.012,
+      "lng": 82.825,
+      "elevationM": 242
+    },
+    {
+      "code": "SKT",
+      "name": "Sakti",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.025,
+      "lng": 82.962,
+      "elevationM": 238
+    },
+    {
+      "code": "KHS",
+      "name": "Kharsia",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.992,
+      "lng": 83.102,
+      "elevationM": 236
+    },
+    {
+      "code": "RIG",
+      "name": "Raigarh",
+      "distanceKm": 134,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.898,
+      "lng": 83.396,
+      "elevationM": 215
+    },
+    {
+      "code": "JMG",
+      "name": "Jamga",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.855,
+      "lng": 83.628,
+      "elevationM": 220
+    },
+    {
+      "code": "BPHB",
+      "name": "Belpahar",
+      "distanceKm": 179,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.825,
+      "lng": 83.855,
+      "elevationM": 224
+    },
+    {
+      "code": "JSG",
+      "name": "Jharsuguda Junction",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8559,
+      "lng": 84.0273,
+      "elevationM": 220
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12833",
+      "name": "Ahmedabad–Howrah SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12834",
+      "name": "Howrah–Ahmedabad SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12905",
+      "name": "Porbandar–Shalimar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12906",
+      "name": "Shalimar–Porbandar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "02:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13287",
+      "name": "Durg–Ara South Bihar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JSG",
+          "arr": "03:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13288",
+      "name": "Ara–Durg South Bihar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSG",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 4
+        },
+        {
+          "stationCode": "BSP",
+          "arr": "03:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

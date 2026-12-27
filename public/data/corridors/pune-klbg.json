@@ -1,0 +1,659 @@
+{
+  "corridor": {
+    "id": "PUNE-KLBG",
+    "name": "Pune – Kalaburagi Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 380,
+    "waypoints": [
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.491,
+        "lng": 74.1325,
+        "worldX": -2086.81,
+        "worldY": 4.13,
+        "worldZ": -2416.04
+      },
+      {
+        "lat": 18.4956,
+        "lng": 74.349,
+        "worldX": -1993.99,
+        "worldY": 4.09,
+        "worldZ": -2418.06
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 18.2994,
+        "lng": 74.7695,
+        "worldX": -1813.71,
+        "worldY": 3.86,
+        "worldZ": -2331.74
+      },
+      {
+        "lat": 18.2545,
+        "lng": 75.1585,
+        "worldX": -1646.94,
+        "worldY": 3.84,
+        "worldZ": -2311.98
+      },
+      {
+        "lat": 18.0819,
+        "lng": 75.4244,
+        "worldX": -1532.94,
+        "worldY": 3.76,
+        "worldZ": -2236.04
+      },
+      {
+        "lat": 17.8104,
+        "lng": 75.641,
+        "worldX": -1440.08,
+        "worldY": 3.54,
+        "worldZ": -2116.58
+      },
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      },
+      {
+        "lat": 17.5225,
+        "lng": 76.1985,
+        "worldX": -1201.07,
+        "worldY": 3.42,
+        "worldZ": -1989.9
+      },
+      {
+        "lat": 17.3925,
+        "lng": 76.3785,
+        "worldX": -1123.9,
+        "worldY": 3.36,
+        "worldZ": -1932.7
+      },
+      {
+        "lat": 17.3485,
+        "lng": 76.5655,
+        "worldX": -1043.73,
+        "worldY": 3.31,
+        "worldZ": -1913.34
+      },
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "URI",
+      "name": "Uruli",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.491,
+      "lng": 74.1325,
+      "elevationM": 550
+    },
+    {
+      "code": "KDG",
+      "name": "Kedgaon",
+      "distanceKm": 55,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.4956,
+      "lng": 74.349,
+      "elevationM": 545
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 81,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "BGVN",
+      "name": "Bhigwan",
+      "distanceKm": 110,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2994,
+      "lng": 74.7695,
+      "elevationM": 515
+    },
+    {
+      "code": "JTR",
+      "name": "Jeur",
+      "distanceKm": 153,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.2545,
+      "lng": 75.1585,
+      "elevationM": 512
+    },
+    {
+      "code": "KWV",
+      "name": "Kurduwadi Junction",
+      "distanceKm": 193,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.0819,
+      "lng": 75.4244,
+      "elevationM": 502
+    },
+    {
+      "code": "MO",
+      "name": "Mohol",
+      "distanceKm": 234,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.8104,
+      "lng": 75.641,
+      "elevationM": 472
+    },
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 267,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 457
+    },
+    {
+      "code": "AKOR",
+      "name": "Akalkot Road",
+      "distanceKm": 302,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.5225,
+      "lng": 76.1985,
+      "elevationM": 456
+    },
+    {
+      "code": "DUD",
+      "name": "Dudhani",
+      "distanceKm": 329,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.3925,
+      "lng": 76.3785,
+      "elevationM": 448
+    },
+    {
+      "code": "GUR",
+      "name": "Ganagapur Road",
+      "distanceKm": 355,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 17.3485,
+      "lng": 76.5655,
+      "elevationM": 442
+    },
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi Junction",
+      "distanceKm": 380,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22227",
+      "name": "Pune–Kalaburagi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "06:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DD",
+          "arr": "07:04",
+          "dep": "07:06",
+          "haltMins": 2,
+          "distanceKm": 81,
+          "platform": 1
+        },
+        {
+          "stationCode": "KWV",
+          "arr": "08:18",
+          "dep": "08:20",
+          "haltMins": 2,
+          "distanceKm": 193,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "09:06",
+          "dep": "09:10",
+          "haltMins": 4,
+          "distanceKm": 267,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "10:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 380,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22228",
+      "name": "Kalaburagi–Pune Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "KLBG",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 380,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "17:26",
+          "dep": "17:30",
+          "haltMins": 4,
+          "distanceKm": 267,
+          "platform": 2
+        },
+        {
+          "stationCode": "KWV",
+          "arr": "18:18",
+          "dep": "18:20",
+          "haltMins": 2,
+          "distanceKm": 193,
+          "platform": 2
+        },
+        {
+          "stationCode": "DD",
+          "arr": "19:34",
+          "dep": "19:36",
+          "haltMins": 2,
+          "distanceKm": 81,
+          "platform": 2
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "20:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12169",
+      "name": "Pune–Kalaburagi Indrayani Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "22:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DD",
+          "arr": "23:36",
+          "dep": "23:38",
+          "haltMins": 2,
+          "distanceKm": 81,
+          "platform": 3
+        },
+        {
+          "stationCode": "KWV",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 193,
+          "platform": 3
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "02:02",
+          "dep": "02:06",
+          "haltMins": 4,
+          "distanceKm": 267,
+          "platform": 3
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "03:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 380,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12170",
+      "name": "Kalaburagi–Pune Indrayani Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KLBG",
+          "arr": null,
+          "dep": "22:00",
+          "haltMins": 0,
+          "distanceKm": 380,
+          "platform": 4
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "23:22",
+          "dep": "23:26",
+          "haltMins": 4,
+          "distanceKm": 267,
+          "platform": 4
+        },
+        {
+          "stationCode": "KWV",
+          "arr": "00:20",
+          "dep": "00:22",
+          "haltMins": 2,
+          "distanceKm": 193,
+          "platform": 4
+        },
+        {
+          "stationCode": "DD",
+          "arr": "01:46",
+          "dep": "01:48",
+          "haltMins": 2,
+          "distanceKm": 81,
+          "platform": 4
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "03:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "11305",
+      "name": "Pune–Kalaburagi Bhima Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "21:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "URI",
+          "arr": "22:06",
+          "dep": "22:08",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 1
+        },
+        {
+          "stationCode": "KDG",
+          "arr": "22:30",
+          "dep": "22:32",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 1
+        },
+        {
+          "stationCode": "DD",
+          "arr": "22:56",
+          "dep": "23:00",
+          "haltMins": 4,
+          "distanceKm": 81,
+          "platform": 1
+        },
+        {
+          "stationCode": "BGVN",
+          "arr": "23:26",
+          "dep": "23:28",
+          "haltMins": 2,
+          "distanceKm": 110,
+          "platform": 1
+        },
+        {
+          "stationCode": "JTR",
+          "arr": "00:04",
+          "dep": "00:06",
+          "haltMins": 2,
+          "distanceKm": 153,
+          "platform": 1
+        },
+        {
+          "stationCode": "KWV",
+          "arr": "00:54",
+          "dep": "00:58",
+          "haltMins": 4,
+          "distanceKm": 193,
+          "platform": 1
+        },
+        {
+          "stationCode": "MO",
+          "arr": "01:34",
+          "dep": "01:36",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 1
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "02:06",
+          "dep": "02:10",
+          "haltMins": 4,
+          "distanceKm": 267,
+          "platform": 5
+        },
+        {
+          "stationCode": "AKOR",
+          "arr": "02:40",
+          "dep": "02:42",
+          "haltMins": 2,
+          "distanceKm": 302,
+          "platform": 1
+        },
+        {
+          "stationCode": "DUD",
+          "arr": "03:04",
+          "dep": "03:06",
+          "haltMins": 2,
+          "distanceKm": 329,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUR",
+          "arr": "03:28",
+          "dep": "03:30",
+          "haltMins": 2,
+          "distanceKm": 355,
+          "platform": 1
+        },
+        {
+          "stationCode": "KLBG",
+          "arr": "04:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 380,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11306",
+      "name": "Kalaburagi–Pune Deccan Basin Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "KLBG",
+          "arr": null,
+          "dep": "21:00",
+          "haltMins": 0,
+          "distanceKm": 380,
+          "platform": 4
+        },
+        {
+          "stationCode": "GUR",
+          "arr": "21:24",
+          "dep": "21:26",
+          "haltMins": 2,
+          "distanceKm": 355,
+          "platform": 2
+        },
+        {
+          "stationCode": "DUD",
+          "arr": "21:50",
+          "dep": "21:52",
+          "haltMins": 2,
+          "distanceKm": 329,
+          "platform": 2
+        },
+        {
+          "stationCode": "AKOR",
+          "arr": "22:16",
+          "dep": "22:18",
+          "haltMins": 2,
+          "distanceKm": 302,
+          "platform": 2
+        },
+        {
+          "stationCode": "SUR",
+          "arr": "22:51",
+          "dep": "22:55",
+          "haltMins": 4,
+          "distanceKm": 267,
+          "platform": 6
+        },
+        {
+          "stationCode": "MO",
+          "arr": "23:25",
+          "dep": "23:27",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 2
+        },
+        {
+          "stationCode": "KWV",
+          "arr": "00:03",
+          "dep": "00:07",
+          "haltMins": 4,
+          "distanceKm": 193,
+          "platform": 2
+        },
+        {
+          "stationCode": "JTR",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 153,
+          "platform": 2
+        },
+        {
+          "stationCode": "BGVN",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 110,
+          "platform": 2
+        },
+        {
+          "stationCode": "DD",
+          "arr": "02:06",
+          "dep": "02:10",
+          "haltMins": 4,
+          "distanceKm": 81,
+          "platform": 2
+        },
+        {
+          "stationCode": "KDG",
+          "arr": "02:34",
+          "dep": "02:36",
+          "haltMins": 2,
+          "distanceKm": 55,
+          "platform": 2
+        },
+        {
+          "stationCode": "URI",
+          "arr": "03:00",
+          "dep": "03:02",
+          "haltMins": 2,
+          "distanceKm": 29,
+          "platform": 2
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "03:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

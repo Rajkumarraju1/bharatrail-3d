@@ -1,0 +1,385 @@
+{
+  "corridor": {
+    "id": "JU-MJ-ABR-ADI",
+    "name": "Jodhpur – Marwar Jn – Abu Road – Ahmedabad Corridor",
+    "zones": [
+      "NWR",
+      "WR"
+    ],
+    "totalDistanceKm": 455,
+    "waypoints": [
+      {
+        "lat": 26.2839,
+        "lng": 73.0226,
+        "worldX": -2562.65,
+        "worldY": 1.73,
+        "worldZ": -5844.92
+      },
+      {
+        "lat": 25.9955,
+        "lng": 73.0055,
+        "worldX": -2569.98,
+        "worldY": 1.47,
+        "worldZ": -5718.02
+      },
+      {
+        "lat": 25.771,
+        "lng": 73.323,
+        "worldX": -2433.86,
+        "worldY": 1.6,
+        "worldZ": -5619.24
+      },
+      {
+        "lat": 25.735,
+        "lng": 73.505,
+        "worldX": -2355.83,
+        "worldY": 1.86,
+        "worldZ": -5603.4
+      },
+      {
+        "lat": 25.7224,
+        "lng": 73.6114,
+        "worldX": -2310.22,
+        "worldY": 2,
+        "worldZ": -5597.86
+      },
+      {
+        "lat": 25.61,
+        "lng": 73.62,
+        "worldX": -2306.53,
+        "worldY": 1.99,
+        "worldZ": -5548.4
+      },
+      {
+        "lat": 25.435,
+        "lng": 73.44,
+        "worldX": -2383.7,
+        "worldY": 2.08,
+        "worldZ": -5471.4
+      },
+      {
+        "lat": 25.2435,
+        "lng": 73.2414,
+        "worldX": -2468.84,
+        "worldY": 2.16,
+        "worldZ": -5387.14
+      },
+      {
+        "lat": 25.055,
+        "lng": 73.065,
+        "worldX": -2544.47,
+        "worldY": 2.27,
+        "worldZ": -5304.2
+      },
+      {
+        "lat": 24.665,
+        "lng": 72.94,
+        "worldX": -2598.06,
+        "worldY": 2.13,
+        "worldZ": -5132.6
+      },
+      {
+        "lat": 24.4773,
+        "lng": 72.7798,
+        "worldX": -2666.74,
+        "worldY": 1.97,
+        "worldZ": -5050.01
+      },
+      {
+        "lat": 24.1724,
+        "lng": 72.4293,
+        "worldX": -2817.01,
+        "worldY": 1.61,
+        "worldZ": -4915.86
+      },
+      {
+        "lat": 23.5988,
+        "lng": 72.3712,
+        "worldX": -2841.92,
+        "worldY": 0.61,
+        "worldZ": -4663.47
+      },
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JU",
+      "name": "Jodhpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.2839,
+      "lng": 73.0226,
+      "elevationM": 231
+    },
+    {
+      "code": "LUNI",
+      "name": "Luni Junction",
+      "distanceKm": 32,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.9955,
+      "lng": 73.0055,
+      "elevationM": 196
+    },
+    {
+      "code": "PMY",
+      "name": "Pali Marwar",
+      "distanceKm": 72,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.771,
+      "lng": 73.323,
+      "elevationM": 214
+    },
+    {
+      "code": "MJ",
+      "name": "Marwar Junction",
+      "distanceKm": 103,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7224,
+      "lng": 73.6114,
+      "elevationM": 267
+    },
+    {
+      "code": "SOS",
+      "name": "Somesar",
+      "distanceKm": 135,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.435,
+      "lng": 73.44,
+      "elevationM": 278
+    },
+    {
+      "code": "FA",
+      "name": "Falna",
+      "distanceKm": 166,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.2435,
+      "lng": 73.2414,
+      "elevationM": 288
+    },
+    {
+      "code": "JWB",
+      "name": "Jawai Bandh",
+      "distanceKm": 188,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.055,
+      "lng": 73.065,
+      "elevationM": 302
+    },
+    {
+      "code": "SRPJ",
+      "name": "Swaroopganj",
+      "distanceKm": 220,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.665,
+      "lng": 72.94,
+      "elevationM": 284
+    },
+    {
+      "code": "ABR",
+      "name": "Abu Road",
+      "distanceKm": 264,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.4773,
+      "lng": 72.7798,
+      "elevationM": 263
+    },
+    {
+      "code": "PNU",
+      "name": "Palanpur Junction",
+      "distanceKm": 317,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 24.1724,
+      "lng": 72.4293,
+      "elevationM": 215
+    },
+    {
+      "code": "MSH",
+      "name": "Mahesana Junction",
+      "distanceKm": 387,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.5988,
+      "lng": 72.3712,
+      "elevationM": 81
+    },
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 455,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14821",
+      "name": "Jodhpur–Sabarmati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "22:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 455,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14822",
+      "name": "Sabarmati–Jodhpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 455,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "23:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14807",
+      "name": "Jodhpur–Dadar SF Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "07:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 455,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14808",
+      "name": "Dadar–Jodhpur SF Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 455,
+          "platform": 2
+        },
+        {
+          "stationCode": "JU",
+          "arr": "07:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19027",
+      "name": "Bandra Terminus–Jammu Tawi Vivek Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JU",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "07:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 455,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19028",
+      "name": "Jammu Tawi–Bandra Terminus Vivek Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 455,
+          "platform": 4
+        },
+        {
+          "stationCode": "JU",
+          "arr": "08:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

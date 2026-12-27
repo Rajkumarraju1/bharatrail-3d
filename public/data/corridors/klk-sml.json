@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "KLK-SML",
+    "name": "Kalka – Dharampur Himachal – Solan – Kandaghat – Shimla Heritage Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 96,
+    "waypoints": [
+      {
+        "lat": 30.8371,
+        "lng": 76.9355,
+        "worldX": -885.1,
+        "worldY": 4.93,
+        "worldZ": -7848.32
+      },
+      {
+        "lat": 30.8581,
+        "lng": 76.9653,
+        "worldX": -872.32,
+        "worldY": 6.96,
+        "worldZ": -7857.56
+      },
+      {
+        "lat": 30.879,
+        "lng": 76.9952,
+        "worldX": -859.5,
+        "worldY": 8.99,
+        "worldZ": -7866.76
+      },
+      {
+        "lat": 30.9,
+        "lng": 77.025,
+        "worldX": -846.73,
+        "worldY": 11.02,
+        "worldZ": -7876
+      },
+      {
+        "lat": 30.905,
+        "lng": 77.05,
+        "worldX": -836.01,
+        "worldY": 11.08,
+        "worldZ": -7878.2
+      },
+      {
+        "lat": 30.91,
+        "lng": 77.075,
+        "worldX": -825.29,
+        "worldY": 11.14,
+        "worldZ": -7880.4
+      },
+      {
+        "lat": 30.915,
+        "lng": 77.1,
+        "worldX": -814.57,
+        "worldY": 11.21,
+        "worldZ": -7882.6
+      },
+      {
+        "lat": 30.935,
+        "lng": 77.1017,
+        "worldX": -813.84,
+        "worldY": 11.05,
+        "worldZ": -7891.4
+      },
+      {
+        "lat": 30.955,
+        "lng": 77.1033,
+        "worldX": -813.16,
+        "worldY": 10.9,
+        "worldZ": -7900.2
+      },
+      {
+        "lat": 30.975,
+        "lng": 77.105,
+        "worldX": -812.43,
+        "worldY": 10.75,
+        "worldZ": -7909
+      },
+      {
+        "lat": 31.0183,
+        "lng": 77.1278,
+        "worldX": -802.65,
+        "worldY": 12.35,
+        "worldZ": -7928.05
+      },
+      {
+        "lat": 31.0615,
+        "lng": 77.1506,
+        "worldX": -792.88,
+        "worldY": 13.96,
+        "worldZ": -7947.06
+      },
+      {
+        "lat": 31.1048,
+        "lng": 77.1734,
+        "worldX": -783.11,
+        "worldY": 15.57,
+        "worldZ": -7966.11
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KLK",
+      "name": "Kalka",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.8371,
+      "lng": 76.9355,
+      "elevationM": 658
+    },
+    {
+      "code": "DMP",
+      "name": "Dharampur Himachal",
+      "distanceKm": 30,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.9,
+      "lng": 77.025,
+      "elevationM": 1469
+    },
+    {
+      "code": "SOL",
+      "name": "Solan",
+      "distanceKm": 47,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.915,
+      "lng": 77.1,
+      "elevationM": 1495
+    },
+    {
+      "code": "KDI",
+      "name": "Kandaghat",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.975,
+      "lng": 77.105,
+      "elevationM": 1433
+    },
+    {
+      "code": "SML",
+      "name": "Shimla",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.1048,
+      "lng": 77.1734,
+      "elevationM": 2076
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "52451",
+      "name": "Kalka–Shimla Shivalik Deluxe Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SML",
+          "arr": "17:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "52452",
+      "name": "Shimla–Kalka Shivalik Deluxe Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "SML",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "17:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "52453",
+      "name": "Kalka–Shimla Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SML",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "52454",
+      "name": "Shimla–Kalka Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SML",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 2
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "01:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "72451",
+      "name": "Kalka–Shimla Himalayan Queen Rail Motor",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KLK",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SML",
+          "arr": "01:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "72452",
+      "name": "Shimla–Kalka Himalayan Queen Rail Motor",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SML",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 96,
+          "platform": 3
+        },
+        {
+          "stationCode": "KLK",
+          "arr": "01:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

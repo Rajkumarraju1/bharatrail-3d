@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "MAS-GDR",
+    "name": "MGR Chennai Central – Gudur Corridor",
+    "zones": [
+      "SR",
+      "SCR"
+    ],
+    "totalDistanceKm": 136,
+    "waypoints": [
+      {
+        "lat": 13.0827,
+        "lng": 80.2755,
+        "worldX": 546.84,
+        "worldY": 0.04,
+        "worldZ": -36.39
+      },
+      {
+        "lat": 13.2145,
+        "lng": 80.3215,
+        "worldX": 566.56,
+        "worldY": 0.06,
+        "worldZ": -94.38
+      },
+      {
+        "lat": 13.2775,
+        "lng": 80.2585,
+        "worldX": 539.55,
+        "worldY": 0.07,
+        "worldZ": -122.1
+      },
+      {
+        "lat": 13.3375,
+        "lng": 80.1955,
+        "worldX": 512.54,
+        "worldY": 0.09,
+        "worldZ": -148.5
+      },
+      {
+        "lat": 13.3955,
+        "lng": 80.1515,
+        "worldX": 493.67,
+        "worldY": 0.1,
+        "worldZ": -174.02
+      },
+      {
+        "lat": 13.4075,
+        "lng": 80.1115,
+        "worldX": 476.53,
+        "worldY": 0.11,
+        "worldZ": -179.3
+      },
+      {
+        "lat": 13.5915,
+        "lng": 80.0315,
+        "worldX": 442.23,
+        "worldY": 0.12,
+        "worldZ": -260.26
+      },
+      {
+        "lat": 13.7024,
+        "lng": 80.0205,
+        "worldX": 437.51,
+        "worldY": 0.09,
+        "worldZ": -309.06
+      },
+      {
+        "lat": 13.9045,
+        "lng": 79.8945,
+        "worldX": 383.49,
+        "worldY": 0.14,
+        "worldZ": -397.98
+      },
+      {
+        "lat": 14.1487,
+        "lng": 79.8504,
+        "worldX": 364.59,
+        "worldY": 0.14,
+        "worldZ": -505.43
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MAS",
+      "name": "MGR Chennai Central",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 13.0827,
+      "lng": 80.2755,
+      "elevationM": 6
+    },
+    {
+      "code": "ENR",
+      "name": "Ennore",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.2145,
+      "lng": 80.3215,
+      "elevationM": 8
+    },
+    {
+      "code": "PON",
+      "name": "Ponneri",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.3375,
+      "lng": 80.1955,
+      "elevationM": 12
+    },
+    {
+      "code": "GPD",
+      "name": "Gummidipundi",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.4075,
+      "lng": 80.1115,
+      "elevationM": 15
+    },
+    {
+      "code": "SPE",
+      "name": "Sullurpeta",
+      "distanceKm": 86,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.7024,
+      "lng": 80.0205,
+      "elevationM": 12
+    },
+    {
+      "code": "NYP",
+      "name": "Nayudupeta",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.9045,
+      "lng": 79.8945,
+      "elevationM": 18
+    },
+    {
+      "code": "GDR",
+      "name": "Gudur Junction",
+      "distanceKm": 136,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 14.1487,
+      "lng": 79.8504,
+      "elevationM": 18
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17644",
+      "name": "Chengalpattu–Kakinada Port Circar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "07:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17643",
+      "name": "Kakinada Port–Chengalpattu Circar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 2
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "18:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17652",
+      "name": "Chengalpattu–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17651",
+      "name": "Kacheguda–Chengalpattu Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 4
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "01:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "67292",
+      "name": "Chennai Central–Gudur MEMU Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MAS",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "GDR",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "67291",
+      "name": "Gudur–Chennai Central MEMU Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GDR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 136,
+          "platform": 1
+        },
+        {
+          "stationCode": "MAS",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "corridor": {
+    "id": "GHY-LMG-TSK-DBRG",
+    "name": "Guwahati – Lumding – Mariani – Tinsukia – Dibrugarh Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 598,
+    "waypoints": [
+      {
+        "lat": 26.1815,
+        "lng": 91.7495,
+        "worldX": 5466,
+        "worldY": 0.41,
+        "worldZ": -5799.86
+      },
+      {
+        "lat": 26.2089,
+        "lng": 92.5173,
+        "worldX": 5795.18,
+        "worldY": 0.5,
+        "worldZ": -5811.92
+      },
+      {
+        "lat": 26.0044,
+        "lng": 92.8511,
+        "worldX": 5938.28,
+        "worldY": 0.61,
+        "worldZ": -5721.94
+      },
+      {
+        "lat": 25.7524,
+        "lng": 93.1731,
+        "worldX": 6076.33,
+        "worldY": 1.03,
+        "worldZ": -5611.06
+      },
+      {
+        "lat": 25.79,
+        "lng": 93.31,
+        "worldX": 6135.02,
+        "worldY": 1.2,
+        "worldZ": -5627.6
+      },
+      {
+        "lat": 25.84,
+        "lng": 93.43,
+        "worldX": 6186.47,
+        "worldY": 1.4,
+        "worldZ": -5649.6
+      },
+      {
+        "lat": 25.91,
+        "lng": 93.72,
+        "worldX": 6310.8,
+        "worldY": 1.09,
+        "worldZ": -5680.4
+      },
+      {
+        "lat": 26.46,
+        "lng": 94,
+        "worldX": 6430.84,
+        "worldY": 0.73,
+        "worldZ": -5922.4
+      },
+      {
+        "lat": 26.66,
+        "lng": 94.32,
+        "worldX": 6568.03,
+        "worldY": 0.9,
+        "worldZ": -6010.4
+      },
+      {
+        "lat": 26.95,
+        "lng": 94.74,
+        "worldX": 6748.1,
+        "worldY": 0.77,
+        "worldZ": -6138
+      },
+      {
+        "lat": 27.49,
+        "lng": 95.35,
+        "worldX": 7009.62,
+        "worldY": 0.93,
+        "worldZ": -6375.6
+      },
+      {
+        "lat": 27.54,
+        "lng": 95.37,
+        "worldX": 7018.19,
+        "worldY": 0.9,
+        "worldZ": -6397.6
+      },
+      {
+        "lat": 27.57,
+        "lng": 95.32,
+        "worldX": 6996.76,
+        "worldY": 0.86,
+        "worldZ": -6410.8
+      },
+      {
+        "lat": 27.55,
+        "lng": 95.21,
+        "worldX": 6949.6,
+        "worldY": 0.84,
+        "worldZ": -6402
+      },
+      {
+        "lat": 27.47,
+        "lng": 94.94,
+        "worldX": 6833.84,
+        "worldY": 0.81,
+        "worldZ": -6366.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GHY",
+      "name": "Guwahati",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.1815,
+      "lng": 91.7495,
+      "elevationM": 55
+    },
+    {
+      "code": "CPK",
+      "name": "Chaparmukh Junction",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.2089,
+      "lng": 92.5173,
+      "elevationM": 67
+    },
+    {
+      "code": "HJI",
+      "name": "Hojai",
+      "distanceKm": 138,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.0044,
+      "lng": 92.8511,
+      "elevationM": 82
+    },
+    {
+      "code": "LMG",
+      "name": "Lumding Junction",
+      "distanceKm": 181,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7524,
+      "lng": 93.1731,
+      "elevationM": 138
+    },
+    {
+      "code": "DPU",
+      "name": "Diphu",
+      "distanceKm": 213,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.84,
+      "lng": 93.43,
+      "elevationM": 186
+    },
+    {
+      "code": "DMV",
+      "name": "Dimapur",
+      "distanceKm": 250,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 25.91,
+      "lng": 93.72,
+      "elevationM": 145
+    },
+    {
+      "code": "FKG",
+      "name": "Furkating Junction",
+      "distanceKm": 320,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.46,
+      "lng": 94,
+      "elevationM": 98
+    },
+    {
+      "code": "MXN",
+      "name": "Mariani Junction",
+      "distanceKm": 358,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.66,
+      "lng": 94.32,
+      "elevationM": 120
+    },
+    {
+      "code": "SLGR",
+      "name": "Simaluguri Junction",
+      "distanceKm": 412,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.95,
+      "lng": 94.74,
+      "elevationM": 102
+    },
+    {
+      "code": "TSK",
+      "name": "Tinsukia Junction",
+      "distanceKm": 556,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 27.49,
+      "lng": 95.35,
+      "elevationM": 124
+    },
+    {
+      "code": "DBRG",
+      "name": "Dibrugarh",
+      "distanceKm": 598,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.47,
+      "lng": 94.94,
+      "elevationM": 108
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15901",
+      "name": "SMVT Bengaluru–New Tinsukia Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DBRG",
+          "arr": "01:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 598,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15902",
+      "name": "New Tinsukia–SMVT Bengaluru Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DBRG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 598,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "01:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15929",
+      "name": "Tambaram–New Tinsukia Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DBRG",
+          "arr": "09:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 598,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15930",
+      "name": "New Tinsukia–Tambaram Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DBRG",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 598,
+          "platform": 2
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "09:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15945",
+      "name": "LTT–Dibrugarh Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "GHY",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DBRG",
+          "arr": "10:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 598,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15946",
+      "name": "Dibrugarh–LTT Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "DBRG",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 598,
+          "platform": 4
+        },
+        {
+          "stationCode": "GHY",
+          "arr": "10:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -461,13 +461,114 @@ export function evaluateBlockSignals(
 
 /**
  * Resolves speed modulation (`YELLOW` / `DOUBLE_YELLOW` restriction) and safe stop holding
- * before a `RED` signal ahead for a specific train.
+ * before a `RED` signal ahead for a specific train, including approach holds when the
+ * station throat ahead is occupied or has no empty conflict-free platform.
  */
+export interface ThroatPathCheckResult {
+  clear: boolean;
+  reason: 'CLEAR' | 'THROAT_OCCUPIED' | 'NO_EMPTY_PLATFORM';
+  assignedPlatform?: number;
+}
+
+export const DEFAULT_THROAT_CONSIST_HALF_SPAN_KM = 1.45;
+
+/**
+ * Checks whether `incomingTrain` has both a clear switch throat and an unoccupied platform berth
+ * at `station` before accepting a `HOME` or `STARTER` signal aspect.
+ */
+export function checkStationThroatPathClear(
+  layout: StationTrackLayout,
+  station: Station,
+  incomingTrain: Train,
+  trains: readonly Train[],
+  telemetryByTrain: Record<string, Pick<TrainTelemetry, 'currentKm' | 'status'> | undefined>,
+  assignedPlatformsByTrain: Record<string, Record<string, number> | undefined>,
+  totalDistanceKm: number,
+  foulingMarginKm: number = 0.14,
+  mode: 'HOME' | 'STARTER' = 'HOME'
+): ThroatPathCheckResult {
+  const isStarter = mode === 'STARTER';
+  const throatIsEntry = isStarter
+    ? incomingTrain.direction === 'UP'
+    : incomingTrain.direction === 'DOWN';
+  const approachThroatStart = throatIsEntry
+    ? Math.max(0, layout.entryStartKm - 0.1)
+    : Math.max(0, layout.exitStartKm - foulingMarginKm);
+  const approachThroatEnd = throatIsEntry
+    ? Math.min(totalDistanceKm, layout.entryEndKm + foulingMarginKm)
+    : Math.min(totalDistanceKm, layout.exitEndKm + 0.1);
+
+  const incomingPf =
+    assignedPlatformsByTrain[incomingTrain.trainNumber]?.[station.code] ??
+    incomingTrain.stops.find((s) => s.stationCode === station.code)?.platform ??
+    (incomingTrain.direction === 'DOWN' ? 1 : 2);
+  const incomingSide: -1 | 1 = incomingPf % 2 === 1 ? -1 : 1;
+  const mainlineSide: -1 | 1 = incomingTrain.direction === 'DOWN' ? -1 : 1;
+  const requiresCrossover = incomingSide !== mainlineSide;
+
+  const occupiedPlatforms = new Set<number>();
+  const stationTol = 0.35;
+
+  for (const other of trains) {
+    if (other.trainNumber === incomingTrain.trainNumber) continue;
+    const otherTel = telemetryByTrain[other.trainNumber];
+    if (!otherTel) continue;
+
+    // 1. Check whether another train is fouling/traversing the approach throat or diamond crossover
+    const otherAtTerminalBuffer =
+      otherTel.status === 'HALTED' &&
+      (otherTel.currentKm <= 0.12 || otherTel.currentKm >= totalDistanceKm - 0.12);
+
+    if (!otherAtTerminalBuffer) {
+      const otherHalfSpan = otherTel.status === 'RUNNING' ? DEFAULT_THROAT_CONSIST_HALF_SPAN_KM : 0.25;
+      const otherMinKm = Math.max(0, otherTel.currentKm - otherHalfSpan);
+      const otherMaxKm = Math.min(totalDistanceKm, otherTel.currentKm + otherHalfSpan);
+      const overlapsApproachThroat =
+        otherMaxKm >= approachThroatStart && otherMinKm <= approachThroatEnd;
+      const inFlatPlatform =
+        otherMinKm >= layout.entryEndKm + foulingMarginKm &&
+        otherMaxKm <= layout.exitStartKm - foulingMarginKm;
+      const onCrossSideSameThroat =
+        requiresCrossover && otherTel.status === 'RUNNING' && overlapsApproachThroat;
+      if (
+        overlapsApproachThroat &&
+        !inFlatPlatform &&
+        (isStarter ||
+          other.direction === incomingTrain.direction ||
+          onCrossSideSameThroat ||
+          otherTel.status === 'RUNNING')
+      ) {
+        return { clear: false, reason: 'THROAT_OCCUPIED', assignedPlatform: incomingPf };
+      }
+    }
+
+    // 2. For arriving HOME signals, check whether this train occupies a platform berth at `station`
+    if (!isStarter && Math.abs(otherTel.currentKm - station.distanceKm) <= stationTol) {
+      const otherPf =
+        assignedPlatformsByTrain[other.trainNumber]?.[station.code] ??
+        other.stops.find((s) => s.stationCode === station.code)?.platform;
+      if (otherPf !== undefined) {
+        occupiedPlatforms.add(otherPf);
+        if (otherPf === incomingPf) {
+          return { clear: false, reason: 'NO_EMPTY_PLATFORM', assignedPlatform: incomingPf };
+        }
+      }
+    }
+  }
+
+  if (!isStarter && occupiedPlatforms.size >= Math.max(1, Math.round(station.platforms))) {
+    return { clear: false, reason: 'NO_EMPTY_PLATFORM', assignedPlatform: incomingPf };
+  }
+
+  return { clear: true, reason: 'CLEAR', assignedPlatform: incomingPf };
+}
+
 export function evaluateTrainSignalControl(
   train: Train,
   currentKm: number,
   nominalSpeedKmph: number,
-  evaluatedSignals: EvaluatedSignalsByDirection
+  evaluatedSignals: EvaluatedSignalsByDirection,
+  approachClearance?: Pick<ThroatPathCheckResult, 'clear'>
 ): TrainSignalControl {
   const dirSignals = train.direction === 'DOWN' ? evaluatedSignals.DOWN : evaluatedSignals.UP;
   let nextSignal: EvaluatedBlockSignal | null = null;
@@ -493,8 +594,14 @@ export function evaluateTrainSignalControl(
 
   let speedCapKmph = Infinity;
   let shouldHoldAtRed = false;
+  const effectiveAspect: SignalAspect =
+    approachClearance &&
+    !approachClearance.clear &&
+    (nextSignal.kind === 'HOME' || nextSignal.kind === 'STARTER')
+      ? 'RED'
+      : nextSignal.aspect;
 
-  if (nextSignal.aspect === 'RED') {
+  if (effectiveAspect === 'RED') {
     if (bestDist <= SIGNAL_HOLD_STOP_KM) {
       shouldHoldAtRed = true;
       speedCapKmph = 0;

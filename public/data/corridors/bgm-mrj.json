@@ -1,0 +1,503 @@
+{
+  "corridor": {
+    "id": "BGM-MRJ",
+    "name": "Belagavi – Miraj Corridor",
+    "zones": [
+      "SWR",
+      "CR"
+    ],
+    "totalDistanceKm": 138,
+    "waypoints": [
+      {
+        "lat": 15.8497,
+        "lng": 74.5138,
+        "worldX": -1923.34,
+        "worldY": 5.66,
+        "worldZ": -1253.87
+      },
+      {
+        "lat": 15.995,
+        "lng": 74.648,
+        "worldX": -1865.8,
+        "worldY": 5.33,
+        "worldZ": -1317.8
+      },
+      {
+        "lat": 16.086,
+        "lng": 74.738,
+        "worldX": -1827.22,
+        "worldY": 4.95,
+        "worldZ": -1357.84
+      },
+      {
+        "lat": 16.2312,
+        "lng": 74.7825,
+        "worldX": -1808.14,
+        "worldY": 4.63,
+        "worldZ": -1421.73
+      },
+      {
+        "lat": 16.4892,
+        "lng": 74.7735,
+        "worldX": -1812,
+        "worldY": 4.39,
+        "worldZ": -1535.25
+      },
+      {
+        "lat": 16.632,
+        "lng": 74.8325,
+        "worldX": -1786.7,
+        "worldY": 4.21,
+        "worldZ": -1598.08
+      },
+      {
+        "lat": 16.666,
+        "lng": 74.828,
+        "worldX": -1788.63,
+        "worldY": 4.18,
+        "worldZ": -1613.04
+      },
+      {
+        "lat": 16.712,
+        "lng": 74.785,
+        "worldX": -1807.07,
+        "worldY": 4.17,
+        "worldZ": -1633.28
+      },
+      {
+        "lat": 16.768,
+        "lng": 74.715,
+        "worldX": -1837.08,
+        "worldY": 4.16,
+        "worldZ": -1657.92
+      },
+      {
+        "lat": 16.8222,
+        "lng": 74.6458,
+        "worldX": -1866.74,
+        "worldY": 4.16,
+        "worldZ": -1681.77
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BGM",
+      "name": "Belagavi",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 15.8497,
+      "lng": 74.5138,
+      "elevationM": 755
+    },
+    {
+      "code": "SLD",
+      "name": "Suldhal",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.995,
+      "lng": 74.648,
+      "elevationM": 710
+    },
+    {
+      "code": "PCG",
+      "name": "Pachhapur",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.086,
+      "lng": 74.738,
+      "elevationM": 660
+    },
+    {
+      "code": "GPB",
+      "name": "Ghataprabha",
+      "distanceKm": 53,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.2312,
+      "lng": 74.7825,
+      "elevationM": 618
+    },
+    {
+      "code": "RBG",
+      "name": "Raybag",
+      "distanceKm": 74,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.4892,
+      "lng": 74.7735,
+      "elevationM": 585
+    },
+    {
+      "code": "KUD",
+      "name": "Kudachi",
+      "distanceKm": 99,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.632,
+      "lng": 74.8325,
+      "elevationM": 562
+    },
+    {
+      "code": "UGR",
+      "name": "Ugar Khurd",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.666,
+      "lng": 74.828,
+      "elevationM": 558
+    },
+    {
+      "code": "SGB",
+      "name": "Shedbal",
+      "distanceKm": 125,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.712,
+      "lng": 74.785,
+      "elevationM": 556
+    },
+    {
+      "code": "MRJ",
+      "name": "Miraj Junction",
+      "distanceKm": 138,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.8222,
+      "lng": 74.6458,
+      "elevationM": 554
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20695",
+      "name": "Belagavi–Miraj Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "BGM",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GPB",
+          "arr": "06:57",
+          "dep": "06:59",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUD",
+          "arr": "07:31",
+          "dep": "07:33",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "08:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20696",
+      "name": "Miraj–Belagavi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUD",
+          "arr": "16:50",
+          "dep": "16:52",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "GPB",
+          "arr": "17:24",
+          "dep": "17:26",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "BGM",
+          "arr": "18:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12097",
+      "name": "Belagavi–Miraj Krishna Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BGM",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GPB",
+          "arr": "23:53",
+          "dep": "23:55",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUD",
+          "arr": "00:31",
+          "dep": "00:33",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "01:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12098",
+      "name": "Miraj–Belagavi Krishna Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "23:18",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 4
+        },
+        {
+          "stationCode": "KUD",
+          "arr": "23:50",
+          "dep": "23:52",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "GPB",
+          "arr": "00:28",
+          "dep": "00:30",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "BGM",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17333",
+      "name": "Belagavi–Miraj Rani Chennamma Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BGM",
+          "arr": null,
+          "dep": "22:25",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "SLD",
+          "arr": "22:45",
+          "dep": "22:47",
+          "haltMins": 2,
+          "distanceKm": 21,
+          "platform": 1
+        },
+        {
+          "stationCode": "PCG",
+          "arr": "23:02",
+          "dep": "23:04",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 1
+        },
+        {
+          "stationCode": "GPB",
+          "arr": "23:18",
+          "dep": "23:20",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 2
+        },
+        {
+          "stationCode": "RBG",
+          "arr": "23:39",
+          "dep": "23:41",
+          "haltMins": 2,
+          "distanceKm": 74,
+          "platform": 1
+        },
+        {
+          "stationCode": "KUD",
+          "arr": "00:03",
+          "dep": "00:05",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 2
+        },
+        {
+          "stationCode": "UGR",
+          "arr": "00:18",
+          "dep": "00:20",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 1
+        },
+        {
+          "stationCode": "SGB",
+          "arr": "00:32",
+          "dep": "00:34",
+          "haltMins": 2,
+          "distanceKm": 125,
+          "platform": 1
+        },
+        {
+          "stationCode": "MRJ",
+          "arr": "00:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17334",
+      "name": "Miraj–Belagavi Sangli Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "MRJ",
+          "arr": null,
+          "dep": "22:20",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 6
+        },
+        {
+          "stationCode": "SGB",
+          "arr": "22:34",
+          "dep": "22:36",
+          "haltMins": 2,
+          "distanceKm": 125,
+          "platform": 2
+        },
+        {
+          "stationCode": "UGR",
+          "arr": "22:49",
+          "dep": "22:51",
+          "haltMins": 2,
+          "distanceKm": 112,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUD",
+          "arr": "23:04",
+          "dep": "23:06",
+          "haltMins": 2,
+          "distanceKm": 99,
+          "platform": 1
+        },
+        {
+          "stationCode": "RBG",
+          "arr": "23:29",
+          "dep": "23:31",
+          "haltMins": 2,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "GPB",
+          "arr": "23:51",
+          "dep": "23:53",
+          "haltMins": 2,
+          "distanceKm": 53,
+          "platform": 1
+        },
+        {
+          "stationCode": "PCG",
+          "arr": "00:09",
+          "dep": "00:11",
+          "haltMins": 2,
+          "distanceKm": 37,
+          "platform": 2
+        },
+        {
+          "stationCode": "SLD",
+          "arr": "00:27",
+          "dep": "00:29",
+          "haltMins": 2,
+          "distanceKm": 21,
+          "platform": 2
+        },
+        {
+          "stationCode": "BGM",
+          "arr": "00:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

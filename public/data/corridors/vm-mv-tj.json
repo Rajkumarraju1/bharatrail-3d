@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "VM-MV-TJ",
+    "name": "Villupuram Jn – Mayiladuturai Jn – Thanjavur Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 197,
+    "waypoints": [
+      {
+        "lat": 11.9367,
+        "lng": 79.4979,
+        "worldX": 213.46,
+        "worldY": 0.32,
+        "worldZ": 467.85
+      },
+      {
+        "lat": 11.773,
+        "lng": 79.671,
+        "worldX": 287.67,
+        "worldY": 0.16,
+        "worldZ": 539.88
+      },
+      {
+        "lat": 11.737,
+        "lng": 79.772,
+        "worldX": 330.97,
+        "worldY": 0.07,
+        "worldZ": 555.72
+      },
+      {
+        "lat": 11.57,
+        "lng": 79.736,
+        "worldX": 315.54,
+        "worldY": 0.08,
+        "worldZ": 629.2
+      },
+      {
+        "lat": 11.396,
+        "lng": 79.701,
+        "worldX": 300.53,
+        "worldY": 0.1,
+        "worldZ": 705.76
+      },
+      {
+        "lat": 11.238,
+        "lng": 79.735,
+        "worldX": 315.11,
+        "worldY": 0.09,
+        "worldZ": 775.28
+      },
+      {
+        "lat": 11.102,
+        "lng": 79.644,
+        "worldX": 276.1,
+        "worldY": 0.12,
+        "worldZ": 835.12
+      },
+      {
+        "lat": 11.011,
+        "lng": 79.486,
+        "worldX": 208.36,
+        "worldY": 0.16,
+        "worldZ": 875.16
+      },
+      {
+        "lat": 10.955,
+        "lng": 79.389,
+        "worldX": 166.77,
+        "worldY": 0.2,
+        "worldZ": 899.8
+      },
+      {
+        "lat": 10.924,
+        "lng": 79.266,
+        "worldX": 114.04,
+        "worldY": 0.26,
+        "worldZ": 913.44
+      },
+      {
+        "lat": 10.779,
+        "lng": 79.139,
+        "worldX": 59.59,
+        "worldY": 0.43,
+        "worldZ": 977.24
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "VM",
+      "name": "Villupuram Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.9367,
+      "lng": 79.4979,
+      "elevationM": 42
+    },
+    {
+      "code": "NTP",
+      "name": "Nellikuppam",
+      "distanceKm": 23,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.773,
+      "lng": 79.671,
+      "elevationM": 22
+    },
+    {
+      "code": "CUPJ",
+      "name": "Cuddalore Port Junction",
+      "distanceKm": 46,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.737,
+      "lng": 79.772,
+      "elevationM": 10
+    },
+    {
+      "code": "CLN",
+      "name": "Kollidam",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.57,
+      "lng": 79.736,
+      "elevationM": 11
+    },
+    {
+      "code": "CDM",
+      "name": "Chidambaram",
+      "distanceKm": 89,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 11.396,
+      "lng": 79.701,
+      "elevationM": 14
+    },
+    {
+      "code": "SY",
+      "name": "Sirkazhi",
+      "distanceKm": 107,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.238,
+      "lng": 79.735,
+      "elevationM": 12
+    },
+    {
+      "code": "MV",
+      "name": "Mayiladuturai Junction",
+      "distanceKm": 126,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 11.102,
+      "lng": 79.644,
+      "elevationM": 16
+    },
+    {
+      "code": "ADT",
+      "name": "Aduturai",
+      "distanceKm": 143,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.011,
+      "lng": 79.486,
+      "elevationM": 22
+    },
+    {
+      "code": "KMU",
+      "name": "Kumbakonam",
+      "distanceKm": 159,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 10.955,
+      "lng": 79.389,
+      "elevationM": 26
+    },
+    {
+      "code": "PML",
+      "name": "Papanasam",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.924,
+      "lng": 79.266,
+      "elevationM": 34
+    },
+    {
+      "code": "TJ",
+      "name": "Thanjavur Junction",
+      "distanceKm": 197,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.779,
+      "lng": 79.139,
+      "elevationM": 58
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22675",
+      "name": "Chennai Egmore–Tiruchchirappalli Cholan Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TJ",
+          "arr": "09:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 197,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22676",
+      "name": "Tiruchchirappalli–Chennai Egmore Cholan Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 197,
+          "platform": 2
+        },
+        {
+          "stationCode": "VM",
+          "arr": "19:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16865",
+      "name": "Chennai Egmore–Thanjavur Uzhavan Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TJ",
+          "arr": "03:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 197,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16866",
+      "name": "Thanjavur–Chennai Egmore Uzhavan Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 197,
+          "platform": 2
+        },
+        {
+          "stationCode": "VM",
+          "arr": "03:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16105",
+      "name": "Chennai Egmore–Tiruchendur Chendur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VM",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TJ",
+          "arr": "03:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 197,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16106",
+      "name": "Tiruchendur–Chennai Egmore Chendur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 197,
+          "platform": 4
+        },
+        {
+          "stationCode": "VM",
+          "arr": "03:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

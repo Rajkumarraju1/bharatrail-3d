@@ -1,0 +1,335 @@
+{
+  "corridor": {
+    "id": "HYB-VSKP",
+    "name": "Hyderabad – Visakhapatnam Corridor",
+    "zones": [
+      "SCR",
+      "ECoR"
+    ],
+    "totalDistanceKm": 702,
+    "waypoints": [
+      {
+        "lat": 17.392,
+        "lng": 78.4673,
+        "worldX": -228.38,
+        "worldY": 3.86,
+        "worldZ": -1932.48
+      },
+      {
+        "lat": 17.515,
+        "lng": 78.8919,
+        "worldX": -46.34,
+        "worldY": 3.17,
+        "worldZ": -1986.6
+      },
+      {
+        "lat": 17.74,
+        "lng": 79.2,
+        "worldX": 85.74,
+        "worldY": 2.66,
+        "worldZ": -2085.6
+      },
+      {
+        "lat": 17.9718,
+        "lng": 79.5082,
+        "worldX": 217.88,
+        "worldY": 2.14,
+        "worldZ": -2187.59
+      },
+      {
+        "lat": 17.5966,
+        "lng": 80.0024,
+        "worldX": 429.75,
+        "worldY": 1.39,
+        "worldZ": -2022.5
+      },
+      {
+        "lat": 17.2473,
+        "lng": 80.1514,
+        "worldX": 493.63,
+        "worldY": 0.84,
+        "worldZ": -1868.81
+      },
+      {
+        "lat": 16.88,
+        "lng": 80.38,
+        "worldX": 591.64,
+        "worldY": 0.46,
+        "worldZ": -1707.2
+      },
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.7107,
+        "lng": 81.1031,
+        "worldX": 901.65,
+        "worldY": 0.16,
+        "worldZ": -1632.71
+      },
+      {
+        "lat": 16.9845,
+        "lng": 81.7875,
+        "worldX": 1195.06,
+        "worldY": 0.14,
+        "worldZ": -1753.18
+      },
+      {
+        "lat": 17.0537,
+        "lng": 82.1691,
+        "worldX": 1358.67,
+        "worldY": 0.12,
+        "worldZ": -1783.63
+      },
+      {
+        "lat": 17.3596,
+        "lng": 82.5484,
+        "worldX": 1521.28,
+        "worldY": 0.14,
+        "worldZ": -1918.22
+      },
+      {
+        "lat": 17.56,
+        "lng": 82.96,
+        "worldX": 1697.74,
+        "worldY": 0.2,
+        "worldZ": -2006.4
+      },
+      {
+        "lat": 17.7219,
+        "lng": 83.2899,
+        "worldX": 1839.18,
+        "worldY": 0.09,
+        "worldZ": -2077.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HYB",
+      "name": "Hyderabad Deccan",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 8,
+      "lat": 17.392,
+      "lng": 78.4673,
+      "elevationM": 515
+    },
+    {
+      "code": "BG",
+      "name": "Bhongir",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.515,
+      "lng": 78.8919,
+      "elevationM": 422
+    },
+    {
+      "code": "KZJ",
+      "name": "Kazipet Junction",
+      "distanceKm": 141,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.9718,
+      "lng": 79.5082,
+      "elevationM": 285
+    },
+    {
+      "code": "MABD",
+      "name": "Mahabubabad",
+      "distanceKm": 214,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.5966,
+      "lng": 80.0024,
+      "elevationM": 185
+    },
+    {
+      "code": "KMT",
+      "name": "Khammam",
+      "distanceKm": 261,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.2473,
+      "lng": 80.1514,
+      "elevationM": 112
+    },
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 359,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "EE",
+      "name": "Eluru",
+      "distanceKm": 418,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.7107,
+      "lng": 81.1031,
+      "elevationM": 22
+    },
+    {
+      "code": "RJY",
+      "name": "Rajahmundry",
+      "distanceKm": 508,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 16.9845,
+      "lng": 81.7875,
+      "elevationM": 18
+    },
+    {
+      "code": "SLO",
+      "name": "Samalkot Junction",
+      "distanceKm": 558,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 17.0537,
+      "lng": 82.1691,
+      "elevationM": 16
+    },
+    {
+      "code": "TUNI",
+      "name": "Tuni",
+      "distanceKm": 610,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 17.3596,
+      "lng": 82.5484,
+      "elevationM": 19
+    },
+    {
+      "code": "VSKP",
+      "name": "Visakhapatnam Junction",
+      "distanceKm": 702,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 17.7219,
+      "lng": 83.2899,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20833",
+      "name": "Visakhapatnam–Hyderabad Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 702, "platform": 1 },
+        { "stationCode": "SLO", "arr": "07:08", "dep": "07:10", "haltMins": 2, "distanceKm": 558, "platform": 1 },
+        { "stationCode": "RJY", "arr": "07:45", "dep": "07:47", "haltMins": 2, "distanceKm": 508, "platform": 1 },
+        { "stationCode": "EE", "arr": "08:40", "dep": "08:42", "haltMins": 2, "distanceKm": 418, "platform": 1 },
+        { "stationCode": "BZA", "arr": "09:30", "dep": "09:35", "haltMins": 5, "distanceKm": 359, "platform": 1 },
+        { "stationCode": "KMT", "arr": "10:42", "dep": "10:44", "haltMins": 2, "distanceKm": 261, "platform": 1 },
+        { "stationCode": "KZJ", "arr": "12:12", "dep": "12:14", "haltMins": 2, "distanceKm": 141, "platform": 1 },
+        { "stationCode": "HYB", "arr": "14:00", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20834",
+      "name": "Hyderabad–Visakhapatnam Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "14:30", "haltMins": 0, "distanceKm": 0, "platform": 2 },
+        { "stationCode": "KZJ", "arr": "16:05", "dep": "16:07", "haltMins": 2, "distanceKm": 141, "platform": 2 },
+        { "stationCode": "KMT", "arr": "17:32", "dep": "17:34", "haltMins": 2, "distanceKm": 261, "platform": 2 },
+        { "stationCode": "BZA", "arr": "18:45", "dep": "18:50", "haltMins": 5, "distanceKm": 359, "platform": 2 },
+        { "stationCode": "EE", "arr": "19:35", "dep": "19:37", "haltMins": 2, "distanceKm": 418, "platform": 2 },
+        { "stationCode": "RJY", "arr": "20:32", "dep": "20:34", "haltMins": 2, "distanceKm": 508, "platform": 2 },
+        { "stationCode": "SLO", "arr": "21:08", "dep": "21:10", "haltMins": 2, "distanceKm": 558, "platform": 2 },
+        { "stationCode": "VSKP", "arr": "22:45", "dep": null, "haltMins": 0, "distanceKm": 702, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12078",
+      "name": "Hyderabad–Visakhapatnam Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "13:30", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "KZJ", "arr": "15:10", "dep": "15:12", "haltMins": 2, "distanceKm": 141, "platform": 3 },
+        { "stationCode": "KMT", "arr": "16:40", "dep": "16:42", "haltMins": 2, "distanceKm": 261, "platform": 3 },
+        { "stationCode": "BZA", "arr": "17:55", "dep": "18:00", "haltMins": 5, "distanceKm": 359, "platform": 3 },
+        { "stationCode": "RJY", "arr": "19:50", "dep": "19:52", "haltMins": 2, "distanceKm": 508, "platform": 3 },
+        { "stationCode": "SLO", "arr": "20:28", "dep": "20:30", "haltMins": 2, "distanceKm": 558, "platform": 3 },
+        { "stationCode": "VSKP", "arr": "22:15", "dep": null, "haltMins": 0, "distanceKm": 702, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12706",
+      "name": "Visakhapatnam–Hyderabad Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "12:45", "haltMins": 0, "distanceKm": 702, "platform": 4 },
+        { "stationCode": "TUNI", "arr": "13:52", "dep": "13:54", "haltMins": 2, "distanceKm": 610, "platform": 1 },
+        { "stationCode": "SLO", "arr": "14:32", "dep": "14:34", "haltMins": 2, "distanceKm": 558, "platform": 4 },
+        { "stationCode": "RJY", "arr": "15:15", "dep": "15:17", "haltMins": 2, "distanceKm": 508, "platform": 4 },
+        { "stationCode": "EE", "arr": "16:22", "dep": "16:24", "haltMins": 2, "distanceKm": 418, "platform": 3 },
+        { "stationCode": "BZA", "arr": "17:15", "dep": "17:20", "haltMins": 5, "distanceKm": 359, "platform": 4 },
+        { "stationCode": "KMT", "arr": "18:35", "dep": "18:37", "haltMins": 2, "distanceKm": 261, "platform": 4 },
+        { "stationCode": "MABD", "arr": "19:15", "dep": "19:17", "haltMins": 2, "distanceKm": 214, "platform": 1 },
+        { "stationCode": "KZJ", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 141, "platform": 4 },
+        { "stationCode": "BG", "arr": "21:25", "dep": "21:27", "haltMins": 2, "distanceKm": 56, "platform": 1 },
+        { "stationCode": "HYB", "arr": "22:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12728",
+      "name": "Godavari Superfast Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "HYB", "arr": null, "dep": "17:15", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "BG", "arr": "18:03", "dep": "18:05", "haltMins": 2, "distanceKm": 56, "platform": 2 },
+        { "stationCode": "KZJ", "arr": "19:20", "dep": "19:22", "haltMins": 2, "distanceKm": 141, "platform": 5 },
+        { "stationCode": "MABD", "arr": "20:23", "dep": "20:25", "haltMins": 2, "distanceKm": 214, "platform": 2 },
+        { "stationCode": "KMT", "arr": "21:03", "dep": "21:05", "haltMins": 2, "distanceKm": 261, "platform": 1 },
+        { "stationCode": "BZA", "arr": "22:35", "dep": "22:45", "haltMins": 10, "distanceKm": 359, "platform": 5 },
+        { "stationCode": "EE", "arr": "23:33", "dep": "23:35", "haltMins": 2, "distanceKm": 418, "platform": 4 },
+        { "stationCode": "RJY", "arr": "00:53", "dep": "00:55", "haltMins": 2, "distanceKm": 508, "platform": 5 },
+        { "stationCode": "SLO", "arr": "01:33", "dep": "01:35", "haltMins": 2, "distanceKm": 558, "platform": 1 },
+        { "stationCode": "TUNI", "arr": "02:18", "dep": "02:20", "haltMins": 2, "distanceKm": 610, "platform": 2 },
+        { "stationCode": "VSKP", "arr": "04:15", "dep": null, "haltMins": 0, "distanceKm": 702, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12727",
+      "name": "Godavari Superfast Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "VSKP", "arr": null, "dep": "17:20", "haltMins": 0, "distanceKm": 702, "platform": 6 },
+        { "stationCode": "TUNI", "arr": "18:48", "dep": "18:50", "haltMins": 2, "distanceKm": 610, "platform": 3 },
+        { "stationCode": "SLO", "arr": "19:33", "dep": "19:35", "haltMins": 2, "distanceKm": 558, "platform": 2 },
+        { "stationCode": "RJY", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 508, "platform": 2 },
+        { "stationCode": "EE", "arr": "21:38", "dep": "21:40", "haltMins": 2, "distanceKm": 418, "platform": 1 },
+        { "stationCode": "BZA", "arr": "22:40", "dep": "22:50", "haltMins": 10, "distanceKm": 359, "platform": 6 },
+        { "stationCode": "KMT", "arr": "00:18", "dep": "00:20", "haltMins": 2, "distanceKm": 261, "platform": 2 },
+        { "stationCode": "MABD", "arr": "00:58", "dep": "01:00", "haltMins": 2, "distanceKm": 214, "platform": 3 },
+        { "stationCode": "KZJ", "arr": "02:05", "dep": "02:07", "haltMins": 2, "distanceKm": 141, "platform": 1 },
+        { "stationCode": "BG", "arr": "03:23", "dep": "03:25", "haltMins": 2, "distanceKm": 56, "platform": 3 },
+        { "stationCode": "HYB", "arr": "04:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

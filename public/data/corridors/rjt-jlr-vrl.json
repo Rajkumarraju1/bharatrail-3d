@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "RJT-JLR-VRL",
+    "name": "Rajkot – Gondal – Jetalsar – Junagadh – Veraval Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 186,
+    "waypoints": [
+      {
+        "lat": 22.3131,
+        "lng": 70.8022,
+        "worldX": -3514.58,
+        "worldY": 1,
+        "worldZ": -4097.76
+      },
+      {
+        "lat": 22.135,
+        "lng": 70.785,
+        "worldX": -3521.96,
+        "worldY": 1.06,
+        "worldZ": -4019.4
+      },
+      {
+        "lat": 21.964,
+        "lng": 70.799,
+        "worldX": -3515.96,
+        "worldY": 1.02,
+        "worldZ": -3944.16
+      },
+      {
+        "lat": 21.845,
+        "lng": 70.695,
+        "worldX": -3560.54,
+        "worldY": 0.84,
+        "worldZ": -3891.8
+      },
+      {
+        "lat": 21.745,
+        "lng": 70.618,
+        "worldX": -3593.55,
+        "worldY": 0.66,
+        "worldZ": -3847.8
+      },
+      {
+        "lat": 21.522,
+        "lng": 70.464,
+        "worldX": -3659.58,
+        "worldY": 0.7,
+        "worldZ": -3749.68
+      },
+      {
+        "lat": 21.405,
+        "lng": 70.375,
+        "worldX": -3697.73,
+        "worldY": 0.51,
+        "worldZ": -3698.2
+      },
+      {
+        "lat": 21.302,
+        "lng": 70.31,
+        "worldX": -3725.6,
+        "worldY": 0.32,
+        "worldZ": -3652.88
+      },
+      {
+        "lat": 21.195,
+        "lng": 70.37,
+        "worldX": -3699.88,
+        "worldY": 0.21,
+        "worldZ": -3605.8
+      },
+      {
+        "lat": 21.1,
+        "lng": 70.45,
+        "worldX": -3665.58,
+        "worldY": 0.1,
+        "worldZ": -3564
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RJT",
+      "name": "Rajkot Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.3131,
+      "lng": 70.8022,
+      "elevationM": 134
+    },
+    {
+      "code": "RIB",
+      "name": "Ribda",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.135,
+      "lng": 70.785,
+      "elevationM": 142
+    },
+    {
+      "code": "GDL",
+      "name": "Gondal",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.964,
+      "lng": 70.799,
+      "elevationM": 136
+    },
+    {
+      "code": "VRD",
+      "name": "Virpur",
+      "distanceKm": 60,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.845,
+      "lng": 70.695,
+      "elevationM": 112
+    },
+    {
+      "code": "JLR",
+      "name": "Jetalsar Junction",
+      "distanceKm": 75,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.745,
+      "lng": 70.618,
+      "elevationM": 88
+    },
+    {
+      "code": "JND",
+      "name": "Junagadh Junction",
+      "distanceKm": 103,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.522,
+      "lng": 70.464,
+      "elevationM": 94
+    },
+    {
+      "code": "SHH",
+      "name": "Shapur Junction",
+      "distanceKm": 120,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 21.405,
+      "lng": 70.375,
+      "elevationM": 68
+    },
+    {
+      "code": "KSD",
+      "name": "Keshod",
+      "distanceKm": 139,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.302,
+      "lng": 70.31,
+      "elevationM": 42
+    },
+    {
+      "code": "CHRL",
+      "name": "Chorwad Road",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.195,
+      "lng": 70.37,
+      "elevationM": 28
+    },
+    {
+      "code": "VRL",
+      "name": "Veraval",
+      "distanceKm": 186,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.1,
+      "lng": 70.45,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "19119",
+      "name": "Ahmedabad–Veraval Somnath Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VRL",
+          "arr": "18:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19120",
+      "name": "Veraval–Ahmedabad Somnath Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VRL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "19:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19215",
+      "name": "Mumbai Central–Porbandar Saurashtra Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VRL",
+          "arr": "02:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19216",
+      "name": "Porbandar–Mumbai Central Saurashtra Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VRL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 2
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "02:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19577",
+      "name": "Tirunelveli–Jamnagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RJT",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VRL",
+          "arr": "02:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19578",
+      "name": "Jamnagar–Tirunelveli Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VRL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 186,
+          "platform": 4
+        },
+        {
+          "stationCode": "RJT",
+          "arr": "03:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

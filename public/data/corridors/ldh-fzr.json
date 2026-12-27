@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "LDH-FZR",
+    "name": "Ludhiana Jn – Jagraon – Moga – Firozpur Cantt Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 125,
+    "waypoints": [
+      {
+        "lat": 30.912,
+        "lng": 75.8473,
+        "worldX": -1351.63,
+        "worldY": 1.87,
+        "worldZ": -7881.28
+      },
+      {
+        "lat": 30.8785,
+        "lng": 75.7612,
+        "worldX": -1388.55,
+        "worldY": 1.85,
+        "worldZ": -7866.54
+      },
+      {
+        "lat": 30.845,
+        "lng": 75.675,
+        "worldX": -1425.5,
+        "worldY": 1.83,
+        "worldZ": -7851.8
+      },
+      {
+        "lat": 30.815,
+        "lng": 75.575,
+        "worldX": -1468.38,
+        "worldY": 1.81,
+        "worldZ": -7838.6
+      },
+      {
+        "lat": 30.785,
+        "lng": 75.475,
+        "worldX": -1511.25,
+        "worldY": 1.78,
+        "worldZ": -7825.4
+      },
+      {
+        "lat": 30.8,
+        "lng": 75.325,
+        "worldX": -1575.56,
+        "worldY": 1.72,
+        "worldZ": -7832
+      },
+      {
+        "lat": 30.815,
+        "lng": 75.175,
+        "worldX": -1639.86,
+        "worldY": 1.64,
+        "worldZ": -7838.6
+      },
+      {
+        "lat": 30.845,
+        "lng": 75.055,
+        "worldX": -1691.31,
+        "worldY": 1.6,
+        "worldZ": -7851.8
+      },
+      {
+        "lat": 30.875,
+        "lng": 74.935,
+        "worldX": -1742.76,
+        "worldY": 1.56,
+        "worldZ": -7865
+      },
+      {
+        "lat": 30.9,
+        "lng": 74.775,
+        "worldX": -1811.35,
+        "worldY": 1.53,
+        "worldZ": -7876
+      },
+      {
+        "lat": 30.925,
+        "lng": 74.615,
+        "worldX": -1879.95,
+        "worldY": 1.5,
+        "worldZ": -7887
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LDH",
+      "name": "Ludhiana Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.912,
+      "lng": 75.8473,
+      "elevationM": 249
+    },
+    {
+      "code": "MULL",
+      "name": "Mullanpur",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.845,
+      "lng": 75.675,
+      "elevationM": 244
+    },
+    {
+      "code": "JGR",
+      "name": "Jagraon",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.785,
+      "lng": 75.475,
+      "elevationM": 238
+    },
+    {
+      "code": "MOGA",
+      "name": "Moga",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.815,
+      "lng": 75.175,
+      "elevationM": 219
+    },
+    {
+      "code": "TLW",
+      "name": "Talwandi",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.875,
+      "lng": 74.935,
+      "elevationM": 208
+    },
+    {
+      "code": "FZR",
+      "name": "Firozpur Cantt Junction",
+      "distanceKm": 125,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.925,
+      "lng": 74.615,
+      "elevationM": 200
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13307",
+      "name": "Dhanbad–Firozpur Ganga Sutlej Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LDH",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "FZR",
+          "arr": "17:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 125,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13308",
+      "name": "Firozpur–Dhanbad Ganga Sutlej Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "FZR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 125,
+          "platform": 2
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "18:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14619",
+      "name": "Agartala–Firozpur Tripura Sundari Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LDH",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "FZR",
+          "arr": "01:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 125,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14620",
+      "name": "Firozpur–Agartala Tripura Sundari Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "FZR",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 125,
+          "platform": 2
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "01:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14645",
+      "name": "Jaisalmer–Jammu Tawi Shalimar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LDH",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "FZR",
+          "arr": "02:14",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 125,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14646",
+      "name": "Jammu Tawi–Jaisalmer Shalimar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "FZR",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 125,
+          "platform": 4
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "02:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

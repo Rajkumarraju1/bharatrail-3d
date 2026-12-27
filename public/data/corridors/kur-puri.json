@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "KUR-PURI",
+    "name": "Khurda Road Jn – Sakhi Gopal – Puri Corridor",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 44,
+    "waypoints": [
+      {
+        "lat": 20.155,
+        "lng": 85.706,
+        "worldX": 2875.02,
+        "worldY": 0.21,
+        "worldZ": -3148.2
+      },
+      {
+        "lat": 20.111,
+        "lng": 85.7238,
+        "worldX": 2882.65,
+        "worldY": 0.2,
+        "worldZ": -3128.84
+      },
+      {
+        "lat": 20.067,
+        "lng": 85.7416,
+        "worldX": 2890.28,
+        "worldY": 0.17,
+        "worldZ": -3109.48
+      },
+      {
+        "lat": 20.023,
+        "lng": 85.7594,
+        "worldX": 2897.91,
+        "worldY": 0.16,
+        "worldZ": -3090.12
+      },
+      {
+        "lat": 19.979,
+        "lng": 85.7772,
+        "worldX": 2905.54,
+        "worldY": 0.14,
+        "worldZ": -3070.76
+      },
+      {
+        "lat": 19.935,
+        "lng": 85.795,
+        "worldX": 2913.17,
+        "worldY": 0.12,
+        "worldZ": -3051.4
+      },
+      {
+        "lat": 19.9095,
+        "lng": 85.8011,
+        "worldX": 2915.79,
+        "worldY": 0.11,
+        "worldZ": -3040.18
+      },
+      {
+        "lat": 19.8841,
+        "lng": 85.8072,
+        "worldX": 2918.4,
+        "worldY": 0.1,
+        "worldZ": -3029
+      },
+      {
+        "lat": 19.8586,
+        "lng": 85.8132,
+        "worldX": 2920.97,
+        "worldY": 0.1,
+        "worldZ": -3017.78
+      },
+      {
+        "lat": 19.8332,
+        "lng": 85.8193,
+        "worldX": 2923.59,
+        "worldY": 0.09,
+        "worldZ": -3006.61
+      },
+      {
+        "lat": 19.8077,
+        "lng": 85.8254,
+        "worldX": 2926.2,
+        "worldY": 0.08,
+        "worldZ": -2995.39
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "KUR",
+      "name": "Khurda Road Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.155,
+      "lng": 85.706,
+      "elevationM": 28
+    },
+    {
+      "code": "SXT",
+      "name": "Sakhi Gopal",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.935,
+      "lng": 85.795,
+      "elevationM": 16
+    },
+    {
+      "code": "PURI",
+      "name": "Puri",
+      "distanceKm": 44,
+      "isJunction": false,
+      "platforms": 8,
+      "lat": 19.8077,
+      "lng": 85.8254,
+      "elevationM": 11
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12801",
+      "name": "Puri–New Delhi Purushottam SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PURI",
+          "arr": "17:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 44,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12802",
+      "name": "New Delhi–Puri Purushottam SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PURI",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 44,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "17:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12875",
+      "name": "Puri–Anand Vihar Neelachal SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PURI",
+          "arr": "00:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 44,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12876",
+      "name": "Anand Vihar–Puri Neelachal SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PURI",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 44,
+          "platform": 2
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "00:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18401",
+      "name": "Puri–Okha Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KUR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PURI",
+          "arr": "01:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 44,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18402",
+      "name": "Okha–Puri Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PURI",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 44,
+          "platform": 4
+        },
+        {
+          "stationCode": "KUR",
+          "arr": "01:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

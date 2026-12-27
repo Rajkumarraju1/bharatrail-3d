@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "UMB-PTA-BTI",
+    "name": "Ambala Cantt Jn – Patiala – Dhuri Jn – Bathinda Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 204,
+    "waypoints": [
+      {
+        "lat": 30.3398,
+        "lng": 76.8271,
+        "worldX": -931.57,
+        "worldY": 2.05,
+        "worldZ": -7629.51
+      },
+      {
+        "lat": 30.4093,
+        "lng": 76.7107,
+        "worldX": -981.48,
+        "worldY": 2.02,
+        "worldZ": -7660.09
+      },
+      {
+        "lat": 30.4789,
+        "lng": 76.5944,
+        "worldX": -1031.34,
+        "worldY": 1.97,
+        "worldZ": -7690.72
+      },
+      {
+        "lat": 30.407,
+        "lng": 76.4997,
+        "worldX": -1071.94,
+        "worldY": 1.93,
+        "worldZ": -7659.08
+      },
+      {
+        "lat": 30.335,
+        "lng": 76.405,
+        "worldX": -1112.54,
+        "worldY": 1.88,
+        "worldZ": -7627.4
+      },
+      {
+        "lat": 30.355,
+        "lng": 76.28,
+        "worldX": -1166.13,
+        "worldY": 1.87,
+        "worldZ": -7636.2
+      },
+      {
+        "lat": 30.375,
+        "lng": 76.155,
+        "worldX": -1219.72,
+        "worldY": 1.84,
+        "worldZ": -7645
+      },
+      {
+        "lat": 30.375,
+        "lng": 76.01,
+        "worldX": -1281.88,
+        "worldY": 1.81,
+        "worldZ": -7645
+      },
+      {
+        "lat": 30.375,
+        "lng": 75.865,
+        "worldX": -1344.05,
+        "worldY": 1.78,
+        "worldZ": -7645
+      },
+      {
+        "lat": 30.375,
+        "lng": 75.705,
+        "worldX": -1412.64,
+        "worldY": 1.75,
+        "worldZ": -7645
+      },
+      {
+        "lat": 30.375,
+        "lng": 75.545,
+        "worldX": -1481.24,
+        "worldY": 1.7,
+        "worldZ": -7645
+      },
+      {
+        "lat": 30.335,
+        "lng": 75.455,
+        "worldX": -1519.82,
+        "worldY": 1.67,
+        "worldZ": -7627.4
+      },
+      {
+        "lat": 30.295,
+        "lng": 75.365,
+        "worldX": -1558.41,
+        "worldY": 1.64,
+        "worldZ": -7609.8
+      },
+      {
+        "lat": 30.28,
+        "lng": 75.3,
+        "worldX": -1586.27,
+        "worldY": 1.61,
+        "worldZ": -7603.2
+      },
+      {
+        "lat": 30.265,
+        "lng": 75.235,
+        "worldX": -1614.14,
+        "worldY": 1.59,
+        "worldZ": -7596.6
+      },
+      {
+        "lat": 30.238,
+        "lng": 75.09,
+        "worldX": -1676.31,
+        "worldY": 1.57,
+        "worldZ": -7584.72
+      },
+      {
+        "lat": 30.211,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 1.55,
+        "worldZ": -7572.84
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UMB",
+      "name": "Ambala Cantt Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.3398,
+      "lng": 76.8271,
+      "elevationM": 274
+    },
+    {
+      "code": "RPJ",
+      "name": "Rajpura Junction",
+      "distanceKm": 28,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.4789,
+      "lng": 76.5944,
+      "elevationM": 263
+    },
+    {
+      "code": "PTA",
+      "name": "Patiala",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.335,
+      "lng": 76.405,
+      "elevationM": 251
+    },
+    {
+      "code": "NBL",
+      "name": "Nabha",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.375,
+      "lng": 76.155,
+      "elevationM": 246
+    },
+    {
+      "code": "DUI",
+      "name": "Dhuri Junction",
+      "distanceKm": 107,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.375,
+      "lng": 75.865,
+      "elevationM": 238
+    },
+    {
+      "code": "BNN",
+      "name": "Barnala",
+      "distanceKm": 139,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 30.375,
+      "lng": 75.545,
+      "elevationM": 227
+    },
+    {
+      "code": "TAPA",
+      "name": "Tapa",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.295,
+      "lng": 75.365,
+      "elevationM": 218
+    },
+    {
+      "code": "RMPR",
+      "name": "Rampura Phul",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.265,
+      "lng": 75.235,
+      "elevationM": 212
+    },
+    {
+      "code": "BTIJ",
+      "name": "Bathinda Junction",
+      "distanceKm": 204,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.211,
+      "lng": 74.945,
+      "elevationM": 207
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14731",
+      "name": "Delhi–Bathinda Kisan Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "19:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14732",
+      "name": "Bathinda–Delhi Kisan Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14507",
+      "name": "Delhi–Fazilka Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "02:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14508",
+      "name": "Fazilka–Delhi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 2
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "02:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14735",
+      "name": "Sri Ganganagar–Ambala Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UMB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BTIJ",
+          "arr": "03:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14736",
+      "name": "Ambala–Sri Ganganagar Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BTIJ",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 204,
+          "platform": 4
+        },
+        {
+          "stationCode": "UMB",
+          "arr": "03:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

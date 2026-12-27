@@ -1,0 +1,367 @@
+{
+  "corridor": {
+    "id": "BPB-DMR-AGTL",
+    "name": "Badarpur – Karimganj – Dharmanagar – Ambassa – Agartala Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 222,
+    "waypoints": [
+      {
+        "lat": 24.8644,
+        "lng": 92.5964,
+        "worldX": 5829.09,
+        "worldY": 0.16,
+        "worldZ": -5220.34
+      },
+      {
+        "lat": 24.87,
+        "lng": 92.48,
+        "worldX": 5779.18,
+        "worldY": 0.15,
+        "worldZ": -5222.8
+      },
+      {
+        "lat": 24.86,
+        "lng": 92.36,
+        "worldX": 5727.74,
+        "worldY": 0.14,
+        "worldZ": -5218.4
+      },
+      {
+        "lat": 24.81,
+        "lng": 92.345,
+        "worldX": 5721.31,
+        "worldY": 0.14,
+        "worldZ": -5196.4
+      },
+      {
+        "lat": 24.74,
+        "lng": 92.34,
+        "worldX": 5719.16,
+        "worldY": 0.15,
+        "worldZ": -5165.6
+      },
+      {
+        "lat": 24.53,
+        "lng": 92.27,
+        "worldX": 5689.15,
+        "worldY": 0.16,
+        "worldZ": -5073.2
+      },
+      {
+        "lat": 24.3747,
+        "lng": 92.1642,
+        "worldX": 5643.79,
+        "worldY": 0.18,
+        "worldZ": -5004.87
+      },
+      {
+        "lat": 24.1619,
+        "lng": 92.0439,
+        "worldX": 5592.22,
+        "worldY": 0.26,
+        "worldZ": -4911.24
+      },
+      {
+        "lat": 24,
+        "lng": 91.99,
+        "worldX": 5569.11,
+        "worldY": 0.36,
+        "worldZ": -4840
+      },
+      {
+        "lat": 23.9278,
+        "lng": 91.8551,
+        "worldX": 5511.27,
+        "worldY": 0.49,
+        "worldZ": -4808.23
+      },
+      {
+        "lat": 23.85,
+        "lng": 91.63,
+        "worldX": 5414.77,
+        "worldY": 0.32,
+        "worldZ": -4774
+      },
+      {
+        "lat": 23.82,
+        "lng": 91.43,
+        "worldX": 5329.02,
+        "worldY": 0.18,
+        "worldZ": -4760.8
+      },
+      {
+        "lat": 23.7972,
+        "lng": 91.2782,
+        "worldX": 5263.94,
+        "worldY": 0.11,
+        "worldZ": -4750.77
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPB",
+      "name": "Badarpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.8644,
+      "lng": 92.5964,
+      "elevationM": 21
+    },
+    {
+      "code": "KXJ",
+      "name": "Karimganj Junction",
+      "distanceKm": 20,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 24.86,
+      "lng": 92.36,
+      "elevationM": 18
+    },
+    {
+      "code": "NLB",
+      "name": "Nilambazar",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.74,
+      "lng": 92.34,
+      "elevationM": 20
+    },
+    {
+      "code": "KWM",
+      "name": "Kalkalighat",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.53,
+      "lng": 92.27,
+      "elevationM": 22
+    },
+    {
+      "code": "DMR",
+      "name": "Dharmanagar",
+      "distanceKm": 81,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 24.3747,
+      "lng": 92.1642,
+      "elevationM": 24
+    },
+    {
+      "code": "KUGT",
+      "name": "Kumarghat",
+      "distanceKm": 116,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.1619,
+      "lng": 92.0439,
+      "elevationM": 34
+    },
+    {
+      "code": "MKG",
+      "name": "Manu",
+      "distanceKm": 139,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24,
+      "lng": 91.99,
+      "elevationM": 48
+    },
+    {
+      "code": "ABSA",
+      "name": "Ambassa",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.9278,
+      "lng": 91.8551,
+      "elevationM": 66
+    },
+    {
+      "code": "TLMR",
+      "name": "Teliamura",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.85,
+      "lng": 91.63,
+      "elevationM": 42
+    },
+    {
+      "code": "JRMA",
+      "name": "Jirania",
+      "distanceKm": 201,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.82,
+      "lng": 91.43,
+      "elevationM": 24
+    },
+    {
+      "code": "AGTL",
+      "name": "Agartala",
+      "distanceKm": 222,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 23.7972,
+      "lng": 91.2782,
+      "elevationM": 15
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15625",
+      "name": "Deoghar–Agartala Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AGTL",
+          "arr": "19:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 222,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15626",
+      "name": "Agartala–Deoghar Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AGTL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 222,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "19:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12503",
+      "name": "SMVT Bengaluru–Agartala Humsafar Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BPB",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "AGTL",
+          "arr": "03:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 222,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12504",
+      "name": "Agartala–SMVT Bengaluru Humsafar Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AGTL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 222,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "03:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15663",
+      "name": "Agartala–Silchar Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BPB",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "AGTL",
+          "arr": "03:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 222,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15664",
+      "name": "Silchar–Agartala Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "AGTL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 222,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPB",
+          "arr": "03:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

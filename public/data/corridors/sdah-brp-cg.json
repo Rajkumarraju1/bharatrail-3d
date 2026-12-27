@@ -1,0 +1,273 @@
+{
+  "corridor": {
+    "id": "SDAH-BRP-CG",
+    "name": "Sealdah – Baruipur Jn – Canning Corridor",
+    "zones": [
+      "ER"
+    ],
+    "totalDistanceKm": 46,
+    "waypoints": [
+      {
+        "lat": 22.567,
+        "lng": 88.37,
+        "worldX": 4017.13,
+        "worldY": 0.07,
+        "worldZ": -4209.48
+      },
+      {
+        "lat": 22.5276,
+        "lng": 88.383,
+        "worldX": 4022.71,
+        "worldY": 0.07,
+        "worldZ": -4192.14
+      },
+      {
+        "lat": 22.4882,
+        "lng": 88.396,
+        "worldX": 4028.28,
+        "worldY": 0.07,
+        "worldZ": -4174.81
+      },
+      {
+        "lat": 22.4488,
+        "lng": 88.409,
+        "worldX": 4033.85,
+        "worldY": 0.07,
+        "worldZ": -4157.47
+      },
+      {
+        "lat": 22.4094,
+        "lng": 88.422,
+        "worldX": 4039.43,
+        "worldY": 0.07,
+        "worldZ": -4140.14
+      },
+      {
+        "lat": 22.37,
+        "lng": 88.435,
+        "worldX": 4045,
+        "worldY": 0.07,
+        "worldZ": -4122.8
+      },
+      {
+        "lat": 22.368,
+        "lng": 88.448,
+        "worldX": 4050.57,
+        "worldY": 0.07,
+        "worldZ": -4121.92
+      },
+      {
+        "lat": 22.366,
+        "lng": 88.461,
+        "worldX": 4056.15,
+        "worldY": 0.06,
+        "worldZ": -4121.04
+      },
+      {
+        "lat": 22.364,
+        "lng": 88.474,
+        "worldX": 4061.72,
+        "worldY": 0.06,
+        "worldZ": -4120.16
+      },
+      {
+        "lat": 22.362,
+        "lng": 88.487,
+        "worldX": 4067.29,
+        "worldY": 0.05,
+        "worldZ": -4119.28
+      },
+      {
+        "lat": 22.36,
+        "lng": 88.5,
+        "worldX": 4072.87,
+        "worldY": 0.05,
+        "worldZ": -4118.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SDAH",
+      "name": "Sealdah",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 14,
+      "lat": 22.567,
+      "lng": 88.37,
+      "elevationM": 10
+    },
+    {
+      "code": "BRP",
+      "name": "Baruipur Junction",
+      "distanceKm": 28,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 22.37,
+      "lng": 88.435,
+      "elevationM": 9
+    },
+    {
+      "code": "CG",
+      "name": "Canning",
+      "distanceKm": 46,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.36,
+      "lng": 88.5,
+      "elevationM": 7
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "34511",
+      "name": "Sealdah–Canning Morning EMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SDAH",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CG",
+          "arr": "17:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 46,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "34512",
+      "name": "Canning–Sealdah Morning EMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 46,
+          "platform": 2
+        },
+        {
+          "stationCode": "SDAH",
+          "arr": "17:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "34513",
+      "name": "Sealdah–Canning Express EMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SDAH",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CG",
+          "arr": "00:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 46,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "34514",
+      "name": "Canning–Sealdah Express EMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CG",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 46,
+          "platform": 2
+        },
+        {
+          "stationCode": "SDAH",
+          "arr": "00:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "34521",
+      "name": "Sealdah–Canning Night EMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SDAH",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CG",
+          "arr": "01:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 46,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "34522",
+      "name": "Canning–Sealdah Night EMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CG",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 46,
+          "platform": 3
+        },
+        {
+          "stationCode": "SDAH",
+          "arr": "01:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

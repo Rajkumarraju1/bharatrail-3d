@@ -1,0 +1,293 @@
+{
+  "corridor": {
+    "id": "TEN-NCJ",
+    "name": "Tirunelveli Jn – Valliyur – Nagercoil Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 74,
+    "waypoints": [
+      {
+        "lat": 8.728,
+        "lng": 77.709,
+        "worldX": -553.48,
+        "worldY": 0.36,
+        "worldZ": 1879.68
+      },
+      {
+        "lat": 8.66,
+        "lng": 77.6975,
+        "worldX": -558.41,
+        "worldY": 0.38,
+        "worldZ": 1909.6
+      },
+      {
+        "lat": 8.592,
+        "lng": 77.686,
+        "worldX": -563.34,
+        "worldY": 0.4,
+        "worldZ": 1939.52
+      },
+      {
+        "lat": 8.543,
+        "lng": 77.671,
+        "worldX": -569.77,
+        "worldY": 0.43,
+        "worldZ": 1961.08
+      },
+      {
+        "lat": 8.494,
+        "lng": 77.656,
+        "worldX": -576.2,
+        "worldY": 0.46,
+        "worldZ": 1982.64
+      },
+      {
+        "lat": 8.434,
+        "lng": 77.635,
+        "worldX": -585.21,
+        "worldY": 0.52,
+        "worldZ": 2009.04
+      },
+      {
+        "lat": 8.374,
+        "lng": 77.614,
+        "worldX": -594.21,
+        "worldY": 0.57,
+        "worldZ": 2035.44
+      },
+      {
+        "lat": 8.316,
+        "lng": 77.573,
+        "worldX": -611.79,
+        "worldY": 0.59,
+        "worldZ": 2060.96
+      },
+      {
+        "lat": 8.258,
+        "lng": 77.532,
+        "worldX": -629.37,
+        "worldY": 0.61,
+        "worldZ": 2086.48
+      },
+      {
+        "lat": 8.2195,
+        "lng": 77.4755,
+        "worldX": -653.59,
+        "worldY": 0.43,
+        "worldZ": 2103.42
+      },
+      {
+        "lat": 8.181,
+        "lng": 77.419,
+        "worldX": -677.81,
+        "worldY": 0.24,
+        "worldZ": 2120.36
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TEN",
+      "name": "Tirunelveli Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 8.728,
+      "lng": 77.709,
+      "elevationM": 48
+    },
+    {
+      "code": "NPK",
+      "name": "Nanguneri",
+      "distanceKm": 28,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.494,
+      "lng": 77.656,
+      "elevationM": 62
+    },
+    {
+      "code": "VLY",
+      "name": "Valliyur",
+      "distanceKm": 44,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.374,
+      "lng": 77.614,
+      "elevationM": 76
+    },
+    {
+      "code": "ANY",
+      "name": "Aralvaimozhi",
+      "distanceKm": 59,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 8.258,
+      "lng": 77.532,
+      "elevationM": 82
+    },
+    {
+      "code": "NCJ",
+      "name": "Nagercoil Junction",
+      "distanceKm": 74,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 8.181,
+      "lng": 77.419,
+      "elevationM": 32
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12689",
+      "name": "MGR Chennai Central–Nagercoil Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NCJ",
+          "arr": "07:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12690",
+      "name": "Nagercoil–MGR Chennai Central Weekly SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NCJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "17:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16353",
+      "name": "Kacheguda–Nagercoil Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NCJ",
+          "arr": "01:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16354",
+      "name": "Nagercoil–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NCJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 2
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "01:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "56715",
+      "name": "Tirunelveli–Nagercoil Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TEN",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NCJ",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "56716",
+      "name": "Nagercoil–Tirunelveli Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NCJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 74,
+          "platform": 4
+        },
+        {
+          "stationCode": "TEN",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "corridor": {
+    "id": "BZA-GNT-NDKD",
+    "name": "Vijayawada – Guntur – Nadikude Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 127,
+    "waypoints": [
+      {
+        "lat": 16.5186,
+        "lng": 80.6197,
+        "worldX": 694.4,
+        "worldY": 0.17,
+        "worldZ": -1548.18
+      },
+      {
+        "lat": 16.4305,
+        "lng": 80.5685,
+        "worldX": 672.45,
+        "worldY": 0.2,
+        "worldZ": -1509.42
+      },
+      {
+        "lat": 16.3645,
+        "lng": 80.5065,
+        "worldX": 645.87,
+        "worldY": 0.22,
+        "worldZ": -1480.38
+      },
+      {
+        "lat": 16.3008,
+        "lng": 80.4428,
+        "worldX": 618.56,
+        "worldY": 0.24,
+        "worldZ": -1452.35
+      },
+      {
+        "lat": 16.3515,
+        "lng": 80.2815,
+        "worldX": 549.41,
+        "worldY": 0.36,
+        "worldZ": -1474.66
+      },
+      {
+        "lat": 16.3958,
+        "lng": 80.1494,
+        "worldX": 492.77,
+        "worldY": 0.49,
+        "worldZ": -1494.15
+      },
+      {
+        "lat": 16.4365,
+        "lng": 80.0115,
+        "worldX": 433.65,
+        "worldY": 0.66,
+        "worldZ": -1512.06
+      },
+      {
+        "lat": 16.4774,
+        "lng": 79.8857,
+        "worldX": 379.72,
+        "worldY": 0.81,
+        "worldZ": -1530.06
+      },
+      {
+        "lat": 16.535,
+        "lng": 79.805,
+        "worldX": 345.12,
+        "worldY": 0.82,
+        "worldZ": -1555.4
+      },
+      {
+        "lat": 16.5978,
+        "lng": 79.7232,
+        "worldX": 310.05,
+        "worldY": 0.84,
+        "worldZ": -1583.03
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BZA",
+      "name": "Vijayawada Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 16.5186,
+      "lng": 80.6197,
+      "elevationM": 23
+    },
+    {
+      "code": "MGL",
+      "name": "Mangalagiri",
+      "distanceKm": 19,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.4305,
+      "lng": 80.5685,
+      "elevationM": 26
+    },
+    {
+      "code": "GNT",
+      "name": "Guntur Junction",
+      "distanceKm": 39,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 16.3008,
+      "lng": 80.4428,
+      "elevationM": 32
+    },
+    {
+      "code": "PDKP",
+      "name": "Peddakurapadu",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.3515,
+      "lng": 80.2815,
+      "elevationM": 48
+    },
+    {
+      "code": "SAP",
+      "name": "Sattenapalle",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.3958,
+      "lng": 80.1494,
+      "elevationM": 65
+    },
+    {
+      "code": "BDPD",
+      "name": "Bellamkonda",
+      "distanceKm": 91,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 16.4365,
+      "lng": 80.0115,
+      "elevationM": 88
+    },
+    {
+      "code": "PGRL",
+      "name": "Piduguralla",
+      "distanceKm": 107,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 16.4774,
+      "lng": 79.8857,
+      "elevationM": 108
+    },
+    {
+      "code": "NDKD",
+      "name": "Nadikude Junction",
+      "distanceKm": 127,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 16.5978,
+      "lng": 79.7232,
+      "elevationM": 112
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12747",
+      "name": "Guntur–Vikarabad Palnad SF Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NDKD",
+          "arr": "07:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12748",
+      "name": "Vikarabad–Guntur Palnad SF Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NDKD",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 2
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "18:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17231",
+      "name": "Narasapur–Nagarsol Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NDKD",
+          "arr": "01:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17232",
+      "name": "Nagarsol–Narasapur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NDKD",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 4
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "01:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "17251",
+      "name": "Guntur–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BZA",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "NDKD",
+          "arr": "01:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "17252",
+      "name": "Kacheguda–Guntur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NDKD",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 127,
+          "platform": 6
+        },
+        {
+          "stationCode": "BZA",
+          "arr": "01:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

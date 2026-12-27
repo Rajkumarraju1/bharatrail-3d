@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "YNK-SSP-HUP",
+    "name": "Yelahanka Jn – Hindupur – Sri Sathya Sai P Nilayam Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 132,
+    "waypoints": [
+      {
+        "lat": 13.1007,
+        "lng": 77.5963,
+        "worldX": -601.8,
+        "worldY": 6.73,
+        "worldZ": -44.31
+      },
+      {
+        "lat": 13.1971,
+        "lng": 77.5667,
+        "worldX": -614.49,
+        "worldY": 6.69,
+        "worldZ": -86.72
+      },
+      {
+        "lat": 13.2935,
+        "lng": 77.537,
+        "worldX": -627.22,
+        "worldY": 6.64,
+        "worldZ": -129.14
+      },
+      {
+        "lat": 13.3643,
+        "lng": 77.5225,
+        "worldX": -633.44,
+        "worldY": 6.43,
+        "worldZ": -160.29
+      },
+      {
+        "lat": 13.435,
+        "lng": 77.508,
+        "worldX": -639.65,
+        "worldY": 6.21,
+        "worldZ": -191.4
+      },
+      {
+        "lat": 13.5231,
+        "lng": 77.5115,
+        "worldX": -638.15,
+        "worldY": 5.83,
+        "worldZ": -230.16
+      },
+      {
+        "lat": 13.6112,
+        "lng": 77.515,
+        "worldX": -636.65,
+        "worldY": 5.44,
+        "worldZ": -268.93
+      },
+      {
+        "lat": 13.7203,
+        "lng": 77.5041,
+        "worldX": -641.33,
+        "worldY": 5.1,
+        "worldZ": -316.93
+      },
+      {
+        "lat": 13.8295,
+        "lng": 77.4932,
+        "worldX": -646,
+        "worldY": 4.76,
+        "worldZ": -364.98
+      },
+      {
+        "lat": 13.957,
+        "lng": 77.5438,
+        "worldX": -624.31,
+        "worldY": 4.42,
+        "worldZ": -421.08
+      },
+      {
+        "lat": 14.0845,
+        "lng": 77.5945,
+        "worldX": -602.57,
+        "worldY": 4.09,
+        "worldZ": -477.18
+      },
+      {
+        "lat": 14.1485,
+        "lng": 77.658,
+        "worldX": -575.35,
+        "worldY": 3.79,
+        "worldZ": -505.34
+      },
+      {
+        "lat": 14.2125,
+        "lng": 77.7215,
+        "worldX": -548.12,
+        "worldY": 3.49,
+        "worldZ": -533.5
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "YNK",
+      "name": "Yelahanka Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 13.1007,
+      "lng": 77.5963,
+      "elevationM": 898
+    },
+    {
+      "code": "DBU",
+      "name": "Doddaballapur",
+      "distanceKm": 25,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.2935,
+      "lng": 77.537,
+      "elevationM": 885
+    },
+    {
+      "code": "MKL",
+      "name": "Makalidurga",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 13.435,
+      "lng": 77.508,
+      "elevationM": 828
+    },
+    {
+      "code": "GBD",
+      "name": "Gauribidanur",
+      "distanceKm": 61,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.6112,
+      "lng": 77.515,
+      "elevationM": 725
+    },
+    {
+      "code": "HUP",
+      "name": "Hindupur",
+      "distanceKm": 85,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8295,
+      "lng": 77.4932,
+      "elevationM": 635
+    },
+    {
+      "code": "PKD",
+      "name": "Penukonda",
+      "distanceKm": 112,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 14.0845,
+      "lng": 77.5945,
+      "elevationM": 545
+    },
+    {
+      "code": "SSPN",
+      "name": "Sri Sathya Sai P Nilayam",
+      "distanceKm": 132,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 14.2125,
+      "lng": 77.7215,
+      "elevationM": 465
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "06593",
+      "name": "Yelahanka–Sri Sathya Sai P Nilayam Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "YNK",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SSPN",
+          "arr": "08:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "06594",
+      "name": "Sri Sathya Sai P Nilayam–Yelahanka Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SSPN",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 2
+        },
+        {
+          "stationCode": "YNK",
+          "arr": "18:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "06515",
+      "name": "KSR Bengaluru–Hindupur–SSPN MEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "YNK",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SSPN",
+          "arr": "02:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "06516",
+      "name": "SSPN–Hindupur–KSR Bengaluru MEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SSPN",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 2
+        },
+        {
+          "stationCode": "YNK",
+          "arr": "02:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22601",
+      "name": "MGR Chennai Central–Sainagar Shirdi SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YNK",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SSPN",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "22602",
+      "name": "Sainagar Shirdi–MGR Chennai Central SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SSPN",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 132,
+          "platform": 4
+        },
+        {
+          "stationCode": "YNK",
+          "arr": "02:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

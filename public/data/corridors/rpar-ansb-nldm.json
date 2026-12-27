@@ -1,0 +1,276 @@
+{
+  "corridor": {
+    "id": "RPAR-ANSB-NLDM",
+    "name": "Rupnagar – Ghanauli – Anandpur Sahib – Nangal Dam Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 57,
+    "waypoints": [
+      {
+        "lat": 30.9669,
+        "lng": 76.5269,
+        "worldX": -1060.27,
+        "worldY": 2.05,
+        "worldZ": -7905.44
+      },
+      {
+        "lat": 30.9963,
+        "lng": 76.5429,
+        "worldX": -1053.41,
+        "worldY": 2.08,
+        "worldZ": -7918.37
+      },
+      {
+        "lat": 31.0256,
+        "lng": 76.559,
+        "worldX": -1046.51,
+        "worldY": 2.09,
+        "worldZ": -7931.26
+      },
+      {
+        "lat": 31.055,
+        "lng": 76.575,
+        "worldX": -1039.65,
+        "worldY": 2.11,
+        "worldZ": -7944.2
+      },
+      {
+        "lat": 31.115,
+        "lng": 76.5483,
+        "worldX": -1051.1,
+        "worldY": 2.15,
+        "worldZ": -7970.6
+      },
+      {
+        "lat": 31.175,
+        "lng": 76.5217,
+        "worldX": -1062.5,
+        "worldY": 2.18,
+        "worldZ": -7997
+      },
+      {
+        "lat": 31.235,
+        "lng": 76.495,
+        "worldX": -1073.95,
+        "worldY": 2.22,
+        "worldZ": -8023.4
+      },
+      {
+        "lat": 31.285,
+        "lng": 76.455,
+        "worldX": -1091.1,
+        "worldY": 2.3,
+        "worldZ": -8045.4
+      },
+      {
+        "lat": 31.335,
+        "lng": 76.415,
+        "worldX": -1108.25,
+        "worldY": 2.38,
+        "worldZ": -8067.4
+      },
+      {
+        "lat": 31.385,
+        "lng": 76.375,
+        "worldX": -1125.4,
+        "worldY": 2.46,
+        "worldZ": -8089.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RPAR",
+      "name": "Rupnagar",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 30.9669,
+      "lng": 76.5269,
+      "elevationM": 274
+    },
+    {
+      "code": "GHNL",
+      "name": "Ghanauli",
+      "distanceKm": 15,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 31.055,
+      "lng": 76.575,
+      "elevationM": 282
+    },
+    {
+      "code": "ANSB",
+      "name": "Anandpur Sahib",
+      "distanceKm": 38,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.235,
+      "lng": 76.495,
+      "elevationM": 296
+    },
+    {
+      "code": "NLDM",
+      "name": "Nangal Dam",
+      "distanceKm": 57,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.385,
+      "lng": 76.375,
+      "elevationM": 328
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14525",
+      "name": "Ambala–Shri Ganganagar Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RPAR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NLDM",
+          "arr": "17:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 57,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14526",
+      "name": "Shri Ganganagar–Ambala Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NLDM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 57,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "17:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14611",
+      "name": "Ghazipur City–Katra Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RPAR",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NLDM",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 57,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14612",
+      "name": "Katra–Ghazipur City Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NLDM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 57,
+          "platform": 2
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "01:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15903",
+      "name": "Dibrugarh–Chandigarh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RPAR",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NLDM",
+          "arr": "01:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 57,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15904",
+      "name": "Chandigarh–Dibrugarh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NLDM",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 57,
+          "platform": 3
+        },
+        {
+          "stationCode": "RPAR",
+          "arr": "01:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

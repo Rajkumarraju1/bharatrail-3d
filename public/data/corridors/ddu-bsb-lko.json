@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "DDU-BSB-LKO",
+    "name": "Pt. DD Upadhyaya Jn – Varanasi Jn – Sultanpur Jn – Lucknow NR Corridor",
+    "zones": [
+      "ECR",
+      "NR"
+    ],
+    "totalDistanceKm": 301,
+    "waypoints": [
+      {
+        "lat": 25.2804,
+        "lng": 83.1195,
+        "worldX": 1766.12,
+        "worldY": 0.61,
+        "worldZ": -5403.38
+      },
+      {
+        "lat": 25.325,
+        "lng": 82.988,
+        "worldX": 1709.75,
+        "worldY": 0.61,
+        "worldZ": -5423
+      },
+      {
+        "lat": 25.735,
+        "lng": 82.685,
+        "worldX": 1579.84,
+        "worldY": 0.64,
+        "worldZ": -5603.4
+      },
+      {
+        "lat": 25.955,
+        "lng": 82.435,
+        "worldX": 1472.66,
+        "worldY": 0.67,
+        "worldZ": -5700.2
+      },
+      {
+        "lat": 26.155,
+        "lng": 82.225,
+        "worldX": 1382.63,
+        "worldY": 0.7,
+        "worldZ": -5788.2
+      },
+      {
+        "lat": 26.265,
+        "lng": 82.065,
+        "worldX": 1314.04,
+        "worldY": 0.72,
+        "worldZ": -5836.6
+      },
+      {
+        "lat": 26.37,
+        "lng": 81.795,
+        "worldX": 1198.28,
+        "worldY": 0.77,
+        "worldZ": -5882.8
+      },
+      {
+        "lat": 26.475,
+        "lng": 81.555,
+        "worldX": 1095.39,
+        "worldY": 0.81,
+        "worldZ": -5929
+      },
+      {
+        "lat": 26.555,
+        "lng": 81.465,
+        "worldX": 1056.8,
+        "worldY": 0.83,
+        "worldZ": -5964.2
+      },
+      {
+        "lat": 26.635,
+        "lng": 81.345,
+        "worldX": 1005.36,
+        "worldY": 0.85,
+        "worldZ": -5999.4
+      },
+      {
+        "lat": 26.8317,
+        "lng": 80.9206,
+        "worldX": 823.41,
+        "worldY": 0.92,
+        "worldZ": -6085.95
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "DDU",
+      "name": "Pt. DD Upadhyaya Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.2804,
+      "lng": 83.1195,
+      "elevationM": 81
+    },
+    {
+      "code": "BSB",
+      "name": "Varanasi Junction",
+      "distanceKm": 24,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 25.325,
+      "lng": 82.988,
+      "elevationM": 81
+    },
+    {
+      "code": "JOP",
+      "name": "Jaunpur City",
+      "distanceKm": 74,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.735,
+      "lng": 82.685,
+      "elevationM": 85
+    },
+    {
+      "code": "HRPG",
+      "name": "Harpalganj",
+      "distanceKm": 103,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.955,
+      "lng": 82.435,
+      "elevationM": 90
+    },
+    {
+      "code": "LMN",
+      "name": "Lambhua",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.155,
+      "lng": 82.225,
+      "elevationM": 94
+    },
+    {
+      "code": "SLN",
+      "name": "Sultanpur Junction",
+      "distanceKm": 160,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.265,
+      "lng": 82.065,
+      "elevationM": 96
+    },
+    {
+      "code": "MSF",
+      "name": "Musafirkhana",
+      "distanceKm": 192,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.37,
+      "lng": 81.795,
+      "elevationM": 102
+    },
+    {
+      "code": "NHH",
+      "name": "Nihalgarh",
+      "distanceKm": 214,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.475,
+      "lng": 81.555,
+      "elevationM": 108
+    },
+    {
+      "code": "AKJ",
+      "name": "Akbarganj",
+      "distanceKm": 232,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.555,
+      "lng": 81.465,
+      "elevationM": 111
+    },
+    {
+      "code": "HG",
+      "name": "Haidergarh",
+      "distanceKm": 255,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.635,
+      "lng": 81.345,
+      "elevationM": 113
+    },
+    {
+      "code": "LKO",
+      "name": "Lucknow Charbagh NR",
+      "distanceKm": 301,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 26.8317,
+      "lng": 80.9206,
+      "elevationM": 123
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22415",
+      "name": "Varanasi–New Delhi Vande Bharat (Morning)",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LKO",
+          "arr": "19:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22416",
+      "name": "New Delhi–Varanasi Vande Bharat (Evening)",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "LKO",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 2
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "20:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12237",
+      "name": "Varanasi–Jammu Tawi Begampura Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "LKO",
+          "arr": "04:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12238",
+      "name": "Jammu Tawi–Varanasi Begampura Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKO",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 2
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "04:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14257",
+      "name": "Varanasi–New Delhi Kashi Vishwanath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "LKO",
+          "arr": "05:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14258",
+      "name": "New Delhi–Varanasi Kashi Vishwanath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LKO",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 4
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "05:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -50,6 +50,8 @@ export interface Train {
   category: TrainCategory;
   direction: TrainDirection;
   maxSpeedKmph?: number;
+  /** Optional operating weekdays (0=Sun..6=Sat); omitted means daily */
+  runningDays?: readonly number[];
   stops: TrainStop[];
 }
 
@@ -85,8 +87,10 @@ export interface RouteSample {
 
 export interface StationEta {
   stationCode: string;
+  stationName?: string;
   distanceKm: number;
   platform?: number;
+  isIntermediate?: boolean;
   scheduledArr: string | null;
   scheduledDep: string | null;
   estimatedArr: string | null;

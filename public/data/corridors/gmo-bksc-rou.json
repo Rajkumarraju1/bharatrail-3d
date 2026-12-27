@@ -1,0 +1,354 @@
+{
+  "corridor": {
+    "id": "GMO-BKSC-ROU",
+    "name": "Netaji SC Bose Gomoh Jn – Bokaro Steel City – Muri Jn – Rourkela Jn Corridor",
+    "zones": [
+      "ECR",
+      "SER"
+    ],
+    "totalDistanceKm": 288,
+    "waypoints": [
+      {
+        "lat": 23.872,
+        "lng": 86.156,
+        "worldX": 3067.94,
+        "worldY": 1.81,
+        "worldZ": -4783.68
+      },
+      {
+        "lat": 23.755,
+        "lng": 86.118,
+        "worldX": 3051.65,
+        "worldY": 1.69,
+        "worldZ": -4732.2
+      },
+      {
+        "lat": 23.646,
+        "lng": 86.096,
+        "worldX": 3042.22,
+        "worldY": 1.61,
+        "worldZ": -4684.24
+      },
+      {
+        "lat": 23.435,
+        "lng": 85.965,
+        "worldX": 2986.05,
+        "worldY": 2.02,
+        "worldZ": -4591.4
+      },
+      {
+        "lat": 23.3702,
+        "lng": 85.8598,
+        "worldX": 2940.95,
+        "worldY": 1.78,
+        "worldZ": -4562.89
+      },
+      {
+        "lat": 23.368,
+        "lng": 85.435,
+        "worldX": 2758.83,
+        "worldY": 4.61,
+        "worldZ": -4561.92
+      },
+      {
+        "lat": 23.3526,
+        "lng": 85.3206,
+        "worldX": 2709.79,
+        "worldY": 4.88,
+        "worldZ": -4555.14
+      },
+      {
+        "lat": 23.285,
+        "lng": 85.31,
+        "worldX": 2705.24,
+        "worldY": 4.91,
+        "worldZ": -4525.4
+      },
+      {
+        "lat": 22.975,
+        "lng": 85.155,
+        "worldX": 2638.79,
+        "worldY": 3.9,
+        "worldZ": -4389
+      },
+      {
+        "lat": 22.635,
+        "lng": 84.915,
+        "worldX": 2535.9,
+        "worldY": 3.23,
+        "worldZ": -4239.4
+      },
+      {
+        "lat": 22.2279,
+        "lng": 84.8628,
+        "worldX": 2513.52,
+        "worldY": 1.64,
+        "worldZ": -4060.28
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GMO",
+      "name": "Netaji SC Bose Gomoh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.872,
+      "lng": 86.156,
+      "elevationM": 242
+    },
+    {
+      "code": "CRP",
+      "name": "Chandrapura Junction",
+      "distanceKm": 18,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.755,
+      "lng": 86.118,
+      "elevationM": 225
+    },
+    {
+      "code": "BKSC",
+      "name": "Bokaro Steel City",
+      "distanceKm": 34,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.646,
+      "lng": 86.096,
+      "elevationM": 215
+    },
+    {
+      "code": "KOTSH",
+      "name": "Kotshila Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.435,
+      "lng": 85.965,
+      "elevationM": 270
+    },
+    {
+      "code": "MURI",
+      "name": "Muri Junction",
+      "distanceKm": 85,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3702,
+      "lng": 85.8598,
+      "elevationM": 237
+    },
+    {
+      "code": "TIS",
+      "name": "Tatisilwai Junction",
+      "distanceKm": 128,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.368,
+      "lng": 85.435,
+      "elevationM": 615
+    },
+    {
+      "code": "RNC",
+      "name": "Ranchi Junction",
+      "distanceKm": 147,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.3526,
+      "lng": 85.3206,
+      "elevationM": 651
+    },
+    {
+      "code": "HTE",
+      "name": "Hatia",
+      "distanceKm": 164,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.285,
+      "lng": 85.31,
+      "elevationM": 655
+    },
+    {
+      "code": "GOV",
+      "name": "Govindpur Road",
+      "distanceKm": 196,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.975,
+      "lng": 85.155,
+      "elevationM": 520
+    },
+    {
+      "code": "BANO",
+      "name": "Bano",
+      "distanceKm": 238,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.635,
+      "lng": 84.915,
+      "elevationM": 430
+    },
+    {
+      "code": "ROU",
+      "name": "Rourkela Junction",
+      "distanceKm": 288,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.2279,
+      "lng": 84.8628,
+      "elevationM": 219
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12877",
+      "name": "Ranchi–New Delhi Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GMO",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROU",
+          "arr": "20:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 288,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12878",
+      "name": "New Delhi–Ranchi Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 288,
+          "platform": 2
+        },
+        {
+          "stationCode": "GMO",
+          "arr": "20:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13403",
+      "name": "Ranchi–Bhagalpur Vananchal Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GMO",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ROU",
+          "arr": "04:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 288,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13404",
+      "name": "Bhagalpur–Ranchi Vananchal Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROU",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 288,
+          "platform": 2
+        },
+        {
+          "stationCode": "GMO",
+          "arr": "04:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18103",
+      "name": "Tatanagar–Amritsar Jallianwala Bagh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GMO",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ROU",
+          "arr": "04:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 288,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18104",
+      "name": "Amritsar–Tatanagar Jallianwala Bagh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ROU",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 288,
+          "platform": 4
+        },
+        {
+          "stationCode": "GMO",
+          "arr": "04:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

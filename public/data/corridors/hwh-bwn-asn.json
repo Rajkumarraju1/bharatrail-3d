@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "HWH-BWN-ASN",
+    "name": "Howrah Jn – Barddhaman Jn – Durgapur – Asansol Jn Corridor",
+    "zones": [
+      "ER"
+    ],
+    "totalDistanceKm": 200,
+    "waypoints": [
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      },
+      {
+        "lat": 22.92,
+        "lng": 88.38,
+        "worldX": 4021.42,
+        "worldY": 0.1,
+        "worldZ": -4364.8
+      },
+      {
+        "lat": 23.17,
+        "lng": 88.1,
+        "worldX": 3901.38,
+        "worldY": 0.19,
+        "worldZ": -4474.8
+      },
+      {
+        "lat": 23.2496,
+        "lng": 87.8696,
+        "worldX": 3802.6,
+        "worldY": 0.24,
+        "worldZ": -4509.82
+      },
+      {
+        "lat": 23.335,
+        "lng": 87.735,
+        "worldX": 3744.89,
+        "worldY": 0.28,
+        "worldZ": -4547.4
+      },
+      {
+        "lat": 23.415,
+        "lng": 87.565,
+        "worldX": 3672.01,
+        "worldY": 0.36,
+        "worldZ": -4582.6
+      },
+      {
+        "lat": 23.455,
+        "lng": 87.435,
+        "worldX": 3616.28,
+        "worldY": 0.42,
+        "worldZ": -4600.2
+      },
+      {
+        "lat": 23.4956,
+        "lng": 87.3193,
+        "worldX": 3566.67,
+        "worldY": 0.49,
+        "worldZ": -4618.06
+      },
+      {
+        "lat": 23.62,
+        "lng": 87.12,
+        "worldX": 3481.23,
+        "worldY": 0.69,
+        "worldZ": -4672.8
+      },
+      {
+        "lat": 23.6913,
+        "lng": 86.9746,
+        "worldX": 3418.89,
+        "worldY": 0.84,
+        "worldZ": -4704.17
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    },
+    {
+      "code": "BDC",
+      "name": "Bandel Junction",
+      "distanceKm": 39,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 22.92,
+      "lng": 88.38,
+      "elevationM": 14
+    },
+    {
+      "code": "MME",
+      "name": "Memari",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.17,
+      "lng": 88.1,
+      "elevationM": 25
+    },
+    {
+      "code": "BWN",
+      "name": "Barddhaman Junction",
+      "distanceKm": 95,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.2496,
+      "lng": 87.8696,
+      "elevationM": 32
+    },
+    {
+      "code": "KNH",
+      "name": "Khana Junction",
+      "distanceKm": 114,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.335,
+      "lng": 87.735,
+      "elevationM": 38
+    },
+    {
+      "code": "MNR",
+      "name": "Mankar",
+      "distanceKm": 131,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.415,
+      "lng": 87.565,
+      "elevationM": 48
+    },
+    {
+      "code": "PAN",
+      "name": "Panagarh",
+      "distanceKm": 146,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.455,
+      "lng": 87.435,
+      "elevationM": 56
+    },
+    {
+      "code": "DGR",
+      "name": "Durgapur",
+      "distanceKm": 161,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 23.4956,
+      "lng": 87.3193,
+      "elevationM": 65
+    },
+    {
+      "code": "RNG",
+      "name": "Raniganj",
+      "distanceKm": 182,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.62,
+      "lng": 87.12,
+      "elevationM": 92
+    },
+    {
+      "code": "ASN",
+      "name": "Asansol Junction",
+      "distanceKm": 200,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.6913,
+      "lng": 86.9746,
+      "elevationM": 112
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12333",
+      "name": "Howrah–Prayagraj Rambag Vibhuti Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "19:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 200,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12334",
+      "name": "Prayagraj Rambag–Howrah Vibhuti Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 200,
+          "platform": 2
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "19:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12381",
+      "name": "Howrah–New Delhi Poorva Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "02:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 200,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12382",
+      "name": "New Delhi–Howrah Poorva Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 200,
+          "platform": 2
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "02:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12353",
+      "name": "Howrah–Lalkuan SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "HWH",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "03:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 200,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12354",
+      "name": "Lalkuan–Howrah SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 200,
+          "platform": 4
+        },
+        {
+          "stationCode": "HWH",
+          "arr": "03:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

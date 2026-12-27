@@ -1,0 +1,608 @@
+{
+  "corridor": {
+    "id": "UDZ-AII",
+    "name": "Udaipur – Ajmer Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 301,
+    "waypoints": [
+      {
+        "lat": 24.5712,
+        "lng": 73.7001,
+        "worldX": -2272.19,
+        "worldY": 4.48,
+        "worldZ": -5091.33
+      },
+      {
+        "lat": 24.7855,
+        "lng": 73.9825,
+        "worldX": -2151.12,
+        "worldY": 3.69,
+        "worldZ": -5185.62
+      },
+      {
+        "lat": 24.8855,
+        "lng": 74.316,
+        "worldX": -2008.14,
+        "worldY": 3.34,
+        "worldZ": -5229.62
+      },
+      {
+        "lat": 24.8798,
+        "lng": 74.6238,
+        "worldX": -1876.18,
+        "worldY": 3.06,
+        "worldZ": -5227.11
+      },
+      {
+        "lat": 25.0525,
+        "lng": 74.6215,
+        "worldX": -1877.16,
+        "worldY": 3.12,
+        "worldZ": -5303.1
+      },
+      {
+        "lat": 25.3407,
+        "lng": 74.6313,
+        "worldX": -1872.96,
+        "worldY": 3.16,
+        "worldZ": -5429.91
+      },
+      {
+        "lat": 25.635,
+        "lng": 74.635,
+        "worldX": -1871.38,
+        "worldY": 3.19,
+        "worldZ": -5559.4
+      },
+      {
+        "lat": 25.9225,
+        "lng": 74.6425,
+        "worldX": -1868.16,
+        "worldY": 3.24,
+        "worldZ": -5685.9
+      },
+      {
+        "lat": 26.2985,
+        "lng": 74.7325,
+        "worldX": -1829.57,
+        "worldY": 3.22,
+        "worldZ": -5851.34
+      },
+      {
+        "lat": 26.4563,
+        "lng": 74.6376,
+        "worldX": -1870.26,
+        "worldY": 3.65,
+        "worldZ": -5920.77
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UDZ",
+      "name": "Udaipur City",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.5712,
+      "lng": 73.7001,
+      "elevationM": 598
+    },
+    {
+      "code": "MVJ",
+      "name": "Mavli Junction",
+      "distanceKm": 42,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.7855,
+      "lng": 73.9825,
+      "elevationM": 492
+    },
+    {
+      "code": "KIN",
+      "name": "Kapasan",
+      "distanceKm": 77,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.8855,
+      "lng": 74.316,
+      "elevationM": 446
+    },
+    {
+      "code": "COR",
+      "name": "Chittaurgarh Junction",
+      "distanceKm": 114,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.8798,
+      "lng": 74.6238,
+      "elevationM": 408
+    },
+    {
+      "code": "GGR",
+      "name": "Gangrar",
+      "distanceKm": 140,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.0525,
+      "lng": 74.6215,
+      "elevationM": 416
+    },
+    {
+      "code": "BHL",
+      "name": "Bhilwara",
+      "distanceKm": 169,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 25.3407,
+      "lng": 74.6313,
+      "elevationM": 421
+    },
+    {
+      "code": "LMB",
+      "name": "Lambiya",
+      "distanceKm": 202,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.635,
+      "lng": 74.635,
+      "elevationM": 426
+    },
+    {
+      "code": "VYN",
+      "name": "Bijainagar",
+      "distanceKm": 234,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 25.9225,
+      "lng": 74.6425,
+      "elevationM": 432
+    },
+    {
+      "code": "NSD",
+      "name": "Nasirabad",
+      "distanceKm": 275,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.2985,
+      "lng": 74.7325,
+      "elevationM": 429
+    },
+    {
+      "code": "AII",
+      "name": "Ajmer Junction",
+      "distanceKm": 301,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.4563,
+      "lng": 74.6376,
+      "elevationM": 486
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20975",
+      "name": "Udaipur–Ajmer Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "UDZ",
+          "arr": null,
+          "dep": "06:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MVJ",
+          "arr": "06:46",
+          "dep": "06:48",
+          "haltMins": 2,
+          "distanceKm": 42,
+          "platform": 1
+        },
+        {
+          "stationCode": "COR",
+          "arr": "07:36",
+          "dep": "07:40",
+          "haltMins": 4,
+          "distanceKm": 114,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHL",
+          "arr": "08:18",
+          "dep": "08:20",
+          "haltMins": 2,
+          "distanceKm": 169,
+          "platform": 1
+        },
+        {
+          "stationCode": "VYN",
+          "arr": "09:04",
+          "dep": "09:06",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 1
+        },
+        {
+          "stationCode": "AII",
+          "arr": "09:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20976",
+      "name": "Ajmer–Udaipur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "16:05",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 2
+        },
+        {
+          "stationCode": "VYN",
+          "arr": "16:50",
+          "dep": "16:52",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 2
+        },
+        {
+          "stationCode": "BHL",
+          "arr": "17:36",
+          "dep": "17:38",
+          "haltMins": 2,
+          "distanceKm": 169,
+          "platform": 2
+        },
+        {
+          "stationCode": "COR",
+          "arr": "18:18",
+          "dep": "18:22",
+          "haltMins": 4,
+          "distanceKm": 114,
+          "platform": 2
+        },
+        {
+          "stationCode": "MVJ",
+          "arr": "19:12",
+          "dep": "19:14",
+          "haltMins": 2,
+          "distanceKm": 42,
+          "platform": 2
+        },
+        {
+          "stationCode": "UDZ",
+          "arr": "19:50",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12993",
+      "name": "Udaipur–Ajmer Mewar Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "UDZ",
+          "arr": null,
+          "dep": "22:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MVJ",
+          "arr": "23:14",
+          "dep": "23:16",
+          "haltMins": 2,
+          "distanceKm": 42,
+          "platform": 3
+        },
+        {
+          "stationCode": "COR",
+          "arr": "00:12",
+          "dep": "00:16",
+          "haltMins": 4,
+          "distanceKm": 114,
+          "platform": 3
+        },
+        {
+          "stationCode": "BHL",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 169,
+          "platform": 3
+        },
+        {
+          "stationCode": "VYN",
+          "arr": "01:54",
+          "dep": "01:56",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 3
+        },
+        {
+          "stationCode": "NSD",
+          "arr": "02:26",
+          "dep": "02:28",
+          "haltMins": 2,
+          "distanceKm": 275,
+          "platform": 1
+        },
+        {
+          "stationCode": "AII",
+          "arr": "02:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12994",
+      "name": "Ajmer–Udaipur Mewar Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "22:15",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 4
+        },
+        {
+          "stationCode": "NSD",
+          "arr": "22:38",
+          "dep": "22:40",
+          "haltMins": 2,
+          "distanceKm": 275,
+          "platform": 2
+        },
+        {
+          "stationCode": "VYN",
+          "arr": "23:12",
+          "dep": "23:14",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 4
+        },
+        {
+          "stationCode": "BHL",
+          "arr": "00:02",
+          "dep": "00:05",
+          "haltMins": 3,
+          "distanceKm": 169,
+          "platform": 4
+        },
+        {
+          "stationCode": "COR",
+          "arr": "00:56",
+          "dep": "01:00",
+          "haltMins": 4,
+          "distanceKm": 114,
+          "platform": 4
+        },
+        {
+          "stationCode": "MVJ",
+          "arr": "02:02",
+          "dep": "02:04",
+          "haltMins": 2,
+          "distanceKm": 42,
+          "platform": 4
+        },
+        {
+          "stationCode": "UDZ",
+          "arr": "02:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19601",
+      "name": "Udaipur–Ajmer Chetak Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UDZ",
+          "arr": null,
+          "dep": "22:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "MVJ",
+          "arr": "22:48",
+          "dep": "22:50",
+          "haltMins": 2,
+          "distanceKm": 42,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIN",
+          "arr": "23:18",
+          "dep": "23:20",
+          "haltMins": 2,
+          "distanceKm": 77,
+          "platform": 1
+        },
+        {
+          "stationCode": "COR",
+          "arr": "23:52",
+          "dep": "23:56",
+          "haltMins": 4,
+          "distanceKm": 114,
+          "platform": 1
+        },
+        {
+          "stationCode": "GGR",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 140,
+          "platform": 1
+        },
+        {
+          "stationCode": "BHL",
+          "arr": "00:56",
+          "dep": "00:58",
+          "haltMins": 2,
+          "distanceKm": 169,
+          "platform": 1
+        },
+        {
+          "stationCode": "LMB",
+          "arr": "01:28",
+          "dep": "01:30",
+          "haltMins": 2,
+          "distanceKm": 202,
+          "platform": 1
+        },
+        {
+          "stationCode": "VYN",
+          "arr": "01:58",
+          "dep": "02:00",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 1
+        },
+        {
+          "stationCode": "NSD",
+          "arr": "02:34",
+          "dep": "02:36",
+          "haltMins": 2,
+          "distanceKm": 275,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "03:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19608",
+      "name": "Ajmer–Udaipur Khwaja Garib Nawaz Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "21:15",
+          "haltMins": 0,
+          "distanceKm": 301,
+          "platform": 6
+        },
+        {
+          "stationCode": "NSD",
+          "arr": "21:43",
+          "dep": "21:45",
+          "haltMins": 2,
+          "distanceKm": 275,
+          "platform": 3
+        },
+        {
+          "stationCode": "VYN",
+          "arr": "22:21",
+          "dep": "22:23",
+          "haltMins": 2,
+          "distanceKm": 234,
+          "platform": 1
+        },
+        {
+          "stationCode": "LMB",
+          "arr": "22:53",
+          "dep": "22:55",
+          "haltMins": 2,
+          "distanceKm": 202,
+          "platform": 2
+        },
+        {
+          "stationCode": "BHL",
+          "arr": "23:27",
+          "dep": "23:30",
+          "haltMins": 3,
+          "distanceKm": 169,
+          "platform": 2
+        },
+        {
+          "stationCode": "GGR",
+          "arr": "23:58",
+          "dep": "00:00",
+          "haltMins": 2,
+          "distanceKm": 140,
+          "platform": 2
+        },
+        {
+          "stationCode": "COR",
+          "arr": "00:26",
+          "dep": "00:30",
+          "haltMins": 4,
+          "distanceKm": 114,
+          "platform": 5
+        },
+        {
+          "stationCode": "KIN",
+          "arr": "01:02",
+          "dep": "01:04",
+          "haltMins": 2,
+          "distanceKm": 77,
+          "platform": 2
+        },
+        {
+          "stationCode": "MVJ",
+          "arr": "01:36",
+          "dep": "01:38",
+          "haltMins": 2,
+          "distanceKm": 42,
+          "platform": 2
+        },
+        {
+          "stationCode": "UDZ",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "LDH-DUI-JHL",
+    "name": "Ludhiana Jn – Dhuri Jn – Sangrur – Jakhal Jn Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 131,
+    "waypoints": [
+      {
+        "lat": 30.912,
+        "lng": 75.8473,
+        "worldX": -1351.63,
+        "worldY": 1.87,
+        "worldZ": -7881.28
+      },
+      {
+        "lat": 30.7935,
+        "lng": 75.8362,
+        "worldX": -1356.39,
+        "worldY": 1.85,
+        "worldZ": -7829.14
+      },
+      {
+        "lat": 30.675,
+        "lng": 75.825,
+        "worldX": -1361.19,
+        "worldY": 1.83,
+        "worldZ": -7777
+      },
+      {
+        "lat": 30.6,
+        "lng": 75.85,
+        "worldX": -1350.48,
+        "worldY": 1.82,
+        "worldZ": -7744
+      },
+      {
+        "lat": 30.525,
+        "lng": 75.875,
+        "worldX": -1339.76,
+        "worldY": 1.81,
+        "worldZ": -7711
+      },
+      {
+        "lat": 30.45,
+        "lng": 75.87,
+        "worldX": -1341.9,
+        "worldY": 1.8,
+        "worldZ": -7678
+      },
+      {
+        "lat": 30.375,
+        "lng": 75.865,
+        "worldX": -1344.05,
+        "worldY": 1.78,
+        "worldZ": -7645
+      },
+      {
+        "lat": 30.31,
+        "lng": 75.855,
+        "worldX": -1348.33,
+        "worldY": 1.78,
+        "worldZ": -7616.4
+      },
+      {
+        "lat": 30.245,
+        "lng": 75.845,
+        "worldX": -1352.62,
+        "worldY": 1.76,
+        "worldZ": -7587.8
+      },
+      {
+        "lat": 30.185,
+        "lng": 75.825,
+        "worldX": -1361.19,
+        "worldY": 1.75,
+        "worldZ": -7561.4
+      },
+      {
+        "lat": 30.125,
+        "lng": 75.805,
+        "worldX": -1369.77,
+        "worldY": 1.74,
+        "worldZ": -7535
+      },
+      {
+        "lat": 29.96,
+        "lng": 75.825,
+        "worldX": -1361.19,
+        "worldY": 1.72,
+        "worldZ": -7462.4
+      },
+      {
+        "lat": 29.795,
+        "lng": 75.845,
+        "worldX": -1352.62,
+        "worldY": 1.69,
+        "worldZ": -7389.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LDH",
+      "name": "Ludhiana Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 30.912,
+      "lng": 75.8473,
+      "elevationM": 249
+    },
+    {
+      "code": "AHH",
+      "name": "Ahmadgarh",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.675,
+      "lng": 75.825,
+      "elevationM": 244
+    },
+    {
+      "code": "MET",
+      "name": "Malerkotla",
+      "distanceKm": 45,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.525,
+      "lng": 75.875,
+      "elevationM": 241
+    },
+    {
+      "code": "DUI",
+      "name": "Dhuri Junction",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 30.375,
+      "lng": 75.865,
+      "elevationM": 238
+    },
+    {
+      "code": "SGGR",
+      "name": "Sangrur",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.245,
+      "lng": 75.845,
+      "elevationM": 235
+    },
+    {
+      "code": "SNR",
+      "name": "Sunam Udham Singh Wala",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.125,
+      "lng": 75.805,
+      "elevationM": 232
+    },
+    {
+      "code": "JHL",
+      "name": "Jakhal Junction",
+      "distanceKm": 131,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 29.795,
+      "lng": 75.845,
+      "elevationM": 225
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12485",
+      "name": "Hazur Sahib Nanded–Sri Ganganagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LDH",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JHL",
+          "arr": "17:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 131,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12486",
+      "name": "Sri Ganganagar–Hazur Sahib Nanded SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JHL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 131,
+          "platform": 2
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "18:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14623",
+      "name": "Chhindwara–Firozpur Patalkot Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LDH",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JHL",
+          "arr": "02:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 131,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14624",
+      "name": "Firozpur–Chhindwara Patalkot Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JHL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 131,
+          "platform": 2
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "02:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12421",
+      "name": "Hazur Sahib Nanded–Amritsar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LDH",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JHL",
+          "arr": "02:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 131,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12422",
+      "name": "Amritsar–Hazur Sahib Nanded SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JHL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 131,
+          "platform": 4
+        },
+        {
+          "stationCode": "LDH",
+          "arr": "02:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

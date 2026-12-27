@@ -15,6 +15,7 @@ import {
   type SignalAspect,
   evaluateTrainSignalControl,
 } from './signaling';
+import { resolveStationPlatformAssignments } from './platformConflict';
 import type { NextStationInfo } from './telemetrySim';
 
 export type StationTrainArrivalStatus =
@@ -169,6 +170,34 @@ export function computeStationBoardEntries(
   const entries: StationBoardEntry[] = [];
   const stationToleranceKm = 0.35;
 
+  // Build effective telemetry map including scheduled pre-departure origin claims for conflict guarding
+  const effectiveTelemetryMap: Record<string, Pick<TrainTelemetry, 'currentKm' | 'status'> | undefined> = {
+    ...telemetryByTrain,
+  };
+  for (const train of trains) {
+    if (effectiveTelemetryMap[train.trainNumber]) continue;
+    const stopIdx = train.stops.findIndex((s) => s.stationCode === station.code);
+    if (stopIdx !== 0) continue;
+    const rawClock =
+      options?.clockMinsByTrain?.[train.trainNumber] ?? options?.corridorClockMins;
+    if (rawClock === undefined) continue;
+    const resolvedStops = resolveScheduleTimeline(train.stops);
+    const firstResolved = resolvedStops[0];
+    const timelineClock = normalizeSimMinutesForTimeline(resolvedStops, rawClock);
+    if (firstResolved && timelineClock < firstResolved.depMinutes) {
+      effectiveTelemetryMap[train.trainNumber] = {
+        currentKm: station.distanceKm,
+        status: 'HALTED',
+      };
+    }
+  }
+
+  const resolvedStationPlatforms = resolveStationPlatformAssignments(
+    station,
+    trains,
+    effectiveTelemetryMap
+  );
+
   for (const train of trains) {
     const tel = telemetryByTrain[train.trainNumber];
     const nextInfo = options?.nextStationByTrain?.[train.trainNumber];
@@ -219,6 +248,11 @@ export function computeStationBoardEntries(
     } else {
       status = 'DEPARTED';
     }
+
+    const guardedPlatform =
+      stopsAtStation && status !== 'DEPARTED'
+        ? (resolvedStationPlatforms[train.trainNumber] ?? platform)
+        : platform;
 
     let dwellRole: StationDwellRole = null;
     if (status === 'AT_PLATFORM') {
@@ -280,7 +314,7 @@ export function computeStationBoardEntries(
       train,
       direction: train.direction,
       stopsAtStation,
-      platform,
+      platform: guardedPlatform,
       status,
       dwellRole,
       scheduledArr: stop?.arr ?? null,

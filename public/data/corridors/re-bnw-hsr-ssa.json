@@ -1,0 +1,375 @@
+{
+  "corridor": {
+    "id": "RE-BNW-HSR-SSA",
+    "name": "Rewari Jn – Bhiwani Jn – Hisar Jn – Sirsa Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 224,
+    "waypoints": [
+      {
+        "lat": 28.199,
+        "lng": 76.612,
+        "worldX": -1023.79,
+        "worldY": 1.84,
+        "worldZ": -6687.56
+      },
+      {
+        "lat": 28.327,
+        "lng": 76.5235,
+        "worldX": -1061.73,
+        "worldY": 1.8,
+        "worldZ": -6743.88
+      },
+      {
+        "lat": 28.455,
+        "lng": 76.435,
+        "worldX": -1099.67,
+        "worldY": 1.75,
+        "worldZ": -6800.2
+      },
+      {
+        "lat": 28.525,
+        "lng": 76.35,
+        "worldX": -1136.12,
+        "worldY": 1.72,
+        "worldZ": -6831
+      },
+      {
+        "lat": 28.595,
+        "lng": 76.265,
+        "worldX": -1172.56,
+        "worldY": 1.69,
+        "worldZ": -6861.8
+      },
+      {
+        "lat": 28.695,
+        "lng": 76.2,
+        "worldX": -1200.42,
+        "worldY": 1.67,
+        "worldZ": -6905.8
+      },
+      {
+        "lat": 28.795,
+        "lng": 76.135,
+        "worldX": -1228.29,
+        "worldY": 1.64,
+        "worldZ": -6949.8
+      },
+      {
+        "lat": 28.95,
+        "lng": 76.05,
+        "worldX": -1264.73,
+        "worldY": 1.64,
+        "worldZ": -7018
+      },
+      {
+        "lat": 29.105,
+        "lng": 75.965,
+        "worldX": -1301.17,
+        "worldY": 1.62,
+        "worldZ": -7086.2
+      },
+      {
+        "lat": 29.13,
+        "lng": 75.8425,
+        "worldX": -1353.69,
+        "worldY": 1.62,
+        "worldZ": -7097.2
+      },
+      {
+        "lat": 29.155,
+        "lng": 75.72,
+        "worldX": -1406.21,
+        "worldY": 1.61,
+        "worldZ": -7108.2
+      },
+      {
+        "lat": 29.22,
+        "lng": 75.5975,
+        "worldX": -1458.73,
+        "worldY": 1.6,
+        "worldZ": -7136.8
+      },
+      {
+        "lat": 29.285,
+        "lng": 75.475,
+        "worldX": -1511.25,
+        "worldY": 1.57,
+        "worldZ": -7165.4
+      },
+      {
+        "lat": 29.3325,
+        "lng": 75.395,
+        "worldX": -1545.55,
+        "worldY": 1.55,
+        "worldZ": -7186.3
+      },
+      {
+        "lat": 29.38,
+        "lng": 75.315,
+        "worldX": -1579.84,
+        "worldY": 1.53,
+        "worldZ": -7207.2
+      },
+      {
+        "lat": 29.4575,
+        "lng": 75.17,
+        "worldX": -1642.01,
+        "worldY": 1.51,
+        "worldZ": -7241.3
+      },
+      {
+        "lat": 29.535,
+        "lng": 75.025,
+        "worldX": -1704.17,
+        "worldY": 1.49,
+        "worldZ": -7275.4
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RE",
+      "name": "Rewari Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 28.199,
+      "lng": 76.612,
+      "elevationM": 245
+    },
+    {
+      "code": "JHR",
+      "name": "Jharli",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 28.455,
+      "lng": 76.435,
+      "elevationM": 234
+    },
+    {
+      "code": "CKD",
+      "name": "Charkhi Dadri",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.595,
+      "lng": 76.265,
+      "elevationM": 225
+    },
+    {
+      "code": "BNW",
+      "name": "Bhiwani Junction",
+      "distanceKm": 83,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 28.795,
+      "lng": 76.135,
+      "elevationM": 219
+    },
+    {
+      "code": "HAN",
+      "name": "Hansi",
+      "distanceKm": 119,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.105,
+      "lng": 75.965,
+      "elevationM": 216
+    },
+    {
+      "code": "HSR",
+      "name": "Hisar Junction",
+      "distanceKm": 143,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 29.155,
+      "lng": 75.72,
+      "elevationM": 215
+    },
+    {
+      "code": "ADR",
+      "name": "Mandi Adampur",
+      "distanceKm": 171,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.285,
+      "lng": 75.475,
+      "elevationM": 210
+    },
+    {
+      "code": "BHT",
+      "name": "Bhattu",
+      "distanceKm": 188,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 29.38,
+      "lng": 75.315,
+      "elevationM": 204
+    },
+    {
+      "code": "SSA",
+      "name": "Sirsa",
+      "distanceKm": 224,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.535,
+      "lng": 75.025,
+      "elevationM": 199
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14723",
+      "name": "Kanpur–Bhiwani Kalindi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SSA",
+          "arr": "19:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 224,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14724",
+      "name": "Bhiwani–Kanpur Kalindi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SSA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 224,
+          "platform": 2
+        },
+        {
+          "stationCode": "RE",
+          "arr": "19:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14733",
+      "name": "Bathinda–Jaipur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RE",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SSA",
+          "arr": "03:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 224,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14734",
+      "name": "Jaipur–Bathinda Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SSA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 224,
+          "platform": 2
+        },
+        {
+          "stationCode": "RE",
+          "arr": "03:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19271",
+      "name": "Bhavnagar Terminus–Haridwar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RE",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SSA",
+          "arr": "03:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 224,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19272",
+      "name": "Haridwar–Bhavnagar Terminus Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SSA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 224,
+          "platform": 3
+        },
+        {
+          "stationCode": "RE",
+          "arr": "03:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

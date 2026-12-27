@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "NJP-SGUJ-APDJ",
+    "name": "New Jalpaiguri – Siliguri Jn – New Mal Jn – Alipurduar Jn Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 164,
+    "waypoints": [
+      {
+        "lat": 26.6836,
+        "lng": 88.4437,
+        "worldX": 4048.73,
+        "worldY": 0.89,
+        "worldZ": -6020.78
+      },
+      {
+        "lat": 26.745,
+        "lng": 88.448,
+        "worldX": 4050.57,
+        "worldY": 0.94,
+        "worldZ": -6047.8
+      },
+      {
+        "lat": 26.835,
+        "lng": 88.535,
+        "worldX": 4087.87,
+        "worldY": 1.26,
+        "worldZ": -6087.4
+      },
+      {
+        "lat": 26.875,
+        "lng": 88.755,
+        "worldX": 4182.19,
+        "worldY": 1.06,
+        "worldZ": -6105
+      },
+      {
+        "lat": 26.845,
+        "lng": 88.885,
+        "worldX": 4237.93,
+        "worldY": 1.24,
+        "worldZ": -6091.8
+      },
+      {
+        "lat": 26.805,
+        "lng": 89.025,
+        "worldX": 4297.95,
+        "worldY": 1.09,
+        "worldZ": -6074.2
+      },
+      {
+        "lat": 26.77,
+        "lng": 89.18,
+        "worldX": 4364.4,
+        "worldY": 0.96,
+        "worldZ": -6058.8
+      },
+      {
+        "lat": 26.742,
+        "lng": 89.345,
+        "worldX": 4435.14,
+        "worldY": 0.85,
+        "worldZ": -6046.48
+      },
+      {
+        "lat": 26.62,
+        "lng": 89.5,
+        "worldX": 4501.59,
+        "worldY": 0.7,
+        "worldZ": -5992.8
+      },
+      {
+        "lat": 26.525,
+        "lng": 89.535,
+        "worldX": 4516.59,
+        "worldY": 0.66,
+        "worldZ": -5951
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "NJP",
+      "name": "New Jalpaiguri",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.6836,
+      "lng": 88.4437,
+      "elevationM": 118
+    },
+    {
+      "code": "SGUJ",
+      "name": "Siliguri Junction",
+      "distanceKm": 16,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.745,
+      "lng": 88.448,
+      "elevationM": 126
+    },
+    {
+      "code": "SVQ",
+      "name": "Sevoke",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.835,
+      "lng": 88.535,
+      "elevationM": 168
+    },
+    {
+      "code": "NMZ",
+      "name": "New Mal Junction",
+      "distanceKm": 53,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.875,
+      "lng": 88.755,
+      "elevationM": 142
+    },
+    {
+      "code": "CHL",
+      "name": "Chalsa Junction",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.845,
+      "lng": 88.885,
+      "elevationM": 165
+    },
+    {
+      "code": "BNV",
+      "name": "Binnaguri",
+      "distanceKm": 88,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.805,
+      "lng": 89.025,
+      "elevationM": 146
+    },
+    {
+      "code": "DLO",
+      "name": "Dalgaon",
+      "distanceKm": 108,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.77,
+      "lng": 89.18,
+      "elevationM": 128
+    },
+    {
+      "code": "HSA",
+      "name": "Hasimara",
+      "distanceKm": 128,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.742,
+      "lng": 89.345,
+      "elevationM": 114
+    },
+    {
+      "code": "RVK",
+      "name": "Rajabhatkhawa",
+      "distanceKm": 147,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.62,
+      "lng": 89.5,
+      "elevationM": 94
+    },
+    {
+      "code": "APDJ",
+      "name": "Alipurduar Junction",
+      "distanceKm": 164,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.525,
+      "lng": 89.535,
+      "elevationM": 88
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15483",
+      "name": "Alipurduar–Delhi Mahananda Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "APDJ",
+          "arr": "18:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 164,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15484",
+      "name": "Delhi–Alipurduar Mahananda Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "APDJ",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 164,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "18:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15767",
+      "name": "Siliguri–Bamanhat Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "APDJ",
+          "arr": "02:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 164,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15768",
+      "name": "Bamanhat–Siliguri Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "APDJ",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 164,
+          "platform": 2
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15777",
+      "name": "New Jalpaiguri–Alipurduar Tourist Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NJP",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "APDJ",
+          "arr": "02:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 164,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15778",
+      "name": "Alipurduar–New Jalpaiguri Tourist Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "APDJ",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 164,
+          "platform": 4
+        },
+        {
+          "stationCode": "NJP",
+          "arr": "02:37",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "BPL-RKMP-ET",
+    "name": "Bhopal Jn – Rani Kamalapati – Itarsi Jn Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 98,
+    "waypoints": [
+      {
+        "lat": 23.2676,
+        "lng": 77.4132,
+        "worldX": -680.3,
+        "worldY": 3.79,
+        "worldZ": -4517.74
+      },
+      {
+        "lat": 23.2548,
+        "lng": 77.4216,
+        "worldX": -676.7,
+        "worldY": 3.77,
+        "worldZ": -4512.11
+      },
+      {
+        "lat": 23.2419,
+        "lng": 77.43,
+        "worldX": -673.09,
+        "worldY": 3.76,
+        "worldZ": -4506.44
+      },
+      {
+        "lat": 23.2291,
+        "lng": 77.4384,
+        "worldX": -669.49,
+        "worldY": 3.74,
+        "worldZ": -4500.8
+      },
+      {
+        "lat": 23.1497,
+        "lng": 77.4793,
+        "worldX": -651.96,
+        "worldY": 3.63,
+        "worldZ": -4465.87
+      },
+      {
+        "lat": 23.0702,
+        "lng": 77.5203,
+        "worldX": -634.38,
+        "worldY": 3.52,
+        "worldZ": -4430.89
+      },
+      {
+        "lat": 22.9908,
+        "lng": 77.5612,
+        "worldX": -616.85,
+        "worldY": 3.41,
+        "worldZ": -4395.95
+      },
+      {
+        "lat": 22.9086,
+        "lng": 77.617,
+        "worldX": -592.92,
+        "worldY": 3.03,
+        "worldZ": -4359.78
+      },
+      {
+        "lat": 22.8263,
+        "lng": 77.6727,
+        "worldX": -569.04,
+        "worldY": 2.65,
+        "worldZ": -4323.57
+      },
+      {
+        "lat": 22.7441,
+        "lng": 77.7285,
+        "worldX": -545.12,
+        "worldY": 2.27,
+        "worldZ": -4287.4
+      },
+      {
+        "lat": 22.7005,
+        "lng": 77.7415,
+        "worldX": -539.55,
+        "worldY": 2.27,
+        "worldZ": -4268.22
+      },
+      {
+        "lat": 22.657,
+        "lng": 77.7546,
+        "worldX": -533.93,
+        "worldY": 2.27,
+        "worldZ": -4249.08
+      },
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BPL",
+      "name": "Bhopal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.2676,
+      "lng": 77.4132,
+      "elevationM": 505
+    },
+    {
+      "code": "RKMP",
+      "name": "Rani Kamalapati",
+      "distanceKm": 18,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.2291,
+      "lng": 77.4384,
+      "elevationM": 499
+    },
+    {
+      "code": "ODG",
+      "name": "Obaidullaganj",
+      "distanceKm": 39,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9908,
+      "lng": 77.5612,
+      "elevationM": 455
+    },
+    {
+      "code": "NDPM",
+      "name": "Narmadapuram",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.7441,
+      "lng": 77.7285,
+      "elevationM": 302
+    },
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 98,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12185",
+      "name": "Rani Kamalapati–Rewa Rewanchal SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ET",
+          "arr": "17:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12186",
+      "name": "Rewa–Rani Kamalapati Rewanchal SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ET",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "17:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12853",
+      "name": "Durg–Bhopal Amarkantak Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ET",
+          "arr": "01:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12854",
+      "name": "Bhopal–Durg Amarkantak Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ET",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 2
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "01:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11015",
+      "name": "Lokmanya Tilak (T)–Gorakhpur Kushinagar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BPL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ET",
+          "arr": "01:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "11016",
+      "name": "Gorakhpur–Lokmanya Tilak (T) Kushinagar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ET",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 98,
+          "platform": 4
+        },
+        {
+          "stationCode": "BPL",
+          "arr": "01:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

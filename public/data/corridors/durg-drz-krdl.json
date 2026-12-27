@@ -1,0 +1,368 @@
+{
+  "corridor": {
+    "id": "DURG-DRZ-KRDL",
+    "name": "Durg Jn – Dalli Rajhara – Jagdalpur – Kirandul Corridor",
+    "zones": [
+      "SECR",
+      "ECoR"
+    ],
+    "totalDistanceKm": 424,
+    "waypoints": [
+      {
+        "lat": 21.1966,
+        "lng": 81.2923,
+        "worldX": 982.76,
+        "worldY": 2.29,
+        "worldZ": -3606.5
+      },
+      {
+        "lat": 20.945,
+        "lng": 81.285,
+        "worldX": 979.63,
+        "worldY": 2.34,
+        "worldZ": -3495.8
+      },
+      {
+        "lat": 20.732,
+        "lng": 81.205,
+        "worldX": 945.33,
+        "worldY": 2.44,
+        "worldZ": -3402.08
+      },
+      {
+        "lat": 20.578,
+        "lng": 81.078,
+        "worldX": 890.89,
+        "worldY": 2.83,
+        "worldZ": -3334.32
+      },
+      {
+        "lat": 20.305,
+        "lng": 81.068,
+        "worldX": 886.6,
+        "worldY": 3.09,
+        "worldZ": -3214.2
+      },
+      {
+        "lat": 20.055,
+        "lng": 81.158,
+        "worldX": 925.18,
+        "worldY": 3.34,
+        "worldZ": -3104.2
+      },
+      {
+        "lat": 19.745,
+        "lng": 81.285,
+        "worldX": 979.63,
+        "worldY": 3.73,
+        "worldZ": -2967.8
+      },
+      {
+        "lat": 19.588,
+        "lng": 81.662,
+        "worldX": 1141.26,
+        "worldY": 4.41,
+        "worldZ": -2898.72
+      },
+      {
+        "lat": 19.078,
+        "lng": 82.028,
+        "worldX": 1298.17,
+        "worldY": 4.16,
+        "worldZ": -2674.32
+      },
+      {
+        "lat": 18.92,
+        "lng": 81.98,
+        "worldX": 1277.59,
+        "worldY": 3.71,
+        "worldZ": -2604.8
+      },
+      {
+        "lat": 18.83,
+        "lng": 81.75,
+        "worldX": 1178.99,
+        "worldY": 3.23,
+        "worldZ": -2565.2
+      },
+      {
+        "lat": 18.81,
+        "lng": 81.45,
+        "worldX": 1050.37,
+        "worldY": 2.69,
+        "worldZ": -2556.4
+      },
+      {
+        "lat": 18.638,
+        "lng": 81.248,
+        "worldX": 963.77,
+        "worldY": 3.69,
+        "worldZ": -2480.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "DURG",
+      "name": "Durg Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.1966,
+      "lng": 81.2923,
+      "elevationM": 305
+    },
+    {
+      "code": "GDZ",
+      "name": "Gunderdehi",
+      "distanceKm": 29,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.945,
+      "lng": 81.285,
+      "elevationM": 312
+    },
+    {
+      "code": "BLOD",
+      "name": "Balod",
+      "distanceKm": 56,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.732,
+      "lng": 81.205,
+      "elevationM": 326
+    },
+    {
+      "code": "DRZ",
+      "name": "Dalli Rajhara",
+      "distanceKm": 87,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 20.578,
+      "lng": 81.078,
+      "elevationM": 378
+    },
+    {
+      "code": "BUPH",
+      "name": "Bhanupratappur",
+      "distanceKm": 122,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.305,
+      "lng": 81.068,
+      "elevationM": 412
+    },
+    {
+      "code": "ATGR",
+      "name": "Antagarh",
+      "distanceKm": 158,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.055,
+      "lng": 81.158,
+      "elevationM": 446
+    },
+    {
+      "code": "KKR",
+      "name": "Kanker Rowghat",
+      "distanceKm": 195,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.745,
+      "lng": 81.285,
+      "elevationM": 498
+    },
+    {
+      "code": "KDT",
+      "name": "Kondagaon",
+      "distanceKm": 265,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 19.588,
+      "lng": 81.662,
+      "elevationM": 588
+    },
+    {
+      "code": "JDB",
+      "name": "Jagdalpur",
+      "distanceKm": 338,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.078,
+      "lng": 82.028,
+      "elevationM": 554
+    },
+    {
+      "code": "DWZ",
+      "name": "Dantewada",
+      "distanceKm": 385,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 18.81,
+      "lng": 81.45,
+      "elevationM": 358
+    },
+    {
+      "code": "KRDL",
+      "name": "Kirandul",
+      "distanceKm": 424,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.638,
+      "lng": 81.248,
+      "elevationM": 492
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "18513",
+      "name": "Kirandul–Visakhapatnam Night Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DURG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRDL",
+          "arr": "22:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 424,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18514",
+      "name": "Visakhapatnam–Kirandul Night Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KRDL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 424,
+          "platform": 2
+        },
+        {
+          "stationCode": "DURG",
+          "arr": "22:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18515",
+      "name": "Visakhapatnam–Kirandul Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DURG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRDL",
+          "arr": "06:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 424,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "18516",
+      "name": "Kirandul–Visakhapatnam Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KRDL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 424,
+          "platform": 2
+        },
+        {
+          "stationCode": "DURG",
+          "arr": "06:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "08705",
+      "name": "Raipur–Dalli Rajhara Express Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "DURG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KRDL",
+          "arr": "07:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 424,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "08706",
+      "name": "Dalli Rajhara–Raipur Express Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KRDL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 424,
+          "platform": 3
+        },
+        {
+          "stationCode": "DURG",
+          "arr": "07:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

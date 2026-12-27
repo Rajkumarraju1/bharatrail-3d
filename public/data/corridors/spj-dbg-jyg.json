@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "SPJ-DBG-JYG",
+    "name": "Samastipur Jn – Darbhanga Jn – Madhubani – Jaynagar Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 106,
+    "waypoints": [
+      {
+        "lat": 25.862,
+        "lng": 85.782,
+        "worldX": 2907.6,
+        "worldY": 0.39,
+        "worldZ": -5659.28
+      },
+      {
+        "lat": 25.991,
+        "lng": 85.836,
+        "worldX": 2930.75,
+        "worldY": 0.39,
+        "worldZ": -5716.04
+      },
+      {
+        "lat": 26.12,
+        "lng": 85.89,
+        "worldX": 2953.9,
+        "worldY": 0.38,
+        "worldZ": -5772.8
+      },
+      {
+        "lat": 26.136,
+        "lng": 85.894,
+        "worldX": 2955.62,
+        "worldY": 0.39,
+        "worldZ": -5779.84
+      },
+      {
+        "lat": 26.152,
+        "lng": 85.898,
+        "worldX": 2957.33,
+        "worldY": 0.39,
+        "worldZ": -5786.88
+      },
+      {
+        "lat": 26.1835,
+        "lng": 85.9865,
+        "worldX": 2995.27,
+        "worldY": 0.4,
+        "worldZ": -5800.74
+      },
+      {
+        "lat": 26.215,
+        "lng": 86.075,
+        "worldX": 3033.21,
+        "worldY": 0.41,
+        "worldZ": -5814.6
+      },
+      {
+        "lat": 26.2835,
+        "lng": 86.0765,
+        "worldX": 3033.86,
+        "worldY": 0.43,
+        "worldZ": -5844.74
+      },
+      {
+        "lat": 26.352,
+        "lng": 86.078,
+        "worldX": 3034.5,
+        "worldY": 0.43,
+        "worldZ": -5874.88
+      },
+      {
+        "lat": 26.47,
+        "lng": 86.11,
+        "worldX": 3048.22,
+        "worldY": 0.46,
+        "worldZ": -5926.8
+      },
+      {
+        "lat": 26.588,
+        "lng": 86.142,
+        "worldX": 3061.94,
+        "worldY": 0.48,
+        "worldZ": -5978.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SPJ",
+      "name": "Samastipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 25.862,
+      "lng": 85.782,
+      "elevationM": 52
+    },
+    {
+      "code": "LSI",
+      "name": "Laheriasarai",
+      "distanceKm": 22,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.12,
+      "lng": 85.89,
+      "elevationM": 51
+    },
+    {
+      "code": "DBG",
+      "name": "Darbhanga Junction",
+      "distanceKm": 38,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.152,
+      "lng": 85.898,
+      "elevationM": 52
+    },
+    {
+      "code": "SKI",
+      "name": "Sakri Junction",
+      "distanceKm": 57,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.215,
+      "lng": 86.075,
+      "elevationM": 55
+    },
+    {
+      "code": "MBI",
+      "name": "Madhubani",
+      "distanceKm": 76,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.352,
+      "lng": 86.078,
+      "elevationM": 58
+    },
+    {
+      "code": "JYG",
+      "name": "Jaynagar",
+      "distanceKm": 106,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 26.588,
+      "lng": 86.142,
+      "elevationM": 64
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12561",
+      "name": "Jaynagar–New Delhi Swatantrata Senani SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SPJ",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JYG",
+          "arr": "17:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12562",
+      "name": "New Delhi–Jaynagar Swatantrata Senani SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JYG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 2
+        },
+        {
+          "stationCode": "SPJ",
+          "arr": "17:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14649",
+      "name": "Jaynagar–Amritsar Saryu Yamuna Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SPJ",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JYG",
+          "arr": "01:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14650",
+      "name": "Amritsar–Jaynagar Saryu Yamuna Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JYG",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 2
+        },
+        {
+          "stationCode": "SPJ",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14673",
+      "name": "Jaynagar–Amritsar Shaheed Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SPJ",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JYG",
+          "arr": "01:53",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14674",
+      "name": "Amritsar–Jaynagar Shaheed Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JYG",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 106,
+          "platform": 4
+        },
+        {
+          "stationCode": "SPJ",
+          "arr": "01:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

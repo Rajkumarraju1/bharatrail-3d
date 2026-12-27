@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "CDG-RPAR-UHL",
+    "name": "Chandigarh Jn – SAS Nagar Mohali – Rupnagar – Una Himachal Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 135,
+    "waypoints": [
+      {
+        "lat": 30.7016,
+        "lng": 76.8221,
+        "worldX": -933.72,
+        "worldY": 2.49,
+        "worldZ": -7788.7
+      },
+      {
+        "lat": 30.688,
+        "lng": 76.775,
+        "worldX": -953.91,
+        "worldY": 2.43,
+        "worldZ": -7782.72
+      },
+      {
+        "lat": 30.6745,
+        "lng": 76.7278,
+        "worldX": -974.14,
+        "worldY": 2.37,
+        "worldZ": -7776.78
+      },
+      {
+        "lat": 30.7323,
+        "lng": 76.6114,
+        "worldX": -1024.05,
+        "worldY": 2.17,
+        "worldZ": -7802.21
+      },
+      {
+        "lat": 30.79,
+        "lng": 76.495,
+        "worldX": -1073.95,
+        "worldY": 1.98,
+        "worldZ": -7827.6
+      },
+      {
+        "lat": 30.8785,
+        "lng": 76.511,
+        "worldX": -1067.09,
+        "worldY": 2.02,
+        "worldZ": -7866.54
+      },
+      {
+        "lat": 30.9669,
+        "lng": 76.5269,
+        "worldX": -1060.27,
+        "worldY": 2.05,
+        "worldZ": -7905.44
+      },
+      {
+        "lat": 31.1009,
+        "lng": 76.511,
+        "worldX": -1067.09,
+        "worldY": 2.14,
+        "worldZ": -7964.4
+      },
+      {
+        "lat": 31.235,
+        "lng": 76.495,
+        "worldX": -1073.95,
+        "worldY": 2.22,
+        "worldZ": -8023.4
+      },
+      {
+        "lat": 31.31,
+        "lng": 76.435,
+        "worldX": -1099.67,
+        "worldY": 2.34,
+        "worldZ": -8056.4
+      },
+      {
+        "lat": 31.385,
+        "lng": 76.375,
+        "worldX": -1125.4,
+        "worldY": 2.46,
+        "worldZ": -8089.4
+      },
+      {
+        "lat": 31.4265,
+        "lng": 76.32,
+        "worldX": -1148.98,
+        "worldY": 2.62,
+        "worldZ": -8107.66
+      },
+      {
+        "lat": 31.468,
+        "lng": 76.265,
+        "worldX": -1172.56,
+        "worldY": 2.77,
+        "worldZ": -8125.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CDG",
+      "name": "Chandigarh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 30.7016,
+      "lng": 76.8221,
+      "elevationM": 332
+    },
+    {
+      "code": "SASN",
+      "name": "SAS Nagar Mohali",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 30.6745,
+      "lng": 76.7278,
+      "elevationM": 316
+    },
+    {
+      "code": "MRTL",
+      "name": "Morinda Junction",
+      "distanceKm": 50,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 30.79,
+      "lng": 76.495,
+      "elevationM": 264
+    },
+    {
+      "code": "RPAR",
+      "name": "Rupnagar",
+      "distanceKm": 72,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 30.9669,
+      "lng": 76.5269,
+      "elevationM": 274
+    },
+    {
+      "code": "ANSB",
+      "name": "Anandpur Sahib",
+      "distanceKm": 104,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.235,
+      "lng": 76.495,
+      "elevationM": 296
+    },
+    {
+      "code": "NLDM",
+      "name": "Nangal Dam",
+      "distanceKm": 120,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.385,
+      "lng": 76.375,
+      "elevationM": 328
+    },
+    {
+      "code": "UHL",
+      "name": "Una Himachal",
+      "distanceKm": 135,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 31.468,
+      "lng": 76.265,
+      "elevationM": 369
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14053",
+      "name": "Delhi–Daulatpur Chowk Himachal Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UHL",
+          "arr": "18:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14054",
+      "name": "Daulatpur Chowk–Delhi Himachal Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UHL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 2
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "18:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14629",
+      "name": "Chandigarh–Firozpur Sutlej Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "UHL",
+          "arr": "02:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14630",
+      "name": "Firozpur–Chandigarh Sutlej Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UHL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 2
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "14217",
+      "name": "Prayagraj–Chandigarh Unchahar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CDG",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "UHL",
+          "arr": "02:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "14218",
+      "name": "Chandigarh–Prayagraj Unchahar Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UHL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 3
+        },
+        {
+          "stationCode": "CDG",
+          "arr": "02:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

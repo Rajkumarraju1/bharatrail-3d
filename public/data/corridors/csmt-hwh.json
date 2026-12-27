@@ -1,0 +1,402 @@
+{
+  "corridor": {
+    "id": "CSMT-HWH",
+    "name": "Mumbai – Howrah Corridor",
+    "zones": [
+      "CR",
+      "SECR",
+      "SER"
+    ],
+    "totalDistanceKm": 1968,
+    "waypoints": [
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      },
+      {
+        "lat": 19.2351,
+        "lng": 73.1305,
+        "worldX": -2516.39,
+        "worldY": 0.09,
+        "worldZ": -2743.44
+      },
+      {
+        "lat": 19.9545,
+        "lng": 73.8412,
+        "worldX": -2211.7,
+        "worldY": 4.24,
+        "worldZ": -3059.98
+      },
+      {
+        "lat": 20.2519,
+        "lng": 74.4394,
+        "worldX": -1955.23,
+        "worldY": 4.35,
+        "worldZ": -3190.84
+      },
+      {
+        "lat": 21.0456,
+        "lng": 75.7882,
+        "worldX": -1376.97,
+        "worldY": 1.57,
+        "worldZ": -3540.06
+      },
+      {
+        "lat": 20.7069,
+        "lng": 77.0079,
+        "worldX": -854.06,
+        "worldY": 2.11,
+        "worldZ": -3391.04
+      },
+      {
+        "lat": 20.8588,
+        "lng": 77.7433,
+        "worldX": -538.78,
+        "worldY": 2.25,
+        "worldZ": -3457.87
+      },
+      {
+        "lat": 21.1517,
+        "lng": 79.0887,
+        "worldX": 38.03,
+        "worldY": 2.32,
+        "worldZ": -3586.75
+      },
+      {
+        "lat": 21.2571,
+        "lng": 81.6295,
+        "worldX": 1127.33,
+        "worldY": 2.23,
+        "worldZ": -3633.12
+      },
+      {
+        "lat": 22.0626,
+        "lng": 82.1642,
+        "worldX": 1356.56,
+        "worldY": 1.96,
+        "worldZ": -3987.54
+      },
+      {
+        "lat": 21.8559,
+        "lng": 84.0273,
+        "worldX": 2155.32,
+        "worldY": 1.65,
+        "worldZ": -3896.6
+      },
+      {
+        "lat": 22.2279,
+        "lng": 84.8628,
+        "worldX": 2513.52,
+        "worldY": 1.64,
+        "worldZ": -4060.28
+      },
+      {
+        "lat": 22.7689,
+        "lng": 86.1972,
+        "worldX": 3085.6,
+        "worldY": 1.19,
+        "worldZ": -4298.32
+      },
+      {
+        "lat": 22.3396,
+        "lng": 87.3257,
+        "worldX": 3569.42,
+        "worldY": 0.29,
+        "worldZ": -4109.42
+      },
+      {
+        "lat": 22.5839,
+        "lng": 88.3426,
+        "worldX": 4005.39,
+        "worldY": 0.07,
+        "worldZ": -4216.92
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CSMT",
+      "name": "Mumbai CSMT",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    },
+    {
+      "code": "KYN",
+      "name": "Kalyan Junction",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 19.2351,
+      "lng": 73.1305,
+      "elevationM": 12
+    },
+    {
+      "code": "NK",
+      "name": "Nashik Road",
+      "distanceKm": 187,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 19.9545,
+      "lng": 73.8412,
+      "elevationM": 565
+    },
+    {
+      "code": "MMR",
+      "name": "Manmad Junction",
+      "distanceKm": 260,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.2519,
+      "lng": 74.4394,
+      "elevationM": 580
+    },
+    {
+      "code": "BSL",
+      "name": "Bhusaval Junction",
+      "distanceKm": 444,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.0456,
+      "lng": 75.7882,
+      "elevationM": 209
+    },
+    {
+      "code": "AK",
+      "name": "Akola Junction",
+      "distanceKm": 584,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.7069,
+      "lng": 77.0079,
+      "elevationM": 282
+    },
+    {
+      "code": "BD",
+      "name": "Badnera Junction",
+      "distanceKm": 663,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.8588,
+      "lng": 77.7433,
+      "elevationM": 300
+    },
+    {
+      "code": "NGP",
+      "name": "Nagpur Junction",
+      "distanceKm": 837,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.1517,
+      "lng": 79.0887,
+      "elevationM": 310
+    },
+    {
+      "code": "R",
+      "name": "Raipur Junction",
+      "distanceKm": 1138,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 21.2571,
+      "lng": 81.6295,
+      "elevationM": 298
+    },
+    {
+      "code": "BSP",
+      "name": "Bilaspur Junction",
+      "distanceKm": 1248,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.0626,
+      "lng": 82.1642,
+      "elevationM": 262
+    },
+    {
+      "code": "JSG",
+      "name": "Jharsuguda Junction",
+      "distanceKm": 1452,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 21.8559,
+      "lng": 84.0273,
+      "elevationM": 220
+    },
+    {
+      "code": "ROU",
+      "name": "Rourkela Junction",
+      "distanceKm": 1553,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 22.2279,
+      "lng": 84.8628,
+      "elevationM": 219
+    },
+    {
+      "code": "TATA",
+      "name": "Tatanagar Junction",
+      "distanceKm": 1717,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 22.7689,
+      "lng": 86.1972,
+      "elevationM": 159
+    },
+    {
+      "code": "KGP",
+      "name": "Kharagpur Junction",
+      "distanceKm": 1852,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.3396,
+      "lng": 87.3257,
+      "elevationM": 39
+    },
+    {
+      "code": "HWH",
+      "name": "Howrah Junction",
+      "distanceKm": 1968,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 22.5839,
+      "lng": 88.3426,
+      "elevationM": 9
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20822",
+      "name": "Mumbai–Howrah Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "KYN", "arr": "06:15", "dep": "06:17", "haltMins": 2, "distanceKm": 54, "platform": 1 },
+        { "stationCode": "BSL", "arr": "09:42", "dep": "09:47", "haltMins": 5, "distanceKm": 444, "platform": 1 },
+        { "stationCode": "NGP", "arr": "13:10", "dep": "13:15", "haltMins": 5, "distanceKm": 837, "platform": 1 },
+        { "stationCode": "R", "arr": "15:55", "dep": "16:00", "haltMins": 5, "distanceKm": 1138, "platform": 1 },
+        { "stationCode": "BSP", "arr": "16:55", "dep": "17:00", "haltMins": 5, "distanceKm": 1248, "platform": 1 },
+        { "stationCode": "ROU", "arr": "19:22", "dep": "19:25", "haltMins": 3, "distanceKm": 1553, "platform": 1 },
+        { "stationCode": "TATA", "arr": "20:38", "dep": "20:42", "haltMins": 4, "distanceKm": 1717, "platform": 1 },
+        { "stationCode": "HWH", "arr": "22:45", "dep": null, "haltMins": 0, "distanceKm": 1968, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20821",
+      "name": "Howrah–Mumbai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 1968, "platform": 2 },
+        { "stationCode": "KGP", "arr": "06:58", "dep": "07:02", "haltMins": 4, "distanceKm": 1852, "platform": 1 },
+        { "stationCode": "TATA", "arr": "08:12", "dep": "08:16", "haltMins": 4, "distanceKm": 1717, "platform": 2 },
+        { "stationCode": "ROU", "arr": "09:32", "dep": "09:35", "haltMins": 3, "distanceKm": 1553, "platform": 2 },
+        { "stationCode": "BSP", "arr": "11:55", "dep": "12:00", "haltMins": 5, "distanceKm": 1248, "platform": 2 },
+        { "stationCode": "R", "arr": "12:55", "dep": "13:00", "haltMins": 5, "distanceKm": 1138, "platform": 2 },
+        { "stationCode": "NGP", "arr": "15:40", "dep": "15:45", "haltMins": 5, "distanceKm": 837, "platform": 2 },
+        { "stationCode": "BSL", "arr": "19:08", "dep": "19:13", "haltMins": 5, "distanceKm": 444, "platform": 2 },
+        { "stationCode": "KYN", "arr": "22:05", "dep": "22:07", "haltMins": 2, "distanceKm": 54, "platform": 2 },
+        { "stationCode": "CSMT", "arr": "22:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12062",
+      "name": "Mumbai–Howrah Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "KYN", "arr": "06:48", "dep": "06:50", "haltMins": 2, "distanceKm": 54, "platform": 3 },
+        { "stationCode": "BSL", "arr": "10:35", "dep": "10:40", "haltMins": 5, "distanceKm": 444, "platform": 3 },
+        { "stationCode": "AK", "arr": "11:58", "dep": "12:00", "haltMins": 2, "distanceKm": 584, "platform": 1 },
+        { "stationCode": "NGP", "arr": "14:25", "dep": "14:30", "haltMins": 5, "distanceKm": 837, "platform": 3 },
+        { "stationCode": "R", "arr": "17:18", "dep": "17:23", "haltMins": 5, "distanceKm": 1138, "platform": 3 },
+        { "stationCode": "BSP", "arr": "18:20", "dep": "18:25", "haltMins": 5, "distanceKm": 1248, "platform": 3 },
+        { "stationCode": "JSG", "arr": "20:10", "dep": "20:12", "haltMins": 2, "distanceKm": 1452, "platform": 1 },
+        { "stationCode": "ROU", "arr": "21:05", "dep": "21:08", "haltMins": 3, "distanceKm": 1553, "platform": 3 },
+        { "stationCode": "KGP", "arr": "23:42", "dep": "23:45", "haltMins": 3, "distanceKm": 1852, "platform": 2 },
+        { "stationCode": "HWH", "arr": "01:05", "dep": null, "haltMins": 0, "distanceKm": 1968, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12859",
+      "name": "Gitanjali Intercity Superfast",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "06:30", "haltMins": 0, "distanceKm": 1968, "platform": 4 },
+        { "stationCode": "KGP", "arr": "08:05", "dep": "08:08", "haltMins": 3, "distanceKm": 1852, "platform": 3 },
+        { "stationCode": "TATA", "arr": "09:38", "dep": "09:42", "haltMins": 4, "distanceKm": 1717, "platform": 3 },
+        { "stationCode": "ROU", "arr": "11:18", "dep": "11:20", "haltMins": 2, "distanceKm": 1553, "platform": 4 },
+        { "stationCode": "JSG", "arr": "12:18", "dep": "12:20", "haltMins": 2, "distanceKm": 1452, "platform": 2 },
+        { "stationCode": "BSP", "arr": "14:15", "dep": "14:20", "haltMins": 5, "distanceKm": 1248, "platform": 4 },
+        { "stationCode": "R", "arr": "15:28", "dep": "15:33", "haltMins": 5, "distanceKm": 1138, "platform": 4 },
+        { "stationCode": "NGP", "arr": "18:40", "dep": "18:45", "haltMins": 5, "distanceKm": 837, "platform": 4 },
+        { "stationCode": "BD", "arr": "20:18", "dep": "20:20", "haltMins": 2, "distanceKm": 663, "platform": 1 },
+        { "stationCode": "AK", "arr": "21:08", "dep": "21:10", "haltMins": 2, "distanceKm": 584, "platform": 2 },
+        { "stationCode": "BSL", "arr": "22:25", "dep": "22:30", "haltMins": 5, "distanceKm": 444, "platform": 4 },
+        { "stationCode": "MMR", "arr": "23:52", "dep": "23:55", "haltMins": 3, "distanceKm": 260, "platform": 1 },
+        { "stationCode": "NK", "arr": "00:42", "dep": "00:44", "haltMins": 2, "distanceKm": 187, "platform": 1 },
+        { "stationCode": "KYN", "arr": "02:35", "dep": "02:37", "haltMins": 2, "distanceKm": 54, "platform": 4 },
+        { "stationCode": "CSMT", "arr": "03:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12809",
+      "name": "Mumbai–Howrah Mail",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "18:00", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "KYN", "arr": "18:52", "dep": "18:55", "haltMins": 3, "distanceKm": 54, "platform": 5 },
+        { "stationCode": "NK", "arr": "20:42", "dep": "20:45", "haltMins": 3, "distanceKm": 187, "platform": 2 },
+        { "stationCode": "MMR", "arr": "21:40", "dep": "21:42", "haltMins": 2, "distanceKm": 260, "platform": 2 },
+        { "stationCode": "BSL", "arr": "23:35", "dep": "23:40", "haltMins": 5, "distanceKm": 444, "platform": 5 },
+        { "stationCode": "AK", "arr": "01:02", "dep": "01:05", "haltMins": 3, "distanceKm": 584, "platform": 3 },
+        { "stationCode": "BD", "arr": "01:55", "dep": "01:57", "haltMins": 2, "distanceKm": 663, "platform": 2 },
+        { "stationCode": "NGP", "arr": "03:45", "dep": "03:55", "haltMins": 10, "distanceKm": 837, "platform": 5 },
+        { "stationCode": "R", "arr": "07:05", "dep": "07:10", "haltMins": 5, "distanceKm": 1138, "platform": 5 },
+        { "stationCode": "BSP", "arr": "08:25", "dep": "08:30", "haltMins": 5, "distanceKm": 1248, "platform": 5 },
+        { "stationCode": "JSG", "arr": "10:42", "dep": "10:45", "haltMins": 3, "distanceKm": 1452, "platform": 3 },
+        { "stationCode": "ROU", "arr": "11:52", "dep": "11:55", "haltMins": 3, "distanceKm": 1553, "platform": 5 },
+        { "stationCode": "TATA", "arr": "13:45", "dep": "13:50", "haltMins": 5, "distanceKm": 1717, "platform": 4 },
+        { "stationCode": "KGP", "arr": "15:25", "dep": "15:30", "haltMins": 5, "distanceKm": 1852, "platform": 4 },
+        { "stationCode": "HWH", "arr": "17:05", "dep": null, "haltMins": 0, "distanceKm": 1968, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12810",
+      "name": "Howrah–Mumbai Mail",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "HWH", "arr": null, "dep": "18:15", "haltMins": 0, "distanceKm": 1968, "platform": 6 },
+        { "stationCode": "KGP", "arr": "19:48", "dep": "19:52", "haltMins": 4, "distanceKm": 1852, "platform": 5 },
+        { "stationCode": "TATA", "arr": "21:22", "dep": "21:27", "haltMins": 5, "distanceKm": 1717, "platform": 5 },
+        { "stationCode": "ROU", "arr": "23:05", "dep": "23:08", "haltMins": 3, "distanceKm": 1553, "platform": 6 },
+        { "stationCode": "JSG", "arr": "00:08", "dep": "00:12", "haltMins": 4, "distanceKm": 1452, "platform": 4 },
+        { "stationCode": "BSP", "arr": "02:18", "dep": "02:25", "haltMins": 7, "distanceKm": 1248, "platform": 6 },
+        { "stationCode": "R", "arr": "03:40", "dep": "03:45", "haltMins": 5, "distanceKm": 1138, "platform": 6 },
+        { "stationCode": "NGP", "arr": "07:05", "dep": "07:15", "haltMins": 10, "distanceKm": 837, "platform": 6 },
+        { "stationCode": "BD", "arr": "09:08", "dep": "09:10", "haltMins": 2, "distanceKm": 663, "platform": 3 },
+        { "stationCode": "AK", "arr": "09:58", "dep": "10:00", "haltMins": 2, "distanceKm": 584, "platform": 4 },
+        { "stationCode": "BSL", "arr": "11:30", "dep": "11:35", "haltMins": 5, "distanceKm": 444, "platform": 6 },
+        { "stationCode": "MMR", "arr": "13:25", "dep": "13:28", "haltMins": 3, "distanceKm": 260, "platform": 3 },
+        { "stationCode": "NK", "arr": "14:22", "dep": "14:25", "haltMins": 3, "distanceKm": 187, "platform": 3 },
+        { "stationCode": "KYN", "arr": "16:18", "dep": "16:20", "haltMins": 2, "distanceKm": 54, "platform": 6 },
+        { "stationCode": "CSMT", "arr": "17:20", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

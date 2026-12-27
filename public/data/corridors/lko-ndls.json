@@ -1,0 +1,285 @@
+{
+  "corridor": {
+    "id": "LKO-NDLS",
+    "name": "Lucknow – New Delhi Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 485,
+    "waypoints": [
+      {
+        "lat": 26.8317,
+        "lng": 80.9206,
+        "worldX": 823.41,
+        "worldY": 0.92,
+        "worldZ": -6085.95
+      },
+      {
+        "lat": 27.0751,
+        "lng": 80.5179,
+        "worldX": 650.76,
+        "worldY": 1.02,
+        "worldZ": -6193.04
+      },
+      {
+        "lat": 27.3944,
+        "lng": 80.1311,
+        "worldX": 484.93,
+        "worldY": 1.06,
+        "worldZ": -6333.54
+      },
+      {
+        "lat": 27.8819,
+        "lng": 79.9114,
+        "worldX": 390.74,
+        "worldY": 1.16,
+        "worldZ": -6548.04
+      },
+      {
+        "lat": 28.347,
+        "lng": 79.415,
+        "worldX": 177.92,
+        "worldY": 1.29,
+        "worldZ": -6752.68
+      },
+      {
+        "lat": 28.8031,
+        "lng": 79.0255,
+        "worldX": 10.93,
+        "worldY": 1.44,
+        "worldZ": -6953.36
+      },
+      {
+        "lat": 28.8317,
+        "lng": 78.7738,
+        "worldX": -96.98,
+        "worldY": 1.48,
+        "worldZ": -6965.95
+      },
+      {
+        "lat": 28.9031,
+        "lng": 78.4672,
+        "worldX": -228.42,
+        "worldY": 1.58,
+        "worldZ": -6997.36
+      },
+      {
+        "lat": 28.7306,
+        "lng": 77.7758,
+        "worldX": -524.84,
+        "worldY": 1.59,
+        "worldZ": -6921.46
+      },
+      {
+        "lat": 28.6419,
+        "lng": 77.2194,
+        "worldX": -763.38,
+        "worldY": 1.62,
+        "worldZ": -6882.44
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LKO",
+      "name": "Lucknow Charbagh",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 9,
+      "lat": 26.8317,
+      "lng": 80.9206,
+      "elevationM": 123
+    },
+    {
+      "code": "SAN",
+      "name": "Sandila",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 27.0751,
+      "lng": 80.5179,
+      "elevationM": 136
+    },
+    {
+      "code": "HRI",
+      "name": "Hardoi",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 27.3944,
+      "lng": 80.1311,
+      "elevationM": 141
+    },
+    {
+      "code": "SPN",
+      "name": "Shahjahanpur",
+      "distanceKm": 165,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 27.8819,
+      "lng": 79.9114,
+      "elevationM": 155
+    },
+    {
+      "code": "BE",
+      "name": "Bareilly Junction",
+      "distanceKm": 235,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.347,
+      "lng": 79.415,
+      "elevationM": 172
+    },
+    {
+      "code": "RMU",
+      "name": "Rampur Junction",
+      "distanceKm": 298,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 28.8031,
+      "lng": 79.0255,
+      "elevationM": 192
+    },
+    {
+      "code": "MB",
+      "name": "Moradabad Junction",
+      "distanceKm": 325,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.8317,
+      "lng": 78.7738,
+      "elevationM": 198
+    },
+    {
+      "code": "AMRO",
+      "name": "Amroha",
+      "distanceKm": 355,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.9031,
+      "lng": 78.4672,
+      "elevationM": 211
+    },
+    {
+      "code": "HPU",
+      "name": "Hapur Junction",
+      "distanceKm": 428,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.7306,
+      "lng": 77.7758,
+      "elevationM": 212
+    },
+    {
+      "code": "NDLS",
+      "name": "New Delhi",
+      "distanceKm": 485,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 28.6419,
+      "lng": 77.2194,
+      "elevationM": 216
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22425",
+      "name": "Lucknow–New Delhi Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "BE", "arr": "09:10", "dep": "09:13", "haltMins": 3, "distanceKm": 235, "platform": 1 },
+        { "stationCode": "MB", "arr": "10:25", "dep": "10:30", "haltMins": 5, "distanceKm": 325, "platform": 1 },
+        { "stationCode": "HPU", "arr": "11:40", "dep": "11:42", "haltMins": 2, "distanceKm": 428, "platform": 1 },
+        { "stationCode": "NDLS", "arr": "12:35", "dep": null, "haltMins": 0, "distanceKm": 485, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "22426",
+      "name": "New Delhi–Lucknow Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "15:20", "haltMins": 0, "distanceKm": 485, "platform": 2 },
+        { "stationCode": "HPU", "arr": "16:10", "dep": "16:12", "haltMins": 2, "distanceKm": 428, "platform": 2 },
+        { "stationCode": "MB", "arr": "17:22", "dep": "17:27", "haltMins": 5, "distanceKm": 325, "platform": 2 },
+        { "stationCode": "BE", "arr": "18:38", "dep": "18:41", "haltMins": 3, "distanceKm": 235, "platform": 2 },
+        { "stationCode": "LKO", "arr": "21:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12429",
+      "name": "Lucknow–New Delhi AC SF Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "19:10", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "BE", "arr": "22:25", "dep": "22:30", "haltMins": 5, "distanceKm": 235, "platform": 3 },
+        { "stationCode": "MB", "arr": "23:55", "dep": "00:02", "haltMins": 7, "distanceKm": 325, "platform": 3 },
+        { "stationCode": "HPU", "arr": "01:02", "dep": "01:05", "haltMins": 3, "distanceKm": 428, "platform": 3 },
+        { "stationCode": "NDLS", "arr": "02:05", "dep": null, "haltMins": 0, "distanceKm": 485, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12419",
+      "name": "Lucknow–New Delhi Gomti Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "18:20", "haltMins": 0, "distanceKm": 0, "platform": 4 },
+        { "stationCode": "SAN", "arr": "19:08", "dep": "19:10", "haltMins": 2, "distanceKm": 49, "platform": 1 },
+        { "stationCode": "HRI", "arr": "19:58", "dep": "20:01", "haltMins": 3, "distanceKm": 102, "platform": 1 },
+        { "stationCode": "SPN", "arr": "20:55", "dep": "20:58", "haltMins": 3, "distanceKm": 165, "platform": 1 },
+        { "stationCode": "BE", "arr": "22:02", "dep": "22:08", "haltMins": 6, "distanceKm": 235, "platform": 4 },
+        { "stationCode": "RMU", "arr": "23:02", "dep": "23:05", "haltMins": 3, "distanceKm": 298, "platform": 1 },
+        { "stationCode": "MB", "arr": "23:38", "dep": "23:45", "haltMins": 7, "distanceKm": 325, "platform": 4 },
+        { "stationCode": "AMRO", "arr": "00:15", "dep": "00:17", "haltMins": 2, "distanceKm": 355, "platform": 1 },
+        { "stationCode": "HPU", "arr": "01:22", "dep": "01:25", "haltMins": 3, "distanceKm": 428, "platform": 4 },
+        { "stationCode": "NDLS", "arr": "02:35", "dep": null, "haltMins": 0, "distanceKm": 485, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12229",
+      "name": "Lucknow Mail SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "LKO", "arr": null, "dep": "20:15", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "SAN", "arr": "21:05", "dep": "21:07", "haltMins": 2, "distanceKm": 49, "platform": 2 },
+        { "stationCode": "HRI", "arr": "21:55", "dep": "21:58", "haltMins": 3, "distanceKm": 102, "platform": 2 },
+        { "stationCode": "SPN", "arr": "22:55", "dep": "22:58", "haltMins": 3, "distanceKm": 165, "platform": 2 },
+        { "stationCode": "BE", "arr": "00:05", "dep": "00:12", "haltMins": 7, "distanceKm": 235, "platform": 5 },
+        { "stationCode": "RMU", "arr": "01:12", "dep": "01:15", "haltMins": 3, "distanceKm": 298, "platform": 2 },
+        { "stationCode": "MB", "arr": "01:50", "dep": "01:58", "haltMins": 8, "distanceKm": 325, "platform": 5 },
+        { "stationCode": "AMRO", "arr": "02:30", "dep": "02:32", "haltMins": 2, "distanceKm": 355, "platform": 2 },
+        { "stationCode": "HPU", "arr": "03:40", "dep": "03:43", "haltMins": 3, "distanceKm": 428, "platform": 5 },
+        { "stationCode": "NDLS", "arr": "05:00", "dep": null, "haltMins": 0, "distanceKm": 485, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "12230",
+      "name": "New Delhi–Lucknow Mail SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "NDLS", "arr": null, "dep": "20:30", "haltMins": 0, "distanceKm": 485, "platform": 6 },
+        { "stationCode": "HPU", "arr": "21:40", "dep": "21:43", "haltMins": 3, "distanceKm": 428, "platform": 6 },
+        { "stationCode": "AMRO", "arr": "22:50", "dep": "22:52", "haltMins": 2, "distanceKm": 355, "platform": 3 },
+        { "stationCode": "MB", "arr": "23:25", "dep": "23:33", "haltMins": 8, "distanceKm": 325, "platform": 6 },
+        { "stationCode": "RMU", "arr": "00:06", "dep": "00:09", "haltMins": 3, "distanceKm": 298, "platform": 3 },
+        { "stationCode": "BE", "arr": "01:10", "dep": "01:18", "haltMins": 8, "distanceKm": 235, "platform": 6 },
+        { "stationCode": "SPN", "arr": "02:22", "dep": "02:25", "haltMins": 3, "distanceKm": 165, "platform": 3 },
+        { "stationCode": "HRI", "arr": "03:20", "dep": "03:23", "haltMins": 3, "distanceKm": 102, "platform": 3 },
+        { "stationCode": "SAN", "arr": "04:10", "dep": "04:12", "haltMins": 2, "distanceKm": 49, "platform": 3 },
+        { "stationCode": "LKO", "arr": "05:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

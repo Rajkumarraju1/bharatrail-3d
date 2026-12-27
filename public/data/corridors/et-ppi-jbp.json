@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "ET-PPI-JBP",
+    "name": "Itarsi Jn – Pipariya – Narsinghpur – Jabalpur Corridor",
+    "zones": [
+      "WCR"
+    ],
+    "totalDistanceKm": 245,
+    "waypoints": [
+      {
+        "lat": 22.6134,
+        "lng": 77.7676,
+        "worldX": -528.36,
+        "worldY": 2.28,
+        "worldZ": -4229.9
+      },
+      {
+        "lat": 22.6584,
+        "lng": 78.0092,
+        "worldX": -424.78,
+        "worldY": 2.34,
+        "worldZ": -4249.7
+      },
+      {
+        "lat": 22.708,
+        "lng": 78.198,
+        "worldX": -343.84,
+        "worldY": 2.48,
+        "worldZ": -4271.52
+      },
+      {
+        "lat": 22.7628,
+        "lng": 78.3526,
+        "worldX": -277.56,
+        "worldY": 2.5,
+        "worldZ": -4295.63
+      },
+      {
+        "lat": 22.842,
+        "lng": 78.525,
+        "worldX": -203.64,
+        "worldY": 2.56,
+        "worldZ": -4330.48
+      },
+      {
+        "lat": 22.9218,
+        "lng": 78.7862,
+        "worldX": -91.66,
+        "worldY": 2.56,
+        "worldZ": -4365.59
+      },
+      {
+        "lat": 22.936,
+        "lng": 79.062,
+        "worldX": 26.58,
+        "worldY": 2.65,
+        "worldZ": -4371.84
+      },
+      {
+        "lat": 22.9482,
+        "lng": 79.1938,
+        "worldX": 83.09,
+        "worldY": 2.6,
+        "worldZ": -4377.21
+      },
+      {
+        "lat": 22.9765,
+        "lng": 79.5554,
+        "worldX": 238.11,
+        "worldY": 2.83,
+        "worldZ": -4389.66
+      },
+      {
+        "lat": 23.065,
+        "lng": 79.735,
+        "worldX": 315.11,
+        "worldY": 2.94,
+        "worldZ": -4428.6
+      },
+      {
+        "lat": 23.1656,
+        "lng": 79.951,
+        "worldX": 407.72,
+        "worldY": 3.09,
+        "worldZ": -4472.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ET",
+      "name": "Itarsi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 22.6134,
+      "lng": 77.7676,
+      "elevationM": 304
+    },
+    {
+      "code": "BKT",
+      "name": "Bagra Tawa",
+      "distanceKm": 31,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.6584,
+      "lng": 78.0092,
+      "elevationM": 312
+    },
+    {
+      "code": "SOH",
+      "name": "Sohagpur",
+      "distanceKm": 50,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.708,
+      "lng": 78.198,
+      "elevationM": 330
+    },
+    {
+      "code": "PPI",
+      "name": "Pipariya",
+      "distanceKm": 67,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.7628,
+      "lng": 78.3526,
+      "elevationM": 334
+    },
+    {
+      "code": "BKTS",
+      "name": "Bankhedi",
+      "distanceKm": 87,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.842,
+      "lng": 78.525,
+      "elevationM": 342
+    },
+    {
+      "code": "GAR",
+      "name": "Gadarwara",
+      "distanceKm": 117,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.9218,
+      "lng": 78.7862,
+      "elevationM": 342
+    },
+    {
+      "code": "KY",
+      "name": "Kareli",
+      "distanceKm": 145,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 22.936,
+      "lng": 79.062,
+      "elevationM": 354
+    },
+    {
+      "code": "NU",
+      "name": "Narsinghpur",
+      "distanceKm": 161,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 22.9482,
+      "lng": 79.1938,
+      "elevationM": 347
+    },
+    {
+      "code": "SRID",
+      "name": "Shridham",
+      "distanceKm": 194,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 22.9765,
+      "lng": 79.5554,
+      "elevationM": 378
+    },
+    {
+      "code": "BHTN",
+      "name": "Bhitoni",
+      "distanceKm": 216,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.065,
+      "lng": 79.735,
+      "elevationM": 392
+    },
+    {
+      "code": "JBP",
+      "name": "Jabalpur",
+      "distanceKm": 245,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 23.1656,
+      "lng": 79.951,
+      "elevationM": 412
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "11061",
+      "name": "Lokmanya Tilak (T)–Jaynagar Pawan Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ET",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "19:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 245,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11062",
+      "name": "Jaynagar–Lokmanya Tilak (T) Pawan Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 245,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "20:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11071",
+      "name": "Lokmanya Tilak (T)–Banaras Kamayani Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ET",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "03:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 245,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "11072",
+      "name": "Banaras–Lokmanya Tilak (T) Kamayani Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 245,
+          "platform": 2
+        },
+        {
+          "stationCode": "ET",
+          "arr": "03:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15017",
+      "name": "Lokmanya Tilak (T)–Gorakhpur Kashi Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ET",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "JBP",
+          "arr": "04:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 245,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15018",
+      "name": "Gorakhpur–Lokmanya Tilak (T) Kashi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JBP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 245,
+          "platform": 4
+        },
+        {
+          "stationCode": "ET",
+          "arr": "04:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

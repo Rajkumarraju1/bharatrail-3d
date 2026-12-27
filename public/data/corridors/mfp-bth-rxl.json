@@ -1,0 +1,331 @@
+{
+  "corridor": {
+    "id": "MFP-BTH-RXL",
+    "name": "Muzaffarpur Jn – Bapudham Motihari – Bettiah – Raxaul Jn Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 158,
+    "waypoints": [
+      {
+        "lat": 26.122,
+        "lng": 85.39,
+        "worldX": 2739.54,
+        "worldY": 0.43,
+        "worldZ": -5773.68
+      },
+      {
+        "lat": 26.2685,
+        "lng": 85.22,
+        "worldX": 2666.66,
+        "worldY": 0.45,
+        "worldZ": -5838.14
+      },
+      {
+        "lat": 26.415,
+        "lng": 85.05,
+        "worldX": 2593.77,
+        "worldY": 0.46,
+        "worldZ": -5902.6
+      },
+      {
+        "lat": 26.53,
+        "lng": 84.984,
+        "worldX": 2565.48,
+        "worldY": 0.48,
+        "worldZ": -5953.2
+      },
+      {
+        "lat": 26.645,
+        "lng": 84.918,
+        "worldX": 2537.18,
+        "worldY": 0.49,
+        "worldZ": -6003.8
+      },
+      {
+        "lat": 26.7125,
+        "lng": 84.829,
+        "worldX": 2499.03,
+        "worldY": 0.5,
+        "worldZ": -6033.5
+      },
+      {
+        "lat": 26.78,
+        "lng": 84.74,
+        "worldX": 2460.87,
+        "worldY": 0.51,
+        "worldZ": -6063.2
+      },
+      {
+        "lat": 26.7925,
+        "lng": 84.6225,
+        "worldX": 2410.49,
+        "worldY": 0.53,
+        "worldZ": -6068.7
+      },
+      {
+        "lat": 26.805,
+        "lng": 84.505,
+        "worldX": 2360.12,
+        "worldY": 0.54,
+        "worldZ": -6074.2
+      },
+      {
+        "lat": 26.845,
+        "lng": 84.495,
+        "worldX": 2355.83,
+        "worldY": 0.55,
+        "worldZ": -6091.8
+      },
+      {
+        "lat": 26.885,
+        "lng": 84.485,
+        "worldX": 2351.54,
+        "worldY": 0.55,
+        "worldZ": -6109.4
+      },
+      {
+        "lat": 26.92,
+        "lng": 84.515,
+        "worldX": 2364.41,
+        "worldY": 0.55,
+        "worldZ": -6124.8
+      },
+      {
+        "lat": 26.955,
+        "lng": 84.545,
+        "worldX": 2377.27,
+        "worldY": 0.56,
+        "worldZ": -6140.2
+      },
+      {
+        "lat": 26.9685,
+        "lng": 84.6965,
+        "worldX": 2442.22,
+        "worldY": 0.57,
+        "worldZ": -6146.14
+      },
+      {
+        "lat": 26.982,
+        "lng": 84.848,
+        "worldX": 2507.17,
+        "worldY": 0.57,
+        "worldZ": -6152.08
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MFP",
+      "name": "Muzaffarpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 26.122,
+      "lng": 85.39,
+      "elevationM": 58
+    },
+    {
+      "code": "CAA",
+      "name": "Chakia",
+      "distanceKm": 48,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.415,
+      "lng": 85.05,
+      "elevationM": 62
+    },
+    {
+      "code": "BMKI",
+      "name": "Bapudham Motihari",
+      "distanceKm": 80,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.645,
+      "lng": 84.918,
+      "elevationM": 66
+    },
+    {
+      "code": "SGL",
+      "name": "Sagauli Junction",
+      "distanceKm": 101,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 26.78,
+      "lng": 84.74,
+      "elevationM": 68
+    },
+    {
+      "code": "BTH",
+      "name": "Bettiah",
+      "distanceKm": 123,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.805,
+      "lng": 84.505,
+      "elevationM": 72
+    },
+    {
+      "code": "RXL",
+      "name": "Raxaul Junction",
+      "distanceKm": 158,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.982,
+      "lng": 84.848,
+      "elevationM": 76
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12557",
+      "name": "Muzaffarpur–Anand Vihar Sapt Kranti SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MFP",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RXL",
+          "arr": "18:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12558",
+      "name": "Anand Vihar–Muzaffarpur Sapt Kranti SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RXL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 2
+        },
+        {
+          "stationCode": "MFP",
+          "arr": "18:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19037",
+      "name": "Bandra Terminus–Barauni Avadh Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MFP",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RXL",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19038",
+      "name": "Barauni–Bandra Terminus Avadh Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RXL",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 2
+        },
+        {
+          "stationCode": "MFP",
+          "arr": "02:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15211",
+      "name": "Darbhanga–Amritsar Jan Nayak Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MFP",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RXL",
+          "arr": "02:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15212",
+      "name": "Amritsar–Darbhanga Jan Nayak Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RXL",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 158,
+          "platform": 4
+        },
+        {
+          "stationCode": "MFP",
+          "arr": "02:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

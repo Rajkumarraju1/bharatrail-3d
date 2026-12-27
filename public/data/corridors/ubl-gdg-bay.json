@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "UBL-GDG-BAY",
+    "name": "SSS Hubballi Jn – Gadag Jn – Ballari Jn Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 203,
+    "waypoints": [
+      {
+        "lat": 15.3458,
+        "lng": 75.1494,
+        "worldX": -1650.84,
+        "worldY": 4.81,
+        "worldZ": -1032.15
+      },
+      {
+        "lat": 15.394,
+        "lng": 75.318,
+        "worldX": -1578.56,
+        "worldY": 4.89,
+        "worldZ": -1053.36
+      },
+      {
+        "lat": 15.425,
+        "lng": 75.435,
+        "worldX": -1528.4,
+        "worldY": 4.74,
+        "worldZ": -1067
+      },
+      {
+        "lat": 15.4292,
+        "lng": 75.6297,
+        "worldX": -1444.92,
+        "worldY": 4.88,
+        "worldZ": -1068.85
+      },
+      {
+        "lat": 15.395,
+        "lng": 75.792,
+        "worldX": -1375.34,
+        "worldY": 4.61,
+        "worldZ": -1053.8
+      },
+      {
+        "lat": 15.3675,
+        "lng": 75.875,
+        "worldX": -1339.76,
+        "worldY": 4.39,
+        "worldZ": -1041.7
+      },
+      {
+        "lat": 15.349,
+        "lng": 76.155,
+        "worldX": -1219.72,
+        "worldY": 3.97,
+        "worldZ": -1033.56
+      },
+      {
+        "lat": 15.2689,
+        "lng": 76.3877,
+        "worldX": -1119.95,
+        "worldY": 3.59,
+        "worldZ": -998.32
+      },
+      {
+        "lat": 15.193,
+        "lng": 76.67,
+        "worldX": -998.92,
+        "worldY": 3.54,
+        "worldZ": -964.92
+      },
+      {
+        "lat": 15.1394,
+        "lng": 76.9214,
+        "worldX": -891.14,
+        "worldY": 3.64,
+        "worldZ": -941.34
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UBL",
+      "name": "SSS Hubballi Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 15.3458,
+      "lng": 75.1494,
+      "elevationM": 641
+    },
+    {
+      "code": "HBV",
+      "name": "Hebsur",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.394,
+      "lng": 75.318,
+      "elevationM": 652
+    },
+    {
+      "code": "ANR",
+      "name": "Annigeri",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.425,
+      "lng": 75.435,
+      "elevationM": 632
+    },
+    {
+      "code": "GDG",
+      "name": "Gadag Junction",
+      "distanceKm": 58,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.4292,
+      "lng": 75.6297,
+      "elevationM": 650
+    },
+    {
+      "code": "HRL",
+      "name": "Harlapur",
+      "distanceKm": 77,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.395,
+      "lng": 75.792,
+      "elevationM": 615
+    },
+    {
+      "code": "BNH",
+      "name": "Bhanapur",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.3675,
+      "lng": 75.875,
+      "elevationM": 585
+    },
+    {
+      "code": "KBL",
+      "name": "Koppal",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.349,
+      "lng": 76.155,
+      "elevationM": 530
+    },
+    {
+      "code": "HPT",
+      "name": "Hosapete Junction",
+      "distanceKm": 144,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.2689,
+      "lng": 76.3877,
+      "elevationM": 479
+    },
+    {
+      "code": "TNGL",
+      "name": "Toranagallu",
+      "distanceKm": 174,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.193,
+      "lng": 76.67,
+      "elevationM": 472
+    },
+    {
+      "code": "BAY",
+      "name": "Ballari Junction",
+      "distanceKm": 203,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.1394,
+      "lng": 76.9214,
+      "elevationM": 485
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17303",
+      "name": "SSS Hubballi–Ballari Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "09:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17304",
+      "name": "Ballari–SSS Hubballi Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BAY",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 2
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17305",
+      "name": "SSS Hubballi–Guntakal Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "03:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17306",
+      "name": "Guntakal–SSS Hubballi Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAY",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 2
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "03:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18047",
+      "name": "Shalimar–Vasco-da-Gama Amaravati Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UBL",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BAY",
+          "arr": "03:51",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18048",
+      "name": "Vasco-da-Gama–Shalimar Amaravati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BAY",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 203,
+          "platform": 4
+        },
+        {
+          "stationCode": "UBL",
+          "arr": "03:56",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

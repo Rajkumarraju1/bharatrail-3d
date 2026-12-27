@@ -1,0 +1,328 @@
+{
+  "corridor": {
+    "id": "MB-HDW-KGM",
+    "name": "Moradabad Jn – Rampur Jn – Rudrapur City – Haldwani – Kathgodam Corridor",
+    "zones": [
+      "NR",
+      "NER"
+    ],
+    "totalDistanceKm": 138,
+    "waypoints": [
+      {
+        "lat": 28.8317,
+        "lng": 78.7738,
+        "worldX": -96.98,
+        "worldY": 1.48,
+        "worldZ": -6965.95
+      },
+      {
+        "lat": 28.8174,
+        "lng": 78.8996,
+        "worldX": -43.04,
+        "worldY": 1.46,
+        "worldZ": -6959.66
+      },
+      {
+        "lat": 28.8031,
+        "lng": 79.0255,
+        "worldX": 10.93,
+        "worldY": 1.44,
+        "worldZ": -6953.36
+      },
+      {
+        "lat": 28.8466,
+        "lng": 79.1453,
+        "worldX": 62.29,
+        "worldY": 1.48,
+        "worldZ": -6972.5
+      },
+      {
+        "lat": 28.89,
+        "lng": 79.265,
+        "worldX": 113.61,
+        "worldY": 1.53,
+        "worldZ": -6991.6
+      },
+      {
+        "lat": 28.935,
+        "lng": 79.33,
+        "worldX": 141.48,
+        "worldY": 1.55,
+        "worldZ": -7011.4
+      },
+      {
+        "lat": 28.98,
+        "lng": 79.395,
+        "worldX": 169.35,
+        "worldY": 1.57,
+        "worldZ": -7031.2
+      },
+      {
+        "lat": 29.0275,
+        "lng": 79.455,
+        "worldX": 195.07,
+        "worldY": 1.75,
+        "worldZ": -7052.1
+      },
+      {
+        "lat": 29.075,
+        "lng": 79.515,
+        "worldX": 220.79,
+        "worldY": 1.92,
+        "worldZ": -7073
+      },
+      {
+        "lat": 29.1465,
+        "lng": 79.5175,
+        "worldX": 221.86,
+        "worldY": 2.55,
+        "worldZ": -7104.46
+      },
+      {
+        "lat": 29.218,
+        "lng": 79.52,
+        "worldX": 222.94,
+        "worldY": 3.18,
+        "worldZ": -7135.92
+      },
+      {
+        "lat": 29.24,
+        "lng": 79.5325,
+        "worldX": 228.29,
+        "worldY": 3.53,
+        "worldZ": -7145.6
+      },
+      {
+        "lat": 29.262,
+        "lng": 79.545,
+        "worldX": 233.65,
+        "worldY": 3.88,
+        "worldZ": -7155.28
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "MB",
+      "name": "Moradabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 28.8317,
+      "lng": 78.7738,
+      "elevationM": 198
+    },
+    {
+      "code": "RMU",
+      "name": "Rampur Junction",
+      "distanceKm": 28,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 28.8031,
+      "lng": 79.0255,
+      "elevationM": 192
+    },
+    {
+      "code": "BLQR",
+      "name": "Bilaspur Road",
+      "distanceKm": 54,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.89,
+      "lng": 79.265,
+      "elevationM": 204
+    },
+    {
+      "code": "RUPC",
+      "name": "Rudrapur City",
+      "distanceKm": 73,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 28.98,
+      "lng": 79.395,
+      "elevationM": 210
+    },
+    {
+      "code": "LKU",
+      "name": "Lalkuan Junction",
+      "distanceKm": 96,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 29.075,
+      "lng": 79.515,
+      "elevationM": 256
+    },
+    {
+      "code": "HDW",
+      "name": "Haldwani",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.218,
+      "lng": 79.52,
+      "elevationM": 424
+    },
+    {
+      "code": "KGM",
+      "name": "Kathgodam",
+      "distanceKm": 138,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 29.262,
+      "lng": 79.545,
+      "elevationM": 518
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15035",
+      "name": "Delhi–Kathgodam Uttarakhand Sampark Kranti",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KGM",
+          "arr": "18:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15036",
+      "name": "Kathgodam–Delhi Uttarakhand Sampark Kranti",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 2
+        },
+        {
+          "stationCode": "MB",
+          "arr": "18:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12207",
+      "name": "Kathgodam–Jammu Tawi Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KGM",
+          "arr": "02:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12208",
+      "name": "Jammu Tawi–Kathgodam Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGM",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 2
+        },
+        {
+          "stationCode": "MB",
+          "arr": "02:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12209",
+      "name": "Kanpur Central–Kathgodam Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MB",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KGM",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12210",
+      "name": "Kathgodam–Kanpur Central Garib Rath Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KGM",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 138,
+          "platform": 3
+        },
+        {
+          "stationCode": "MB",
+          "arr": "02:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

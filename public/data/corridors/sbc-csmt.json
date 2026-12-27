@@ -1,0 +1,383 @@
+{
+  "corridor": {
+    "id": "SBC-CSMT",
+    "name": "Bengaluru – Mumbai Corridor",
+    "zones": [
+      "SWR",
+      "CR"
+    ],
+    "totalDistanceKm": 1130,
+    "waypoints": [
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      },
+      {
+        "lat": 13.8295,
+        "lng": 77.4932,
+        "worldX": -646,
+        "worldY": 4.75,
+        "worldZ": -364.98
+      },
+      {
+        "lat": 14.4135,
+        "lng": 77.7212,
+        "worldX": -548.25,
+        "worldY": 2.83,
+        "worldZ": -621.94
+      },
+      {
+        "lat": 14.6824,
+        "lng": 77.6006,
+        "worldX": -599.95,
+        "worldY": 2.52,
+        "worldZ": -740.26
+      },
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      },
+      {
+        "lat": 16.2008,
+        "lng": 77.3457,
+        "worldX": -709.24,
+        "worldY": 3.05,
+        "worldZ": -1408.35
+      },
+      {
+        "lat": 17.0501,
+        "lng": 76.9938,
+        "worldX": -860.1,
+        "worldY": 3.12,
+        "worldZ": -1782.04
+      },
+      {
+        "lat": 17.3297,
+        "lng": 76.8343,
+        "worldX": -928.49,
+        "worldY": 3.41,
+        "worldZ": -1905.07
+      },
+      {
+        "lat": 17.6599,
+        "lng": 75.9064,
+        "worldX": -1326.3,
+        "worldY": 3.43,
+        "worldZ": -2050.36
+      },
+      {
+        "lat": 18.4647,
+        "lng": 74.5791,
+        "worldX": -1895.34,
+        "worldY": 3.85,
+        "worldZ": -2404.47
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 18.7557,
+        "lng": 73.4091,
+        "worldX": -2396.95,
+        "worldY": 4.69,
+        "worldZ": -2532.51
+      },
+      {
+        "lat": 18.9,
+        "lng": 73.26,
+        "worldX": -2460.87,
+        "worldY": 0.39,
+        "worldZ": -2596
+      },
+      {
+        "lat": 18.9894,
+        "lng": 73.1175,
+        "worldX": -2521.96,
+        "worldY": 0.1,
+        "worldZ": -2635.34
+      },
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    },
+    {
+      "code": "HUP",
+      "name": "Hindupur",
+      "distanceKm": 100,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 13.8295,
+      "lng": 77.4932,
+      "elevationM": 634
+    },
+    {
+      "code": "DMM",
+      "name": "Dharmavaram Junction",
+      "distanceKm": 177,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 14.4135,
+      "lng": 77.7212,
+      "elevationM": 377
+    },
+    {
+      "code": "ATP",
+      "name": "Anantapur",
+      "distanceKm": 210,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.6824,
+      "lng": 77.6006,
+      "elevationM": 336
+    },
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 278,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    },
+    {
+      "code": "RC",
+      "name": "Raichur",
+      "distanceKm": 399,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 16.2008,
+      "lng": 77.3457,
+      "elevationM": 407
+    },
+    {
+      "code": "WADI",
+      "name": "Wadi Junction",
+      "distanceKm": 506,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 17.0501,
+      "lng": 76.9938,
+      "elevationM": 416
+    },
+    {
+      "code": "KLBG",
+      "name": "Kalaburagi",
+      "distanceKm": 543,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.3297,
+      "lng": 76.8343,
+      "elevationM": 455
+    },
+    {
+      "code": "SUR",
+      "name": "Solapur",
+      "distanceKm": 656,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 17.6599,
+      "lng": 75.9064,
+      "elevationM": 457
+    },
+    {
+      "code": "DD",
+      "name": "Daund Junction",
+      "distanceKm": 844,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.4647,
+      "lng": 74.5791,
+      "elevationM": 514
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 920,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "LNL",
+      "name": "Lonavala",
+      "distanceKm": 984,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.7557,
+      "lng": 73.4091,
+      "elevationM": 625
+    },
+    {
+      "code": "PNVL",
+      "name": "Panvel Junction",
+      "distanceKm": 1068,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 18.9894,
+      "lng": 73.1175,
+      "elevationM": 14
+    },
+    {
+      "code": "CSMT",
+      "name": "Mumbai CSMT",
+      "distanceKm": 1130,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20671",
+      "name": "Bengaluru–Mumbai Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "05:30", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "DMM", "arr": "07:38", "dep": "07:40", "haltMins": 2, "distanceKm": 177, "platform": 1 },
+        { "stationCode": "GTL", "arr": "08:48", "dep": "08:50", "haltMins": 2, "distanceKm": 278, "platform": 1 },
+        { "stationCode": "WADI", "arr": "11:25", "dep": "11:27", "haltMins": 2, "distanceKm": 506, "platform": 1 },
+        { "stationCode": "SUR", "arr": "13:15", "dep": "13:20", "haltMins": 5, "distanceKm": 656, "platform": 1 },
+        { "stationCode": "DD", "arr": "15:25", "dep": "15:27", "haltMins": 2, "distanceKm": 844, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "16:25", "dep": "16:30", "haltMins": 5, "distanceKm": 920, "platform": 1 },
+        { "stationCode": "PNVL", "arr": "18:15", "dep": "18:17", "haltMins": 2, "distanceKm": 1068, "platform": 1 },
+        { "stationCode": "CSMT", "arr": "19:15", "dep": null, "haltMins": 0, "distanceKm": 1130, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20672",
+      "name": "Mumbai–Bengaluru Vande Bharat",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 1130, "platform": 2 },
+        { "stationCode": "PNVL", "arr": "06:52", "dep": "06:54", "haltMins": 2, "distanceKm": 1068, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "08:40", "dep": "08:45", "haltMins": 5, "distanceKm": 920, "platform": 2 },
+        { "stationCode": "DD", "arr": "09:42", "dep": "09:44", "haltMins": 2, "distanceKm": 844, "platform": 2 },
+        { "stationCode": "SUR", "arr": "11:50", "dep": "11:55", "haltMins": 5, "distanceKm": 656, "platform": 2 },
+        { "stationCode": "WADI", "arr": "13:45", "dep": "13:47", "haltMins": 2, "distanceKm": 506, "platform": 2 },
+        { "stationCode": "GTL", "arr": "16:25", "dep": "16:27", "haltMins": 2, "distanceKm": 278, "platform": 2 },
+        { "stationCode": "DMM", "arr": "17:38", "dep": "17:40", "haltMins": 2, "distanceKm": 177, "platform": 2 },
+        { "stationCode": "SBC", "arr": "19:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12028",
+      "name": "Bengaluru–Mumbai Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "07:00", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "DMM", "arr": "09:15", "dep": "09:17", "haltMins": 2, "distanceKm": 177, "platform": 3 },
+        { "stationCode": "GTL", "arr": "10:35", "dep": "10:40", "haltMins": 5, "distanceKm": 278, "platform": 3 },
+        { "stationCode": "WADI", "arr": "13:25", "dep": "13:28", "haltMins": 3, "distanceKm": 506, "platform": 3 },
+        { "stationCode": "KLBG", "arr": "14:08", "dep": "14:10", "haltMins": 2, "distanceKm": 543, "platform": 1 },
+        { "stationCode": "SUR", "arr": "15:35", "dep": "15:40", "haltMins": 5, "distanceKm": 656, "platform": 3 },
+        { "stationCode": "DD", "arr": "17:58", "dep": "18:00", "haltMins": 2, "distanceKm": 844, "platform": 3 },
+        { "stationCode": "PUNE", "arr": "19:05", "dep": "19:10", "haltMins": 5, "distanceKm": 920, "platform": 3 },
+        { "stationCode": "PNVL", "arr": "20:55", "dep": "20:57", "haltMins": 2, "distanceKm": 1068, "platform": 3 },
+        { "stationCode": "CSMT", "arr": "21:55", "dep": null, "haltMins": 0, "distanceKm": 1130, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "11014",
+      "name": "Mumbai–Bengaluru Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 1130, "platform": 4 },
+        { "stationCode": "PNVL", "arr": "06:42", "dep": "06:44", "haltMins": 2, "distanceKm": 1068, "platform": 4 },
+        { "stationCode": "PUNE", "arr": "08:45", "dep": "08:50", "haltMins": 5, "distanceKm": 920, "platform": 4 },
+        { "stationCode": "DD", "arr": "09:58", "dep": "10:00", "haltMins": 2, "distanceKm": 844, "platform": 4 },
+        { "stationCode": "SUR", "arr": "12:35", "dep": "12:40", "haltMins": 5, "distanceKm": 656, "platform": 4 },
+        { "stationCode": "KLBG", "arr": "14:12", "dep": "14:14", "haltMins": 2, "distanceKm": 543, "platform": 2 },
+        { "stationCode": "WADI", "arr": "14:55", "dep": "14:58", "haltMins": 3, "distanceKm": 506, "platform": 4 },
+        { "stationCode": "GTL", "arr": "18:05", "dep": "18:10", "haltMins": 5, "distanceKm": 278, "platform": 4 },
+        { "stationCode": "ATP", "arr": "19:05", "dep": "19:07", "haltMins": 2, "distanceKm": 210, "platform": 1 },
+        { "stationCode": "HUP", "arr": "20:42", "dep": "20:44", "haltMins": 2, "distanceKm": 100, "platform": 1 },
+        { "stationCode": "SBC", "arr": "22:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "11302",
+      "name": "Udyan Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "20:45", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "HUP", "arr": "22:08", "dep": "22:10", "haltMins": 2, "distanceKm": 100, "platform": 2 },
+        { "stationCode": "DMM", "arr": "23:12", "dep": "23:15", "haltMins": 3, "distanceKm": 177, "platform": 4 },
+        { "stationCode": "ATP", "arr": "23:45", "dep": "23:47", "haltMins": 2, "distanceKm": 210, "platform": 2 },
+        { "stationCode": "GTL", "arr": "00:45", "dep": "00:50", "haltMins": 5, "distanceKm": 278, "platform": 5 },
+        { "stationCode": "RC", "arr": "02:28", "dep": "02:30", "haltMins": 2, "distanceKm": 399, "platform": 1 },
+        { "stationCode": "WADI", "arr": "04:05", "dep": "04:10", "haltMins": 5, "distanceKm": 506, "platform": 5 },
+        { "stationCode": "KLBG", "arr": "04:50", "dep": "04:52", "haltMins": 2, "distanceKm": 543, "platform": 3 },
+        { "stationCode": "SUR", "arr": "06:45", "dep": "06:55", "haltMins": 10, "distanceKm": 656, "platform": 5 },
+        { "stationCode": "DD", "arr": "09:50", "dep": "09:55", "haltMins": 5, "distanceKm": 844, "platform": 5 },
+        { "stationCode": "PUNE", "arr": "11:15", "dep": "11:20", "haltMins": 5, "distanceKm": 920, "platform": 5 },
+        { "stationCode": "LNL", "arr": "12:22", "dep": "12:24", "haltMins": 2, "distanceKm": 984, "platform": 1 },
+        { "stationCode": "PNVL", "arr": "14:05", "dep": "14:07", "haltMins": 2, "distanceKm": 1068, "platform": 5 },
+        { "stationCode": "CSMT", "arr": "15:25", "dep": null, "haltMins": 0, "distanceKm": 1130, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "11301",
+      "name": "Udyan Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "18:10", "haltMins": 0, "distanceKm": 1130, "platform": 6 },
+        { "stationCode": "PNVL", "arr": "19:15", "dep": "19:17", "haltMins": 2, "distanceKm": 1068, "platform": 6 },
+        { "stationCode": "LNL", "arr": "20:52", "dep": "20:54", "haltMins": 2, "distanceKm": 984, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "21:55", "dep": "22:00", "haltMins": 5, "distanceKm": 920, "platform": 6 },
+        { "stationCode": "DD", "arr": "23:08", "dep": "23:12", "haltMins": 4, "distanceKm": 844, "platform": 6 },
+        { "stationCode": "SUR", "arr": "02:05", "dep": "02:15", "haltMins": 10, "distanceKm": 656, "platform": 6 },
+        { "stationCode": "KLBG", "arr": "03:58", "dep": "04:00", "haltMins": 2, "distanceKm": 543, "platform": 4 },
+        { "stationCode": "WADI", "arr": "04:42", "dep": "04:47", "haltMins": 5, "distanceKm": 506, "platform": 1 },
+        { "stationCode": "RC", "arr": "06:18", "dep": "06:20", "haltMins": 2, "distanceKm": 399, "platform": 2 },
+        { "stationCode": "GTL", "arr": "08:05", "dep": "08:10", "haltMins": 5, "distanceKm": 278, "platform": 6 },
+        { "stationCode": "ATP", "arr": "09:08", "dep": "09:10", "haltMins": 2, "distanceKm": 210, "platform": 3 },
+        { "stationCode": "DMM", "arr": "09:45", "dep": "09:48", "haltMins": 3, "distanceKm": 177, "platform": 1 },
+        { "stationCode": "HUP", "arr": "10:52", "dep": "10:54", "haltMins": 2, "distanceKm": 100, "platform": 3 },
+        { "stationCode": "SBC", "arr": "12:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

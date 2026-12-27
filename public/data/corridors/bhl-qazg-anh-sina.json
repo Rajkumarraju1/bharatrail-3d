@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "BHL-QAZG-ANH-SINA",
+    "name": "Banihal – Qazigund – Anantnag – Awantipora – Srinagar Corridor",
+    "zones": [
+      "NR"
+    ],
+    "totalDistanceKm": 78,
+    "waypoints": [
+      {
+        "lat": 33.435,
+        "lng": 75.195,
+        "worldX": -1631.29,
+        "worldY": 12.49,
+        "worldZ": -8991.4
+      },
+      {
+        "lat": 33.4883,
+        "lng": 75.1817,
+        "worldX": -1636.99,
+        "worldY": 12.5,
+        "worldZ": -9014.85
+      },
+      {
+        "lat": 33.5417,
+        "lng": 75.1683,
+        "worldX": -1642.74,
+        "worldY": 12.52,
+        "worldZ": -9038.35
+      },
+      {
+        "lat": 33.595,
+        "lng": 75.155,
+        "worldX": -1648.44,
+        "worldY": 12.53,
+        "worldZ": -9061.8
+      },
+      {
+        "lat": 33.6417,
+        "lng": 75.145,
+        "worldX": -1652.73,
+        "worldY": 12.34,
+        "worldZ": -9082.35
+      },
+      {
+        "lat": 33.6883,
+        "lng": 75.135,
+        "worldX": -1657.01,
+        "worldY": 12.15,
+        "worldZ": -9102.85
+      },
+      {
+        "lat": 33.735,
+        "lng": 75.125,
+        "worldX": -1661.3,
+        "worldY": 11.96,
+        "worldZ": -9123.4
+      },
+      {
+        "lat": 33.795,
+        "lng": 75.0883,
+        "worldX": -1677.04,
+        "worldY": 11.95,
+        "worldZ": -9149.8
+      },
+      {
+        "lat": 33.855,
+        "lng": 75.0517,
+        "worldX": -1692.73,
+        "worldY": 11.92,
+        "worldZ": -9176.2
+      },
+      {
+        "lat": 33.915,
+        "lng": 75.015,
+        "worldX": -1708.46,
+        "worldY": 11.91,
+        "worldZ": -9202.6
+      },
+      {
+        "lat": 33.9583,
+        "lng": 74.945,
+        "worldX": -1738.47,
+        "worldY": 11.9,
+        "worldZ": -9221.65
+      },
+      {
+        "lat": 34.0017,
+        "lng": 74.875,
+        "worldX": -1768.48,
+        "worldY": 11.89,
+        "worldZ": -9240.75
+      },
+      {
+        "lat": 34.045,
+        "lng": 74.805,
+        "worldX": -1798.49,
+        "worldY": 11.89,
+        "worldZ": -9259.8
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BAHL",
+      "name": "Banihal",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 33.435,
+      "lng": 75.195,
+      "elevationM": 1666
+    },
+    {
+      "code": "QAZG",
+      "name": "Qazigund",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 33.595,
+      "lng": 75.155,
+      "elevationM": 1670
+    },
+    {
+      "code": "ANH",
+      "name": "Anantnag",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 33.735,
+      "lng": 75.125,
+      "elevationM": 1595
+    },
+    {
+      "code": "AWP",
+      "name": "Awantipora",
+      "distanceKm": 58,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 33.915,
+      "lng": 75.015,
+      "elevationM": 1588
+    },
+    {
+      "code": "SINA",
+      "name": "Srinagar",
+      "distanceKm": 78,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 34.045,
+      "lng": 74.805,
+      "elevationM": 1585
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "04615",
+      "name": "Banihal–Baramulla DEMU Special",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAHL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SINA",
+          "arr": "17:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04616",
+      "name": "Baramulla–Banihal DEMU Special",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SINA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAHL",
+          "arr": "17:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04617",
+      "name": "Banihal–Baramulla Morning DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAHL",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SINA",
+          "arr": "01:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "04618",
+      "name": "Baramulla–Banihal Morning DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SINA",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 2
+        },
+        {
+          "stationCode": "BAHL",
+          "arr": "01:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "04619",
+      "name": "Banihal–Budgam Valley DEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BAHL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SINA",
+          "arr": "01:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "04620",
+      "name": "Budgam–Banihal Valley DEMU",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SINA",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 78,
+          "platform": 4
+        },
+        {
+          "stationCode": "BAHL",
+          "arr": "01:27",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    }
+  ]
+}

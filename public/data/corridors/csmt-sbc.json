@@ -1,0 +1,356 @@
+{
+  "corridor": {
+    "id": "CSMT-SBC",
+    "name": "Mumbai – Bengaluru Corridor",
+    "zones": [
+      "CR",
+      "SWR"
+    ],
+    "totalDistanceKm": 1207,
+    "waypoints": [
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      },
+      {
+        "lat": 18.9102,
+        "lng": 73.3235,
+        "worldX": -2433.65,
+        "worldY": 0.44,
+        "worldZ": -2600.49
+      },
+      {
+        "lat": 18.7557,
+        "lng": 73.4091,
+        "worldX": -2396.95,
+        "worldY": 4.69,
+        "worldZ": -2532.51
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      },
+      {
+        "lat": 17.6805,
+        "lng": 74.0183,
+        "worldX": -2135.77,
+        "worldY": 4.81,
+        "worldZ": -2059.42
+      },
+      {
+        "lat": 16.8222,
+        "lng": 74.6458,
+        "worldX": -1866.74,
+        "worldY": 4.16,
+        "worldZ": -1681.77
+      },
+      {
+        "lat": 15.8497,
+        "lng": 74.5138,
+        "worldX": -1923.34,
+        "worldY": 5.66,
+        "worldZ": -1253.87
+      },
+      {
+        "lat": 15.3458,
+        "lng": 75.1494,
+        "worldX": -1650.84,
+        "worldY": 4.81,
+        "worldZ": -1032.15
+      },
+      {
+        "lat": 14.7951,
+        "lng": 75.4004,
+        "worldX": -1543.23,
+        "worldY": 4.29,
+        "worldZ": -789.84
+      },
+      {
+        "lat": 14.4644,
+        "lng": 75.9218,
+        "worldX": -1319.69,
+        "worldY": 4.51,
+        "worldZ": -644.34
+      },
+      {
+        "lat": 13.3144,
+        "lng": 76.2564,
+        "worldX": -1176.24,
+        "worldY": 6.04,
+        "worldZ": -138.34
+      },
+      {
+        "lat": 13.3449,
+        "lng": 77.1011,
+        "worldX": -814.1,
+        "worldY": 6.17,
+        "worldZ": -151.76
+      },
+      {
+        "lat": 12.9781,
+        "lng": 77.5697,
+        "worldX": -613.2,
+        "worldY": 6.88,
+        "worldZ": 9.64
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CSMT",
+      "name": "Mumbai CSMT",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    },
+    {
+      "code": "KJT",
+      "name": "Karjat Junction",
+      "distanceKm": 100,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.9102,
+      "lng": 73.3235,
+      "elevationM": 59
+    },
+    {
+      "code": "LNL",
+      "name": "Lonavala",
+      "distanceKm": 128,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.7557,
+      "lng": 73.4091,
+      "elevationM": 625
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 192,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    },
+    {
+      "code": "STR",
+      "name": "Satara",
+      "distanceKm": 337,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 17.6805,
+      "lng": 74.0183,
+      "elevationM": 642
+    },
+    {
+      "code": "MRJ",
+      "name": "Miraj Junction",
+      "distanceKm": 471,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 16.8222,
+      "lng": 74.6458,
+      "elevationM": 554
+    },
+    {
+      "code": "BGM",
+      "name": "Belagavi",
+      "distanceKm": 609,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 15.8497,
+      "lng": 74.5138,
+      "elevationM": 755
+    },
+    {
+      "code": "UBL",
+      "name": "SSS Hubballi Junction",
+      "distanceKm": 738,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 15.3458,
+      "lng": 75.1494,
+      "elevationM": 641
+    },
+    {
+      "code": "HVR",
+      "name": "Haveri",
+      "distanceKm": 812,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 14.7951,
+      "lng": 75.4004,
+      "elevationM": 572
+    },
+    {
+      "code": "DVG",
+      "name": "Davangere",
+      "distanceKm": 881,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 14.4644,
+      "lng": 75.9218,
+      "elevationM": 602
+    },
+    {
+      "code": "ASK",
+      "name": "Arsikere Junction",
+      "distanceKm": 1041,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.3144,
+      "lng": 76.2564,
+      "elevationM": 806
+    },
+    {
+      "code": "TK",
+      "name": "Tumakuru",
+      "distanceKm": 1137,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.3449,
+      "lng": 77.1011,
+      "elevationM": 822
+    },
+    {
+      "code": "SBC",
+      "name": "KSR Bengaluru City",
+      "distanceKm": 1207,
+      "isJunction": false,
+      "platforms": 10,
+      "lat": 12.9781,
+      "lng": 77.5697,
+      "elevationM": 918
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20673",
+      "name": "Mumbai–Bengaluru Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "05:45", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "08:05", "dep": "08:10", "haltMins": 5, "distanceKm": 192, "platform": 1 },
+        { "stationCode": "MRJ", "arr": "11:22", "dep": "11:25", "haltMins": 3, "distanceKm": 471, "platform": 1 },
+        { "stationCode": "BGM", "arr": "12:58", "dep": "13:00", "haltMins": 2, "distanceKm": 609, "platform": 1 },
+        { "stationCode": "UBL", "arr": "14:25", "dep": "14:30", "haltMins": 5, "distanceKm": 738, "platform": 1 },
+        { "stationCode": "DVG", "arr": "16:02", "dep": "16:04", "haltMins": 2, "distanceKm": 881, "platform": 1 },
+        { "stationCode": "ASK", "arr": "17:48", "dep": "17:50", "haltMins": 2, "distanceKm": 1041, "platform": 1 },
+        { "stationCode": "SBC", "arr": "19:45", "dep": null, "haltMins": 0, "distanceKm": 1207, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20674",
+      "name": "Bengaluru–Mumbai Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "06:00", "haltMins": 0, "distanceKm": 1207, "platform": 2 },
+        { "stationCode": "ASK", "arr": "07:48", "dep": "07:50", "haltMins": 2, "distanceKm": 1041, "platform": 2 },
+        { "stationCode": "DVG", "arr": "09:34", "dep": "09:36", "haltMins": 2, "distanceKm": 881, "platform": 2 },
+        { "stationCode": "UBL", "arr": "11:10", "dep": "11:15", "haltMins": 5, "distanceKm": 738, "platform": 2 },
+        { "stationCode": "BGM", "arr": "12:40", "dep": "12:42", "haltMins": 2, "distanceKm": 609, "platform": 2 },
+        { "stationCode": "MRJ", "arr": "14:16", "dep": "14:19", "haltMins": 3, "distanceKm": 471, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "17:35", "dep": "17:40", "haltMins": 5, "distanceKm": 192, "platform": 2 },
+        { "stationCode": "CSMT", "arr": "20:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12051",
+      "name": "Mumbai–Bengaluru Sahyadri Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "14:15", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "LNL", "arr": "16:12", "dep": "16:14", "haltMins": 2, "distanceKm": 128, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "17:08", "dep": "17:13", "haltMins": 5, "distanceKm": 192, "platform": 3 },
+        { "stationCode": "STR", "arr": "19:02", "dep": "19:04", "haltMins": 2, "distanceKm": 337, "platform": 1 },
+        { "stationCode": "MRJ", "arr": "20:42", "dep": "20:45", "haltMins": 3, "distanceKm": 471, "platform": 3 },
+        { "stationCode": "UBL", "arr": "00:15", "dep": "00:25", "haltMins": 10, "distanceKm": 738, "platform": 3 },
+        { "stationCode": "DVG", "arr": "02:15", "dep": "02:17", "haltMins": 2, "distanceKm": 881, "platform": 3 },
+        { "stationCode": "ASK", "arr": "04:15", "dep": "04:17", "haltMins": 2, "distanceKm": 1041, "platform": 3 },
+        { "stationCode": "TK", "arr": "05:26", "dep": "05:28", "haltMins": 2, "distanceKm": 1137, "platform": 1 },
+        { "stationCode": "SBC", "arr": "06:30", "dep": null, "haltMins": 0, "distanceKm": 1207, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "11006",
+      "name": "Bengaluru–Mumbai Chalukya Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "15:30", "haltMins": 0, "distanceKm": 1207, "platform": 4 },
+        { "stationCode": "TK", "arr": "16:38", "dep": "16:40", "haltMins": 2, "distanceKm": 1137, "platform": 2 },
+        { "stationCode": "ASK", "arr": "18:05", "dep": "18:07", "haltMins": 2, "distanceKm": 1041, "platform": 4 },
+        { "stationCode": "DVG", "arr": "20:25", "dep": "20:27", "haltMins": 2, "distanceKm": 881, "platform": 4 },
+        { "stationCode": "HVR", "arr": "21:28", "dep": "21:30", "haltMins": 2, "distanceKm": 812, "platform": 1 },
+        { "stationCode": "UBL", "arr": "22:45", "dep": "22:55", "haltMins": 10, "distanceKm": 738, "platform": 4 },
+        { "stationCode": "BGM", "arr": "00:52", "dep": "00:55", "haltMins": 3, "distanceKm": 609, "platform": 1 },
+        { "stationCode": "MRJ", "arr": "03:02", "dep": "03:05", "haltMins": 3, "distanceKm": 471, "platform": 4 },
+        { "stationCode": "STR", "arr": "05:02", "dep": "05:04", "haltMins": 2, "distanceKm": 337, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "07:20", "dep": "07:25", "haltMins": 5, "distanceKm": 192, "platform": 4 },
+        { "stationCode": "KJT", "arr": "08:55", "dep": "08:57", "haltMins": 2, "distanceKm": 100, "platform": 1 },
+        { "stationCode": "CSMT", "arr": "10:40", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "16589",
+      "name": "Mumbai–Bengaluru Rani Chennamma SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "CSMT", "arr": null, "dep": "20:30", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "KJT", "arr": "22:08", "dep": "22:10", "haltMins": 2, "distanceKm": 100, "platform": 2 },
+        { "stationCode": "LNL", "arr": "22:55", "dep": "22:57", "haltMins": 2, "distanceKm": 128, "platform": 2 },
+        { "stationCode": "PUNE", "arr": "00:05", "dep": "00:15", "haltMins": 10, "distanceKm": 192, "platform": 5 },
+        { "stationCode": "STR", "arr": "02:32", "dep": "02:35", "haltMins": 3, "distanceKm": 337, "platform": 3 },
+        { "stationCode": "MRJ", "arr": "04:50", "dep": "04:55", "haltMins": 5, "distanceKm": 471, "platform": 5 },
+        { "stationCode": "BGM", "arr": "07:10", "dep": "07:15", "haltMins": 5, "distanceKm": 609, "platform": 2 },
+        { "stationCode": "UBL", "arr": "09:30", "dep": "09:45", "haltMins": 15, "distanceKm": 738, "platform": 5 },
+        { "stationCode": "HVR", "arr": "10:55", "dep": "10:57", "haltMins": 2, "distanceKm": 812, "platform": 2 },
+        { "stationCode": "DVG", "arr": "12:02", "dep": "12:05", "haltMins": 3, "distanceKm": 881, "platform": 1 },
+        { "stationCode": "ASK", "arr": "14:40", "dep": "14:45", "haltMins": 5, "distanceKm": 1041, "platform": 5 },
+        { "stationCode": "TK", "arr": "16:22", "dep": "16:24", "haltMins": 2, "distanceKm": 1137, "platform": 3 },
+        { "stationCode": "SBC", "arr": "18:55", "dep": null, "haltMins": 0, "distanceKm": 1207, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "16590",
+      "name": "Bengaluru–Mumbai Rani Chennamma SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "SBC", "arr": null, "dep": "21:15", "haltMins": 0, "distanceKm": 1207, "platform": 6 },
+        { "stationCode": "TK", "arr": "22:32", "dep": "22:34", "haltMins": 2, "distanceKm": 1137, "platform": 4 },
+        { "stationCode": "ASK", "arr": "00:10", "dep": "00:15", "haltMins": 5, "distanceKm": 1041, "platform": 1 },
+        { "stationCode": "DVG", "arr": "02:45", "dep": "02:48", "haltMins": 3, "distanceKm": 881, "platform": 2 },
+        { "stationCode": "HVR", "arr": "03:52", "dep": "03:54", "haltMins": 2, "distanceKm": 812, "platform": 3 },
+        { "stationCode": "UBL", "arr": "05:15", "dep": "05:30", "haltMins": 15, "distanceKm": 738, "platform": 6 },
+        { "stationCode": "BGM", "arr": "07:40", "dep": "07:45", "haltMins": 5, "distanceKm": 609, "platform": 3 },
+        { "stationCode": "MRJ", "arr": "10:05", "dep": "10:10", "haltMins": 5, "distanceKm": 471, "platform": 1 },
+        { "stationCode": "STR", "arr": "12:25", "dep": "12:28", "haltMins": 3, "distanceKm": 337, "platform": 1 },
+        { "stationCode": "PUNE", "arr": "15:05", "dep": "15:15", "haltMins": 10, "distanceKm": 192, "platform": 6 },
+        { "stationCode": "LNL", "arr": "16:22", "dep": "16:24", "haltMins": 2, "distanceKm": 128, "platform": 3 },
+        { "stationCode": "KJT", "arr": "17:15", "dep": "17:17", "haltMins": 2, "distanceKm": 100, "platform": 3 },
+        { "stationCode": "CSMT", "arr": "19:45", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

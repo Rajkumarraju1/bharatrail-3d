@@ -1,0 +1,306 @@
+{
+  "corridor": {
+    "id": "GTL-DHNE-KRNT",
+    "name": "Guntakal – Dhone – Kurnool City Corridor",
+    "zones": [
+      "SCR"
+    ],
+    "totalDistanceKm": 122,
+    "waypoints": [
+      {
+        "lat": 15.1669,
+        "lng": 77.3769,
+        "worldX": -695.86,
+        "worldY": 3.24,
+        "worldZ": -953.44
+      },
+      {
+        "lat": 15.2245,
+        "lng": 77.4545,
+        "worldX": -662.59,
+        "worldY": 3.25,
+        "worldZ": -978.78
+      },
+      {
+        "lat": 15.2765,
+        "lng": 77.5585,
+        "worldX": -618,
+        "worldY": 3.26,
+        "worldZ": -1001.66
+      },
+      {
+        "lat": 15.3315,
+        "lng": 77.7165,
+        "worldX": -550.27,
+        "worldY": 3.27,
+        "worldZ": -1025.86
+      },
+      {
+        "lat": 15.3685,
+        "lng": 77.7985,
+        "worldX": -515.11,
+        "worldY": 3.28,
+        "worldZ": -1042.14
+      },
+      {
+        "lat": 15.3948,
+        "lng": 77.8732,
+        "worldX": -483.08,
+        "worldY": 3.28,
+        "worldZ": -1053.71
+      },
+      {
+        "lat": 15.5465,
+        "lng": 77.9345,
+        "worldX": -456.8,
+        "worldY": 2.86,
+        "worldZ": -1120.46
+      },
+      {
+        "lat": 15.6645,
+        "lng": 77.9815,
+        "worldX": -436.65,
+        "worldY": 2.5,
+        "worldZ": -1172.38
+      },
+      {
+        "lat": 15.745,
+        "lng": 78.01,
+        "worldX": -424.44,
+        "worldY": 2.31,
+        "worldZ": -1207.8
+      },
+      {
+        "lat": 15.8281,
+        "lng": 78.0373,
+        "worldX": -412.73,
+        "worldY": 2.11,
+        "worldZ": -1244.36
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "GTL",
+      "name": "Guntakal Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 15.1669,
+      "lng": 77.3769,
+      "elevationM": 432
+    },
+    {
+      "code": "MTM",
+      "name": "Maddikera",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.2245,
+      "lng": 77.4545,
+      "elevationM": 434
+    },
+    {
+      "code": "PDL",
+      "name": "Pendekallu Junction",
+      "distanceKm": 43,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 15.3315,
+      "lng": 77.7165,
+      "elevationM": 436
+    },
+    {
+      "code": "DHNE",
+      "name": "Dhone Junction",
+      "distanceKm": 68,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.3948,
+      "lng": 77.8732,
+      "elevationM": 438
+    },
+    {
+      "code": "VDI",
+      "name": "Veldurti",
+      "distanceKm": 84,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.5465,
+      "lng": 77.9345,
+      "elevationM": 382
+    },
+    {
+      "code": "UYY",
+      "name": "Ulindakonda",
+      "distanceKm": 100,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.6645,
+      "lng": 77.9815,
+      "elevationM": 334
+    },
+    {
+      "code": "KRNT",
+      "name": "Kurnool City",
+      "distanceKm": 122,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 15.8281,
+      "lng": 78.0373,
+      "elevationM": 281
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "17616",
+      "name": "Madurai–Kacheguda Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KRNT",
+          "arr": "07:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17615",
+      "name": "Kacheguda–Madurai Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KRNT",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 2
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "18:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17608",
+      "name": "Guntakal–Secunderabad Tungabhadra Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KRNT",
+          "arr": "01:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17607",
+      "name": "Secunderabad–Guntakal Tungabhadra Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KRNT",
+          "arr": null,
+          "dep": "00:07",
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 1
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "57305",
+      "name": "Guntakal–Kacheguda Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GTL",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "KRNT",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "57306",
+      "name": "Kacheguda–Guntakal Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KRNT",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 122,
+          "platform": 3
+        },
+        {
+          "stationCode": "GTL",
+          "arr": "01:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "corridor": {
+    "id": "LMG-BPB-SCL",
+    "name": "Lumding – New Haflong – Badarpur – Silchar Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 210,
+    "waypoints": [
+      {
+        "lat": 25.7524,
+        "lng": 93.1731,
+        "worldX": 6076.33,
+        "worldY": 1.03,
+        "worldZ": -5611.06
+      },
+      {
+        "lat": 25.56,
+        "lng": 93.12,
+        "worldX": 6053.57,
+        "worldY": 2.1,
+        "worldZ": -5526.4
+      },
+      {
+        "lat": 25.43,
+        "lng": 93.15,
+        "worldX": 6066.43,
+        "worldY": 2.74,
+        "worldZ": -5469.2
+      },
+      {
+        "lat": 25.3,
+        "lng": 93.13,
+        "worldX": 6057.85,
+        "worldY": 3.15,
+        "worldZ": -5412
+      },
+      {
+        "lat": 25.1711,
+        "lng": 93.0205,
+        "worldX": 6010.91,
+        "worldY": 5.1,
+        "worldZ": -5355.28
+      },
+      {
+        "lat": 25.11,
+        "lng": 92.95,
+        "worldX": 5980.68,
+        "worldY": 4.2,
+        "worldZ": -5328.4
+      },
+      {
+        "lat": 25,
+        "lng": 92.84,
+        "worldX": 5933.52,
+        "worldY": 1.95,
+        "worldZ": -5280
+      },
+      {
+        "lat": 24.94,
+        "lng": 92.75,
+        "worldX": 5894.94,
+        "worldY": 1.13,
+        "worldZ": -5253.6
+      },
+      {
+        "lat": 24.8644,
+        "lng": 92.5964,
+        "worldX": 5829.09,
+        "worldY": 0.16,
+        "worldZ": -5220.34
+      },
+      {
+        "lat": 24.825,
+        "lng": 92.555,
+        "worldX": 5811.34,
+        "worldY": 0.16,
+        "worldZ": -5203
+      },
+      {
+        "lat": 24.785,
+        "lng": 92.57,
+        "worldX": 5817.77,
+        "worldY": 0.16,
+        "worldZ": -5185.4
+      },
+      {
+        "lat": 24.795,
+        "lng": 92.65,
+        "worldX": 5852.07,
+        "worldY": 0.18,
+        "worldZ": -5189.8
+      },
+      {
+        "lat": 24.83,
+        "lng": 92.78,
+        "worldX": 5907.8,
+        "worldY": 0.19,
+        "worldZ": -5205.2
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "LMG",
+      "name": "Lumding Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7524,
+      "lng": 93.1731,
+      "elevationM": 138
+    },
+    {
+      "code": "MUPA",
+      "name": "Mupa",
+      "distanceKm": 20,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.56,
+      "lng": 93.12,
+      "elevationM": 280
+    },
+    {
+      "code": "DBK",
+      "name": "Daotuhaja",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.43,
+      "lng": 93.15,
+      "elevationM": 365
+    },
+    {
+      "code": "MBG",
+      "name": "Maibang",
+      "distanceKm": 62,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.3,
+      "lng": 93.13,
+      "elevationM": 420
+    },
+    {
+      "code": "NHLG",
+      "name": "New Haflong",
+      "distanceKm": 95,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.1711,
+      "lng": 93.0205,
+      "elevationM": 680
+    },
+    {
+      "code": "JTG",
+      "name": "Jatinga Lumpur",
+      "distanceKm": 115,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.11,
+      "lng": 92.95,
+      "elevationM": 560
+    },
+    {
+      "code": "DTL",
+      "name": "Ditokcherra",
+      "distanceKm": 136,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25,
+      "lng": 92.84,
+      "elevationM": 260
+    },
+    {
+      "code": "HLG",
+      "name": "Harangajao",
+      "distanceKm": 155,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.94,
+      "lng": 92.75,
+      "elevationM": 150
+    },
+    {
+      "code": "BPB",
+      "name": "Badarpur Junction",
+      "distanceKm": 180,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.8644,
+      "lng": 92.5964,
+      "elevationM": 21
+    },
+    {
+      "code": "SCL",
+      "name": "Silchar",
+      "distanceKm": 210,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 24.83,
+      "lng": 92.78,
+      "elevationM": 25
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15615",
+      "name": "Guwahati–Silchar Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "LMG",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SCL",
+          "arr": "19:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 210,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15616",
+      "name": "Silchar–Guwahati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SCL",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 210,
+          "platform": 2
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "19:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15611",
+      "name": "Rangiya–Silchar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LMG",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SCL",
+          "arr": "02:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 210,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15612",
+      "name": "Silchar–Rangiya Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SCL",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 210,
+          "platform": 2
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "02:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13175",
+      "name": "Sealdah–Silchar Kanchanjungha Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "LMG",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SCL",
+          "arr": "03:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 210,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13176",
+      "name": "Silchar–Sealdah Kanchanjungha Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SCL",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 210,
+          "platform": 4
+        },
+        {
+          "stationCode": "LMG",
+          "arr": "03:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

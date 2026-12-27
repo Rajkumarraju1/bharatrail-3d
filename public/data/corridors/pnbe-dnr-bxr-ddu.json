@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "PNBE-DNR-BXR-DDU",
+    "name": "Patna Jn – Danapur – Ara Jn – Buxar – Pt. DD Upadhyaya Jn Corridor",
+    "zones": [
+      "ECR"
+    ],
+    "totalDistanceKm": 212,
+    "waypoints": [
+      {
+        "lat": 25.6033,
+        "lng": 85.1376,
+        "worldX": 2631.33,
+        "worldY": 0.4,
+        "worldZ": -5545.45
+      },
+      {
+        "lat": 25.58,
+        "lng": 85.04,
+        "worldX": 2589.49,
+        "worldY": 0.42,
+        "worldZ": -5535.2
+      },
+      {
+        "lat": 25.56,
+        "lng": 84.865,
+        "worldX": 2514.46,
+        "worldY": 0.44,
+        "worldZ": -5526.4
+      },
+      {
+        "lat": 25.55,
+        "lng": 84.662,
+        "worldX": 2427.43,
+        "worldY": 0.46,
+        "worldZ": -5522
+      },
+      {
+        "lat": 25.555,
+        "lng": 84.455,
+        "worldX": 2338.68,
+        "worldY": 0.47,
+        "worldZ": -5524.2
+      },
+      {
+        "lat": 25.55,
+        "lng": 84.155,
+        "worldX": 2210.07,
+        "worldY": 0.48,
+        "worldZ": -5522
+      },
+      {
+        "lat": 25.56,
+        "lng": 83.98,
+        "worldX": 2135.04,
+        "worldY": 0.48,
+        "worldZ": -5526.4
+      },
+      {
+        "lat": 25.43,
+        "lng": 83.665,
+        "worldX": 1999.99,
+        "worldY": 0.53,
+        "worldZ": -5469.2
+      },
+      {
+        "lat": 25.41,
+        "lng": 83.55,
+        "worldX": 1950.69,
+        "worldY": 0.55,
+        "worldZ": -5460.4
+      },
+      {
+        "lat": 25.2804,
+        "lng": 83.1195,
+        "worldX": 1766.12,
+        "worldY": 0.61,
+        "worldZ": -5403.38
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "PNBE",
+      "name": "Patna Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 25.6033,
+      "lng": 85.1376,
+      "elevationM": 53
+    },
+    {
+      "code": "DNR",
+      "name": "Danapur",
+      "distanceKm": 20,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.58,
+      "lng": 85.04,
+      "elevationM": 56
+    },
+    {
+      "code": "BTA",
+      "name": "Bihta",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.56,
+      "lng": 84.865,
+      "elevationM": 59
+    },
+    {
+      "code": "ARA",
+      "name": "Ara Junction",
+      "distanceKm": 57,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.55,
+      "lng": 84.662,
+      "elevationM": 61
+    },
+    {
+      "code": "BEA",
+      "name": "Bihiya",
+      "distanceKm": 78,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.555,
+      "lng": 84.455,
+      "elevationM": 63
+    },
+    {
+      "code": "DMRX",
+      "name": "Dumraon",
+      "distanceKm": 102,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.55,
+      "lng": 84.155,
+      "elevationM": 64
+    },
+    {
+      "code": "BXR",
+      "name": "Buxar",
+      "distanceKm": 118,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 25.56,
+      "lng": 83.98,
+      "elevationM": 64
+    },
+    {
+      "code": "DLN",
+      "name": "Dildarnagar Junction",
+      "distanceKm": 155,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.43,
+      "lng": 83.665,
+      "elevationM": 71
+    },
+    {
+      "code": "ZNA",
+      "name": "Zamania",
+      "distanceKm": 175,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.41,
+      "lng": 83.55,
+      "elevationM": 74
+    },
+    {
+      "code": "DDU",
+      "name": "Pt. DD Upadhyaya Junction",
+      "distanceKm": 212,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.2804,
+      "lng": 83.1195,
+      "elevationM": 81
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12391",
+      "name": "Rajgir–New Delhi Shramjeevi SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNBE",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "19:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12392",
+      "name": "New Delhi–Rajgir Shramjeevi SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNBE",
+          "arr": "19:33",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12393",
+      "name": "Rajendra Nagar–New Delhi Sampoorna Kranti SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNBE",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "02:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12394",
+      "name": "New Delhi–Rajendra Nagar Sampoorna Kranti SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 2
+        },
+        {
+          "stationCode": "PNBE",
+          "arr": "02:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13237",
+      "name": "Patna–Kota Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNBE",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "DDU",
+          "arr": "03:26",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13238",
+      "name": "Kota–Patna Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "DDU",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 212,
+          "platform": 4
+        },
+        {
+          "stationCode": "PNBE",
+          "arr": "03:31",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "RNY-RPAN-NHLN",
+    "name": "Rangiya – Udalguri – Rangapara North – Gohpur – Naharlagun Corridor",
+    "zones": [
+      "NFR"
+    ],
+    "totalDistanceKm": 299,
+    "waypoints": [
+      {
+        "lat": 26.4398,
+        "lng": 91.6177,
+        "worldX": 5409.5,
+        "worldY": 0.4,
+        "worldZ": -5913.51
+      },
+      {
+        "lat": 26.53,
+        "lng": 91.73,
+        "worldX": 5457.64,
+        "worldY": 0.43,
+        "worldZ": -5953.2
+      },
+      {
+        "lat": 26.6552,
+        "lng": 91.9114,
+        "worldX": 5535.41,
+        "worldY": 0.55,
+        "worldZ": -6008.29
+      },
+      {
+        "lat": 26.7486,
+        "lng": 92.0942,
+        "worldX": 5613.78,
+        "worldY": 0.81,
+        "worldZ": -6049.38
+      },
+      {
+        "lat": 26.7161,
+        "lng": 92.4119,
+        "worldX": 5749.99,
+        "worldY": 0.72,
+        "worldZ": -6035.08
+      },
+      {
+        "lat": 26.8225,
+        "lng": 92.6589,
+        "worldX": 5855.88,
+        "worldY": 0.55,
+        "worldZ": -6081.9
+      },
+      {
+        "lat": 26.7278,
+        "lng": 93.1497,
+        "worldX": 6066.3,
+        "worldY": 0.58,
+        "worldZ": -6040.23
+      },
+      {
+        "lat": 26.8271,
+        "lng": 93.4578,
+        "worldX": 6198.39,
+        "worldY": 0.63,
+        "worldZ": -6083.92
+      },
+      {
+        "lat": 26.8789,
+        "lng": 93.6061,
+        "worldX": 6261.97,
+        "worldY": 0.67,
+        "worldZ": -6106.72
+      },
+      {
+        "lat": 27.1045,
+        "lng": 93.6948,
+        "worldX": 6300,
+        "worldY": 1.48,
+        "worldZ": -6205.98
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RNY",
+      "name": "Rangiya Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.4398,
+      "lng": 91.6177,
+      "elevationM": 54
+    },
+    {
+      "code": "GBR",
+      "name": "Goreswar",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.53,
+      "lng": 91.73,
+      "elevationM": 58
+    },
+    {
+      "code": "TGL",
+      "name": "Tangla",
+      "distanceKm": 49,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.6552,
+      "lng": 91.9114,
+      "elevationM": 74
+    },
+    {
+      "code": "ULG",
+      "name": "Udalguri",
+      "distanceKm": 75,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.7486,
+      "lng": 92.0942,
+      "elevationM": 108
+    },
+    {
+      "code": "RWTB",
+      "name": "Rowta Bagan",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.7161,
+      "lng": 92.4119,
+      "elevationM": 96
+    },
+    {
+      "code": "RPAN",
+      "name": "Rangapara North Junction",
+      "distanceKm": 134,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.8225,
+      "lng": 92.6589,
+      "elevationM": 74
+    },
+    {
+      "code": "VNE",
+      "name": "Viswanath Charali",
+      "distanceKm": 185,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 26.7278,
+      "lng": 93.1497,
+      "elevationM": 78
+    },
+    {
+      "code": "HLM",
+      "name": "Helem",
+      "distanceKm": 222,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.8271,
+      "lng": 93.4578,
+      "elevationM": 84
+    },
+    {
+      "code": "GPZ",
+      "name": "Gohpur",
+      "distanceKm": 245,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.8789,
+      "lng": 93.6061,
+      "elevationM": 89
+    },
+    {
+      "code": "NHLN",
+      "name": "Naharlagun",
+      "distanceKm": 299,
+      "isJunction": false,
+      "platforms": 6,
+      "lat": 27.1045,
+      "lng": 93.6948,
+      "elevationM": 198
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15613",
+      "name": "Guwahati–Murkongselek Lachit Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RNY",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NHLN",
+          "arr": "20:32",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15614",
+      "name": "Murkongselek–Guwahati Lachit Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NHLN",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "20:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15813",
+      "name": "Dekargaon–Murkongselek Intercity",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RNY",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NHLN",
+          "arr": "04:19",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15814",
+      "name": "Murkongselek–Dekargaon Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NHLN",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 2
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "04:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15815",
+      "name": "Guwahati–Dekargaon Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RNY",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NHLN",
+          "arr": "05:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15816",
+      "name": "Dekargaon–Guwahati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "NHLN",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 299,
+          "platform": 4
+        },
+        {
+          "stationCode": "RNY",
+          "arr": "05:07",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

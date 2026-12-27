@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "UJN-GUNA",
+    "name": "Ujjain – Maksi – Shajapur – Biaora Rajgarh – Ruthiyai – Guna Corridor",
+    "zones": [
+      "WR",
+      "WCR"
+    ],
+    "totalDistanceKm": 280,
+    "waypoints": [
+      {
+        "lat": 23.1785,
+        "lng": 75.7798,
+        "worldX": -1380.57,
+        "worldY": 3.69,
+        "worldZ": -4478.54
+      },
+      {
+        "lat": 23.225,
+        "lng": 75.995,
+        "worldX": -1288.31,
+        "worldY": 3.58,
+        "worldZ": -4499
+      },
+      {
+        "lat": 23.2591,
+        "lng": 76.1528,
+        "worldX": -1220.66,
+        "worldY": 3.51,
+        "worldZ": -4514
+      },
+      {
+        "lat": 23.43,
+        "lng": 76.27,
+        "worldX": -1170.41,
+        "worldY": 3.34,
+        "worldZ": -4589.2
+      },
+      {
+        "lat": 23.565,
+        "lng": 76.475,
+        "worldX": -1082.53,
+        "worldY": 3.26,
+        "worldZ": -4648.6
+      },
+      {
+        "lat": 23.705,
+        "lng": 76.735,
+        "worldX": -971.06,
+        "worldY": 3.17,
+        "worldZ": -4710.2
+      },
+      {
+        "lat": 23.91,
+        "lng": 76.915,
+        "worldX": -893.89,
+        "worldY": 3.11,
+        "worldZ": -4800.4
+      },
+      {
+        "lat": 24.15,
+        "lng": 77.04,
+        "worldX": -840.3,
+        "worldY": 3.24,
+        "worldZ": -4906
+      },
+      {
+        "lat": 24.535,
+        "lng": 77.21,
+        "worldX": -767.41,
+        "worldY": 3.46,
+        "worldZ": -5075.4
+      },
+      {
+        "lat": 24.646,
+        "lng": 77.311,
+        "worldX": -724.11,
+        "worldY": 3.55,
+        "worldZ": -5124.24
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "UJN",
+      "name": "Ujjain Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.1785,
+      "lng": 75.7798,
+      "elevationM": 492
+    },
+    {
+      "code": "TJH",
+      "name": "Tarana Road",
+      "distanceKm": 21,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.225,
+      "lng": 75.995,
+      "elevationM": 478
+    },
+    {
+      "code": "MKC",
+      "name": "Maksi Junction",
+      "distanceKm": 41,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.2591,
+      "lng": 76.1528,
+      "elevationM": 468
+    },
+    {
+      "code": "SFY",
+      "name": "Shajapur",
+      "distanceKm": 69,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.43,
+      "lng": 76.27,
+      "elevationM": 446
+    },
+    {
+      "code": "PFR",
+      "name": "Pachor Road",
+      "distanceKm": 121,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.705,
+      "lng": 76.735,
+      "elevationM": 422
+    },
+    {
+      "code": "BRRG",
+      "name": "Biaora Rajgarh",
+      "distanceKm": 153,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.91,
+      "lng": 76.915,
+      "elevationM": 415
+    },
+    {
+      "code": "CBH",
+      "name": "Chachaura Binaganj",
+      "distanceKm": 187,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.15,
+      "lng": 77.04,
+      "elevationM": 432
+    },
+    {
+      "code": "RTA",
+      "name": "Ruthiyai Junction",
+      "distanceKm": 259,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 24.535,
+      "lng": 77.21,
+      "elevationM": 462
+    },
+    {
+      "code": "GUNA",
+      "name": "Guna",
+      "distanceKm": 280,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.646,
+      "lng": 77.311,
+      "elevationM": 474
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14319",
+      "name": "Indore–Bareilly Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UJN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUNA",
+          "arr": "20:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 280,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14320",
+      "name": "Bareilly–Indore Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GUNA",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 280,
+          "platform": 2
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "20:35",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19325",
+      "name": "Indore–Amritsar Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "UJN",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "GUNA",
+          "arr": "04:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 280,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19326",
+      "name": "Amritsar–Indore Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "GUNA",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 280,
+          "platform": 2
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "04:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19341",
+      "name": "Nagda–Bina Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "UJN",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "GUNA",
+          "arr": "04:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 280,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19342",
+      "name": "Bina–Nagda Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "GUNA",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 280,
+          "platform": 4
+        },
+        {
+          "stationCode": "UJN",
+          "arr": "04:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

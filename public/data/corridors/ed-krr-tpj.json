@@ -1,0 +1,307 @@
+{
+  "corridor": {
+    "id": "ED-KRR-TPJ",
+    "name": "Erode Jn – Karur Jn – Tiruchchirappalli Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 141,
+    "waypoints": [
+      {
+        "lat": 11.3282,
+        "lng": 77.7267,
+        "worldX": -545.89,
+        "worldY": 1.28,
+        "worldZ": 735.59
+      },
+      {
+        "lat": 11.2431,
+        "lng": 77.7801,
+        "worldX": -523,
+        "worldY": 1.21,
+        "worldZ": 773.04
+      },
+      {
+        "lat": 11.1581,
+        "lng": 77.8336,
+        "worldX": -500.06,
+        "worldY": 1.14,
+        "worldZ": 810.44
+      },
+      {
+        "lat": 11.073,
+        "lng": 77.887,
+        "worldX": -477.17,
+        "worldY": 1.06,
+        "worldZ": 847.88
+      },
+      {
+        "lat": 11.0348,
+        "lng": 77.9518,
+        "worldX": -449.39,
+        "worldY": 1.01,
+        "worldZ": 864.69
+      },
+      {
+        "lat": 10.9967,
+        "lng": 78.0167,
+        "worldX": -421.56,
+        "worldY": 0.97,
+        "worldZ": 881.45
+      },
+      {
+        "lat": 10.9585,
+        "lng": 78.0815,
+        "worldX": -393.78,
+        "worldY": 0.91,
+        "worldZ": 898.26
+      },
+      {
+        "lat": 10.9501,
+        "lng": 78.1925,
+        "worldX": -346.19,
+        "worldY": 0.86,
+        "worldZ": 901.96
+      },
+      {
+        "lat": 10.9416,
+        "lng": 78.3035,
+        "worldX": -298.61,
+        "worldY": 0.82,
+        "worldZ": 905.7
+      },
+      {
+        "lat": 10.9332,
+        "lng": 78.4145,
+        "worldX": -251.02,
+        "worldY": 0.77,
+        "worldZ": 909.39
+      },
+      {
+        "lat": 10.8856,
+        "lng": 78.5047,
+        "worldX": -212.35,
+        "worldY": 0.73,
+        "worldZ": 930.34
+      },
+      {
+        "lat": 10.8381,
+        "lng": 78.595,
+        "worldX": -173.63,
+        "worldY": 0.7,
+        "worldZ": 951.24
+      },
+      {
+        "lat": 10.7905,
+        "lng": 78.6852,
+        "worldX": -134.96,
+        "worldY": 0.66,
+        "worldZ": 972.18
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ED",
+      "name": "Erode Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.3282,
+      "lng": 77.7267,
+      "elevationM": 171
+    },
+    {
+      "code": "KMD",
+      "name": "Kodumudi",
+      "distanceKm": 37,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.073,
+      "lng": 77.887,
+      "elevationM": 142
+    },
+    {
+      "code": "KRR",
+      "name": "Karur Junction",
+      "distanceKm": 65,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.9585,
+      "lng": 78.0815,
+      "elevationM": 122
+    },
+    {
+      "code": "KLT",
+      "name": "Kulitalai",
+      "distanceKm": 104,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.9332,
+      "lng": 78.4145,
+      "elevationM": 102
+    },
+    {
+      "code": "TPJ",
+      "name": "Tiruchchirappalli Junction",
+      "distanceKm": 141,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 10.7905,
+      "lng": 78.6852,
+      "elevationM": 88
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "16843",
+      "name": "Tiruchchirappalli–Palakkad Town Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "08:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 141,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16844",
+      "name": "Palakkad Town–Tiruchchirappalli Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 141,
+          "platform": 2
+        },
+        {
+          "stationCode": "ED",
+          "arr": "18:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16617",
+      "name": "Rameswaram–Coimbatore Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "02:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 141,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "16618",
+      "name": "Coimbatore–Rameswaram Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 141,
+          "platform": 2
+        },
+        {
+          "stationCode": "ED",
+          "arr": "02:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "16857",
+      "name": "Puducherry–Mangaluru Central Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ED",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "TPJ",
+          "arr": "02:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 141,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "16858",
+      "name": "Mangaluru Central–Puducherry Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "TPJ",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 141,
+          "platform": 4
+        },
+        {
+          "stationCode": "ED",
+          "arr": "02:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

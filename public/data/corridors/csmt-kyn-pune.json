@@ -1,0 +1,336 @@
+{
+  "corridor": {
+    "id": "CSMT-KYN-PUNE",
+    "name": "Mumbai CSMT – Kalyan Jn – Pune Jn Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 192,
+    "waypoints": [
+      {
+        "lat": 18.9398,
+        "lng": 72.8355,
+        "worldX": -2642.86,
+        "worldY": 0.1,
+        "worldZ": -2613.51
+      },
+      {
+        "lat": 19.186,
+        "lng": 72.9756,
+        "worldX": -2582.8,
+        "worldY": 0.09,
+        "worldZ": -2721.84
+      },
+      {
+        "lat": 19.2352,
+        "lng": 73.1302,
+        "worldX": -2516.52,
+        "worldY": 0.08,
+        "worldZ": -2743.49
+      },
+      {
+        "lat": 19.1668,
+        "lng": 73.2361,
+        "worldX": -2471.12,
+        "worldY": 0.21,
+        "worldZ": -2713.39
+      },
+      {
+        "lat": 18.9102,
+        "lng": 73.3235,
+        "worldX": -2433.65,
+        "worldY": 0.44,
+        "worldZ": -2600.49
+      },
+      {
+        "lat": 18.7557,
+        "lng": 73.4091,
+        "worldX": -2396.95,
+        "worldY": 4.69,
+        "worldZ": -2532.51
+      },
+      {
+        "lat": 18.7634,
+        "lng": 73.5535,
+        "worldX": -2335.04,
+        "worldY": 4.53,
+        "worldZ": -2535.9
+      },
+      {
+        "lat": 18.7329,
+        "lng": 73.6754,
+        "worldX": -2282.78,
+        "worldY": 4.63,
+        "worldZ": -2522.48
+      },
+      {
+        "lat": 18.6366,
+        "lng": 73.7928,
+        "worldX": -2232.45,
+        "worldY": 4.29,
+        "worldZ": -2480.1
+      },
+      {
+        "lat": 18.5289,
+        "lng": 73.8744,
+        "worldX": -2197.46,
+        "worldY": 4.2,
+        "worldZ": -2432.72
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CSMT",
+      "name": "Mumbai CSMT",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 12,
+      "lat": 18.9398,
+      "lng": 72.8355,
+      "elevationM": 14
+    },
+    {
+      "code": "TNA",
+      "name": "Thane",
+      "distanceKm": 34,
+      "isJunction": true,
+      "platforms": 10,
+      "lat": 19.186,
+      "lng": 72.9756,
+      "elevationM": 12
+    },
+    {
+      "code": "KYN",
+      "name": "Kalyan Junction",
+      "distanceKm": 54,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 19.2352,
+      "lng": 73.1302,
+      "elevationM": 11
+    },
+    {
+      "code": "BDLP",
+      "name": "Badlapur",
+      "distanceKm": 70,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 19.1668,
+      "lng": 73.2361,
+      "elevationM": 28
+    },
+    {
+      "code": "KJT",
+      "name": "Karjat Junction",
+      "distanceKm": 100,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 18.9102,
+      "lng": 73.3235,
+      "elevationM": 59
+    },
+    {
+      "code": "LNL",
+      "name": "Lonavala",
+      "distanceKm": 128,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.7557,
+      "lng": 73.4091,
+      "elevationM": 625
+    },
+    {
+      "code": "KMST",
+      "name": "Kamshet",
+      "distanceKm": 145,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.7634,
+      "lng": 73.5535,
+      "elevationM": 604
+    },
+    {
+      "code": "TGN",
+      "name": "Talegaon",
+      "distanceKm": 160,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.7329,
+      "lng": 73.6754,
+      "elevationM": 618
+    },
+    {
+      "code": "CCH",
+      "name": "Chinchwad",
+      "distanceKm": 176,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 18.6366,
+      "lng": 73.7928,
+      "elevationM": 572
+    },
+    {
+      "code": "PUNE",
+      "name": "Pune Junction",
+      "distanceKm": 192,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 18.5289,
+      "lng": 73.8744,
+      "elevationM": 560
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12125",
+      "name": "CSMT Mumbai–Pune Pragati Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CSMT",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "18:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 192,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12126",
+      "name": "Pune–CSMT Mumbai Pragati Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 192,
+          "platform": 2
+        },
+        {
+          "stationCode": "CSMT",
+          "arr": "19:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22105",
+      "name": "CSMT Mumbai–Pune Indrayani Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CSMT",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "02:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 192,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22106",
+      "name": "Pune–CSMT Mumbai Indrayani Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 192,
+          "platform": 2
+        },
+        {
+          "stationCode": "CSMT",
+          "arr": "02:34",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "11023",
+      "name": "CSMT Mumbai–Kolhapur Sahyadri Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CSMT",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PUNE",
+          "arr": "03:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 192,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "11024",
+      "name": "Kolhapur–CSMT Mumbai Sahyadri Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PUNE",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 192,
+          "platform": 4
+        },
+        {
+          "stationCode": "CSMT",
+          "arr": "03:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

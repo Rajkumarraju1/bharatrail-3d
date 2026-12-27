@@ -1,0 +1,343 @@
+{
+  "corridor": {
+    "id": "SA-ED-CBE",
+    "name": "Salem Jn – Erode Jn – Coimbatore Jn Corridor",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 163,
+    "waypoints": [
+      {
+        "lat": 11.6693,
+        "lng": 78.1112,
+        "worldX": -381.05,
+        "worldY": 2.08,
+        "worldZ": 585.51
+      },
+      {
+        "lat": 11.5032,
+        "lng": 77.9215,
+        "worldX": -462.38,
+        "worldY": 1.91,
+        "worldZ": 658.59
+      },
+      {
+        "lat": 11.4735,
+        "lng": 77.8742,
+        "worldX": -482.66,
+        "worldY": 1.84,
+        "worldZ": 671.66
+      },
+      {
+        "lat": 11.3282,
+        "lng": 77.7267,
+        "worldX": -545.89,
+        "worldY": 1.28,
+        "worldZ": 735.59
+      },
+      {
+        "lat": 11.2695,
+        "lng": 77.5885,
+        "worldX": -605.14,
+        "worldY": 1.51,
+        "worldZ": 761.42
+      },
+      {
+        "lat": 11.1585,
+        "lng": 77.4545,
+        "worldX": -662.59,
+        "worldY": 1.96,
+        "worldZ": 810.26
+      },
+      {
+        "lat": 11.1085,
+        "lng": 77.3411,
+        "worldX": -711.21,
+        "worldY": 2.21,
+        "worldZ": 832.26
+      },
+      {
+        "lat": 11.0842,
+        "lng": 77.2635,
+        "worldX": -744.48,
+        "worldY": 2.34,
+        "worldZ": 842.95
+      },
+      {
+        "lat": 11.0452,
+        "lng": 77.1295,
+        "worldX": -801.93,
+        "worldY": 2.56,
+        "worldZ": 860.11
+      },
+      {
+        "lat": 11.018,
+        "lng": 76.968,
+        "worldX": -871.16,
+        "worldY": 3.08,
+        "worldZ": 872.08
+      },
+      {
+        "lat": 10.9968,
+        "lng": 76.9669,
+        "worldX": -871.64,
+        "worldY": 3.08,
+        "worldZ": 881.41
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "SA",
+      "name": "Salem Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 11.6693,
+      "lng": 78.1112,
+      "elevationM": 278
+    },
+    {
+      "code": "MVPM",
+      "name": "Mavelipalaiyam",
+      "distanceKm": 18,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.5032,
+      "lng": 77.9215,
+      "elevationM": 255
+    },
+    {
+      "code": "SGE",
+      "name": "Sankari Durg",
+      "distanceKm": 42,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.4735,
+      "lng": 77.8742,
+      "elevationM": 246
+    },
+    {
+      "code": "ED",
+      "name": "Erode Junction",
+      "distanceKm": 62,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 11.3282,
+      "lng": 77.7267,
+      "elevationM": 171
+    },
+    {
+      "code": "PY",
+      "name": "Perundurai",
+      "distanceKm": 77,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.2695,
+      "lng": 77.5885,
+      "elevationM": 202
+    },
+    {
+      "code": "UKL",
+      "name": "Uttukuli",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.1585,
+      "lng": 77.4545,
+      "elevationM": 262
+    },
+    {
+      "code": "TUP",
+      "name": "Tiruppur",
+      "distanceKm": 112,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 11.1085,
+      "lng": 77.3411,
+      "elevationM": 295
+    },
+    {
+      "code": "VNJ",
+      "name": "Vanjipalaiyam",
+      "distanceKm": 127,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.0842,
+      "lng": 77.2635,
+      "elevationM": 312
+    },
+    {
+      "code": "SUU",
+      "name": "Sulur Road",
+      "distanceKm": 145,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 11.0452,
+      "lng": 77.1295,
+      "elevationM": 342
+    },
+    {
+      "code": "CBE",
+      "name": "Coimbatore Junction",
+      "distanceKm": 163,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 10.9968,
+      "lng": 76.9669,
+      "elevationM": 411
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "22637",
+      "name": "MGR Chennai Central–Mangaluru West Coast SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "08:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 163,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22638",
+      "name": "Mangaluru–MGR Chennai Central West Coast SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "16:40",
+          "haltMins": 0,
+          "distanceKm": 163,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "19:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13351",
+      "name": "Dhanbad–Alappuzha Bokaro Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "02:44",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 163,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13352",
+      "name": "Alappuzha–Dhanbad Bokaro Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 163,
+          "platform": 2
+        },
+        {
+          "stationCode": "SA",
+          "arr": "02:39",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12511",
+      "name": "Gorakhpur–Kochuveli Raptisagar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SA",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "CBE",
+          "arr": "03:06",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 163,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12512",
+      "name": "Kochuveli–Gorakhpur Raptisagar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CBE",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 163,
+          "platform": 4
+        },
+        {
+          "stationCode": "SA",
+          "arr": "03:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

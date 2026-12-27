@@ -1,0 +1,303 @@
+{
+  "corridor": {
+    "id": "JSME-DUMK-RPH",
+    "name": "Jasidih Jn – Dumka – Rampurhat Jn Corridor",
+    "zones": [
+      "ER"
+    ],
+    "totalDistanceKm": 134,
+    "waypoints": [
+      {
+        "lat": 24.5137,
+        "lng": 86.6479,
+        "worldX": 3278.83,
+        "worldY": 1.93,
+        "worldZ": -5066.03
+      },
+      {
+        "lat": 24.4918,
+        "lng": 86.7264,
+        "worldX": 3312.48,
+        "worldY": 1.84,
+        "worldZ": -5056.39
+      },
+      {
+        "lat": 24.47,
+        "lng": 86.805,
+        "worldX": 3346.18,
+        "worldY": 1.76,
+        "worldZ": -5046.8
+      },
+      {
+        "lat": 24.4275,
+        "lng": 86.9425,
+        "worldX": 3405.13,
+        "worldY": 1.57,
+        "worldZ": -5028.1
+      },
+      {
+        "lat": 24.385,
+        "lng": 87.08,
+        "worldX": 3464.08,
+        "worldY": 1.39,
+        "worldZ": -5009.4
+      },
+      {
+        "lat": 24.3275,
+        "lng": 87.1625,
+        "worldX": 3499.45,
+        "worldY": 1.21,
+        "worldZ": -4984.1
+      },
+      {
+        "lat": 24.27,
+        "lng": 87.245,
+        "worldX": 3534.82,
+        "worldY": 1.03,
+        "worldZ": -4958.8
+      },
+      {
+        "lat": 24.2475,
+        "lng": 87.375,
+        "worldX": 3590.55,
+        "worldY": 0.86,
+        "worldZ": -4948.9
+      },
+      {
+        "lat": 24.225,
+        "lng": 87.505,
+        "worldX": 3646.29,
+        "worldY": 0.69,
+        "worldZ": -4939
+      },
+      {
+        "lat": 24.1973,
+        "lng": 87.6437,
+        "worldX": 3705.75,
+        "worldY": 0.52,
+        "worldZ": -4926.81
+      },
+      {
+        "lat": 24.1695,
+        "lng": 87.7825,
+        "worldX": 3765.26,
+        "worldY": 0.34,
+        "worldZ": -4914.58
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JSME",
+      "name": "Jasidih Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.5137,
+      "lng": 86.6479,
+      "elevationM": 257
+    },
+    {
+      "code": "MHUR",
+      "name": "Mohanpur Junction",
+      "distanceKm": 21,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 24.47,
+      "lng": 86.805,
+      "elevationM": 235
+    },
+    {
+      "code": "BSKH",
+      "name": "Basukinath",
+      "distanceKm": 47,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.385,
+      "lng": 87.08,
+      "elevationM": 185
+    },
+    {
+      "code": "DUMK",
+      "name": "Dumka",
+      "distanceKm": 71,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.27,
+      "lng": 87.245,
+      "elevationM": 137
+    },
+    {
+      "code": "SHKB",
+      "name": "Shikaripara",
+      "distanceKm": 97,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 24.225,
+      "lng": 87.505,
+      "elevationM": 92
+    },
+    {
+      "code": "RPH",
+      "name": "Rampurhat Junction",
+      "distanceKm": 134,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.1695,
+      "lng": 87.7825,
+      "elevationM": 45
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13319",
+      "name": "Dumka–Ranchi Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JSME",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "18:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 134,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13320",
+      "name": "Ranchi–Dumka Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RPH",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSME",
+          "arr": "18:22",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13029",
+      "name": "Howrah–Mokama Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "JSME",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "02:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 134,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13030",
+      "name": "Mokama–Howrah Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RPH",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 134,
+          "platform": 2
+        },
+        {
+          "stationCode": "JSME",
+          "arr": "02:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13409",
+      "name": "Malda Town–Kiul Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "JSME",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "RPH",
+          "arr": "02:24",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 134,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13410",
+      "name": "Kiul–Malda Town Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RPH",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 134,
+          "platform": 4
+        },
+        {
+          "stationCode": "JSME",
+          "arr": "02:29",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

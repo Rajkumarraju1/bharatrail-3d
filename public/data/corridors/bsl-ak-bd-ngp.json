@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "BSL-AK-BD-NGP",
+    "name": "Bhusaval Jn – Akola Jn – Badnera Jn – Nagpur Jn Corridor",
+    "zones": [
+      "CR"
+    ],
+    "totalDistanceKm": 393,
+    "waypoints": [
+      {
+        "lat": 21.0456,
+        "lng": 75.7882,
+        "worldX": -1376.97,
+        "worldY": 1.57,
+        "worldZ": -3540.06
+      },
+      {
+        "lat": 20.886,
+        "lng": 76.201,
+        "worldX": -1200,
+        "worldY": 1.91,
+        "worldZ": -3469.84
+      },
+      {
+        "lat": 20.838,
+        "lng": 76.453,
+        "worldX": -1091.96,
+        "worldY": 1.96,
+        "worldZ": -3448.72
+      },
+      {
+        "lat": 20.793,
+        "lng": 76.697,
+        "worldX": -987.35,
+        "worldY": 2.07,
+        "worldZ": -3428.92
+      },
+      {
+        "lat": 20.7069,
+        "lng": 77.0079,
+        "worldX": -854.06,
+        "worldY": 2.11,
+        "worldZ": -3391.04
+      },
+      {
+        "lat": 20.731,
+        "lng": 77.358,
+        "worldX": -703.96,
+        "worldY": 2.31,
+        "worldZ": -3401.64
+      },
+      {
+        "lat": 20.8588,
+        "lng": 77.7433,
+        "worldX": -538.78,
+        "worldY": 2.25,
+        "worldZ": -3457.87
+      },
+      {
+        "lat": 20.785,
+        "lng": 78.141,
+        "worldX": -368.27,
+        "worldY": 2.08,
+        "worldZ": -3425.4
+      },
+      {
+        "lat": 20.731,
+        "lng": 78.322,
+        "worldX": -290.67,
+        "worldY": 2.04,
+        "worldZ": -3401.64
+      },
+      {
+        "lat": 20.745,
+        "lng": 78.601,
+        "worldX": -171.06,
+        "worldY": 1.75,
+        "worldZ": -3407.8
+      },
+      {
+        "lat": 21.1517,
+        "lng": 79.0887,
+        "worldX": 38.03,
+        "worldY": 2.32,
+        "worldZ": -3586.75
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BSL",
+      "name": "Bhusaval Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.0456,
+      "lng": 75.7882,
+      "elevationM": 209
+    },
+    {
+      "code": "MKU",
+      "name": "Malkapur",
+      "distanceKm": 51,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.886,
+      "lng": 76.201,
+      "elevationM": 255
+    },
+    {
+      "code": "NN",
+      "name": "Nandura",
+      "distanceKm": 79,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.838,
+      "lng": 76.453,
+      "elevationM": 262
+    },
+    {
+      "code": "SEG",
+      "name": "Shegaon",
+      "distanceKm": 103,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.793,
+      "lng": 76.697,
+      "elevationM": 276
+    },
+    {
+      "code": "AK",
+      "name": "Akola Junction",
+      "distanceKm": 140,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 20.7069,
+      "lng": 77.0079,
+      "elevationM": 282
+    },
+    {
+      "code": "MZR",
+      "name": "Murtizapur Junction",
+      "distanceKm": 178,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 20.731,
+      "lng": 77.358,
+      "elevationM": 308
+    },
+    {
+      "code": "BD",
+      "name": "Badnera Junction",
+      "distanceKm": 219,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 20.8588,
+      "lng": 77.7433,
+      "elevationM": 300
+    },
+    {
+      "code": "DMN",
+      "name": "Dhamangaon",
+      "distanceKm": 265,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.785,
+      "lng": 78.141,
+      "elevationM": 278
+    },
+    {
+      "code": "PLO",
+      "name": "Pulgaon",
+      "distanceKm": 284,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.731,
+      "lng": 78.322,
+      "elevationM": 272
+    },
+    {
+      "code": "WR",
+      "name": "Wardha Junction",
+      "distanceKm": 314,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.745,
+      "lng": 78.601,
+      "elevationM": 234
+    },
+    {
+      "code": "NGP",
+      "name": "Nagpur Junction",
+      "distanceKm": 393,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 21.1517,
+      "lng": 79.0887,
+      "elevationM": 310
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12105",
+      "name": "CSMT Mumbai–Gondia Vidarbha SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "21:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 393,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12106",
+      "name": "Gondia–CSMT Mumbai Vidarbha SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 393,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "22:17",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12139",
+      "name": "CSMT Mumbai–Nagpur Sewagram SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "05:57",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 393,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12140",
+      "name": "Nagpur–CSMT Mumbai Sewagram SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 393,
+          "platform": 2
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "06:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12135",
+      "name": "Pune–Nagpur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BSL",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "NGP",
+          "arr": "06:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 393,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12136",
+      "name": "Nagpur–Pune SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "NGP",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 393,
+          "platform": 4
+        },
+        {
+          "stationCode": "BSL",
+          "arr": "06:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "corridor": {
+    "id": "COR-KOTA-SWM",
+    "name": "Chittaurgarh Jn – Kota Jn – Sawai Madhopur Jn Corridor",
+    "zones": [
+      "NWR",
+      "WCR"
+    ],
+    "totalDistanceKm": 275,
+    "waypoints": [
+      {
+        "lat": 24.8798,
+        "lng": 74.6238,
+        "worldX": -1876.18,
+        "worldY": 3.06,
+        "worldZ": -5227.11
+      },
+      {
+        "lat": 24.9524,
+        "lng": 74.7544,
+        "worldX": -1820.19,
+        "worldY": 3.09,
+        "worldZ": -5259.06
+      },
+      {
+        "lat": 25.025,
+        "lng": 74.885,
+        "worldX": -1764.19,
+        "worldY": 3.12,
+        "worldZ": -5291
+      },
+      {
+        "lat": 25.075,
+        "lng": 74.995,
+        "worldX": -1717.03,
+        "worldY": 2.99,
+        "worldZ": -5313
+      },
+      {
+        "lat": 25.125,
+        "lng": 75.105,
+        "worldX": -1669.88,
+        "worldY": 2.86,
+        "worldZ": -5335
+      },
+      {
+        "lat": 25.145,
+        "lng": 75.2475,
+        "worldX": -1608.78,
+        "worldY": 2.77,
+        "worldZ": -5343.8
+      },
+      {
+        "lat": 25.165,
+        "lng": 75.39,
+        "worldX": -1547.69,
+        "worldY": 2.67,
+        "worldZ": -5352.6
+      },
+      {
+        "lat": 25.1825,
+        "lng": 75.516,
+        "worldX": -1493.67,
+        "worldY": 2.39,
+        "worldZ": -5360.3
+      },
+      {
+        "lat": 25.2,
+        "lng": 75.642,
+        "worldX": -1439.65,
+        "worldY": 2.11,
+        "worldZ": -5368
+      },
+      {
+        "lat": 25.2118,
+        "lng": 75.7619,
+        "worldX": -1388.25,
+        "worldY": 2.01,
+        "worldZ": -5373.19
+      },
+      {
+        "lat": 25.2237,
+        "lng": 75.8819,
+        "worldX": -1336.8,
+        "worldY": 1.9,
+        "worldZ": -5378.43
+      },
+      {
+        "lat": 25.3569,
+        "lng": 75.981,
+        "worldX": -1294.31,
+        "worldY": 1.87,
+        "worldZ": -5437.04
+      },
+      {
+        "lat": 25.49,
+        "lng": 76.08,
+        "worldX": -1251.87,
+        "worldY": 1.83,
+        "worldZ": -5495.6
+      },
+      {
+        "lat": 25.61,
+        "lng": 76.145,
+        "worldX": -1224,
+        "worldY": 1.86,
+        "worldZ": -5548.4
+      },
+      {
+        "lat": 25.73,
+        "lng": 76.21,
+        "worldX": -1196.14,
+        "worldY": 1.89,
+        "worldZ": -5601.2
+      },
+      {
+        "lat": 25.8736,
+        "lng": 76.2832,
+        "worldX": -1164.75,
+        "worldY": 1.95,
+        "worldZ": -5664.38
+      },
+      {
+        "lat": 26.0173,
+        "lng": 76.3563,
+        "worldX": -1133.41,
+        "worldY": 2.01,
+        "worldZ": -5727.61
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "COR",
+      "name": "Chittaurgarh Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.8798,
+      "lng": 74.6238,
+      "elevationM": 408
+    },
+    {
+      "code": "PARS",
+      "name": "Parsoli",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.025,
+      "lng": 74.885,
+      "elevationM": 416
+    },
+    {
+      "code": "MLGH",
+      "name": "Mandalgarh",
+      "distanceKm": 63,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.125,
+      "lng": 75.105,
+      "elevationM": 382
+    },
+    {
+      "code": "SHRN",
+      "name": "Shrinagar Jalindri",
+      "distanceKm": 96,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.165,
+      "lng": 75.39,
+      "elevationM": 356
+    },
+    {
+      "code": "BON",
+      "name": "Bundi",
+      "distanceKm": 129,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.2,
+      "lng": 75.642,
+      "elevationM": 282
+    },
+    {
+      "code": "KOTA",
+      "name": "Kota Junction",
+      "distanceKm": 167,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.2237,
+      "lng": 75.8819,
+      "elevationM": 253
+    },
+    {
+      "code": "KPZ",
+      "name": "Kapren",
+      "distanceKm": 205,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.49,
+      "lng": 76.08,
+      "elevationM": 244
+    },
+    {
+      "code": "IDG",
+      "name": "Indargarh Sumerganj Mandi",
+      "distanceKm": 239,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.73,
+      "lng": 76.21,
+      "elevationM": 252
+    },
+    {
+      "code": "SWM",
+      "name": "Sawai Madhopur Junction",
+      "distanceKm": 275,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 26.0173,
+      "lng": 76.3563,
+      "elevationM": 268
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12963",
+      "name": "Hazrat Nizamuddin–Udaipur City Mewar SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "COR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SWM",
+          "arr": "20:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 275,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12964",
+      "name": "Udaipur City–Hazrat Nizamuddin Mewar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SWM",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 275,
+          "platform": 2
+        },
+        {
+          "stationCode": "COR",
+          "arr": "20:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19815",
+      "name": "Mandsaur–Kota Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "COR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "SWM",
+          "arr": "03:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 275,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "19816",
+      "name": "Kota–Mandsaur Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "SWM",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 275,
+          "platform": 2
+        },
+        {
+          "stationCode": "COR",
+          "arr": "03:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12979",
+      "name": "Bandra Terminus–Jaipur SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "COR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "SWM",
+          "arr": "04:36",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 275,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12980",
+      "name": "Jaipur–Bandra Terminus SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "SWM",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 275,
+          "platform": 4
+        },
+        {
+          "stationCode": "COR",
+          "arr": "04:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

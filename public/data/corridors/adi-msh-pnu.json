@@ -1,0 +1,327 @@
+{
+  "corridor": {
+    "id": "ADI-MSH-PNU",
+    "name": "Ahmedabad Jn – Mahesana Jn – Palanpur Jn Corridor",
+    "zones": [
+      "WR"
+    ],
+    "totalDistanceKm": 133,
+    "waypoints": [
+      {
+        "lat": 23.0258,
+        "lng": 72.6004,
+        "worldX": -2743.65,
+        "worldY": 0.4,
+        "worldZ": -4411.35
+      },
+      {
+        "lat": 23.1554,
+        "lng": 72.5312,
+        "worldX": -2773.32,
+        "worldY": 0.46,
+        "worldZ": -4468.38
+      },
+      {
+        "lat": 23.285,
+        "lng": 72.462,
+        "worldX": -2802.99,
+        "worldY": 0.51,
+        "worldZ": -4525.4
+      },
+      {
+        "lat": 23.3735,
+        "lng": 72.4335,
+        "worldX": -2815.21,
+        "worldY": 0.53,
+        "worldZ": -4564.34
+      },
+      {
+        "lat": 23.462,
+        "lng": 72.405,
+        "worldX": -2827.43,
+        "worldY": 0.55,
+        "worldZ": -4603.28
+      },
+      {
+        "lat": 23.5304,
+        "lng": 72.3881,
+        "worldX": -2834.67,
+        "worldY": 0.58,
+        "worldZ": -4633.38
+      },
+      {
+        "lat": 23.5988,
+        "lng": 72.3712,
+        "worldX": -2841.92,
+        "worldY": 0.61,
+        "worldZ": -4663.47
+      },
+      {
+        "lat": 23.7004,
+        "lng": 72.3811,
+        "worldX": -2837.67,
+        "worldY": 0.73,
+        "worldZ": -4708.18
+      },
+      {
+        "lat": 23.802,
+        "lng": 72.391,
+        "worldX": -2833.43,
+        "worldY": 0.84,
+        "worldZ": -4752.88
+      },
+      {
+        "lat": 23.859,
+        "lng": 72.3825,
+        "worldX": -2837.07,
+        "worldY": 0.91,
+        "worldZ": -4777.96
+      },
+      {
+        "lat": 23.916,
+        "lng": 72.374,
+        "worldX": -2840.72,
+        "worldY": 0.97,
+        "worldZ": -4803.04
+      },
+      {
+        "lat": 24.0442,
+        "lng": 72.4016,
+        "worldX": -2828.88,
+        "worldY": 1.29,
+        "worldZ": -4859.45
+      },
+      {
+        "lat": 24.1724,
+        "lng": 72.4293,
+        "worldX": -2817.01,
+        "worldY": 1.61,
+        "worldZ": -4915.86
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0258,
+      "lng": 72.6004,
+      "elevationM": 53
+    },
+    {
+      "code": "CHSM",
+      "name": "Chhatral",
+      "distanceKm": 32,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.285,
+      "lng": 72.462,
+      "elevationM": 68
+    },
+    {
+      "code": "AMBL",
+      "name": "Ambliyasan Junction",
+      "distanceKm": 53,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 23.462,
+      "lng": 72.405,
+      "elevationM": 74
+    },
+    {
+      "code": "MSH",
+      "name": "Mahesana Junction",
+      "distanceKm": 68,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.5988,
+      "lng": 72.3712,
+      "elevationM": 81
+    },
+    {
+      "code": "UJA",
+      "name": "Unjha",
+      "distanceKm": 90,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 23.802,
+      "lng": 72.391,
+      "elevationM": 112
+    },
+    {
+      "code": "SID",
+      "name": "Siddhpur",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.916,
+      "lng": 72.374,
+      "elevationM": 129
+    },
+    {
+      "code": "PNU",
+      "name": "Palanpur Junction",
+      "distanceKm": 133,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 24.1724,
+      "lng": 72.4293,
+      "elevationM": 215
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "14707",
+      "name": "Lalgarh–Dadar Ranakpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "18:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 133,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "14708",
+      "name": "Dadar–Lalgarh Ranakpur Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 133,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "18:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "22473",
+      "name": "Bikaner–Bandra Terminus SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "02:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 133,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "22474",
+      "name": "Bandra Terminus–Bikaner SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 133,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "02:08",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "19409",
+      "name": "Sabarmati–Gorakhpur Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADI",
+          "arr": null,
+          "dep": "23:55",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "PNU",
+          "arr": "02:23",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 133,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "19410",
+      "name": "Gorakhpur–Sabarmati Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "PNU",
+          "arr": null,
+          "dep": "00:00",
+          "haltMins": 0,
+          "distanceKm": 133,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADI",
+          "arr": "02:28",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

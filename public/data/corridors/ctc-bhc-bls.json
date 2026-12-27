@@ -1,0 +1,337 @@
+{
+  "corridor": {
+    "id": "CTC-BHC-BLS",
+    "name": "Cuttack Jn – Bhadrak – Balasore Corridor",
+    "zones": [
+      "ECoR",
+      "SER"
+    ],
+    "totalDistanceKm": 177,
+    "waypoints": [
+      {
+        "lat": 20.4644,
+        "lng": 85.8998,
+        "worldX": 2958.1,
+        "worldY": 0.27,
+        "worldZ": -3284.34
+      },
+      {
+        "lat": 20.625,
+        "lng": 86.01,
+        "worldX": 3005.35,
+        "worldY": 0.24,
+        "worldZ": -3355
+      },
+      {
+        "lat": 20.735,
+        "lng": 86.055,
+        "worldX": 3024.64,
+        "worldY": 0.22,
+        "worldZ": -3403.4
+      },
+      {
+        "lat": 20.845,
+        "lng": 86.095,
+        "worldX": 3041.79,
+        "worldY": 0.21,
+        "worldZ": -3451.8
+      },
+      {
+        "lat": 20.9462,
+        "lng": 86.1211,
+        "worldX": 3052.98,
+        "worldY": 0.22,
+        "worldZ": -3496.33
+      },
+      {
+        "lat": 20.995,
+        "lng": 86.295,
+        "worldX": 3127.53,
+        "worldY": 0.2,
+        "worldZ": -3517.8
+      },
+      {
+        "lat": 21.0558,
+        "lng": 86.4941,
+        "worldX": 3212.89,
+        "worldY": 0.17,
+        "worldZ": -3544.55
+      },
+      {
+        "lat": 21.175,
+        "lng": 86.595,
+        "worldX": 3256.15,
+        "worldY": 0.16,
+        "worldZ": -3597
+      },
+      {
+        "lat": 21.2882,
+        "lng": 86.6915,
+        "worldX": 3297.52,
+        "worldY": 0.15,
+        "worldZ": -3646.81
+      },
+      {
+        "lat": 21.4944,
+        "lng": 86.9154,
+        "worldX": 3393.51,
+        "worldY": 0.12,
+        "worldZ": -3737.54
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "CTC",
+      "name": "Cuttack Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 20.4644,
+      "lng": 85.8998,
+      "elevationM": 36
+    },
+    {
+      "code": "BNI",
+      "name": "Byree",
+      "distanceKm": 24,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.625,
+      "lng": 86.01,
+      "elevationM": 32
+    },
+    {
+      "code": "DNM",
+      "name": "Dhanmandal",
+      "distanceKm": 41,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.735,
+      "lng": 86.055,
+      "elevationM": 30
+    },
+    {
+      "code": "JKPR",
+      "name": "Jakhapura Junction",
+      "distanceKm": 56,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 20.845,
+      "lng": 86.095,
+      "elevationM": 28
+    },
+    {
+      "code": "JJKR",
+      "name": "Jajpur Keonjhar Road",
+      "distanceKm": 71,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 20.9462,
+      "lng": 86.1211,
+      "elevationM": 29
+    },
+    {
+      "code": "BTI",
+      "name": "Baitarani Road",
+      "distanceKm": 88,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 20.995,
+      "lng": 86.295,
+      "elevationM": 26
+    },
+    {
+      "code": "BHC",
+      "name": "Bhadrak",
+      "distanceKm": 115,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 21.0558,
+      "lng": 86.4941,
+      "elevationM": 23
+    },
+    {
+      "code": "MRPR",
+      "name": "Markona",
+      "distanceKm": 132,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 21.175,
+      "lng": 86.595,
+      "elevationM": 21
+    },
+    {
+      "code": "SORO",
+      "name": "Soro",
+      "distanceKm": 149,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 21.2882,
+      "lng": 86.6915,
+      "elevationM": 20
+    },
+    {
+      "code": "BLS",
+      "name": "Balasore",
+      "distanceKm": 177,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 21.4944,
+      "lng": 86.9154,
+      "elevationM": 16
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12891",
+      "name": "Bangriposi–Bhubaneswar SF Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "CTC",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLS",
+          "arr": "18:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12892",
+      "name": "Bhubaneswar–Bangriposi SF Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BLS",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "CTC",
+          "arr": "19:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12277",
+      "name": "Howrah–Puri Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "CTC",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "BLS",
+          "arr": "02:13",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12278",
+      "name": "Puri–Howrah Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "BLS",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 2
+        },
+        {
+          "stationCode": "CTC",
+          "arr": "02:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12815",
+      "name": "Puri–Anand Vihar Nandankanan SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "CTC",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "BLS",
+          "arr": "02:47",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12816",
+      "name": "Anand Vihar–Puri Nandankanan SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BLS",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 177,
+          "platform": 4
+        },
+        {
+          "stationCode": "CTC",
+          "arr": "02:52",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

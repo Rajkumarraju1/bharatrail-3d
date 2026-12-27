@@ -1,0 +1,337 @@
+{
+  "corridor": {
+    "id": "BJU-KGG-KIR",
+    "name": "Barauni Jn – Khagaria Jn – Katihar Jn Corridor",
+    "zones": [
+      "ECR",
+      "NFR"
+    ],
+    "totalDistanceKm": 179,
+    "waypoints": [
+      {
+        "lat": 25.4712,
+        "lng": 85.9781,
+        "worldX": 2991.67,
+        "worldY": 0.37,
+        "worldZ": -5487.33
+      },
+      {
+        "lat": 25.42,
+        "lng": 86.13,
+        "worldX": 3056.79,
+        "worldY": 0.34,
+        "worldZ": -5464.8
+      },
+      {
+        "lat": 25.43,
+        "lng": 86.3,
+        "worldX": 3129.68,
+        "worldY": 0.32,
+        "worldZ": -5469.2
+      },
+      {
+        "lat": 25.5015,
+        "lng": 86.473,
+        "worldX": 3203.85,
+        "worldY": 0.3,
+        "worldZ": -5500.66
+      },
+      {
+        "lat": 25.515,
+        "lng": 86.565,
+        "worldX": 3243.29,
+        "worldY": 0.29,
+        "worldZ": -5506.6
+      },
+      {
+        "lat": 25.525,
+        "lng": 86.885,
+        "worldX": 3380.48,
+        "worldY": 0.28,
+        "worldZ": -5511
+      },
+      {
+        "lat": 25.395,
+        "lng": 87.105,
+        "worldX": 3474.8,
+        "worldY": 0.27,
+        "worldZ": -5453.8
+      },
+      {
+        "lat": 25.435,
+        "lng": 87.245,
+        "worldX": 3534.82,
+        "worldY": 0.26,
+        "worldZ": -5471.4
+      },
+      {
+        "lat": 25.49,
+        "lng": 87.43,
+        "worldX": 3614.13,
+        "worldY": 0.26,
+        "worldZ": -5495.6
+      },
+      {
+        "lat": 25.5425,
+        "lng": 87.5712,
+        "worldX": 3674.67,
+        "worldY": 0.26,
+        "worldZ": -5518.7
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BJU",
+      "name": "Barauni Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.4712,
+      "lng": 85.9781,
+      "elevationM": 49
+    },
+    {
+      "code": "BGSJ",
+      "name": "Begusarai",
+      "distanceKm": 16,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.42,
+      "lng": 86.13,
+      "elevationM": 45
+    },
+    {
+      "code": "LKN",
+      "name": "Lakhminia",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.43,
+      "lng": 86.3,
+      "elevationM": 43
+    },
+    {
+      "code": "KGG",
+      "name": "Khagaria Junction",
+      "distanceKm": 56,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 25.5015,
+      "lng": 86.473,
+      "elevationM": 40
+    },
+    {
+      "code": "MNE",
+      "name": "Mansi Junction",
+      "distanceKm": 73,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 25.515,
+      "lng": 86.565,
+      "elevationM": 39
+    },
+    {
+      "code": "THB",
+      "name": "Thana Bihpur Junction",
+      "distanceKm": 91,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 25.525,
+      "lng": 86.885,
+      "elevationM": 38
+    },
+    {
+      "code": "NNA",
+      "name": "Naugachhia",
+      "distanceKm": 121,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.395,
+      "lng": 87.105,
+      "elevationM": 36
+    },
+    {
+      "code": "KUE",
+      "name": "Kursela",
+      "distanceKm": 141,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.435,
+      "lng": 87.245,
+      "elevationM": 35
+    },
+    {
+      "code": "SMO",
+      "name": "Semapur",
+      "distanceKm": 163,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 25.49,
+      "lng": 87.43,
+      "elevationM": 34
+    },
+    {
+      "code": "KIR",
+      "name": "Katihar Junction",
+      "distanceKm": 179,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 25.5425,
+      "lng": 87.5712,
+      "elevationM": 34
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "15651",
+      "name": "Guwahati–Jammu Tawi Lohit Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BJU",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIR",
+          "arr": "18:43",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 179,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15652",
+      "name": "Jammu Tawi–Guwahati Lohit Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIR",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 179,
+          "platform": 2
+        },
+        {
+          "stationCode": "BJU",
+          "arr": "19:03",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15707",
+      "name": "Katihar–Amritsar Amrapali Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BJU",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KIR",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 179,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "15708",
+      "name": "Amritsar–Katihar Amrapali Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KIR",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 179,
+          "platform": 2
+        },
+        {
+          "stationCode": "BJU",
+          "arr": "02:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "15713",
+      "name": "Katihar–Patna Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BJU",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KIR",
+          "arr": "02:49",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 179,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "15714",
+      "name": "Patna–Katihar Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "KIR",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 179,
+          "platform": 4
+        },
+        {
+          "stationCode": "BJU",
+          "arr": "02:54",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

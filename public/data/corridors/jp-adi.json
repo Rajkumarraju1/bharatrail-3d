@@ -1,0 +1,309 @@
+{
+  "corridor": {
+    "id": "JP-ADI",
+    "name": "Jaipur – Ahmedabad Corridor",
+    "zones": [
+      "NWR",
+      "WR"
+    ],
+    "totalDistanceKm": 626,
+    "waypoints": [
+      {
+        "lat": 26.9196,
+        "lng": 75.7878,
+        "worldX": -1377.14,
+        "worldY": 3.23,
+        "worldZ": -6124.62
+      },
+      {
+        "lat": 26.8726,
+        "lng": 75.2386,
+        "worldX": -1612.6,
+        "worldY": 2.91,
+        "worldZ": -6103.94
+      },
+      {
+        "lat": 26.5877,
+        "lng": 74.8556,
+        "worldX": -1776.8,
+        "worldY": 3.25,
+        "worldZ": -5978.59
+      },
+      {
+        "lat": 26.4563,
+        "lng": 74.6376,
+        "worldX": -1870.26,
+        "worldY": 3.65,
+        "worldZ": -5920.77
+      },
+      {
+        "lat": 26.1011,
+        "lng": 74.3186,
+        "worldX": -2007.02,
+        "worldY": 3.29,
+        "worldZ": -5764.48
+      },
+      {
+        "lat": 25.7224,
+        "lng": 73.6114,
+        "worldX": -2310.22,
+        "worldY": 2,
+        "worldZ": -5597.86
+      },
+      {
+        "lat": 25.2435,
+        "lng": 73.2414,
+        "worldX": -2468.84,
+        "worldY": 2.16,
+        "worldZ": -5387.14
+      },
+      {
+        "lat": 24.4773,
+        "lng": 72.7798,
+        "worldX": -2666.74,
+        "worldY": 1.97,
+        "worldZ": -5050.01
+      },
+      {
+        "lat": 24.1724,
+        "lng": 72.4293,
+        "worldX": -2817.01,
+        "worldY": 1.61,
+        "worldZ": -4915.86
+      },
+      {
+        "lat": 23.5988,
+        "lng": 72.3712,
+        "worldX": -2841.92,
+        "worldY": 0.61,
+        "worldZ": -4663.47
+      },
+      {
+        "lat": 23.0265,
+        "lng": 72.6006,
+        "worldX": -2743.57,
+        "worldY": 0.4,
+        "worldZ": -4411.66
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "JP",
+      "name": "Jaipur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.9196,
+      "lng": 75.7878,
+      "elevationM": 431
+    },
+    {
+      "code": "FL",
+      "name": "Phulera Junction",
+      "distanceKm": 55,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.8726,
+      "lng": 75.2386,
+      "elevationM": 388
+    },
+    {
+      "code": "KSG",
+      "name": "Kishangarh",
+      "distanceKm": 109,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.5877,
+      "lng": 74.8556,
+      "elevationM": 433
+    },
+    {
+      "code": "AII",
+      "name": "Ajmer Junction",
+      "distanceKm": 135,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.4563,
+      "lng": 74.6376,
+      "elevationM": 486
+    },
+    {
+      "code": "BER",
+      "name": "Beawar",
+      "distanceKm": 187,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.1011,
+      "lng": 74.3186,
+      "elevationM": 439
+    },
+    {
+      "code": "MJ",
+      "name": "Marwar Junction",
+      "distanceKm": 275,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 25.7224,
+      "lng": 73.6114,
+      "elevationM": 267
+    },
+    {
+      "code": "FA",
+      "name": "Falna",
+      "distanceKm": 342,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 25.2435,
+      "lng": 73.2414,
+      "elevationM": 288
+    },
+    {
+      "code": "ABR",
+      "name": "Abu Road",
+      "distanceKm": 441,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 24.4773,
+      "lng": 72.7798,
+      "elevationM": 263
+    },
+    {
+      "code": "PNU",
+      "name": "Palanpur Junction",
+      "distanceKm": 493,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 24.1724,
+      "lng": 72.4293,
+      "elevationM": 215
+    },
+    {
+      "code": "MSH",
+      "name": "Mahesana Junction",
+      "distanceKm": 558,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.5988,
+      "lng": 72.3712,
+      "elevationM": 81
+    },
+    {
+      "code": "ADI",
+      "name": "Ahmedabad Junction",
+      "distanceKm": 626,
+      "isJunction": true,
+      "platforms": 12,
+      "lat": 23.0265,
+      "lng": 72.6006,
+      "elevationM": 53
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20979",
+      "name": "Jaipur–Ahmedabad Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "JP", "arr": null, "dep": "06:15", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "FL", "arr": "06:52", "dep": "06:54", "haltMins": 2, "distanceKm": 55, "platform": 1 },
+        { "stationCode": "AII", "arr": "07:45", "dep": "07:50", "haltMins": 5, "distanceKm": 135, "platform": 1 },
+        { "stationCode": "MJ", "arr": "09:12", "dep": "09:15", "haltMins": 3, "distanceKm": 275, "platform": 1 },
+        { "stationCode": "ABR", "arr": "11:02", "dep": "11:07", "haltMins": 5, "distanceKm": 441, "platform": 1 },
+        { "stationCode": "PNU", "arr": "11:42", "dep": "11:44", "haltMins": 2, "distanceKm": 493, "platform": 1 },
+        { "stationCode": "MSH", "arr": "12:24", "dep": "12:26", "haltMins": 2, "distanceKm": 558, "platform": 1 },
+        { "stationCode": "ADI", "arr": "13:20", "dep": null, "haltMins": 0, "distanceKm": 626, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20980",
+      "name": "Ahmedabad–Jaipur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "14:30", "haltMins": 0, "distanceKm": 626, "platform": 2 },
+        { "stationCode": "MSH", "arr": "15:18", "dep": "15:20", "haltMins": 2, "distanceKm": 558, "platform": 2 },
+        { "stationCode": "PNU", "arr": "16:00", "dep": "16:02", "haltMins": 2, "distanceKm": 493, "platform": 2 },
+        { "stationCode": "ABR", "arr": "16:38", "dep": "16:43", "haltMins": 5, "distanceKm": 441, "platform": 2 },
+        { "stationCode": "MJ", "arr": "18:30", "dep": "18:33", "haltMins": 3, "distanceKm": 275, "platform": 2 },
+        { "stationCode": "AII", "arr": "19:55", "dep": "20:00", "haltMins": 5, "distanceKm": 135, "platform": 2 },
+        { "stationCode": "FL", "arr": "20:52", "dep": "20:54", "haltMins": 2, "distanceKm": 55, "platform": 2 },
+        { "stationCode": "JP", "arr": "21:35", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "12957",
+      "name": "Jaipur–Ahmedabad Swarna Jayanti Shatabdi",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "JP", "arr": null, "dep": "19:20", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "AII", "arr": "21:10", "dep": "21:15", "haltMins": 5, "distanceKm": 135, "platform": 3 },
+        { "stationCode": "MJ", "arr": "23:10", "dep": "23:13", "haltMins": 3, "distanceKm": 275, "platform": 3 },
+        { "stationCode": "ABR", "arr": "01:40", "dep": "01:45", "haltMins": 5, "distanceKm": 441, "platform": 3 },
+        { "stationCode": "MSH", "arr": "03:35", "dep": "03:38", "haltMins": 3, "distanceKm": 558, "platform": 3 },
+        { "stationCode": "ADI", "arr": "04:55", "dep": null, "haltMins": 0, "distanceKm": 626, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "12958",
+      "name": "Ahmedabad–Jaipur Swarna Jayanti Shatabdi",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "19:50", "haltMins": 0, "distanceKm": 626, "platform": 4 },
+        { "stationCode": "PNU", "arr": "21:45", "dep": "21:48", "haltMins": 3, "distanceKm": 493, "platform": 3 },
+        { "stationCode": "ABR", "arr": "22:38", "dep": "22:45", "haltMins": 7, "distanceKm": 441, "platform": 4 },
+        { "stationCode": "MJ", "arr": "01:12", "dep": "01:15", "haltMins": 3, "distanceKm": 275, "platform": 4 },
+        { "stationCode": "AII", "arr": "03:10", "dep": "03:15", "haltMins": 5, "distanceKm": 135, "platform": 4 },
+        { "stationCode": "FL", "arr": "04:30", "dep": "04:32", "haltMins": 2, "distanceKm": 55, "platform": 3 },
+        { "stationCode": "JP", "arr": "05:30", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "12915",
+      "name": "Jaipur–Ahmedabad Ashram SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "JP", "arr": null, "dep": "18:10", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "FL", "arr": "19:02", "dep": "19:04", "haltMins": 2, "distanceKm": 55, "platform": 4 },
+        { "stationCode": "KSG", "arr": "19:52", "dep": "19:54", "haltMins": 2, "distanceKm": 109, "platform": 1 },
+        { "stationCode": "AII", "arr": "20:25", "dep": "20:35", "haltMins": 10, "distanceKm": 135, "platform": 5 },
+        { "stationCode": "BER", "arr": "21:25", "dep": "21:27", "haltMins": 2, "distanceKm": 187, "platform": 1 },
+        { "stationCode": "MJ", "arr": "22:50", "dep": "22:55", "haltMins": 5, "distanceKm": 275, "platform": 5 },
+        { "stationCode": "FA", "arr": "23:52", "dep": "23:55", "haltMins": 3, "distanceKm": 342, "platform": 1 },
+        { "stationCode": "ABR", "arr": "01:30", "dep": "01:40", "haltMins": 10, "distanceKm": 441, "platform": 5 },
+        { "stationCode": "PNU", "arr": "02:32", "dep": "02:35", "haltMins": 3, "distanceKm": 493, "platform": 4 },
+        { "stationCode": "MSH", "arr": "03:40", "dep": "03:43", "haltMins": 3, "distanceKm": 558, "platform": 4 },
+        { "stationCode": "ADI", "arr": "05:15", "dep": null, "haltMins": 0, "distanceKm": 626, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "19412",
+      "name": "Ahmedabad–Jaipur Aravalli Intercity",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "ADI", "arr": null, "dep": "17:45", "haltMins": 0, "distanceKm": 626, "platform": 6 },
+        { "stationCode": "MSH", "arr": "19:02", "dep": "19:05", "haltMins": 3, "distanceKm": 558, "platform": 5 },
+        { "stationCode": "PNU", "arr": "20:08", "dep": "20:11", "haltMins": 3, "distanceKm": 493, "platform": 5 },
+        { "stationCode": "ABR", "arr": "21:05", "dep": "21:15", "haltMins": 10, "distanceKm": 441, "platform": 6 },
+        { "stationCode": "FA", "arr": "22:50", "dep": "22:53", "haltMins": 3, "distanceKm": 342, "platform": 2 },
+        { "stationCode": "MJ", "arr": "23:55", "dep": "00:02", "haltMins": 7, "distanceKm": 275, "platform": 6 },
+        { "stationCode": "BER", "arr": "01:28", "dep": "01:30", "haltMins": 2, "distanceKm": 187, "platform": 2 },
+        { "stationCode": "AII", "arr": "02:25", "dep": "02:35", "haltMins": 10, "distanceKm": 135, "platform": 6 },
+        { "stationCode": "KSG", "arr": "03:02", "dep": "03:04", "haltMins": 2, "distanceKm": 109, "platform": 2 },
+        { "stationCode": "FL", "arr": "03:55", "dep": "03:58", "haltMins": 3, "distanceKm": 55, "platform": 5 },
+        { "stationCode": "JP", "arr": "05:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

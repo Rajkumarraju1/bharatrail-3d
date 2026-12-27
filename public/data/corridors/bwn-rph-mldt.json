@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "BWN-RPH-MLDT",
+    "name": "Barddhaman Jn – Rampurhat Jn – New Farakka Jn – Malda Town Corridor",
+    "zones": [
+      "ER"
+    ],
+    "totalDistanceKm": 226,
+    "waypoints": [
+      {
+        "lat": 23.2496,
+        "lng": 87.8696,
+        "worldX": 3802.6,
+        "worldY": 0.24,
+        "worldZ": -4509.82
+      },
+      {
+        "lat": 23.335,
+        "lng": 87.735,
+        "worldX": 3744.89,
+        "worldY": 0.28,
+        "worldZ": -4547.4
+      },
+      {
+        "lat": 23.495,
+        "lng": 87.745,
+        "worldX": 3749.18,
+        "worldY": 0.3,
+        "worldZ": -4617.8
+      },
+      {
+        "lat": 23.6688,
+        "lng": 87.6815,
+        "worldX": 3721.96,
+        "worldY": 0.32,
+        "worldZ": -4694.27
+      },
+      {
+        "lat": 23.835,
+        "lng": 87.685,
+        "worldX": 3723.46,
+        "worldY": 0.33,
+        "worldZ": -4767.4
+      },
+      {
+        "lat": 23.945,
+        "lng": 87.685,
+        "worldX": 3723.46,
+        "worldY": 0.34,
+        "worldZ": -4815.8
+      },
+      {
+        "lat": 24.1695,
+        "lng": 87.7825,
+        "worldX": 3765.26,
+        "worldY": 0.34,
+        "worldZ": -4914.58
+      },
+      {
+        "lat": 24.295,
+        "lng": 87.825,
+        "worldX": 3783.48,
+        "worldY": 0.32,
+        "worldZ": -4969.8
+      },
+      {
+        "lat": 24.635,
+        "lng": 87.848,
+        "worldX": 3793.34,
+        "worldY": 0.28,
+        "worldZ": -5119.4
+      },
+      {
+        "lat": 24.7991,
+        "lng": 87.9212,
+        "worldX": 3824.72,
+        "worldY": 0.23,
+        "worldZ": -5191.6
+      },
+      {
+        "lat": 25.0029,
+        "lng": 88.1332,
+        "worldX": 3915.61,
+        "worldY": 0.21,
+        "worldZ": -5281.28
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "BWN",
+      "name": "Barddhaman Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 23.2496,
+      "lng": 87.8696,
+      "elevationM": 32
+    },
+    {
+      "code": "KNH",
+      "name": "Khana Junction",
+      "distanceKm": 17,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 23.335,
+      "lng": 87.735,
+      "elevationM": 38
+    },
+    {
+      "code": "GKH",
+      "name": "Guskara",
+      "distanceKm": 34,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 23.495,
+      "lng": 87.745,
+      "elevationM": 40
+    },
+    {
+      "code": "BHP",
+      "name": "Bolpur Shantiniketan",
+      "distanceKm": 51,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 23.6688,
+      "lng": 87.6815,
+      "elevationM": 42
+    },
+    {
+      "code": "AHN",
+      "name": "Ahmadpur Junction",
+      "distanceKm": 71,
+      "isJunction": true,
+      "platforms": 2,
+      "lat": 23.835,
+      "lng": 87.685,
+      "elevationM": 44
+    },
+    {
+      "code": "SNT",
+      "name": "Sainthia Junction",
+      "distanceKm": 89,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 23.945,
+      "lng": 87.685,
+      "elevationM": 46
+    },
+    {
+      "code": "RPH",
+      "name": "Rampurhat Junction",
+      "distanceKm": 112,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.1695,
+      "lng": 87.7825,
+      "elevationM": 45
+    },
+    {
+      "code": "NHT",
+      "name": "Nalhati Junction",
+      "distanceKm": 128,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 24.295,
+      "lng": 87.825,
+      "elevationM": 42
+    },
+    {
+      "code": "PKR",
+      "name": "Pakur",
+      "distanceKm": 156,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 24.635,
+      "lng": 87.848,
+      "elevationM": 38
+    },
+    {
+      "code": "NFK",
+      "name": "New Farakka Junction",
+      "distanceKm": 191,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 24.7991,
+      "lng": 87.9212,
+      "elevationM": 31
+    },
+    {
+      "code": "MLDT",
+      "name": "Malda Town",
+      "distanceKm": 226,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 25.0029,
+      "lng": 88.1332,
+      "elevationM": 28
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13015",
+      "name": "Howrah–Jamalpur Kavi Guru Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BWN",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "19:25",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13016",
+      "name": "Jamalpur–Howrah Kavi Guru Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MLDT",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 2
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "19:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13017",
+      "name": "Howrah–Azimganj Ganadevta Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "BWN",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "03:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13018",
+      "name": "Azimganj–Howrah Ganadevta Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "MLDT",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 2
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "03:09",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "13053",
+      "name": "Howrah–Radhikapur Kulik Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "BWN",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "MLDT",
+          "arr": "03:41",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "13054",
+      "name": "Radhikapur–Howrah Kulik Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "MLDT",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 226,
+          "platform": 4
+        },
+        {
+          "stationCode": "BWN",
+          "arr": "03:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "corridor": {
+    "id": "YPR-VSG",
+    "name": "Yesvantpur – Hubballi – Madgaon – Vasco-da-Gama Corridor",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 685,
+    "waypoints": [
+      {
+        "lat": 13.0235,
+        "lng": 77.5504,
+        "worldX": -621.48,
+        "worldY": 6.81,
+        "worldZ": -10.34
+      },
+      {
+        "lat": 13.3449,
+        "lng": 77.1011,
+        "worldX": -814.1,
+        "worldY": 6.17,
+        "worldZ": -151.76
+      },
+      {
+        "lat": 13.3144,
+        "lng": 76.2564,
+        "worldX": -1176.24,
+        "worldY": 6.04,
+        "worldZ": -138.34
+      },
+      {
+        "lat": 14.4644,
+        "lng": 75.9218,
+        "worldX": -1319.69,
+        "worldY": 4.51,
+        "worldZ": -644.34
+      },
+      {
+        "lat": 15.3458,
+        "lng": 75.1494,
+        "worldX": -1650.84,
+        "worldY": 4.81,
+        "worldZ": -1032.15
+      },
+      {
+        "lat": 15.4525,
+        "lng": 75.0068,
+        "worldX": -1711.98,
+        "worldY": 5.47,
+        "worldZ": -1079.1
+      },
+      {
+        "lat": 15.4694,
+        "lng": 74.5186,
+        "worldX": -1921.28,
+        "worldY": 4.89,
+        "worldZ": -1086.54
+      },
+      {
+        "lat": 15.3988,
+        "lng": 74.3315,
+        "worldX": -2001.49,
+        "worldY": 4.46,
+        "worldZ": -1055.47
+      },
+      {
+        "lat": 15.3358,
+        "lng": 74.2485,
+        "worldX": -2037.08,
+        "worldY": 0.71,
+        "worldZ": -1027.75
+      },
+      {
+        "lat": 15.2683,
+        "lng": 73.9693,
+        "worldX": -2156.78,
+        "worldY": 0.16,
+        "worldZ": -998.05
+      },
+      {
+        "lat": 15.3982,
+        "lng": 73.87,
+        "worldX": -2199.35,
+        "worldY": 0.09,
+        "worldZ": -1055.21
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "YPR",
+      "name": "Yesvantpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.0235,
+      "lng": 77.5504,
+      "elevationM": 908
+    },
+    {
+      "code": "TK",
+      "name": "Tumakuru",
+      "distanceKm": 64,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 13.3449,
+      "lng": 77.1011,
+      "elevationM": 822
+    },
+    {
+      "code": "ASK",
+      "name": "Arsikere Junction",
+      "distanceKm": 160,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.3144,
+      "lng": 76.2564,
+      "elevationM": 806
+    },
+    {
+      "code": "DVG",
+      "name": "Davangere",
+      "distanceKm": 320,
+      "isJunction": false,
+      "platforms": 5,
+      "lat": 14.4644,
+      "lng": 75.9218,
+      "elevationM": 602
+    },
+    {
+      "code": "UBL",
+      "name": "SSS Hubballi Junction",
+      "distanceKm": 463,
+      "isJunction": true,
+      "platforms": 8,
+      "lat": 15.3458,
+      "lng": 75.1494,
+      "elevationM": 641
+    },
+    {
+      "code": "DWR",
+      "name": "Dharwad",
+      "distanceKm": 483,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.4525,
+      "lng": 75.0068,
+      "elevationM": 730
+    },
+    {
+      "code": "LD",
+      "name": "Londa Junction",
+      "distanceKm": 554,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 15.4694,
+      "lng": 74.5186,
+      "elevationM": 652
+    },
+    {
+      "code": "CLR",
+      "name": "Castle Rock",
+      "distanceKm": 579,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.3988,
+      "lng": 74.3315,
+      "elevationM": 595
+    },
+    {
+      "code": "QLM",
+      "name": "Kulem",
+      "distanceKm": 607,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 15.3358,
+      "lng": 74.2485,
+      "elevationM": 95
+    },
+    {
+      "code": "MAO",
+      "name": "Madgaon Junction",
+      "distanceKm": 644,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 15.2683,
+      "lng": 73.9693,
+      "elevationM": 21
+    },
+    {
+      "code": "VSG",
+      "name": "Vasco-da-Gama",
+      "distanceKm": 685,
+      "isJunction": false,
+      "platforms": 4,
+      "lat": 15.3982,
+      "lng": 73.87,
+      "elevationM": 12
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "26655",
+      "name": "Yesvantpur–Madgaon Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "YPR",
+          "arr": null,
+          "dep": "16:00",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "01:01",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 685,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "26656",
+      "name": "Madgaon–Yesvantpur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "16:20",
+          "haltMins": 0,
+          "distanceKm": 685,
+          "platform": 2
+        },
+        {
+          "stationCode": "YPR",
+          "arr": "01:21",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17313",
+      "name": "Yesvantpur–Vasco-da-Gama Braganza Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YPR",
+          "arr": null,
+          "dep": "23:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "10:59",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 685,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "17314",
+      "name": "Vasco-da-Gama–Yesvantpur Braganza Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 685,
+          "platform": 2
+        },
+        {
+          "stationCode": "YPR",
+          "arr": "11:04",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "17347",
+      "name": "Yesvantpur–Vasco-da-Gama Weekly Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "YPR",
+          "arr": null,
+          "dep": "23:30",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VSG",
+          "arr": "12:11",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 685,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "17348",
+      "name": "Vasco-da-Gama–Yesvantpur Weekly Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VSG",
+          "arr": null,
+          "dep": "23:35",
+          "haltMins": 0,
+          "distanceKm": 685,
+          "platform": 4
+        },
+        {
+          "stationCode": "YPR",
+          "arr": "12:16",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

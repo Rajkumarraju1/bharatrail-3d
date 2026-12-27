@@ -1,0 +1,510 @@
+{
+  "corridor": {
+    "id": "AII-JP",
+    "name": "Ajmer – Jaipur Corridor",
+    "zones": [
+      "NWR"
+    ],
+    "totalDistanceKm": 135,
+    "waypoints": [
+      {
+        "lat": 26.4563,
+        "lng": 74.6376,
+        "worldX": -1870.26,
+        "worldY": 3.65,
+        "worldZ": -5920.77
+      },
+      {
+        "lat": 26.5065,
+        "lng": 74.7325,
+        "worldX": -1829.57,
+        "worldY": 3.46,
+        "worldZ": -5942.86
+      },
+      {
+        "lat": 26.5877,
+        "lng": 74.8556,
+        "worldX": -1776.8,
+        "worldY": 3.25,
+        "worldZ": -5978.59
+      },
+      {
+        "lat": 26.6855,
+        "lng": 74.985,
+        "worldX": -1721.32,
+        "worldY": 3.04,
+        "worldZ": -6021.62
+      },
+      {
+        "lat": 26.7885,
+        "lng": 75.1585,
+        "worldX": -1646.94,
+        "worldY": 2.94,
+        "worldZ": -6066.94
+      },
+      {
+        "lat": 26.8726,
+        "lng": 75.2386,
+        "worldX": -1612.6,
+        "worldY": 2.91,
+        "worldZ": -6103.94
+      },
+      {
+        "lat": 26.9065,
+        "lng": 75.4912,
+        "worldX": -1504.3,
+        "worldY": 2.98,
+        "worldZ": -6118.86
+      },
+      {
+        "lat": 26.911,
+        "lng": 75.585,
+        "worldX": -1464.09,
+        "worldY": 3.06,
+        "worldZ": -6120.84
+      },
+      {
+        "lat": 26.9155,
+        "lng": 75.6725,
+        "worldX": -1426.58,
+        "worldY": 3.13,
+        "worldZ": -6122.82
+      },
+      {
+        "lat": 26.9196,
+        "lng": 75.7878,
+        "worldX": -1377.14,
+        "worldY": 3.23,
+        "worldZ": -6124.62
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "AII",
+      "name": "Ajmer Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 26.4563,
+      "lng": 74.6376,
+      "elevationM": 486
+    },
+    {
+      "code": "MDJN",
+      "name": "Madar Junction",
+      "distanceKm": 13,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.5065,
+      "lng": 74.7325,
+      "elevationM": 462
+    },
+    {
+      "code": "KSG",
+      "name": "Kishangarh",
+      "distanceKm": 26,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.5877,
+      "lng": 74.8556,
+      "elevationM": 433
+    },
+    {
+      "code": "SKN",
+      "name": "Sakhun",
+      "distanceKm": 43,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.6855,
+      "lng": 74.985,
+      "elevationM": 406
+    },
+    {
+      "code": "NL",
+      "name": "Naraina",
+      "distanceKm": 61,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.7885,
+      "lng": 75.1585,
+      "elevationM": 392
+    },
+    {
+      "code": "FL",
+      "name": "Phulera Junction",
+      "distanceKm": 80,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 26.8726,
+      "lng": 75.2386,
+      "elevationM": 388
+    },
+    {
+      "code": "JOB",
+      "name": "Asalpur Jobner",
+      "distanceKm": 105,
+      "isJunction": false,
+      "platforms": 3,
+      "lat": 26.9065,
+      "lng": 75.4912,
+      "elevationM": 398
+    },
+    {
+      "code": "KKU",
+      "name": "Kanakpura",
+      "distanceKm": 121,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 26.9155,
+      "lng": 75.6725,
+      "elevationM": 418
+    },
+    {
+      "code": "JP",
+      "name": "Jaipur Junction",
+      "distanceKm": 135,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 26.9196,
+      "lng": 75.7878,
+      "elevationM": 431
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20977",
+      "name": "Ajmer–Jaipur Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "06:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KSG",
+          "arr": "06:38",
+          "dep": "06:40",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 1
+        },
+        {
+          "stationCode": "FL",
+          "arr": "07:14",
+          "dep": "07:16",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 1
+        },
+        {
+          "stationCode": "JP",
+          "arr": "07:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "20978",
+      "name": "Jaipur–Ajmer Vande Bharat Express",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 130,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "17:45",
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 2
+        },
+        {
+          "stationCode": "FL",
+          "arr": "18:22",
+          "dep": "18:24",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 2
+        },
+        {
+          "stationCode": "KSG",
+          "arr": "18:58",
+          "dep": "19:00",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "19:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12015",
+      "name": "Ajmer–Jaipur New Delhi Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "DOWN",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:50",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KSG",
+          "arr": "00:12",
+          "dep": "00:14",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 2
+        },
+        {
+          "stationCode": "FL",
+          "arr": "00:58",
+          "dep": "01:00",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 3
+        },
+        {
+          "stationCode": "JP",
+          "arr": "01:45",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12016",
+      "name": "Jaipur–Ajmer Shatabdi Express",
+      "category": "Shatabdi",
+      "direction": "UP",
+      "maxSpeedKmph": 120,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "23:45",
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 4
+        },
+        {
+          "stationCode": "JOB",
+          "arr": "00:08",
+          "dep": "00:10",
+          "haltMins": 2,
+          "distanceKm": 105,
+          "platform": 1
+        },
+        {
+          "stationCode": "FL",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 4
+        },
+        {
+          "stationCode": "KSG",
+          "arr": "01:12",
+          "dep": "01:14",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 3
+        },
+        {
+          "stationCode": "AII",
+          "arr": "01:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "19711",
+      "name": "Ajmer–Jaipur Chetak Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "AII",
+          "arr": null,
+          "dep": "23:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "MDJN",
+          "arr": "23:30",
+          "dep": "23:32",
+          "haltMins": 2,
+          "distanceKm": 13,
+          "platform": 1
+        },
+        {
+          "stationCode": "KSG",
+          "arr": "23:46",
+          "dep": "23:48",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 1
+        },
+        {
+          "stationCode": "SKN",
+          "arr": "00:04",
+          "dep": "00:06",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 1
+        },
+        {
+          "stationCode": "NL",
+          "arr": "00:22",
+          "dep": "00:24",
+          "haltMins": 2,
+          "distanceKm": 61,
+          "platform": 1
+        },
+        {
+          "stationCode": "FL",
+          "arr": "00:54",
+          "dep": "00:56",
+          "haltMins": 2,
+          "distanceKm": 80,
+          "platform": 1
+        },
+        {
+          "stationCode": "JOB",
+          "arr": "01:20",
+          "dep": "01:22",
+          "haltMins": 2,
+          "distanceKm": 105,
+          "platform": 2
+        },
+        {
+          "stationCode": "KKU",
+          "arr": "01:38",
+          "dep": "01:40",
+          "haltMins": 2,
+          "distanceKm": 121,
+          "platform": 1
+        },
+        {
+          "stationCode": "JP",
+          "arr": "02:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "19610",
+      "name": "Jaipur–Ajmer Pushkar Mail Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "JP",
+          "arr": null,
+          "dep": "23:05",
+          "haltMins": 0,
+          "distanceKm": 135,
+          "platform": 6
+        },
+        {
+          "stationCode": "KKU",
+          "arr": "23:21",
+          "dep": "23:23",
+          "haltMins": 2,
+          "distanceKm": 121,
+          "platform": 2
+        },
+        {
+          "stationCode": "JOB",
+          "arr": "23:39",
+          "dep": "23:41",
+          "haltMins": 2,
+          "distanceKm": 105,
+          "platform": 3
+        },
+        {
+          "stationCode": "FL",
+          "arr": "00:05",
+          "dep": "00:08",
+          "haltMins": 3,
+          "distanceKm": 80,
+          "platform": 2
+        },
+        {
+          "stationCode": "NL",
+          "arr": "00:26",
+          "dep": "00:28",
+          "haltMins": 2,
+          "distanceKm": 61,
+          "platform": 2
+        },
+        {
+          "stationCode": "SKN",
+          "arr": "00:52",
+          "dep": "00:54",
+          "haltMins": 2,
+          "distanceKm": 43,
+          "platform": 2
+        },
+        {
+          "stationCode": "KSG",
+          "arr": "01:14",
+          "dep": "01:16",
+          "haltMins": 2,
+          "distanceKm": 26,
+          "platform": 1
+        },
+        {
+          "stationCode": "MDJN",
+          "arr": "01:30",
+          "dep": "01:32",
+          "haltMins": 2,
+          "distanceKm": 13,
+          "platform": 2
+        },
+        {
+          "stationCode": "AII",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}
