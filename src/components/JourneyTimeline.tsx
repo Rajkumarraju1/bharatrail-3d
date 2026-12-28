@@ -191,15 +191,19 @@ export function JourneyTimeline({
       ? Math.max(0, Math.round(liveStatus.delayMinutes ?? 0))
       : Math.max(0, Math.round(telemetry?.delayMins ?? 0));
 
+  const quantizedSimMins = Math.floor(effectiveSimMins * 4) / 4;
+  const quantizedCurrentKm = telemetry ? Math.round(telemetry.currentKm * 10) / 10 : null;
+  const telemetryStatusKey = telemetry?.status ?? null;
+
   const timelineStops = useMemo(() => {
-    if (!effectiveTrain || !telemetry) return [];
+    if (!effectiveTrain || quantizedCurrentKm === null) return [];
     const excludedCodes = getExcludedOverrideStationCodes(effectiveTrain.trainNumber);
     const raw = computeCorridorJourneyTimeline(
       effectiveTrain,
       timelineInputStations,
-      telemetry.currentKm,
+      quantizedCurrentKm,
       effectiveDelayMins,
-      effectiveSimMins
+      quantizedSimMins
     );
     const seen = new Set<string>();
     const deduped = raw.filter((eta) => {
@@ -211,17 +215,18 @@ export function JourneyTimeline({
     return reconcileTimelineStopsWithDelay(
       deduped,
       effectiveTrain,
-      telemetry.currentKm,
+      quantizedCurrentKm,
       effectiveDelayMins,
-      effectiveSimMins,
+      quantizedSimMins,
       liveStatus
     );
   }, [
     effectiveDelayMins,
-    effectiveSimMins,
     effectiveTrain,
     liveStatus,
-    telemetry,
+    quantizedCurrentKm,
+    quantizedSimMins,
+    telemetryStatusKey,
     timelineInputStations,
   ]);
 

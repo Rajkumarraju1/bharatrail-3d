@@ -1345,8 +1345,9 @@ export function computeStationFobPlacement(
 export function forEachMainlineSleeperMatrix(
   baseCurve: THREE.CatmullRomCurve3,
   sleeperCount: number,
-  onMatrix: (instanceIndex: number, matrix: THREE.Matrix4) => void
-): void {
+  onMatrix: (instanceIndex: number, matrix: THREE.Matrix4) => void,
+  uRange?: { minU: number; maxU: number } | null
+): number {
   const dummy = new THREE.Object3D();
   const pos = new THREE.Vector3();
   const tangent = new THREE.Vector3();
@@ -1358,13 +1359,18 @@ export function forEachMainlineSleeperMatrix(
 
   let instanceIdx = 0;
   for (let i = 0; i < sleeperCount; i++) {
+    const u = i / Math.max(1, sleeperCount - 1);
+    if (uRange && (u < uRange.minU || u > uRange.maxU)) {
+      continue;
+    }
     if (stride > 1 && i % stride !== 0) {
-      onMatrix(instanceIdx++, _hiddenStatePinMatrix);
-      onMatrix(instanceIdx++, _hiddenStatePinMatrix);
+      if (!uRange) {
+        onMatrix(instanceIdx++, _hiddenStatePinMatrix);
+        onMatrix(instanceIdx++, _hiddenStatePinMatrix);
+      }
       continue;
     }
 
-    const u = i / Math.max(1, sleeperCount - 1);
     baseCurve.getPointAt(u, pos);
     baseCurve.getTangentAt(u, tangent).normalize();
     lateral.crossVectors(tangent, WORLD_UP);
@@ -1380,6 +1386,7 @@ export function forEachMainlineSleeperMatrix(
       onMatrix(instanceIdx++, dummy.matrix);
     }
   }
+  return instanceIdx;
 }
 
 export interface SpurOhePortalEntry {
@@ -1610,7 +1617,70 @@ export function buildOhePortalMatrices(
   return { mastMatrices, beamMatrices, portalKms };
 }
 
-export function buildCorridorTrackSceneData(
+export const LONG_CORRIDOR_LOD_STATION_THRESHOLD = 40;
+
+/**
+ * Selects active nearby station codes for detailed 3D yard/fixture generation on
+ * long stitched corridors (`>= 40` stations) around the selected focus station and
+ * current camera cluster, keeping distant stops as lightweight corridor spine pins.
+ */
+export function selectActiveLodStationCodes(
+  stations: readonly Pick<Station, 'code'>[],
+  primaryAnchorCode: string | null | undefined,
+  cameraAnchorCode?: string | null,
+  selectedRadius = 2,
+  cameraRadius = 2
+): Set<string> {
+  if (stations.length < LONG_CORRIDOR_LOD_STATION_THRESHOLD) {
+    return new Set(stations.map((s) => s.code));
+  }
+  const active = new Set<string>();
+  const addWindow = (code: string | null | undefined, radius: number, fallbackIdx: number) => {
+    const clean = code?.trim().toUpperCase();
+    const foundIdx = clean
+      ? stations.findIndex((s) => s.code.trim().toUpperCase() === clean)
+      : -1;
+    const centerIdx = foundIdx >= 0 ? foundIdx : fallbackIdx;
+    const lo = Math.max(0, centerIdx - radius);
+    const hi = Math.min(stations.length - 1, centerIdx + radius);
+    for (let i = lo; i <= hi; i++) {
+      active.add(stations[i]!.code);
+    }
+  };
+  addWindow(primaryAnchorCode, selectedRadius, 0);
+  if (cameraAnchorCode) {
+    addWindow(cameraAnchorCode, cameraRadius, 0);
+  }
+  return active;
+}
+
+export function computeMainlineSleeperActiveSpanKm(
+  stations: readonly Pick<Station, 'code' | 'distanceKm'>[],
+  activeCodes: ReadonlySet<string> | null | undefined,
+  totalDistanceKm: number,
+  marginKm = 120
+): { minKm: number; maxKm: number } {
+  const safeTotalKm = Math.max(0.01, totalDistanceKm);
+  if (!activeCodes || activeCodes.size === 0 || stations.length === 0) {
+    return { minKm: 0, maxKm: safeTotalKm };
+  }
+  let minKm = Number.POSITIVE_INFINITY;
+  let maxKm = Number.NEGATIVE_INFINITY;
+  for (const s of stations) {
+    if (!activeCodes.has(s.code)) continue;
+    if (s.distanceKm < minKm) minKm = s.distanceKm;
+    if (s.distanceKm > maxKm) maxKm = s.distanceKm;
+  }
+  if (!Number.isFinite(minKm) || !Number.isFinite(maxKm)) {
+    return { minKm: 0, maxKm: safeTotalKm };
+  }
+  return {
+    minKm: Math.max(0, minKm - marginKm),
+    maxKm: Math.min(safeTotalKm, maxKm + marginKm),
+  };
+}
+
+export function buildCorridorMainlineData(
   corridor: Corridor,
   stations: readonly Station[]
 ) {
@@ -1693,6 +1763,74 @@ export function buildCorridorTrackSceneData(
   const highlightHaloHalfWidth = Math.max(10, corridor.totalDistanceKm * 0.015);
   const highlightCoreHalfWidth = Math.max(4.5, corridor.totalDistanceKm * 0.0072);
 
+  // Pre-seed mainline sleeper spatial hash once so window shifts skip rescanning all mainline sleepers
+  const sleeperCellSize = 0.22;
+  const mainlineSleeperGrid = new Map<string, Array<[number, number, number]>>();
+  forEachMainlineSleeperMatrix(baseCurve, trackBudgets.mainlineSleeperCount, (_idx, m) => {
+    const e = m.elements;
+    const x = e[12]!;
+    const y = e[13]!;
+    const z = e[14]!;
+    if (y > -50) {
+      const key = `${Math.floor(x / sleeperCellSize)},${Math.floor(z / sleeperCellSize)}`;
+      let bucket = mainlineSleeperGrid.get(key);
+      if (!bucket) {
+        bucket = [];
+        mainlineSleeperGrid.set(key, bucket);
+      }
+      bucket.push([x, y, z]);
+    }
+  });
+
+  return {
+    uniqueStations,
+    baseCurve,
+    trackBudgets,
+    stationLayouts,
+    mainlineSleeperGrid,
+    mainlineGeometries: {
+      embankment: finalizeGeometry(embankment, 'embankment'),
+      downBed: finalizeGeometry(new THREE.TubeGeometry(downBed, bedSegs, 0.11, 6, false), 'downBed'),
+      upBed: finalizeGeometry(new THREE.TubeGeometry(upBed, bedSegs, 0.11, 6, false), 'upBed'),
+      guideLeft: finalizeGeometry(new THREE.TubeGeometry(guideLeft, bedSegs, 0.024, 5, false), 'guideLeft'),
+      guideRight: finalizeGeometry(new THREE.TubeGeometry(guideRight, bedSegs, 0.024, 5, false), 'guideRight'),
+      highlightHalo: buildHighlightRibbonGeometry(
+        baseCurve,
+        highlightSegs,
+        highlightHaloHalfWidth,
+        HIGHLIGHT_RIBBON_CONFIG.haloYOffset,
+        'highlightHalo'
+      ),
+      highlightCore: buildHighlightRibbonGeometry(
+        baseCurve,
+        highlightSegs,
+        highlightCoreHalfWidth,
+        HIGHLIGHT_RIBBON_CONFIG.coreYOffset,
+        'highlightCore'
+      ),
+      downRailL: finalizeGeometry(new THREE.TubeGeometry(downRailLeft, railCurveSamples, 0.024, 6, false), 'downRailL'),
+      downRailR: finalizeGeometry(new THREE.TubeGeometry(downRailRight, railCurveSamples, 0.024, 6, false), 'downRailR'),
+      upRailL: finalizeGeometry(new THREE.TubeGeometry(upRailLeft, railCurveSamples, 0.024, 6, false), 'upRailL'),
+      upRailR: finalizeGeometry(new THREE.TubeGeometry(upRailRight, railCurveSamples, 0.024, 6, false), 'upRailR'),
+      oheWireDown: finalizeGeometry(
+        new THREE.TubeGeometry(oheWireDown, railCurveSamples, OHE_WIRE_RADIUS, 5, false),
+        'oheWireDown'
+      ),
+      oheWireUp: finalizeGeometry(
+        new THREE.TubeGeometry(oheWireUp, railCurveSamples, OHE_WIRE_RADIUS, 5, false),
+        'oheWireUp'
+      ),
+    },
+  };
+}
+
+export function buildCorridorStationWindowData(
+  mainline: ReturnType<typeof buildCorridorMainlineData>,
+  corridor: Corridor,
+  activeStationCodes?: ReadonlySet<string>
+) {
+  const { baseCurve, trackBudgets, stationLayouts, mainlineSleeperGrid } = mainline;
+
   const turnoutBallastParts: THREE.BufferGeometry[] = [];
   const turnoutRailParts: THREE.BufferGeometry[] = [];
   const oheWireExtraParts: THREE.BufferGeometry[] = [];
@@ -1717,6 +1855,9 @@ export function buildCorridorTrackSceneData(
   const stationDeckByCode: Record<string, THREE.BufferGeometry> = {};
 
   for (const layout of stationLayouts) {
+    if (activeStationCodes && !activeStationCodes.has(layout.stationCode)) {
+      continue;
+    }
     if (layout.isMultiPlatform && layout.exitEndKm > layout.entryStartKm) {
       for (const slot of layout.platformTracks) {
         if (slot.isMainline) continue;
@@ -1873,10 +2014,12 @@ export function buildCorridorTrackSceneData(
       }
     }
 
-    const isStartTerminus = layout.entryStartKm === layout.entryEndKm && layout.stationKm <= 0.5;
+    const isStartTerminus =
+      layout.entryStartKm === layout.entryEndKm &&
+      (layout.terminusEnd === 'START' || layout.stationKm <= 0.5);
     const isEndTerminus =
       layout.exitStartKm === layout.exitEndKm &&
-      layout.stationKm >= corridor.totalDistanceKm - 0.5;
+      (layout.terminusEnd === 'END' || layout.stationKm >= corridor.totalDistanceKm - 0.5);
 
     if (layout.isJunction && !isStartTerminus && !isEndTerminus) {
       const stationIdx = stationLayouts.indexOf(layout);
@@ -1908,7 +2051,7 @@ export function buildCorridorTrackSceneData(
     }
 
     if (isStartTerminus || isEndTerminus) {
-      const termKm = isStartTerminus ? 0 : corridor.totalDistanceKm;
+      const termKm = isStartTerminus ? layout.entryEndKm : layout.exitStartKm;
       const termSample = sampleRouteAtKm(baseCurve, termKm, corridor.totalDistanceKm, 'DOWN', 0);
       const termOrigin = new THREE.Vector3(
         termSample.position.x,
@@ -2106,10 +2249,13 @@ export function buildCorridorTrackSceneData(
     stationDeckByCode[layout.stationCode] = mergeAndDispose(deckParts);
   }
 
-  // Deduplicate turnout/crossover sleepers that overlap mainline sleepers or converging frog branches
+  // Deduplicate turnout/crossover sleepers against mainline grid + converging frog branches
   const sleeperCellSize = 0.22;
   const sleeperMinDistSq = 0.16 * 0.16;
   const sleeperGrid = new Map<string, Array<[number, number, number]>>();
+  for (const [key, bucket] of mainlineSleeperGrid.entries()) {
+    sleeperGrid.set(key, [...bucket]);
+  }
   const sleeperGridAdd = (x: number, y: number, z: number) => {
     const key = `${Math.floor(x / sleeperCellSize)},${Math.floor(z / sleeperCellSize)}`;
     let bucket = sleeperGrid.get(key);
@@ -2138,12 +2284,6 @@ export function buildCorridorTrackSceneData(
     }
     return false;
   };
-  forEachMainlineSleeperMatrix(baseCurve, trackBudgets.mainlineSleeperCount, (_idx, m) => {
-    const e = m.elements;
-    if (e[13]! > -50) {
-      sleeperGridAdd(e[12]!, e[13]!, e[14]!);
-    }
-  });
   const dedupedTurnoutSleepers: THREE.Matrix4[] = [];
   for (const m of sleeperMatrices) {
     const e = m.elements;
@@ -2157,10 +2297,6 @@ export function buildCorridorTrackSceneData(
   }
 
   return {
-    uniqueStations,
-    baseCurve,
-    trackBudgets,
-    stationLayouts,
     turnoutSleeperMatrices: dedupedTurnoutSleepers,
     bufferStopMatrices: bumperMatrices,
     benchMatrices: seatBenchMatrices,
@@ -2171,38 +2307,7 @@ export function buildCorridorTrackSceneData(
       backingMatrices: boardBackingMatrices,
       faces: boardFaces,
     },
-    trackGeometries: {
-      embankment: finalizeGeometry(embankment, 'embankment'),
-      downBed: finalizeGeometry(new THREE.TubeGeometry(downBed, bedSegs, 0.11, 6, false), 'downBed'),
-      upBed: finalizeGeometry(new THREE.TubeGeometry(upBed, bedSegs, 0.11, 6, false), 'upBed'),
-      guideLeft: finalizeGeometry(new THREE.TubeGeometry(guideLeft, bedSegs, 0.024, 5, false), 'guideLeft'),
-      guideRight: finalizeGeometry(new THREE.TubeGeometry(guideRight, bedSegs, 0.024, 5, false), 'guideRight'),
-      highlightHalo: buildHighlightRibbonGeometry(
-        baseCurve,
-        highlightSegs,
-        highlightHaloHalfWidth,
-        HIGHLIGHT_RIBBON_CONFIG.haloYOffset,
-        'highlightHalo'
-      ),
-      highlightCore: buildHighlightRibbonGeometry(
-        baseCurve,
-        highlightSegs,
-        highlightCoreHalfWidth,
-        HIGHLIGHT_RIBBON_CONFIG.coreYOffset,
-        'highlightCore'
-      ),
-      downRailL: finalizeGeometry(new THREE.TubeGeometry(downRailLeft, railCurveSamples, 0.024, 6, false), 'downRailL'),
-      downRailR: finalizeGeometry(new THREE.TubeGeometry(downRailRight, railCurveSamples, 0.024, 6, false), 'downRailR'),
-      upRailL: finalizeGeometry(new THREE.TubeGeometry(upRailLeft, railCurveSamples, 0.024, 6, false), 'upRailL'),
-      upRailR: finalizeGeometry(new THREE.TubeGeometry(upRailRight, railCurveSamples, 0.024, 6, false), 'upRailR'),
-      oheWireDown: finalizeGeometry(
-        new THREE.TubeGeometry(oheWireDown, railCurveSamples, OHE_WIRE_RADIUS, 5, false),
-        'oheWireDown'
-      ),
-      oheWireUp: finalizeGeometry(
-        new THREE.TubeGeometry(oheWireUp, railCurveSamples, OHE_WIRE_RADIUS, 5, false),
-        'oheWireUp'
-      ),
+    windowGeometries: {
       oheWireExtra: mergeAndDispose(oheWireExtraParts, 'oheWireExtra'),
       turnoutBallast: mergeAndDispose(turnoutBallastParts, 'turnoutBallast'),
       turnoutRails: mergeAndDispose(turnoutRailParts, 'turnoutRails'),
@@ -2212,6 +2317,32 @@ export function buildCorridorTrackSceneData(
       stationCanopies: mergeAndDispose(stationCanopyParts, 'stationCanopies'),
       stationWarmLights: mergeAndDispose(stationWarmLightParts, 'stationWarmLights'),
       stationDeckByCode,
+    },
+  };
+}
+
+export function buildCorridorTrackSceneData(
+  corridor: Corridor,
+  stations: readonly Station[],
+  activeStationCodes?: ReadonlySet<string>
+) {
+  const mainline = buildCorridorMainlineData(corridor, stations);
+  const windowData = buildCorridorStationWindowData(mainline, corridor, activeStationCodes);
+
+  return {
+    uniqueStations: mainline.uniqueStations,
+    baseCurve: mainline.baseCurve,
+    trackBudgets: mainline.trackBudgets,
+    stationLayouts: mainline.stationLayouts,
+    turnoutSleeperMatrices: windowData.turnoutSleeperMatrices,
+    bufferStopMatrices: windowData.bufferStopMatrices,
+    benchMatrices: windowData.benchMatrices,
+    benchColors: windowData.benchColors,
+    spurOhePortals: windowData.spurOhePortals,
+    nameboardData: windowData.nameboardData,
+    trackGeometries: {
+      ...mainline.mainlineGeometries,
+      ...windowData.windowGeometries,
     },
   };
 }
@@ -2297,19 +2428,84 @@ export function CorridorTrack({
   );
   telemetryRef.current = telemetryByTrain;
 
+  const mainlineScene = useMemo(
+    () => buildCorridorMainlineData(corridor, stations),
+    [corridor, stations]
+  );
+  const { uniqueStations, baseCurve, trackBudgets, stationLayouts, mainlineGeometries } =
+    mainlineScene;
+
+  const isLongCorridorLod = uniqueStations.length >= LONG_CORRIDOR_LOD_STATION_THRESHOLD;
+  const resolveAnchorStation = (code: string | null | undefined) => {
+    if (!isLongCorridorLod || uniqueStations.length === 0) {
+      return { idx: -1, code: null as string | null };
+    }
+    const clean = code?.trim().toUpperCase();
+    const foundIdx = clean
+      ? uniqueStations.findIndex((s) => s.code.trim().toUpperCase() === clean)
+      : -1;
+    const idx = foundIdx >= 0 ? foundIdx : 0;
+    return { idx, code: uniqueStations[idx]?.code ?? null };
+  };
+  const [camAnchorCode, setCamAnchorCode] = useState<string | null>(
+    () => resolveAnchorStation(selectedStationCode).code
+  );
+  const camAnchorIdxRef = useRef<number>(resolveAnchorStation(selectedStationCode).idx);
+  const lastCamAnchorCheckRef = useRef<number>(-Infinity);
+
+  useEffect(() => {
+    const seeded = resolveAnchorStation(selectedStationCode);
+    camAnchorIdxRef.current = seeded.idx;
+    setCamAnchorCode((prev) => (prev === seeded.code ? prev : seeded.code));
+  }, [corridor.id, isLongCorridorLod, selectedStationCode, uniqueStations]);
+
+  const activeLodCodes = useMemo(() => {
+    if (!isLongCorridorLod) return null;
+    return selectActiveLodStationCodes(uniqueStations, selectedStationCode, camAnchorCode);
+  }, [camAnchorCode, isLongCorridorLod, selectedStationCode, uniqueStations]);
+
+  const windowScene = useMemo(
+    () => buildCorridorStationWindowData(mainlineScene, corridor, activeLodCodes ?? undefined),
+    [activeLodCodes, corridor, mainlineScene]
+  );
   const {
-    uniqueStations,
-    baseCurve,
-    trackBudgets,
-    stationLayouts,
-    trackGeometries,
     turnoutSleeperMatrices,
     bufferStopMatrices,
     benchMatrices,
     benchColors,
-    nameboardData,
     spurOhePortals,
-  } = useMemo(() => buildCorridorTrackSceneData(corridor, stations), [corridor, stations]);
+    nameboardData,
+    windowGeometries,
+  } = windowScene;
+
+  const trackGeometries = useMemo(
+    () => ({
+      ...mainlineGeometries,
+      ...windowGeometries,
+    }),
+    [mainlineGeometries, windowGeometries]
+  );
+
+  // Dispose replaced mainline & station-window GPU geometries cleanly without leaks
+  useEffect(() => {
+    return () => {
+      Object.values(mainlineGeometries).forEach((g) => g.dispose());
+    };
+  }, [mainlineGeometries]);
+
+  useEffect(() => {
+    return () => {
+      windowGeometries.oheWireExtra.dispose();
+      windowGeometries.turnoutBallast.dispose();
+      windowGeometries.turnoutRails.dispose();
+      windowGeometries.junctionSpurBallast.dispose();
+      windowGeometries.junctionSpurRails.dispose();
+      windowGeometries.stationTactile.dispose();
+      windowGeometries.stationCanopies.dispose();
+      windowGeometries.stationWarmLights.dispose();
+      Object.values(windowGeometries.stationDeckByCode).forEach((g) => g.dispose());
+    };
+  }, [windowGeometries]);
 
   // Cached per-station CanvasTexture + Material for Indian Railways yellow nameboards
   const stationNameboardAssets = useMemo(() => {
@@ -2318,6 +2514,7 @@ export function CorridorTrack({
       { texture: THREE.CanvasTexture; material: THREE.MeshStandardMaterial }
     > = {};
     for (const station of uniqueStations) {
+      if (activeLodCodes && !activeLodCodes.has(station.code)) continue;
       const texture = createStationNameboardTexture(station.name, station.code);
       const material = new THREE.MeshStandardMaterial({
         map: texture,
@@ -2327,7 +2524,7 @@ export function CorridorTrack({
       assets[station.code] = { texture, material };
     }
     return assets;
-  }, [uniqueStations]);
+  }, [activeLodCodes, uniqueStations]);
 
   const sharedAssets = useMemo(() => {
     return {
@@ -2663,11 +2860,46 @@ export function CorridorTrack({
     const mesh = sleepersRef.current;
     if (!mesh) return;
 
-    forEachMainlineSleeperMatrix(baseCurve, trackBudgets.mainlineSleeperCount, (idx, matrix) => {
-      mesh.setMatrixAt(idx, matrix);
-    });
+    if (!isLongCorridorLod) {
+      mesh.count = trackBudgets.mainlineSleeperCount * 2;
+      forEachMainlineSleeperMatrix(baseCurve, trackBudgets.mainlineSleeperCount, (idx, matrix) => {
+        mesh.setMatrixAt(idx, matrix);
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      return;
+    }
+
+    const { minKm, maxKm } = computeMainlineSleeperActiveSpanKm(
+      uniqueStations,
+      activeLodCodes,
+      corridor.totalDistanceKm,
+      120
+    );
+    const safeTotalKm = Math.max(0.01, corridor.totalDistanceKm);
+    const activeCount = forEachMainlineSleeperMatrix(
+      baseCurve,
+      trackBudgets.mainlineSleeperCount,
+      (idx, matrix) => {
+        mesh.setMatrixAt(idx, matrix);
+      },
+      {
+        minU: THREE.MathUtils.clamp(minKm / safeTotalKm, 0, 1),
+        maxU: THREE.MathUtils.clamp(maxKm / safeTotalKm, 0, 1),
+      }
+    );
+    mesh.count = activeCount;
     mesh.instanceMatrix.needsUpdate = true;
-  }, [baseCurve, trackBudgets.mainlineSleeperCount]);
+    if (activeCount > 0) {
+      mesh.computeBoundingSphere();
+    }
+  }, [
+    activeLodCodes,
+    baseCurve,
+    corridor.totalDistanceKm,
+    isLongCorridorLod,
+    trackBudgets.mainlineSleeperCount,
+    uniqueStations,
+  ]);
 
   // Populate InstancedMesh sleepers along all turnout, crossover, and junction spur legs
   useLayoutEffect(() => {
@@ -2681,7 +2913,10 @@ export function CorridorTrack({
       }
     }
     mesh.instanceMatrix.needsUpdate = true;
-  }, [turnoutSleeperMatrices]);
+    if (isLongCorridorLod) {
+      mesh.computeBoundingSphere();
+    }
+  }, [isLongCorridorLod, turnoutSleeperMatrices]);
 
   // Populate InstancedMesh 3D railway buffer stops at junction spur ends and dead-end terminals
   useLayoutEffect(() => {
@@ -2704,7 +2939,13 @@ export function CorridorTrack({
     beams.instanceMatrix.needsUpdate = true;
     discs.instanceMatrix.needsUpdate = true;
     stripes.instanceMatrix.needsUpdate = true;
-  }, [bufferStopMatrices]);
+    if (isLongCorridorLod) {
+      frames.computeBoundingSphere();
+      beams.computeBoundingSphere();
+      discs.computeBoundingSphere();
+      stripes.computeBoundingSphere();
+    }
+  }, [bufferStopMatrices, isLongCorridorLod]);
 
   // Populate InstancedMesh 3-seater platform benches & multi-color FRP/steel seats
   useLayoutEffect(() => {
@@ -2728,7 +2969,11 @@ export function CorridorTrack({
     if (seats.instanceColor) {
       seats.instanceColor.needsUpdate = true;
     }
-  }, [benchColors, benchMatrices]);
+    if (isLongCorridorLod) {
+      frames.computeBoundingSphere();
+      seats.computeBoundingSphere();
+    }
+  }, [benchColors, benchMatrices, isLongCorridorLod]);
 
   // Populate InstancedMesh twin posts & yellow backing boards for station nameboards
   useLayoutEffect(() => {
@@ -2747,7 +2992,11 @@ export function CorridorTrack({
 
     posts.instanceMatrix.needsUpdate = true;
     backings.instanceMatrix.needsUpdate = true;
-  }, [nameboardData]);
+    if (isLongCorridorLod && nameboardData.backingMatrices.length > 0) {
+      posts.computeBoundingSphere();
+      backings.computeBoundingSphere();
+    }
+  }, [isLongCorridorLod, nameboardData]);
 
   // Compute OHE portal matrices: standard mainline portals + wide yard/throat portals + spur cantilevers
   const ohePortalMatrices = useMemo(
@@ -3085,28 +3334,32 @@ export function CorridorTrack({
       } = computeStationFobPlacement(layout.deckOffsets, pinSide);
       const pinHeight = idx % 3 === 0 ? 1.95 : idx % 3 === 1 ? 1.45 : 1.7;
 
+      const isDetailActive = !activeLodCodes || activeLodCodes.has(station.code);
       const pillarPositions: [number, number, number][] = [];
-      const span = layout.exitStartKm - layout.entryEndKm;
-      for (const t of [0.25, 0.5, 0.75]) {
-        const pSample = sampleRouteAtKm(
-          baseCurve,
-          layout.entryEndKm + span * t,
-          corridor.totalDistanceKm,
-          'DOWN',
-          0
-        );
-        for (const xOffset of layout.deckOffsets) {
-          pillarPositions.push([
-            pSample.position.x + pSample.lateral.x * xOffset,
-            pSample.position.y + 0.315,
-            pSample.position.z + pSample.lateral.z * xOffset,
-          ]);
+      if (isDetailActive) {
+        const span = layout.exitStartKm - layout.entryEndKm;
+        for (const t of [0.25, 0.5, 0.75]) {
+          const pSample = sampleRouteAtKm(
+            baseCurve,
+            layout.entryEndKm + span * t,
+            corridor.totalDistanceKm,
+            'DOWN',
+            0
+          );
+          for (const xOffset of layout.deckOffsets) {
+            pillarPositions.push([
+              pSample.position.x + pSample.lateral.x * xOffset,
+              pSample.position.y + 0.315,
+              pSample.position.z + pSample.lateral.z * xOffset,
+            ]);
+          }
         }
       }
 
       return {
         station,
         layout,
+        isDetailActive,
         position: [sample.position.x, sample.position.y, sample.position.z] as [
           number,
           number,
@@ -3122,12 +3375,39 @@ export function CorridorTrack({
         pillarPositions,
       };
     });
-  }, [baseCurve, corridor.totalDistanceKm, stationLayouts, uniqueStations]);
+  }, [activeLodCodes, baseCurve, corridor.totalDistanceKm, stationLayouts, uniqueStations]);
 
   const stationWorldPositions = useMemo(
     () => stationPlacements.map((p) => p.position),
     [stationPlacements]
   );
+
+  // Sync camera cluster anchor inside useFrame with 4-station hysteresis for long routes
+  useFrame((rootState) => {
+    if (!isLongCorridorLod || stationWorldPositions.length === 0) return;
+    const elapsed = rootState.clock.elapsedTime;
+    if (elapsed - lastCamAnchorCheckRef.current < 0.25) return;
+    lastCamAnchorCheckRef.current = elapsed;
+
+    const camPos = rootState.camera.position;
+    if (camPos.y - corridorBounds.midY > 240) return;
+    let nearestIdx = 0;
+    let nearestDistSq = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < stationWorldPositions.length; i++) {
+      const p = stationWorldPositions[i]!;
+      const dx = p[0] - camPos.x;
+      const dz = p[2] - camPos.z;
+      const dSq = dx * dx + dz * dz;
+      if (dSq < nearestDistSq) {
+        nearestDistSq = dSq;
+        nearestIdx = i;
+      }
+    }
+    if (camAnchorIdxRef.current < 0 || Math.abs(nearestIdx - camAnchorIdxRef.current) >= 4) {
+      camAnchorIdxRef.current = nearestIdx;
+      setCamAnchorCode(uniqueStations[nearestIdx]?.code ?? null);
+    }
+  });
 
   return (
     <group name="corridor-track">
@@ -3191,14 +3471,14 @@ export function CorridorTrack({
         key={`main-sleepers-${trackBudgets.mainlineSleeperCount}`}
         ref={sleepersRef}
         args={[sharedAssets.sleeperGeo, sharedAssets.sleeperMat, trackBudgets.mainlineSleeperCount * 2]}
-        frustumCulled={false}
+        frustumCulled={isLongCorridorLod}
       />
       {turnoutSleeperMatrices.length > 0 && (
         <instancedMesh
           key={turnoutSleeperMatrices.length}
           ref={turnoutSleepersRef}
           args={[sharedAssets.sleeperGeo, sharedAssets.sleeperMat, turnoutSleeperMatrices.length]}
-          frustumCulled={false}
+          frustumCulled={isLongCorridorLod}
         />
       )}
       {ohePortalMatrices.beamMatrices.length > 0 && (
@@ -3225,25 +3505,25 @@ export function CorridorTrack({
             key={`buf-frame-${bufferStopMatrices.length}`}
             ref={bufferFramesRef}
             args={[sharedAssets.bufferFrameGeo, sharedAssets.bufferSteelMat, bufferStopMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
           <instancedMesh
             key={`buf-beams-${bufferStopMatrices.length}`}
             ref={bufferBeamsRef}
             args={[sharedAssets.bufferBeamsGeo, sharedAssets.bufferBeamMat, bufferStopMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
           <instancedMesh
             key={`buf-disc-${bufferStopMatrices.length}`}
             ref={bufferDiscsRef}
             args={[sharedAssets.bufferSignDiscGeo, sharedAssets.bufferSignRedMat, bufferStopMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
           <instancedMesh
             key={`buf-stripe-${bufferStopMatrices.length}`}
             ref={bufferStripesRef}
             args={[sharedAssets.bufferSignStripeGeo, sharedAssets.bufferSignWhiteMat, bufferStopMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
         </>
       )}
@@ -3255,13 +3535,13 @@ export function CorridorTrack({
             key={`bench-frame-${benchMatrices.length}`}
             ref={benchFramesRef}
             args={[sharedAssets.benchFrameGeo, sharedAssets.bufferSteelMat, benchMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
           <instancedMesh
             key={`bench-seat-${benchMatrices.length}`}
             ref={benchSeatsRef}
             args={[sharedAssets.benchSeatGeo, sharedAssets.benchSeatMat, benchMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
         </>
       )}
@@ -3273,13 +3553,13 @@ export function CorridorTrack({
             key={`nb-posts-${nameboardData.postMatrices.length}`}
             ref={nameboardPostsRef}
             args={[sharedAssets.nameboardPostGeo, sharedAssets.bufferSteelMat, nameboardData.postMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
           <instancedMesh
             key={`nb-backs-${nameboardData.backingMatrices.length}`}
             ref={nameboardBackingsRef}
             args={[sharedAssets.nameboardBackingGeo, sharedAssets.nameboardYellowMat, nameboardData.backingMatrices.length]}
-            frustumCulled={false}
+            frustumCulled={isLongCorridorLod}
           />
           {nameboardData.faces.map((face, idx) => {
             const nbAsset = stationNameboardAssets[face.stationCode];
@@ -3378,6 +3658,7 @@ export function CorridorTrack({
         ({
           station,
           layout,
+          isDetailActive,
           position,
           yaw,
           fobSpan,
@@ -3410,7 +3691,7 @@ export function CorridorTrack({
             stateLabelTier === 'MAJOR_STATES' &&
             corridorHighlighted &&
             macroStopLabelSet.has(station.code);
-          const deckGeo = trackGeometries.stationDeckByCode[station.code];
+          const deckGeo = isDetailActive ? trackGeometries.stationDeckByCode[station.code] : undefined;
 
           return (
             <group key={station.code}>
@@ -3425,14 +3706,15 @@ export function CorridorTrack({
                 />
               )}
 
-              {pillarPositions.map((pPos, pIdx) => (
-                <mesh
-                  key={`pil-${station.code}-${pIdx}`}
-                  geometry={sharedAssets.canopyPillarGeo}
-                  material={sharedAssets.gantryMat}
-                  position={pPos}
-                />
-              ))}
+              {isDetailActive &&
+                pillarPositions.map((pPos, pIdx) => (
+                  <mesh
+                    key={`pil-${station.code}-${pIdx}`}
+                    geometry={sharedAssets.canopyPillarGeo}
+                    material={sharedAssets.gantryMat}
+                    position={pPos}
+                  />
+                ))}
 
               <group
                 position={position}
@@ -3452,7 +3734,7 @@ export function CorridorTrack({
                   />
                 )}
 
-                {layout.isMultiPlatform && (
+                {isDetailActive && layout.isMultiPlatform && (
                   <group position={[fobCenterOffset, 0.96, 0]}>
                     <mesh
                       geometry={sharedAssets.fobDeckGeo}
@@ -3532,7 +3814,7 @@ export function CorridorTrack({
                   </Html>
                 )}
 
-                {showStationLabels && stateLabelTier !== 'MAJOR_STATES' && (
+                {showStationLabels && stateLabelTier !== 'MAJOR_STATES' && isDetailActive && (
                   <Html
                     position={[
                       pinOffset,

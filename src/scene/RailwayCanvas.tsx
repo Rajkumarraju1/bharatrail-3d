@@ -4,6 +4,7 @@ import {
   type ErrorInfo,
   type ReactNode,
   Suspense,
+  memo,
   useEffect,
   useMemo,
   useRef,
@@ -91,9 +92,8 @@ function buildTerrainSkirtGeometry(
   samples = Math.min(2600, Math.max(1200, Math.round(corridor.totalDistanceKm * 3.8)))
 ): THREE.BufferGeometry {
   const baseCurve = buildCorridorCurve(corridor.waypoints);
-  const stationLayouts = stations.map((s) =>
-    computeStationTrackLayout(s, corridor.totalDistanceKm, stations)
-  );
+  const stationLayouts = useMemoOrLocal(stations, corridor.totalDistanceKm);
+  const multiPfLayouts = stationLayouts.filter((l) => l.isMultiPlatform);
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
@@ -104,6 +104,7 @@ function buildTerrainSkirtGeometry(
 
   const topColor = new THREE.Color('#1a273d');
   const botColor = new THREE.Color('#0c1526');
+  let activeStartIdx = 0;
 
   for (let i = 0; i <= samples; i++) {
     const u = i / samples;
@@ -117,9 +118,17 @@ function buildTerrainSkirtGeometry(
     let leftTopHalf = 0.56;
     let rightTopHalf = 0.56;
 
-    for (const layout of stationLayouts) {
-      if (!layout.isMultiPlatform) continue;
-      if (km < layout.entryStartKm - 0.35 || km > layout.exitEndKm + 0.35) continue;
+    while (
+      activeStartIdx < multiPfLayouts.length &&
+      km > multiPfLayouts[activeStartIdx]!.exitEndKm + 0.35
+    ) {
+      activeStartIdx += 1;
+    }
+
+    for (let j = activeStartIdx; j < multiPfLayouts.length; j++) {
+      const layout = multiPfLayouts[j]!;
+      if (km < layout.entryStartKm - 0.35) break;
+      if (km > layout.exitEndKm + 0.35) continue;
 
       const oddTracks = layout.platformTracks.filter((t) => t.side === -1);
       const evenTracks = layout.platformTracks.filter((t) => t.side === 1);
@@ -226,6 +235,50 @@ function CorridorTerrainSkirt({
   }, [skirtGeo, skirtMat]);
 
   return <mesh geometry={skirtGeo} material={skirtMat} />;
+}
+
+function useMemoOrLocal(stations: Station[], totalDistanceKm: number) {
+  return stations
+    .map((s) => computeStationTrackLayout(s, totalDistanceKm, stations))
+    .sort((a, b) => a.entryStartKm - b.entryStartKm);
+}
+
+const MemoIndiaMap = memo(IndiaMap);
+const MemoCorridorTerrainSkirt = memo(CorridorTerrainSkirt);
+const MemoCorridorTrack = memo(CorridorTrack);
+const MemoTrainFleet = memo(TrainFleet);
+
+const LONG_ROUTE_STATION_THRESHOLD = 40;
+const TRACK_TELEMETRY_THROTTLE_MS = 1000;
+
+function useThrottledTrackTelemetry(
+  telemetryByTrain: Record<string, TrainTelemetry>,
+  corridorId: string,
+  stationCount: number
+): Record<string, TrainTelemetry> {
+  const [throttledTelemetry, setThrottledTelemetry] = useState(telemetryByTrain);
+  const lastPushMsRef = useRef<number>(0);
+  const lastRouteKeyRef = useRef<string>('');
+
+  useEffect(() => {
+    const routeKey = `${corridorId}:${stationCount}`;
+    if (stationCount < LONG_ROUTE_STATION_THRESHOLD) {
+      lastRouteKeyRef.current = routeKey;
+      setThrottledTelemetry(telemetryByTrain);
+      return;
+    }
+    const now = performance.now();
+    if (
+      lastRouteKeyRef.current !== routeKey ||
+      now - lastPushMsRef.current >= TRACK_TELEMETRY_THROTTLE_MS
+    ) {
+      lastRouteKeyRef.current = routeKey;
+      lastPushMsRef.current = now;
+      setThrottledTelemetry(telemetryByTrain);
+    }
+  }, [corridorId, stationCount, telemetryByTrain]);
+
+  return stationCount < LONG_ROUTE_STATION_THRESHOLD ? telemetryByTrain : throttledTelemetry;
 }
 
 interface SceneErrorBoundaryState {
@@ -386,6 +439,12 @@ export function RailwayCanvas({
     };
   }, []);
 
+  const trackTelemetryByTrain = useThrottledTrackTelemetry(
+    telemetryByTrain,
+    dataset.corridor.id,
+    dataset.stations.length
+  );
+
   const handleSceneDoubleClick = (
     e: { stopPropagation: () => void; point: { x: number; y: number; z: number } },
     preserveDistance: boolean
@@ -407,7 +466,7 @@ export function RailwayCanvas({
     <div className="relative h-full w-full">
       <SceneErrorBoundary>
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={dataset.stations.length >= 40 ? [1, 1.15] : [1, 1.5]}
           camera={{
             position: [...PAN_INDIA_OVERVIEW_ANCHORS.position],
             fov: 46,
@@ -444,17 +503,17 @@ export function RailwayCanvas({
 
           <group key={`corridor-scene-${dataset.corridor.id}`} visible={!rakeExplorerOpen}>
             <group onDoubleClick={(e) => handleSceneDoubleClick(e, true)}>
-              <IndiaMap corridor={dataset.corridor} />
-              <CorridorTerrainSkirt corridor={dataset.corridor} stations={dataset.stations} />
+              <MemoIndiaMap corridor={dataset.corridor} />
+              <MemoCorridorTerrainSkirt corridor={dataset.corridor} stations={dataset.stations} />
             </group>
 
             <group onDoubleClick={(e) => handleSceneDoubleClick(e, false)}>
               <Suspense fallback={null}>
-                <CorridorTrack
+                <MemoCorridorTrack
                   corridor={dataset.corridor}
                   stations={dataset.stations}
                   trains={dataset.trains}
-                  telemetryByTrain={telemetryByTrain}
+                  telemetryByTrain={trackTelemetryByTrain}
                   cameraMode={cameraMode}
                   selectedStationCode={selectedStationCode}
                   corridorHighlighted={corridorHighlighted}
@@ -476,7 +535,7 @@ export function RailwayCanvas({
                     <DynamicRealRouteOverlay waypoints={dynamicRouteWaypoints} />
                   )}
 
-                <TrainFleet
+                <MemoTrainFleet
                   corridor={dataset.corridor}
                   stations={dataset.stations}
                   trains={dataset.trains}

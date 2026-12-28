@@ -14,6 +14,35 @@ import type {
   Waypoint,
 } from '../types/railway';
 
+export type TerminusEnd = 'START' | 'END';
+
+declare module '../types/railway' {
+  interface Station {
+    /** Marks a station (including mid-corridor reversing hubs like MAS) as a dead-end terminus */
+    isTerminus?: boolean;
+    /** Dead-end orientation: 'START' = concourse cap at entryEndKm + single exit throat; 'END' = single entry throat + concourse cap at exitStartKm */
+    terminusEnd?: TerminusEnd;
+  }
+
+  interface StationTrackLayout {
+    /** Resolved concourse dead-end side when the station behaves as a single-throat terminus */
+    terminusEnd?: TerminusEnd;
+  }
+}
+
+export function resolveStationTerminusEnd(
+  station: Pick<Station, 'distanceKm' | 'isTerminus' | 'terminusEnd'>,
+  totalDistanceKm: number
+): TerminusEnd | undefined {
+  if (station.terminusEnd === 'START' || station.terminusEnd === 'END') {
+    return station.terminusEnd;
+  }
+  if (station.distanceKm <= 0.5) return 'START';
+  if (station.distanceKm >= totalDistanceKm - 0.5) return 'END';
+  if (station.isTerminus) return 'START';
+  return undefined;
+}
+
 export const MINUTES_PER_DAY = 1440;
 export const DEFAULT_TRACK_HALF_SPACING = 0.28;
 export const PLATFORM_BAY_STEP = 0.68;
@@ -345,6 +374,7 @@ interface RawPlatformBounds {
   platformHalfKm: number;
   isMultiPlatform: boolean;
   maxTier: number;
+  terminusEnd?: TerminusEnd;
 }
 
 function computePlatformBoundsKm(
@@ -356,25 +386,37 @@ function computePlatformBoundsKm(
     base.platformHalfKm,
     base.platformLengthWorld * 0.78 * KM_PER_WORLD_UNIT
   );
+  const terminusEnd = resolveStationTerminusEnd(station, totalDistanceKm);
 
-  if (station.distanceKm <= 0.5) {
+  if (terminusEnd === 'START') {
+    const anchorKm =
+      station.distanceKm <= 0.5
+        ? 0
+        : Math.max(0, Math.min(totalDistanceKm, station.distanceKm));
     return {
       ...base,
-      entryEndKm: 0,
-      exitStartKm: Math.min(totalDistanceKm, terminalLengthKm),
+      entryEndKm: anchorKm,
+      exitStartKm: Math.min(totalDistanceKm, anchorKm + terminalLengthKm),
+      terminusEnd,
     };
   }
-  if (station.distanceKm >= totalDistanceKm - 0.5) {
+  if (terminusEnd === 'END') {
+    const anchorKm =
+      station.distanceKm >= totalDistanceKm - 0.5
+        ? totalDistanceKm
+        : Math.max(0, Math.min(totalDistanceKm, station.distanceKm));
     return {
       ...base,
-      entryEndKm: Math.max(0, totalDistanceKm - terminalLengthKm),
-      exitStartKm: totalDistanceKm,
+      entryEndKm: Math.max(0, anchorKm - terminalLengthKm),
+      exitStartKm: anchorKm,
+      terminusEnd,
     };
   }
   return {
     ...base,
     entryEndKm: Math.max(0, station.distanceKm - base.platformHalfKm),
     exitStartKm: Math.min(totalDistanceKm, station.distanceKm + base.platformHalfKm),
+    terminusEnd: undefined,
   };
 }
 
@@ -412,9 +454,12 @@ function resolveNeighborClampedBounds(
     }
 
     const availableApronBudget = Math.max(0.4, stationSpan - Math.min(minThroatReserve, stationSpan * 0.45));
-    const desiredLenA = Math.max(0.15, boundsA.exitStartKm - a.distanceKm);
-    const desiredLenB = Math.max(0.15, b.distanceKm - boundsB.entryEndKm);
-    const weightA = desiredLenA / (desiredLenA + desiredLenB);
+    const desiredLenA =
+      boundsA.terminusEnd === 'END' ? 0 : Math.max(0.15, boundsA.exitStartKm - a.distanceKm);
+    const desiredLenB =
+      boundsB.terminusEnd === 'START' ? 0 : Math.max(0.15, b.distanceKm - boundsB.entryEndKm);
+    const totalDesired = desiredLenA + desiredLenB;
+    const weightA = totalDesired > 0 ? desiredLenA / totalDesired : 0.5;
     const clampedLenA = Math.min(desiredLenA, availableApronBudget * weightA);
     const clampedLenB = Math.min(desiredLenB, availableApronBudget * (1 - weightA));
 
@@ -455,9 +500,12 @@ export function computeStationTrackLayout(
     platformHalfKm,
     isMultiPlatform,
     maxTier,
+    terminusEnd,
   } = clampedMap.get(station.code) ?? computePlatformBoundsKm(station, totalDistanceKm);
 
   const desiredThroatKm = computeDesiredThroatKm(isMultiPlatform, maxTier);
+  const entryDesiredThroatKm = terminusEnd === 'START' ? 0 : desiredThroatKm;
+  const exitDesiredThroatKm = terminusEnd === 'END' ? 0 : desiredThroatKm;
 
   let minEntryStartKm = 0;
   let maxExitEndKm = totalDistanceKm;
@@ -465,34 +513,46 @@ export function computeStationTrackLayout(
   if (sorted.length > 1) {
     const idx = sorted.findIndex((s) => s.code === station.code);
     const minBufferKm = 0.25;
-    if (idx > 0) {
+    if (idx > 0 && entryDesiredThroatKm > 0) {
       const prev = sorted[idx - 1]!;
       const prevBounds = clampedMap.get(prev.code)!;
-      const prevDesired = computeDesiredThroatKm(prevBounds.isMultiPlatform, prevBounds.maxTier);
+      const prevDesired =
+        prevBounds.terminusEnd === 'END'
+          ? 0
+          : computeDesiredThroatKm(prevBounds.isMultiPlatform, prevBounds.maxTier);
       const totalGap = Math.max(0, entryEndKm - prevBounds.exitStartKm);
       const share =
-        prevDesired + desiredThroatKm > 0
-          ? desiredThroatKm / (prevDesired + desiredThroatKm)
+        prevDesired + entryDesiredThroatKm > 0
+          ? entryDesiredThroatKm / (prevDesired + entryDesiredThroatKm)
           : 0.5;
       const alloc = totalGap > minBufferKm ? (totalGap - minBufferKm) * share : totalGap * 0.5;
       minEntryStartKm = Math.max(prevBounds.exitStartKm, entryEndKm - alloc);
     }
-    if (idx >= 0 && idx < sorted.length - 1) {
+    if (idx >= 0 && idx < sorted.length - 1 && exitDesiredThroatKm > 0) {
       const next = sorted[idx + 1]!;
       const nextBounds = clampedMap.get(next.code)!;
-      const nextDesired = computeDesiredThroatKm(nextBounds.isMultiPlatform, nextBounds.maxTier);
+      const nextDesired =
+        nextBounds.terminusEnd === 'START'
+          ? 0
+          : computeDesiredThroatKm(nextBounds.isMultiPlatform, nextBounds.maxTier);
       const totalGap = Math.max(0, nextBounds.entryEndKm - exitStartKm);
       const share =
-        nextDesired + desiredThroatKm > 0
-          ? desiredThroatKm / (nextDesired + desiredThroatKm)
+        nextDesired + exitDesiredThroatKm > 0
+          ? exitDesiredThroatKm / (nextDesired + exitDesiredThroatKm)
           : 0.5;
       const alloc = totalGap > minBufferKm ? (totalGap - minBufferKm) * share : totalGap * 0.5;
       maxExitEndKm = Math.min(nextBounds.entryEndKm, exitStartKm + alloc);
     }
   }
 
-  const entryStartKm = Math.max(minEntryStartKm, entryEndKm - desiredThroatKm);
-  const exitEndKm = Math.min(maxExitEndKm, exitStartKm + desiredThroatKm);
+  const entryStartKm =
+    terminusEnd === 'START'
+      ? entryEndKm
+      : Math.max(minEntryStartKm, entryEndKm - desiredThroatKm);
+  const exitEndKm =
+    terminusEnd === 'END'
+      ? exitStartKm
+      : Math.min(maxExitEndKm, exitStartKm + desiredThroatKm);
   const throatKm = Math.max(entryEndKm - entryStartKm, exitEndKm - exitStartKm);
 
   const platformTracks: PlatformTrackSlot[] = [];
@@ -530,6 +590,7 @@ export function computeStationTrackLayout(
     exitEndKm,
     platformTracks,
     deckOffsets,
+    terminusEnd,
   };
 }
 
@@ -1404,8 +1465,8 @@ export function auditCorridorStationClearances(
     }
 
     const minTrainEnvelopeClearance = minTrackToDeckEdgeClearance - trainEnvelopeHalfWidth;
-    const isStartTerminus = layout.stationKm <= 0.5;
-    const isEndTerminus = layout.stationKm >= totalDistanceKm - 0.5;
+    const isStartTerminus = layout.terminusEnd === 'START' || layout.stationKm <= 0.5;
+    const isEndTerminus = layout.terminusEnd === 'END' || layout.stationKm >= totalDistanceKm - 0.5;
     const hasOrderedBounds =
       layout.entryStartKm <= layout.entryEndKm &&
       layout.entryEndKm < layout.exitStartKm &&

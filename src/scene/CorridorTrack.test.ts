@@ -12,7 +12,7 @@ import {
   computeStationTrackLayout,
   sampleRouteAtKm,
 } from '../engine/routeMath';
-import type { CorridorDataset } from '../types/railway';
+import type { CorridorDataset, Station } from '../types/railway';
 import {
   ASPECT_CODE_DOUBLE_YELLOW,
   ASPECT_CODE_GREEN,
@@ -35,6 +35,7 @@ import {
   computeDeckBenchSpecs,
   computeHighlightedBeaconScale,
   computeMacroHighlightFade,
+  computeMainlineSleeperActiveSpanKm,
   computeMultiPlatformCrossoverSegments,
   computeNextMacroZoomState,
   computeSignalFacingYaw,
@@ -46,8 +47,10 @@ import {
   dedupeStationsByCode,
   forEachMainlineSleeperMatrix,
   pickBenchColorForSlot,
+  selectActiveLodStationCodes,
   selectMacroStopCodesForLabels,
   writeSignalLensColors,
+  LONG_CORRIDOR_LOD_STATION_THRESHOLD,
 } from './CorridorTrack';
 import { computeAdaptiveCameraNear } from './CameraRig';
 
@@ -824,4 +827,165 @@ describe('CorridorTrack platform benches', () => {
       g.dispose();
     }
   }, 25_000);
+
+  it('applies active-window station LOD cleanly on >= 40-station corridors while leaving < 40-station corridors un-culled', () => {
+    expect(LONG_CORRIDOR_LOD_STATION_THRESHOLD).toBe(40);
+    // Standard 15-station corridor keeps all stations active
+    expect(selectActiveLodStationCodes(dataset.stations, 'KPD').size).toBe(dataset.stations.length);
+
+    // 105-station synthetic corridor centered at MAS limits detailed yards to a local +/-2 (5-station) window
+    const syntheticStations = Array.from({ length: 105 }, (_, i) => ({
+      code: i === 50 ? 'MAS' : `ST${i}`,
+      name: `Station ${i}`,
+      distanceKm: i * 30,
+      isJunction: i % 5 === 0,
+      platforms: i === 50 ? 12 : 4,
+      lat: 10 + i * 0.1,
+      lng: 76 + i * 0.05,
+      elevationM: 20,
+    }));
+    const masWindow = selectActiveLodStationCodes(syntheticStations, 'MAS', 'MAS');
+    expect(masWindow.size).toBe(5);
+    expect(masWindow.has('MAS')).toBe(true);
+    expect(masWindow.has('ST48')).toBe(true);
+    expect(masWindow.has('ST52')).toBe(true);
+    expect(masWindow.has('ST45')).toBe(false);
+    expect(masWindow.has('ST0')).toBe(false);
+    expect(masWindow.has('ST104')).toBe(false);
+
+    // Shifting camera anchor further away activates a second nearby cluster without disturbing MAS
+    const dualWindow = selectActiveLodStationCodes(syntheticStations, 'MAS', 'ST90');
+    expect(dualWindow.has('MAS')).toBe(true);
+    expect(dualWindow.has('ST90')).toBe(true);
+    expect(dualWindow.size).toBe(10);
+
+    // Active mainline sleeper span filters strictly around the active window +/-120 km
+    const totalKm = syntheticStations[syntheticStations.length - 1]!.distanceKm;
+    const span = computeMainlineSleeperActiveSpanKm(syntheticStations, masWindow, totalKm, 120);
+    expect(span.minKm).toBe(48 * 30 - 120);
+    expect(span.maxKm).toBe(52 * 30 + 120);
+
+    const longCurve = buildCorridorCurve(
+      syntheticStations.map((s, idx) => ({
+        lat: s.lat,
+        lng: s.lng,
+        elevationM: s.elevationM,
+        worldX: idx * 45,
+        worldY: 0.2,
+        worldZ: -idx * 45,
+      }))
+    );
+    const sleeperCount = computeTrackRenderBudgets('12512-TEST', totalKm, longCurve.getLength()).mainlineSleeperCount;
+    const activeCount = forEachMainlineSleeperMatrix(
+      longCurve,
+      sleeperCount,
+      () => {},
+      { minU: span.minKm / totalKm, maxU: span.maxKm / totalKm }
+    );
+    expect(sleeperCount * 2).toBe(32000);
+    expect(activeCount).toBeGreaterThan(0);
+    expect(activeCount).toBeLessThan(sleeperCount * 2 * 0.25);
+
+    // Full un-filtered pass on < 40 stations emits every sleeper slot cleanly
+    const sbcCurve = buildCorridorCurve(dataset.corridor.waypoints);
+    const sbcBudget = computeTrackRenderBudgets(dataset.corridor.id, dataset.corridor.totalDistanceKm, sbcCurve.getLength());
+    expect(forEachMainlineSleeperMatrix(sbcCurve, sbcBudget.mainlineSleeperCount, () => {})).toBe(
+      sbcBudget.mainlineSleeperCount * 2
+    );
+  });
+
+  it('renders a mid-corridor flagged terminus (MAS at 901.7 km) with 12 concourse buffer stops and only the single Basin Bridge throat', () => {
+    const waypoints = Array.from({ length: 12 }, (_, i) => {
+      const lat = 10 + i * 0.6;
+      const lng = 78 + i * 0.25;
+      return {
+        lat,
+        lng,
+        worldX: (lng - 79) * 428,
+        worldY: 0.1,
+        worldZ: -(lat - 13) * 440,
+      };
+    });
+    const corridor = {
+      id: 'TEST-12512',
+      name: 'Mid Terminus Test',
+      zones: ['SR', 'SCR'],
+      totalDistanceKm: 3300,
+      waypoints,
+    };
+    const stubStations: Station[] = [
+      { code: 'AJJ', name: 'Arakkonam Jn', distanceKm: 832.7, isJunction: true, platforms: 6 },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 901.7,
+        isJunction: true,
+        platforms: 12,
+        isTerminus: true,
+        terminusEnd: 'START',
+      },
+      { code: 'ENR', name: 'Ennore', distanceKm: 921.7, isJunction: false, platforms: 2 },
+    ];
+
+    const stubScene = buildCorridorTrackSceneData(corridor, stubStations, new Set(['MAS']));
+    const masLayout = stubScene.stationLayouts.find((l) => l.stationCode === 'MAS')!;
+    expect(masLayout.entryStartKm).toBe(901.7);
+    expect(masLayout.entryEndKm).toBe(901.7);
+    expect(masLayout.exitEndKm).toBeGreaterThan(masLayout.exitStartKm);
+
+    // Places 12 buffer stops across PF 1..12 right at the 901.7 km concourse dead end (never at km=0)
+    expect(stubScene.bufferStopMatrices).toHaveLength(12);
+    const concourseSample = sampleRouteAtKm(stubScene.baseCurve, 901.7, 3300, 'DOWN', 0);
+    const concourseOrigin = new THREE.Vector3(
+      concourseSample.position.x,
+      concourseSample.position.y,
+      concourseSample.position.z
+    );
+    const concourseTan = new THREE.Vector3(
+      concourseSample.tangent.x,
+      0,
+      concourseSample.tangent.z
+    ).normalize();
+    for (const mat of stubScene.bufferStopMatrices) {
+      const p = new THREE.Vector3().setFromMatrixPosition(mat);
+      expect(p.distanceTo(concourseOrigin)).toBeLessThan(6.0);
+    }
+
+    // Single Basin Bridge exit throat: only 2 exit crossover diagonals, zero entry crossovers
+    const crossovers = computeMultiPlatformCrossoverSegments(masLayout);
+    expect(crossovers).toHaveLength(2);
+    expect(crossovers.every((c) => c.startKm >= masLayout.exitStartKm)).toBe(true);
+
+    // Every turnout rail vertex & deck vertex lies forward of the 901.7 km concourse dead end (no entry ladder)
+    const railPos = stubScene.trackGeometries.turnoutRails.getAttribute('position');
+    const pt = new THREE.Vector3();
+    for (let i = 0; i < railPos.count; i++) {
+      pt.fromBufferAttribute(railPos, i).sub(concourseOrigin);
+      expect(pt.dot(concourseTan)).toBeGreaterThan(-0.35);
+    }
+
+    for (const g of Object.values(stubScene.trackGeometries)) {
+      if (g instanceof THREE.BufferGeometry) g.dispose();
+    }
+    for (const g of Object.values(stubScene.trackGeometries.stationDeckByCode)) {
+      g.dispose();
+    }
+
+    // Compare unflagged through-station at same 901.7 km: retains both throats (4 crossovers, 1 spur buffer stop)
+    const throughStations: Station[] = [
+      stubStations[0]!,
+      { code: 'MAS', name: 'MGR Chennai Central', distanceKm: 901.7, isJunction: true, platforms: 12 },
+      stubStations[2]!,
+    ];
+    const throughScene = buildCorridorTrackSceneData(corridor, throughStations, new Set(['MAS']));
+    const throughLayout = throughScene.stationLayouts.find((l) => l.stationCode === 'MAS')!;
+    expect(computeMultiPlatformCrossoverSegments(throughLayout)).toHaveLength(4);
+    expect(throughScene.bufferStopMatrices).toHaveLength(1);
+    for (const g of Object.values(throughScene.trackGeometries)) {
+      if (g instanceof THREE.BufferGeometry) g.dispose();
+    }
+    for (const g of Object.values(throughScene.trackGeometries.stationDeckByCode)) {
+      g.dispose();
+    }
+  });
 });

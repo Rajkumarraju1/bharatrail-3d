@@ -3,9 +3,34 @@ import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import hybMasRawDataset from '../../public/data/corridors/hyb-mas.json';
 import tbmSpeRawDataset from '../../public/data/corridors/tbm-spe.json';
 import gdrOglRawDataset from '../../public/data/corridors/gdr-ogl.json';
+import tvcMasRawDataset from '../../public/data/corridors/tvc-mas.json';
+import tvcnQlnRawDataset from '../../public/data/corridors/tvcn-qln.json';
+import kyjQlnTvcRaw from '../../public/data/corridors/kyj-qln-tvc.json';
+import ersAllpKyjRaw from '../../public/data/corridors/ers-allp-kyj.json';
+import tcrAwyErsRaw from '../../public/data/corridors/tcr-awy-ers.json';
+import pgtSrrTcrRaw from '../../public/data/corridors/pgt-srr-tcr.json';
+import wkiOtpPgtRaw from '../../public/data/corridors/wki-otp-pgt.json';
+import masGdrRaw from '../../public/data/corridors/mas-gdr.json';
+import oglBzaRaw from '../../public/data/corridors/ogl-bza.json';
+import hybVskpRaw from '../../public/data/corridors/hyb-vskp.json';
+import kzjKmtDkjRaw from '../../public/data/corridors/kzj-kmt-dkj.json';
+import kzjRdmSkzrRaw from '../../public/data/corridors/kzj-rdm-skzr.json';
+import ngpHybRaw from '../../public/data/corridors/ngp-hyb.json';
+import wrCdBpqRaw from '../../public/data/corridors/wr-cd-bpq.json';
+import bplBzuNgpRaw from '../../public/data/corridors/bpl-bzu-ngp.json';
+import bplBinaVgljRaw from '../../public/data/corridors/bpl-bina-vglj.json';
+import vgljOraiCnbRaw from '../../public/data/corridors/vglj-orai-cnb.json';
+import cnbLkoBbkGdRaw from '../../public/data/corridors/cnb-lko-bbk-gd.json';
+import lkoHjpRaw from '../../public/data/corridors/lko-hjp.json';
 import { buildJourneyTimelineStations } from '../components/JourneyTimeline';
-import { computeCorridorJourneyTimeline } from './routeMath';
-import { searchAllCorridorTrains, searchCorridors } from '../data/corridors';
+import {
+  computeCorridorJourneyTimeline,
+  auditCorridorStationClearances,
+} from './routeMath';
+import {
+  searchAllCorridorTrains,
+  searchCorridors,
+} from '../data/corridors';
 import {
   clearRealTimetableCache,
   loadRealTimetable,
@@ -35,6 +60,7 @@ import {
   getLegDepartureStatus,
   parseIsoDateToWeekday,
   parseOriginDestinationQuery,
+  RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS,
   resolveCorridorJunctionHandoff,
   resolveCorridorStationFocus,
   resolveStationQueryCodes,
@@ -44,7 +70,9 @@ import {
   searchRealTrainsByQuery,
   searchTrainsBetweenStations,
   searchTrainsByQuery,
+  stitchFull12512CorridorDataset,
   stitchTbmSpeWithHybMasDataset,
+  stitchTvcnQlnWithTvcMasDataset,
 } from './trainSearch';
 
 const dataset = rawDataset as CorridorDataset;
@@ -1028,5 +1056,278 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       outsideCorridorMap: true,
       requestedCode: 'NYP',
     });
+  });
+
+  it('applies full Indian Railways schedule override for 12512 Rapti Sagar Express (TVCN 06:35, QLN 07:32/07:35, KYJ 08:18/08:20, MAS 23:05/23:35)', () => {
+    const stale12512: RealTrain = {
+      number: '12512',
+      name: 'Rapti Sagar Expres',
+      type: 'SF',
+      runningDays: [0, 2, 3],
+      stops: [
+        ['TVC', null, '05:30', 0, 0],
+        ['QLN', '06:30', '06:35', 56, 0],
+        ['KYJ', '07:10', '07:12', 94, 0],
+        ['MAS', '23:05', '23:25', 991, 0],
+        ['GKP', '15:10', null, 3251, 2],
+      ],
+    };
+
+    const res = searchRealTimetableRoutes([stale12512], 'Trivandrum', 'Chennai');
+    expect(res.directMatches).toHaveLength(1);
+    const m = res.directMatches[0]!;
+    expect(m.trainNumber).toBe('12512');
+    expect(m.name).toBe('Gorakhpur Rapti Sagar SF Express');
+    expect(m.fromCode).toBe('TVCN');
+    expect(m.departureTime).toBe('06:35');
+    expect(m.arrivalTime).toBe('23:05');
+
+    const qln = m.realStops.find((s) => s[0] === 'QLN')!;
+    const kyj = m.realStops.find((s) => s[0] === 'KYJ')!;
+    const mas = m.realStops.find((s) => s[0] === 'MAS')!;
+    const gkp = m.realStops.find((s) => s[0] === 'GKP')!;
+    expect(qln).toEqual(['QLN', '07:32', '07:35', 57.7, 0]);
+    expect(kyj).toEqual(['KYJ', '08:18', '08:20', 98.5, 0]);
+    expect(mas).toEqual(['MAS', '23:05', '23:35', 901.6, 0]);
+    expect(gkp).toEqual(['GKP', '15:15', null, 3241.7, 2]);
+    expect(resolveStationDisplayName('TVCN')).toBe('Thiruvananthapuram North');
+    expect(resolveStationDisplayName('ORAI')).toBe('Orai');
+  });
+
+  it('stitches #341 TVCN-QLN ahead of #30 TVC-MAS for 12512 Rapti Sagar Express with real 6-PF TVCN/QLN yards and leaves baseline TVC-MAS intact', () => {
+    const tvcMas = tvcMasRawDataset as CorridorDataset;
+    const tvcnQln = tvcnQlnRawDataset as CorridorDataset;
+
+    // Baseline #30 TVC-MAS remains untouched
+    expect(tvcMas.stations[0]!.code).toBe('TVC');
+    expect(tvcMas.corridor.totalDistanceKm).toBe(929);
+
+    const stitched = stitchTvcnQlnWithTvcMasDataset(tvcnQln, tvcMas);
+    expect(stitched.corridor.id).toBe('TVC-MAS');
+    expect(stitched.stations[0]!.code).toBe('TVCN');
+    expect(stitched.stations[0]!.platforms).toBe(6);
+    expect(stitched.stations[0]!.distanceKm).toBe(0);
+    expect(stitched.stations[1]!.code).toBe('QLN');
+    expect(stitched.stations[1]!.platforms).toBe(6);
+    expect(stitched.stations[1]!.distanceKm).toBe(57.7);
+    expect(stitched.stations[2]!.code).toBe('KYJ');
+    expect(stitched.stations[2]!.distanceKm).toBe(98.7);
+    expect(stitched.stations.some((s) => s.code === 'TVC')).toBe(false);
+    expect(stitched.corridor.totalDistanceKm).toBe(921.7);
+
+    // Strictly monotonic station chainage and worldY >= 0.04 without duplicate adjacent waypoints
+    for (let i = 1; i < stitched.stations.length; i++) {
+      expect(stitched.stations[i]!.distanceKm).toBeGreaterThan(
+        stitched.stations[i - 1]!.distanceKm
+      );
+    }
+    for (let i = 0; i < stitched.corridor.waypoints.length; i++) {
+      const wp = stitched.corridor.waypoints[i]!;
+      expect(wp.worldY).toBeGreaterThanOrEqual(0.04);
+      if (i > 0) {
+        const prev = stitched.corridor.waypoints[i - 1]!;
+        expect(Math.hypot(wp.lat - prev.lat, wp.lng - prev.lng)).toBeGreaterThan(1e-5);
+      }
+    }
+
+    // Align 12512 search match onto stitched TVCN -> QLN -> ... -> MAS corridor
+    const stale12512: RealTrain = {
+      number: '12512',
+      name: 'Rapti Sagar Express',
+      type: 'SF',
+      runningDays: [0, 2, 3],
+      stops: [
+        ['TVC', null, '05:30', 0, 0],
+        ['QLN', '06:30', '06:35', 56, 0],
+        ['MAS', '23:05', '23:25', 991, 0],
+        ['GKP', '15:10', null, 3251, 2],
+      ],
+    };
+    const res = searchRealTimetableRoutes([stale12512], 'TVCN', 'Chennai');
+    expect(res.directMatches).toHaveLength(1);
+    const match12512 = res.directMatches[0]!;
+    const realModel = buildRealTrainCorridorModel(
+      match12512,
+      stitched.corridor.totalDistanceKm
+    );
+    const overriddenModel = applyTrainModelTimetableOverride(realModel, stitched.stations);
+    const aligned = alignTrainModelToStitchedCorridor(
+      overriddenModel,
+      stitched.stations,
+      match12512.realStops
+    );
+    expect(aligned.stops[0]!.stationCode).toBe('TVCN');
+    expect(aligned.stops[0]!.distanceKm).toBe(0);
+    expect(aligned.stops.find((s) => s.stationCode === 'QLN')?.distanceKm).toBe(57.7);
+    expect(aligned.stops.find((s) => s.stationCode === 'MAS')?.distanceKm).toBe(921.7);
+
+    const tvcnFocus = resolveCorridorStationFocus('TVCN', stitched.stations, aligned.stops);
+    expect(tvcnFocus).toEqual({
+      focusStationCode: 'TVCN',
+      outsideCorridorMap: false,
+      requestedCode: 'TVCN',
+    });
+  });
+
+  it('unclamps post-MAS stop distances (GDR .. BST, KLD, GKP) for 12512 on stitched TVC-MAS so JourneyTimeline shows strictly increasing real-world km', () => {
+    const tvcMas = tvcMasRawDataset as CorridorDataset;
+    const tvcnQln = tvcnQlnRawDataset as CorridorDataset;
+    const stitched = stitchTvcnQlnWithTvcMasDataset(tvcnQln, tvcMas);
+
+    const stale12512: RealTrain = {
+      number: '12512',
+      name: 'Rapti Sagar Express',
+      type: 'SF',
+      runningDays: [0, 2, 3],
+      stops: [
+        ['TVC', null, '05:30', 0, 0],
+        ['QLN', '06:30', '06:35', 56, 0],
+        ['MAS', '23:05', '23:25', 991, 0],
+        ['GKP', '15:10', null, 3251, 2],
+      ],
+    };
+    const res = searchRealTimetableRoutes([stale12512], 'TVCN', 'Chennai');
+    const match12512 = res.directMatches[0]!;
+    const realModel = buildRealTrainCorridorModel(
+      match12512,
+      stitched.corridor.totalDistanceKm
+    );
+    const overriddenModel = applyTrainModelTimetableOverride(realModel, stitched.stations);
+    const aligned = alignTrainModelToStitchedCorridor(
+      overriddenModel,
+      stitched.stations,
+      match12512.realStops
+    );
+
+    const masIdx = aligned.stops.findIndex((s) => s.stationCode === 'MAS');
+    expect(masIdx).toBeGreaterThan(0);
+    expect(aligned.stops[masIdx]!.distanceKm).toBe(921.7);
+
+    // Every stop beyond MAS is strictly increasing and never repeats 921.7 km
+    for (let i = masIdx + 1; i < aligned.stops.length; i++) {
+      expect(aligned.stops[i]!.distanceKm).toBeGreaterThan(aligned.stops[i - 1]!.distanceKm);
+      expect(aligned.stops[i]!.distanceKm).toBeGreaterThan(921.7);
+    }
+
+    expect(aligned.stops.find((s) => s.stationCode === 'BST')?.distanceKm).toBe(3178.2);
+    expect(aligned.stops.find((s) => s.stationCode === 'KLD')?.distanceKm).toBe(3207.8);
+    expect(aligned.stops.find((s) => s.stationCode === 'GKP')?.distanceKm).toBe(3241.7);
+
+    // JourneyTimeline synthesis & ETA pipeline keeps post-MAS real-world distances unclamped
+    const timelineStations = buildJourneyTimelineStations(aligned, stitched.stations, true);
+    const etas = computeCorridorJourneyTimeline(aligned, timelineStations, 1000, 0, 1440);
+    const etaByCode = new Map(etas.map((e) => [e.stationCode, e]));
+    expect(etaByCode.get('MAS')?.distanceKm).toBe(921.7);
+    expect(etaByCode.get('BST')?.distanceKm).toBe(3178.2);
+    expect(etaByCode.get('KLD')?.distanceKm).toBe(3207.8);
+    expect(etaByCode.get('GKP')?.distanceKm).toBe(3241.7);
+
+    // Even when realStops tuple array is omitted, trailing stops remain strictly increasing past MAS
+    const alignedWithoutTuples = alignTrainModelToStitchedCorridor(overriddenModel, stitched.stations);
+    for (let i = masIdx + 1; i < alignedWithoutTuples.stops.length; i++) {
+      expect(alignedWithoutTuples.stops[i]!.distanceKm).toBeGreaterThan(
+        alignedWithoutTuples.stops[i - 1]!.distanceKm
+      );
+    }
+  });
+
+  it('stitches the full 21-segment 12512 corridor (TVCN -> OTP -> MAS -> NLR -> WL -> RDM -> BPQ -> NGP -> BPL -> VGLJ -> ORAI -> CNB -> GD -> GKP) with 54/59 real 3D stops, 5 waysides interpolated, and zero clearance errors', () => {
+    const datasetsById: Record<string, CorridorDataset> = {
+      'TVCN-QLN': tvcnQlnRawDataset as CorridorDataset,
+      'KYJ-QLN-TVC': kyjQlnTvcRaw as CorridorDataset,
+      'ERS-ALLP-KYJ': ersAllpKyjRaw as CorridorDataset,
+      'TCR-AWY-ERS': tcrAwyErsRaw as CorridorDataset,
+      'PGT-SRR-TCR': pgtSrrTcrRaw as CorridorDataset,
+      'WKI-OTP-PGT': wkiOtpPgtRaw as CorridorDataset,
+      'TVC-MAS': tvcMasRawDataset as CorridorDataset,
+      'MAS-GDR': masGdrRaw as CorridorDataset,
+      'GDR-OGL': gdrOglRawDataset as CorridorDataset,
+      'OGL-BZA': oglBzaRaw as CorridorDataset,
+      'HYB-VSKP': hybVskpRaw as CorridorDataset,
+      'KZJ-KMT-DKJ': kzjKmtDkjRaw as CorridorDataset,
+      'KZJ-RDM-SKZR': kzjRdmSkzrRaw as CorridorDataset,
+      'NGP-HYB': ngpHybRaw as CorridorDataset,
+      'WR-CD-BPQ': wrCdBpqRaw as CorridorDataset,
+      'BPL-BZU-NGP': bplBzuNgpRaw as CorridorDataset,
+      'BPL-BINA-VGLJ': bplBinaVgljRaw as CorridorDataset,
+      'VGLJ-ORAI-CNB': vgljOraiCnbRaw as CorridorDataset,
+      'CNB-LKO-BBK-GD': cnbLkoBbkGdRaw as CorridorDataset,
+      'LKO-HJP': lkoHjpRaw as CorridorDataset,
+    };
+    expect(Object.keys(datasetsById).sort()).toEqual(
+      [...RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS].sort()
+    );
+
+    const full = stitchFull12512CorridorDataset(
+      'TVC-MAS',
+      datasetsById,
+      datasetsById['TVC-MAS']
+    );
+    expect(full).not.toBeNull();
+    const stitched = full!;
+
+    expect(stitched.corridor.id).toBe('TVC-MAS');
+    expect(stitched.stations[0]!.code).toBe('TVCN');
+    expect(stitched.stations[stitched.stations.length - 1]!.code).toBe('GKP');
+    expect(stitched.corridor.totalDistanceKm).toBeGreaterThan(3200);
+    expect(stitched.corridor.totalDistanceKm).toBeLessThan(3320);
+
+    // Strictly monotonic station spacing >= 15 km and 0 clearance failures
+    for (let i = 1; i < stitched.stations.length; i++) {
+      const gapKm =
+        Math.round((stitched.stations[i]!.distanceKm - stitched.stations[i - 1]!.distanceKm) * 10) /
+        10;
+      expect(gapKm).toBeGreaterThanOrEqual(15);
+    }
+    const clearances = auditCorridorStationClearances(
+      stitched.stations,
+      stitched.corridor.totalDistanceKm
+    );
+    expect(clearances.filter((c) => !c.passed || c.overlapsNeighbor)).toHaveLength(0);
+
+    // MAS sits mid-corridor at ~901.7 km as an explicit START stub terminus (single Basin Bridge throat)
+    const stitchedMas = stitched.stations.find((s) => s.code === 'MAS')!;
+    expect(stitchedMas.isTerminus).toBe(true);
+    expect(stitchedMas.terminusEnd).toBe('START');
+    const masClearance = clearances.find((c) => c.stationCode === 'MAS')!;
+    expect(masClearance.passed).toBe(true);
+    expect(masClearance.hasValidThroat).toBe(true);
+
+    // All 54 3D stops + OTP present; 5 wayside stops remain safely interpolated without crowded 3D yards
+    const stationSet = new Set(stitched.stations.map((s) => s.code));
+    for (const code of ['TVCN', 'QLN', 'OTP', 'MAS', 'NLR', 'WL', 'RDM', 'BPQ', 'NGP', 'BPL', 'VGLJ', 'ORAI', 'CNB', 'BST', 'KLD', 'GKP']) {
+      expect(stationSet.has(code), `Missing 3D station ${code}`).toBe(true);
+    }
+    for (const wayside of ['HAD', 'AFK', 'IJK', 'ASH', 'BNZ']) {
+      expect(stationSet.has(wayside), `Crowded wayside ${wayside} should stay off-yard`).toBe(false);
+    }
+
+    // Both 12512 query and Chennai->Nellore OD query align all 59 stops monotonically onto stitched corridor
+    const full12512 = stitched.trains.find((t) => t.trainNumber === '12512')!;
+    expect(full12512).toBeDefined();
+    expect(full12512.stops).toHaveLength(59);
+    for (let i = 1; i < full12512.stops.length; i++) {
+      expect(full12512.stops[i]!.distanceKm).toBeGreaterThan(
+        full12512.stops[i - 1]!.distanceKm
+      );
+    }
+    expect(full12512.stops[full12512.stops.length - 1]!.stationCode).toBe('GKP');
+    expect(full12512.stops[full12512.stops.length - 1]!.distanceKm).toBe(
+      stitched.corridor.totalDistanceKm
+    );
+    expect(resolveStationDisplayName('OTP')).toBe('Ottappalam');
+
+    // Focusing NLR (from Chennai->Nellore) and OTP/GKP all hit directly with outsideCorridorMap: false
+    for (const directCode of ['TVCN', 'OTP', 'MAS', 'NLR', 'RDM', 'VGLJ', 'ORAI', 'BST', 'KLD', 'GKP']) {
+      expect(resolveCorridorStationFocus(directCode, stitched.stations, full12512.stops)).toEqual({
+        focusStationCode: directCode,
+        outsideCorridorMap: false,
+        requestedCode: directCode,
+      });
+    }
+    // Wayside HAD anchors safely to KYJ/AMPA rather than terminal jump
+    const hadFocus = resolveCorridorStationFocus('HAD', stitched.stations, full12512.stops);
+    expect(hadFocus.outsideCorridorMap).toBe(true);
+    expect(['KYJ', 'AMPA']).toContain(hadFocus.focusStationCode);
   });
 });

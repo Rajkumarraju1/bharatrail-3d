@@ -168,7 +168,7 @@ export function resolveLiveFeedStatusForTrain(params: {
 
   return {
     trainNumber: feedOverride.trainNumber || params.trainNumber,
-    stops: [],
+    stops: feedOverride.stops ?? [],
     journeyDate: '',
     delayMinutes: resolvedDelayMins,
     delayMins: resolvedDelayMins,
@@ -262,6 +262,40 @@ export function resolveActiveTelemetryLastUpdated(params: {
     params.fallbackAnchorIso ||
     STATIC_SCHEDULE_PING_ANCHOR_ISO
   );
+}
+
+/**
+ * Resolves the active 3D scene/fleet train so that whenever an active Search/real-train
+ * overlay matches a train present inside `sceneTrains` (e.g., stitched `12512` once its
+ * 21 segments finish loading), it promotes that train over any temporary proxy train (`20633`).
+ */
+export function resolvePreferredFleetActiveTrain<T extends Pick<Train, 'trainNumber'>>(
+  sceneTrains: readonly T[],
+  selectedTrainNumber: string | null | undefined,
+  overlayTrainNumber?: string | null | undefined
+): T | null {
+  if (sceneTrains.length === 0) return null;
+  if (overlayTrainNumber) {
+    const overlayNorm = normalizeTrainNumber(overlayTrainNumber);
+    const exactOverlayTrain = sceneTrains.find(
+      (t) => normalizeTrainNumber(t.trainNumber) === overlayNorm
+    );
+    if (exactOverlayTrain) {
+      return exactOverlayTrain;
+    }
+  }
+  if (selectedTrainNumber) {
+    const selectedNorm = normalizeTrainNumber(selectedTrainNumber);
+    const matched = sceneTrains.find(
+      (t) =>
+        t.trainNumber === selectedTrainNumber ||
+        normalizeTrainNumber(t.trainNumber) === selectedNorm
+    );
+    if (matched) {
+      return matched;
+    }
+  }
+  return sceneTrains[0] ?? null;
 }
 
 /**
@@ -728,19 +762,7 @@ export function reconcileTimelineStopsWithDelay(
   return timelineStops.map((eta, idx): StationEta => {
     const code = eta.stationCode.trim().toUpperCase();
     const sched = monotonicSched[idx];
-    const stopDelay = Math.max(
-      0,
-      Math.round(liveStopsByCode.get(code)?.delayMinutes ?? safeDelay)
-    );
-    const delayedArrMins =
-      sched?.arrMins !== null && sched?.arrMins !== undefined
-        ? sched.arrMins + stopDelay
-        : null;
-    const delayedDepMins =
-      sched?.depMins !== null && sched?.depMins !== undefined
-        ? sched.depMins + stopDelay
-        : null;
-    const delayedRefMins = delayedDepMins ?? delayedArrMins;
+    const liveStop = liveStopsByCode.get(code);
 
     let status = eta.status;
     if (liveAtStationIdx !== null && idx === liveAtStationIdx) {
@@ -753,17 +775,38 @@ export function reconcileTimelineStopsWithDelay(
           ? 'AT_STATION'
           : 'UPCOMING';
       }
-    } else if (
-      status === 'PASSED' &&
-      stopDelay > 0 &&
-      delayedRefMins !== null &&
-      delayedRefMins > normSim
-    ) {
-      status = Math.abs(currentKm - eta.distanceKm) <= 0.25 ? 'AT_STATION' : 'UPCOMING';
+    } else {
+      const checkDelay =
+        liveStop?.delayMinutes !== undefined ? Math.round(liveStop.delayMinutes) : safeDelay;
+      const checkRefMins = (sched?.depMins ?? sched?.arrMins ?? null);
+      if (
+        status === 'PASSED' &&
+        checkDelay > 0 &&
+        checkRefMins !== null &&
+        checkRefMins + checkDelay > normSim
+      ) {
+        status = Math.abs(currentKm - eta.distanceKm) <= 0.25 ? 'AT_STATION' : 'UPCOMING';
+      }
     }
 
-    const liveStop = liveStopsByCode.get(code);
-    const applyShift = stopDelay > 0 || status !== 'PASSED';
+    // Prefer per-stop observed/delay data when present; never back-apply downstream/current delay
+    // onto origin or already-passed stops that have no per-stop live offset.
+    const hasStopSpecificDelay = liveStop?.delayMinutes !== undefined;
+    const stopDelay = hasStopSpecificDelay
+      ? Math.round(liveStop!.delayMinutes!)
+      : status === 'PASSED'
+        ? 0
+        : safeDelay;
+    const delayedArrMins =
+      sched?.arrMins !== null && sched?.arrMins !== undefined
+        ? sched.arrMins + stopDelay
+        : null;
+    const delayedDepMins =
+      sched?.depMins !== null && sched?.depMins !== undefined
+        ? sched.depMins + stopDelay
+        : null;
+
+    const applyShift = hasStopSpecificDelay || (stopDelay > 0 && status !== 'PASSED') || status !== 'PASSED';
     const nextEstimatedArr =
       liveStop?.actualArr ??
       (eta.scheduledArr && applyShift && delayedArrMins !== null

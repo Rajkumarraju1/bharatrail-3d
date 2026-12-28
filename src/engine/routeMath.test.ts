@@ -3,7 +3,7 @@ import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import masCbeRaw from '../../public/data/corridors/mas-cbe.json';
 import { getTimelineDotVariant } from '../components/JourneyTimeline';
 import { getTrainConsistSpec } from '../scene/TrainFleet';
-import type { CorridorDataset } from '../types/railway';
+import type { CorridorDataset, Station } from '../types/railway';
 import {
   CORRIDOR_ARC_LENGTH_DIVISIONS,
   DEFAULT_TRACK_HALF_SPACING,
@@ -425,5 +425,42 @@ describe('rule-based station track layout and platform routing', () => {
       expect(audit.overlapsNeighbor).toBe(false);
       expect(audit.hasValidThroat).toBe(true);
     }
+  });
+
+  it('treats mid-corridor flagged MAS as a dead-end reversing terminus with single Basin Bridge throat while leaving unflagged through-stations unchanged', () => {
+    const stations: Station[] = [
+      { code: 'AJJ', name: 'Arakkonam Jn', distanceKm: 832.7, isJunction: true, platforms: 6 },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 901.7,
+        isJunction: true,
+        platforms: 12,
+        isTerminus: true,
+        terminusEnd: 'START',
+      },
+      { code: 'ENR', name: 'Ennore', distanceKm: 921.7, isJunction: false, platforms: 2 },
+    ];
+    const masLayout = computeStationTrackLayout(stations[1]!, 3258.7, stations);
+    expect(masLayout.terminusEnd).toBe('START');
+    expect(masLayout.entryStartKm).toBe(901.7);
+    expect(masLayout.entryEndKm).toBe(901.7);
+    expect(masLayout.exitStartKm).toBeGreaterThan(905);
+    expect(masLayout.exitEndKm).toBeGreaterThan(masLayout.exitStartKm);
+    expect(masLayout.platformTracks).toHaveLength(12);
+
+    const midAudits = auditCorridorStationClearances(stations, 3258.7);
+    expect(midAudits.every((a) => a.passed && a.hasValidThroat && !a.overlapsNeighbor)).toBe(true);
+
+    // Same coordinates without isTerminus/terminusEnd retain standard double-ended through-station throats
+    const throughMas: Station[] = [
+      stations[0]!,
+      { code: 'MAS', name: 'MGR Chennai Central', distanceKm: 901.7, isJunction: true, platforms: 12 },
+      stations[2]!,
+    ];
+    const throughLayout = computeStationTrackLayout(throughMas[1]!, 3258.7, throughMas);
+    expect(throughLayout.terminusEnd).toBeUndefined();
+    expect(throughLayout.entryEndKm).toBeGreaterThan(throughLayout.entryStartKm);
+    expect(throughLayout.exitEndKm).toBeGreaterThan(throughLayout.exitStartKm);
   });
 });

@@ -338,6 +338,8 @@ import wrCdBpqRaw from '../../public/data/corridors/wr-cd-bpq.json';
 import ynkKolarBwtRaw from '../../public/data/corridors/ynk-kolar-bwt.json';
 import ynkSspHupRaw from '../../public/data/corridors/ynk-ssp-hup.json';
 import tbmSpeRaw from '../../public/data/corridors/tbm-spe.json';
+import tvcnQlnRaw from '../../public/data/corridors/tvcn-qln.json';
+import wkiOtpPgtRaw from '../../public/data/corridors/wki-otp-pgt.json';
 import yprVsgRaw from '../../public/data/corridors/ypr-vsg.json';
 import {
   getProjectedIndiaStates,
@@ -730,9 +732,11 @@ const ghyMend = ghyMendRaw as CorridorDataset;
 const sclBhrb = sclBhrbRaw as CorridorDataset;
 const yprVsg = yprVsgRaw as CorridorDataset;
 const tbmSpe = tbmSpeRaw as CorridorDataset;
+const tvcnQln = tvcnQlnRaw as CorridorDataset;
+const wkiOtpPgt = wkiOtpPgtRaw as CorridorDataset;
 describe('multi-corridor registry and compatibility', () => {
-  it('registers all 340 corridors (SBC-MAS through TBM-SPE) cleanly and resolves cache without automatic bulk API calls', () => {
-    expect(CORRIDOR_REGISTRY.length).toBeGreaterThanOrEqual(340);
+  it('registers all 342 corridors (SBC-MAS through WKI-OTP-PGT) cleanly and resolves cache without automatic bulk API calls', () => {
+    expect(CORRIDOR_REGISTRY.length).toBeGreaterThanOrEqual(342);
     expect(CORRIDOR_REGISTRY.map((c) => c.id)).toEqual(
       expect.arrayContaining([
         'SBC-MAS',
@@ -1075,6 +1079,8 @@ describe('multi-corridor registry and compatibility', () => {
         'SCL-BHRB',
         'YPR-VSG',
         'TBM-SPE',
+        'TVCN-QLN',
+        'WKI-OTP-PGT',
       ])
     );
     expect(getCorridorRegistryEntry(DEFAULT_CORRIDOR_ID).dataUrl).toBe(
@@ -2097,6 +2103,12 @@ describe('multi-corridor registry and compatibility', () => {
     expect(getCorridorRegistryEntry('TBM-SPE').dataUrl).toBe(
       '/data/corridors/tbm-spe.json'
     );
+    expect(getCorridorRegistryEntry('TVCN-QLN').dataUrl).toBe(
+      '/data/corridors/tvcn-qln.json'
+    );
+    expect(getCorridorRegistryEntry('WKI-OTP-PGT').dataUrl).toBe(
+      '/data/corridors/wki-otp-pgt.json'
+    );
     expect(getCorridorRegistryEntry('UNKNOWN-CORRIDOR').id).toBe(DEFAULT_CORRIDOR_ID);
 
     const fetchSpy = vi.fn();
@@ -2442,6 +2454,8 @@ describe('multi-corridor registry and compatibility', () => {
         'SCL-BHRB',
         'YPR-VSG',
         'TBM-SPE',
+        'TVCN-QLN',
+        'WKI-OTP-PGT',
       ]) {
         const cached = getCachedCorridorStatus(id, Date.now(), null);
         expect(cached.source).toBe('SIMULATION');
@@ -2453,10 +2467,11 @@ describe('multi-corridor registry and compatibility', () => {
     }
   });
 
-  it('builds finite splines and matching geo projections across all 339 registered corridors', () => {
-    for (const dataset of [sbcMas, masCbe, sbcHyb, hybMas, sbcMys, masMdu, cbeTvc, sbcUbl, hybVskp, masVskp, hybPune, sbcCsmt, csmtAdi, masCsmt, sbcErs, csmtHwh, sbcVskp, hwhNdls, ndlsCsmt, masNdls, ndlsSbc, hwhMas, csmtSbc, puneNdls, sbcHwh, adiMas, hwhPune, maoMaq, ghyNdls, tvcMas, hwhPuri, jbpNdls, bplIndb, jpAdi, lkoNdls, pnqSur, sbcPnq, adiUdz, rncHwh, ndlsAsr, pnbeHwh, bzaSc, ngpHyb, lkoHjp, ndlsJat, ndlsDdn, bplNgp, ghyAgtl, ghyNhln, cdgKlk, hwhGhy, bbsVskp, jpJu, cdgAsr, asrJat, vskpBza, sbcMdu, rncPnbe, indbAdi, csmtPune, masMys, bplJbp, adiRjt, rjtBvc, rjtBhuj, gimbPnu, pnuAii, udzAii, aiiJp, jpBki, bknJsm, jsmJu, juBme, bmeGimb, gimbAdi, adiBrc, brcSt, stBct, puneKlbg, klbgGtl, gtlUbl, ublBgm, bgmMrj, mrjPune, puneSur, surGtl, ublVsg, maoRn, rnPnvl, maqClt, cltSrr, pnvlCsmt, pgtCbe, cbeEd, edSa, saKpd, kpdMas, saTpj, tpjMdu, masGdr, gdrRu, ruTptyKpd, gdrOgl, oglBza, bzaRjy, rjyVskp, vskpVzmChe, bzaGntNdkd, ruHxGtl, gtlDmmAtp, gtlDhneKrnt, gntNdlDhne, dmmPak, kpdJtjSa, saEdCbe, msVm, vmVriTpj, mduTen, edKrrTpj, vmMvTj, tpjTjTvrKik, tpjKkdiMnmRmm, mejTn, cbePtjPgt, saKrrDg, cbePoyPlniDg, vptSvksSct, scKzjWl, kzjRdmSkzr, kzjKmtDkj, scNzbBmo, pdplKrmrNzb, scVkbTdu, hybMbnrGwd, dkjBdcrMgu, scNldaMrg, sbcTkAsk, sbcYnkHup, sbcRmgmMys, smvbBwtKjm, sbcHsrHsra, ynkKolarBwt, ynkSspHup, maqCanClt, cltTirSrr, pgtSrrTcr, tcrAwyErs, ersKtymKyj, ersAllpKyj, kyjQlnTvc, qlnPuuSct, srrNil, tvcNcjCape, tenNcj, tenTcn, askDvgUbl, ublBgmMrj, ublGdgBay, gdgBgkBjp, wadiKlbgBdr, rcYgWadi, rrbBdvtSmet, mysHasMajn, majnUdKawr, kawrMaoVsg, maoThvmSwv, vsgQlmClr, swvRnChi, chiRohaPnvl, csmtKynPune, kynNkMmrBsl, puneMrjKop, puneDdSur, bslAkBdNgp, mmrAwbNed, wrCdBpq, pnvlStBrc, brcAnndAdi, adiMshPnu, adiSunrRjt, rjtHapaJamOkha, rjtJndVrl, sunrBvcGuv, adiGimbBhuj, brcGdaDhd, pnuAbrAii, aiiJpBki, mjJuJsm, aiiCorUdz, corKotaSwm, luniBme, juMtdBkn, bknLghSgnr, jpBdiAwrRe, kotaNadBpl, nadRtmIndb, bplRkmpEt, etPpiJbp, bplBinaVglj, binaSgoKte, vgljDbaGwl, kteStaRewa, jbpBtcG, gRigBsp, bspKrba, bspRigJsg, durgDrzKrdl, rMsmdTig, durgG, bspAprAbkp, aprSgrl, rDbec, jsgRou, jsgSbpTlhd, tlhdCtcBbsKur, kurPuri, kurBamPsa, tigBlgrSbp, tigRgdaKrpuJdb, ctcBhcBls, ctcPrdp, blsKgpHwh, kgpMdnAdra, hwhBwnAsn, sdahRhaLgl, sdahBrpCg, bwnRphMldt, mldtNjp, njpSgujApdj, njpCobApdj, asnJsmeKiulPnbe, pnbeDnrBxrDdu, kiulGayaDdu, kiulBjuSpjMfp, spjDbgJyg, mfpBthRxl, bjuKggKir, kiulJmpBgp, spjShcPrna, asnDhnGmo, gmoBkscRou, kgpTataCkp, gayaKqrDhn, brkaRncHte, dosGhdDtoBrka, jsmeDumkRph, tataCniAdra, bkscMhqDhn, dduMzpPryj, pryjCnbAgc, agcMtjKsv, dduBsbLko, bsbAycGdGkp, cnbLkoBbkGd, lkoBeMbGzb, vgljOraiCnb, gkpMauBsb, mbLrjHwDdn, hwYnrk, mbHdwKgm, beLkuKgm, lkuTpu, mbKpvRmr, lrjSre, bprPbeTpu, kpvBlqr, klkSml, ptkKgraBjpl, umbCdgKlk, umbRparNldm, nldmUhlDlpc, cdgRparUhl, ptkNrmJmkr, rparAnsbNldm, klkDmpSol, umbLdhJucAsr, jrcPtkc, asrPtk, umbPtaBti, ldhDuiJhl, ldhFzr, btiFzr, jucFzr, btiAbsSgnr, ndlsPnpUmb, kkdeJhl, rokJindNrw, reBnwHsrSsa, rokBnwRe, hsrSsaSgnr, ndlsFdbPwl, ggnReNnl, pnpJindHsr, ptkcKthuJatSvdk, jatBdddMctm, mctmSvdk, bhlQazgAnhSina, sinaBdgmSprBrml, bhlSinaBrml, jatSmbxKthu, ptkKthuJat, svdkJatPtkc, juMjAbrAdi, bknJuBme, sgnrLghBkn, jpAiiUdz, jpSwmKota, aiiRtm, reAwrJp, sikrJjnLhu, juPokJsm, adiRjtJamOkha, rjtJlrVrl, rjtPbr, adiBvc, adiBrcStVapi, udnNdbBsl, gimbBhuj, adiMshGimb, brcGdaRtm, rtmUjnIndb, ujnGuna, indbDwxBpl, bplEtJbp, jbpKteSgrl, kteDmoBina, gwlBix, indbKnwAk, bplBzuNgp, njpNbqGhy, ghyLmgTskDbrg, ghyRnyNbq, lmgBpbScl, bpbDmrAgtl, rnyRpanNhln, lmgDmvMjn, ghyMend, sclBhrb, yprVsg, tbmSpe]) {
+  it('builds finite splines and matching geo projections across all 342 registered corridors', () => {
+    for (const dataset of [sbcMas, masCbe, sbcHyb, hybMas, sbcMys, masMdu, cbeTvc, sbcUbl, hybVskp, masVskp, hybPune, sbcCsmt, csmtAdi, masCsmt, sbcErs, csmtHwh, sbcVskp, hwhNdls, ndlsCsmt, masNdls, ndlsSbc, hwhMas, csmtSbc, puneNdls, sbcHwh, adiMas, hwhPune, maoMaq, ghyNdls, tvcMas, hwhPuri, jbpNdls, bplIndb, jpAdi, lkoNdls, pnqSur, sbcPnq, adiUdz, rncHwh, ndlsAsr, pnbeHwh, bzaSc, ngpHyb, lkoHjp, ndlsJat, ndlsDdn, bplNgp, ghyAgtl, ghyNhln, cdgKlk, hwhGhy, bbsVskp, jpJu, cdgAsr, asrJat, vskpBza, sbcMdu, rncPnbe, indbAdi, csmtPune, masMys, bplJbp, adiRjt, rjtBvc, rjtBhuj, gimbPnu, pnuAii, udzAii, aiiJp, jpBki, bknJsm, jsmJu, juBme, bmeGimb, gimbAdi, adiBrc, brcSt, stBct, puneKlbg, klbgGtl, gtlUbl, ublBgm, bgmMrj, mrjPune, puneSur, surGtl, ublVsg, maoRn, rnPnvl, maqClt, cltSrr, pnvlCsmt, pgtCbe, cbeEd, edSa, saKpd, kpdMas, saTpj, tpjMdu, masGdr, gdrRu, ruTptyKpd, gdrOgl, oglBza, bzaRjy, rjyVskp, vskpVzmChe, bzaGntNdkd, ruHxGtl, gtlDmmAtp, gtlDhneKrnt, gntNdlDhne, dmmPak, kpdJtjSa, saEdCbe, msVm, vmVriTpj, mduTen, edKrrTpj, vmMvTj, tpjTjTvrKik, tpjKkdiMnmRmm, mejTn, cbePtjPgt, saKrrDg, cbePoyPlniDg, vptSvksSct, scKzjWl, kzjRdmSkzr, kzjKmtDkj, scNzbBmo, pdplKrmrNzb, scVkbTdu, hybMbnrGwd, dkjBdcrMgu, scNldaMrg, sbcTkAsk, sbcYnkHup, sbcRmgmMys, smvbBwtKjm, sbcHsrHsra, ynkKolarBwt, ynkSspHup, maqCanClt, cltTirSrr, pgtSrrTcr, tcrAwyErs, ersKtymKyj, ersAllpKyj, kyjQlnTvc, qlnPuuSct, srrNil, tvcNcjCape, tenNcj, tenTcn, askDvgUbl, ublBgmMrj, ublGdgBay, gdgBgkBjp, wadiKlbgBdr, rcYgWadi, rrbBdvtSmet, mysHasMajn, majnUdKawr, kawrMaoVsg, maoThvmSwv, vsgQlmClr, swvRnChi, chiRohaPnvl, csmtKynPune, kynNkMmrBsl, puneMrjKop, puneDdSur, bslAkBdNgp, mmrAwbNed, wrCdBpq, pnvlStBrc, brcAnndAdi, adiMshPnu, adiSunrRjt, rjtHapaJamOkha, rjtJndVrl, sunrBvcGuv, adiGimbBhuj, brcGdaDhd, pnuAbrAii, aiiJpBki, mjJuJsm, aiiCorUdz, corKotaSwm, luniBme, juMtdBkn, bknLghSgnr, jpBdiAwrRe, kotaNadBpl, nadRtmIndb, bplRkmpEt, etPpiJbp, bplBinaVglj, binaSgoKte, vgljDbaGwl, kteStaRewa, jbpBtcG, gRigBsp, bspKrba, bspRigJsg, durgDrzKrdl, rMsmdTig, durgG, bspAprAbkp, aprSgrl, rDbec, jsgRou, jsgSbpTlhd, tlhdCtcBbsKur, kurPuri, kurBamPsa, tigBlgrSbp, tigRgdaKrpuJdb, ctcBhcBls, ctcPrdp, blsKgpHwh, kgpMdnAdra, hwhBwnAsn, sdahRhaLgl, sdahBrpCg, bwnRphMldt, mldtNjp, njpSgujApdj, njpCobApdj, asnJsmeKiulPnbe, pnbeDnrBxrDdu, kiulGayaDdu, kiulBjuSpjMfp, spjDbgJyg, mfpBthRxl, bjuKggKir, kiulJmpBgp, spjShcPrna, asnDhnGmo, gmoBkscRou, kgpTataCkp, gayaKqrDhn, brkaRncHte, dosGhdDtoBrka, jsmeDumkRph, tataCniAdra, bkscMhqDhn, dduMzpPryj, pryjCnbAgc, agcMtjKsv, dduBsbLko, bsbAycGdGkp, cnbLkoBbkGd, lkoBeMbGzb, vgljOraiCnb, gkpMauBsb, mbLrjHwDdn, hwYnrk, mbHdwKgm, beLkuKgm, lkuTpu, mbKpvRmr, lrjSre, bprPbeTpu, kpvBlqr, klkSml, ptkKgraBjpl, umbCdgKlk, umbRparNldm, nldmUhlDlpc, cdgRparUhl, ptkNrmJmkr, rparAnsbNldm, klkDmpSol, umbLdhJucAsr, jrcPtkc, asrPtk, umbPtaBti, ldhDuiJhl, ldhFzr, btiFzr, jucFzr, btiAbsSgnr, ndlsPnpUmb, kkdeJhl, rokJindNrw, reBnwHsrSsa, rokBnwRe, hsrSsaSgnr, ndlsFdbPwl, ggnReNnl, pnpJindHsr, ptkcKthuJatSvdk, jatBdddMctm, mctmSvdk, bhlQazgAnhSina, sinaBdgmSprBrml, bhlSinaBrml, jatSmbxKthu, ptkKthuJat, svdkJatPtkc, juMjAbrAdi, bknJuBme, sgnrLghBkn, jpAiiUdz, jpSwmKota, aiiRtm, reAwrJp, sikrJjnLhu, juPokJsm, adiRjtJamOkha, rjtJlrVrl, rjtPbr, adiBvc, adiBrcStVapi, udnNdbBsl, gimbBhuj, adiMshGimb, brcGdaRtm, rtmUjnIndb, ujnGuna, indbDwxBpl, bplEtJbp, jbpKteSgrl, kteDmoBina, gwlBix, indbKnwAk, bplBzuNgp, njpNbqGhy, ghyLmgTskDbrg, ghyRnyNbq, lmgBpbScl, bpbDmrAgtl, rnyRpanNhln, lmgDmvMjn, ghyMend, sclBhrb, yprVsg, tbmSpe, tvcnQln, wkiOtpPgt]) {
       expect(dataset.corridor.waypoints.length).toBeGreaterThanOrEqual(10);
-      const minStationCount = dataset.corridor.totalDistanceKm < 160 ? 3 : 9;
+      const minStationCount =
+        dataset.corridor.id === 'TVCN-QLN' ? 2 : dataset.corridor.totalDistanceKm < 160 ? 3 : 9;
       expect(dataset.stations.length).toBeGreaterThanOrEqual(minStationCount);
       expect(dataset.trains.length).toBeGreaterThanOrEqual(4);
 
@@ -5014,9 +5029,15 @@ describe('multi-corridor registry and compatibility', () => {
       }
     }
 
-    expect(CORRIDOR_TRAIN_INDEX.length).toBeGreaterThanOrEqual(2034);
+    expect(CORRIDOR_TRAIN_INDEX.length).toBeGreaterThanOrEqual(2052);
 
     // Cross-corridor direct train number lookup
+    expect(resolveCorridorForTrainNumber('66605', 'SBC-MAS')?.corridorId).toBe('WKI-OTP-PGT');
+    expect(resolveCorridorForTrainNumber('56601', 'SBC-MAS')?.corridorId).toBe('WKI-OTP-PGT');
+    expect(resolveCorridorForTrainNumber('56606', 'SBC-MAS')?.corridorId).toBe('WKI-OTP-PGT');
+    expect(resolveCorridorForTrainNumber('20629', 'SBC-MAS')?.corridorId).toBe('TVCN-QLN');
+    expect(resolveCorridorForTrainNumber('16355', 'SBC-MAS')?.corridorId).toBe('TVCN-QLN');
+    expect(resolveCorridorForTrainNumber('22646', 'SBC-MAS')?.corridorId).toBe('TVCN-QLN');
     expect(resolveCorridorForTrainNumber('26655', 'SBC-MAS')?.corridorId).toBe('YPR-VSG');
     expect(resolveCorridorForTrainNumber('17313', 'SBC-MAS')?.corridorId).toBe('YPR-VSG');
     expect(resolveCorridorForTrainNumber('17314', 'SBC-MAS')?.corridorId).toBe('YPR-VSG');
@@ -58345,6 +58366,189 @@ describe('multi-corridor registry and compatibility', () => {
     for (const station of tbmSpe.stations) {
       const usedPlatforms = new Set<number>();
       for (const train of tbmSpe.trains) {
+        const pf = platformMap[train.trainNumber]?.[station.code];
+        if (pf === undefined) continue;
+        expect(
+          usedPlatforms.has(pf),
+          `${station.code} duplicate PF ${pf} for ${train.trainNumber}`
+        ).toBe(false);
+        usedPlatforms.add(pf);
+      }
+    }
+  });
+
+  it('validates TVCN-QLN (Route #341) TVCN (6 PF) -> QLN (6 PF) connector corridor aligned with tvc-mas/kyj-qln-tvc, mainland coast containment, minY >= 0.04, smooth throats, clearances, and 00:45 IST fleet', () => {
+    const deduped = dedupeStationsByCode(tvcnQln.stations);
+    expect(deduped).toHaveLength(2);
+    expect(deduped.map((s) => s.code)).toEqual(['TVCN', 'QLN']);
+
+    expect(tvcnQln.stations[0]!.platforms).toBe(6);
+    expect(tvcnQln.stations[0]!.distanceKm).toBe(0);
+    expect(tvcnQln.stations[1]!.platforms).toBe(6);
+    expect(tvcnQln.stations[1]!.distanceKm).toBe(57.7);
+
+    const refQln = tvcMas.stations.find((s) => s.code === 'QLN')!;
+    const currQln = tvcnQln.stations.find((s) => s.code === 'QLN')!;
+    expect(currQln.lat).toBe(refQln.lat);
+    expect(currQln.lng).toBe(refQln.lng);
+
+    for (const wp of tvcnQln.corridor.waypoints) {
+      expect(
+        isLatLngInsideIndiaMainland(wp.lat, wp.lng),
+        `TVCN-QLN waypoint (${wp.lat}, ${wp.lng}) fell outside INDIA_MAINLAND_COAST`
+      ).toBe(true);
+      expect(wp.worldY).toBeGreaterThanOrEqual(0.04);
+    }
+
+    const wps = tvcnQln.corridor.waypoints;
+    for (let i = 1; i < wps.length - 1; i++) {
+      const a = wps[i - 1]!;
+      const b = wps[i]!;
+      const c = wps[i + 1]!;
+      const v1x = b.worldX - a.worldX;
+      const v1z = b.worldZ - a.worldZ;
+      const v2x = c.worldX - b.worldX;
+      const v2z = c.worldZ - b.worldZ;
+      const dot = (v1x * v2x + v1z * v2z) / (Math.hypot(v1x, v1z) * Math.hypot(v2x, v2z));
+      const deltaDeg = (Math.acos(Math.max(-1, Math.min(1, dot))) * 180) / Math.PI;
+      expect(deltaDeg, `Sharp kink ${deltaDeg.toFixed(2)} deg at wp[${i}]`).toBeLessThan(20);
+    }
+
+    const audits = auditCorridorStationClearances(
+      tvcnQln.stations,
+      tvcnQln.corridor.totalDistanceKm
+    );
+    for (const audit of audits) {
+      expect(audit.passed, `${audit.stationCode} failed clearance`).toBe(true);
+      expect(audit.overlapsNeighbor).toBe(false);
+      expect(audit.hasValidThroat).toBe(true);
+    }
+
+    const throatMetrics = auditStationThroatSmoothness(
+      tvcnQln.stations,
+      tvcnQln.corridor.totalDistanceKm
+    );
+    for (const metric of throatMetrics) {
+      expect(metric.maxLadderAngleDeg).toBeLessThanOrEqual(12.5);
+      expect(metric.maxCrossoverAngleDeg).toBeLessThanOrEqual(11);
+    }
+
+    const nightSim = createSimulationState(tvcnQln, '2026-12-20T19:15:00.000Z');
+    const nightSnapshot = computeFleetTelemetry(
+      tvcnQln,
+      nightSim,
+      '2026-12-20T19:15:00.000Z'
+    );
+    const summary = summarizeFleetActivity(
+      tvcnQln.trains,
+      nightSnapshot.telemetryByTrain,
+      getCorridorClockMinutes(nightSim)
+    );
+    expect(summary.totalTrains).toBe(6);
+    expect(summary.runningCount).toBeGreaterThanOrEqual(4);
+
+    const platformMap = resolveCorridorPlatformAssignments(
+      tvcnQln.stations,
+      tvcnQln.trains,
+      nightSnapshot.telemetryByTrain
+    );
+    for (const station of tvcnQln.stations) {
+      const usedPlatforms = new Set<number>();
+      for (const train of tvcnQln.trains) {
+        const pf = platformMap[train.trainNumber]?.[station.code];
+        if (pf === undefined) continue;
+        expect(
+          usedPlatforms.has(pf),
+          `${station.code} duplicate PF ${pf} for ${train.trainNumber}`
+        ).toBe(false);
+        usedPlatforms.add(pf);
+      }
+    }
+  });
+
+  it('validates WKI-OTP-PGT (Route #342) WKI (2 PF) -> OTP (3 PF) -> PGT (5 PF) connector corridor aligned with pgt-srr-tcr and tvc-mas, >= 15 km spacing, mainland coast containment, minY >= 0.04, smooth throats, clearances, and 00:45 IST fleet', () => {
+    const deduped = dedupeStationsByCode(wkiOtpPgt.stations);
+    expect(deduped).toHaveLength(3);
+    expect(deduped.map((s) => s.code)).toEqual(['WKI', 'OTP', 'PGT']);
+    expect(wkiOtpPgt.stations[0]!.platforms).toBe(2);
+    expect(wkiOtpPgt.stations[1]!.platforms).toBe(3);
+    expect(wkiOtpPgt.stations[2]!.platforms).toBe(5);
+    expect(wkiOtpPgt.stations[1]!.distanceKm - wkiOtpPgt.stations[0]!.distanceKm).toBeGreaterThanOrEqual(15);
+    expect(wkiOtpPgt.stations[2]!.distanceKm - wkiOtpPgt.stations[1]!.distanceKm).toBeGreaterThanOrEqual(15);
+
+    const refWki = pgtSrrTcr.stations.find((s) => s.code === 'WKI')!;
+    const currWki = wkiOtpPgt.stations.find((s) => s.code === 'WKI')!;
+    expect(currWki.lat).toBe(refWki.lat);
+    expect(currWki.lng).toBe(refWki.lng);
+
+    const refPgt = tvcMas.stations.find((s) => s.code === 'PGT')!;
+    const currPgt = wkiOtpPgt.stations.find((s) => s.code === 'PGT')!;
+    expect(currPgt.lat).toBe(refPgt.lat);
+    expect(currPgt.lng).toBe(refPgt.lng);
+
+    for (const wp of wkiOtpPgt.corridor.waypoints) {
+      expect(
+        isLatLngInsideIndiaMainland(wp.lat, wp.lng),
+        `WKI-OTP-PGT waypoint (${wp.lat}, ${wp.lng}) fell outside INDIA_MAINLAND_COAST`
+      ).toBe(true);
+      expect(wp.worldY).toBeGreaterThanOrEqual(0.04);
+    }
+
+    const wps = wkiOtpPgt.corridor.waypoints;
+    for (let i = 1; i < wps.length - 1; i++) {
+      const a = wps[i - 1]!;
+      const b = wps[i]!;
+      const c = wps[i + 1]!;
+      const v1x = b.worldX - a.worldX;
+      const v1z = b.worldZ - a.worldZ;
+      const v2x = c.worldX - b.worldX;
+      const v2z = c.worldZ - b.worldZ;
+      const dot = (v1x * v2x + v1z * v2z) / (Math.hypot(v1x, v1z) * Math.hypot(v2x, v2z));
+      const deltaDeg = (Math.acos(Math.max(-1, Math.min(1, dot))) * 180) / Math.PI;
+      expect(deltaDeg, `Sharp kink ${deltaDeg.toFixed(2)} deg at wp[${i}]`).toBeLessThan(20);
+    }
+
+    const audits = auditCorridorStationClearances(
+      wkiOtpPgt.stations,
+      wkiOtpPgt.corridor.totalDistanceKm
+    );
+    for (const audit of audits) {
+      expect(audit.passed, `${audit.stationCode} failed clearance`).toBe(true);
+      expect(audit.overlapsNeighbor).toBe(false);
+      expect(audit.hasValidThroat).toBe(true);
+    }
+
+    const throatMetrics = auditStationThroatSmoothness(
+      wkiOtpPgt.stations,
+      wkiOtpPgt.corridor.totalDistanceKm
+    );
+    for (const metric of throatMetrics) {
+      expect(metric.maxLadderAngleDeg).toBeLessThanOrEqual(12.5);
+      expect(metric.maxCrossoverAngleDeg).toBeLessThanOrEqual(11);
+    }
+
+    const nightSim = createSimulationState(wkiOtpPgt, '2026-12-20T19:15:00.000Z');
+    const nightSnapshot = computeFleetTelemetry(
+      wkiOtpPgt,
+      nightSim,
+      '2026-12-20T19:15:00.000Z'
+    );
+    const summary = summarizeFleetActivity(
+      wkiOtpPgt.trains,
+      nightSnapshot.telemetryByTrain,
+      getCorridorClockMinutes(nightSim)
+    );
+    expect(summary.totalTrains).toBe(6);
+    expect(summary.runningCount).toBeGreaterThanOrEqual(4);
+
+    const platformMap = resolveCorridorPlatformAssignments(
+      wkiOtpPgt.stations,
+      wkiOtpPgt.trains,
+      nightSnapshot.telemetryByTrain
+    );
+    for (const station of wkiOtpPgt.stations) {
+      const usedPlatforms = new Set<number>();
+      for (const train of wkiOtpPgt.trains) {
         const pf = platformMap[train.trainNumber]?.[station.code];
         if (pf === undefined) continue;
         expect(

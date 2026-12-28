@@ -43,6 +43,74 @@ export const TIMETABLE_OVERRIDES: Readonly<Record<string, TimetableOverrideRule>
     downstreamKmOffset: 32,
     note: 'Extended origin from MAS to Tambaram (TBM) via Chennai Egmore (MS) & Chennai Beach (MSB)',
   },
+  '12512': {
+    trainNumber: '12512',
+    name: 'Gorakhpur Rapti Sagar SF Express',
+    runningDays: [0, 2, 3],
+    replacesStationCodes: ['JHS', 'LJN'],
+    fullStops: [
+      ['TVCN', null, '06:35', 0, 0],
+      ['QLN', '07:32', '07:35', 57.7, 0],
+      ['KYJ', '08:18', '08:20', 98.5, 0],
+      ['HAD', '08:34', '08:35', 111.4, 0],
+      ['AMPA', '08:50', '08:51', 129.7, 0],
+      ['ALLP', '09:02', '09:05', 141.9, 0],
+      ['SRTL', '09:24', '09:25', 165.7, 0],
+      ['ERS', '10:30', '10:35', 199.1, 0],
+      ['AWY', '11:05', '11:07', 218.7, 0],
+      ['AFK', '11:17', '11:18', 227.8, 0],
+      ['CKI', '11:33', '11:34', 243.3, 0],
+      ['IJK', '11:44', '11:45', 249.4, 0],
+      ['TCR', '12:15', '12:18', 273.3, 0],
+      ['WKI', '12:38', '12:39', 290.1, 0],
+      ['OTP', '13:19', '13:20', 319.8, 0],
+      ['PGT', '13:45', '13:50', 351.1, 0],
+      ['CBE', '15:20', '15:25', 405.8, 0],
+      ['TUP', '16:05', '16:10', 456.4, 0],
+      ['ED', '16:55', '17:05', 506.6, 0],
+      ['SA', '17:55', '18:00', 566.9, 0],
+      ['JTJ', '19:43', '19:45', 687.6, 0],
+      ['KPD', '20:50', '20:55', 771.8, 0],
+      ['MAS', '23:05', '23:35', 901.6, 0],
+      ['GDR', '01:13', '01:15', 1039.4, 1],
+      ['NLR', '01:44', '01:45', 1077.9, 1],
+      ['OGL', '03:19', '03:20', 1194.7, 1],
+      ['CLX', '04:04', '04:05', 1244.1, 1],
+      ['BZA', '05:35', '05:45', 1333.2, 1],
+      ['KMT', '07:19', '07:20', 1435, 1],
+      ['WL', '08:48', '08:50', 1542.6, 1],
+      ['RDM', '10:09', '10:10', 1644, 1],
+      ['MCI', '10:29', '10:30', 1657.8, 1],
+      ['BPA', '10:49', '10:50', 1677.5, 1],
+      ['SKZR', '11:29', '11:30', 1716.2, 1],
+      ['BPQ', '12:40', '12:45', 1786.1, 1],
+      ['CD', '13:00', '13:02', 1799.8, 1],
+      ['HGT', '14:13', '14:15', 1885.3, 1],
+      ['SEGM', '14:58', '15:00', 1918.4, 1],
+      ['NGP', '16:30', '16:35', 1994.7, 1],
+      ['PAR', '17:53', '17:55', 2099.2, 1],
+      ['AMLA', '18:58', '19:00', 2162.8, 1],
+      ['BZU', '19:18', '19:20', 2185.8, 1],
+      ['GDYA', '19:55', '19:56', 2221.6, 1],
+      ['ET', '21:55', '22:05', 2291.7, 1],
+      ['BPL', '23:40', '23:45', 2383.7, 1],
+      ['LAR', '02:24', '02:26', 2585.1, 2],
+      ['VGLJ', '03:35', '03:43', 2675.6, 2],
+      ['ORAI', '04:58', '05:00', 2789.5, 2],
+      ['PHN', '05:37', '05:39', 2837.4, 2],
+      ['CNB', '07:55', '08:05', 2896, 2],
+      ['ON', '08:31', '08:33', 2913.5, 2],
+      ['ASH', '09:40', '09:50', 2967, 2],
+      ['BNZ', '10:10', '10:13', 2975.9, 2],
+      ['BBK', '10:51', '10:53', 3000.4, 2],
+      ['GD', '12:15', '12:20', 3089.6, 2],
+      ['MUR', '12:42', '12:44', 3117.6, 2],
+      ['BST', '13:30', '13:33', 3178.2, 2],
+      ['KLD', '14:01', '14:03', 3207.8, 2],
+      ['GKP', '15:15', null, 3241.7, 2],
+    ],
+    note: 'Updated Rapti Sagar Express schedule matching real IR/RailRadar timetable (TVCN 06:35 -> QLN 07:32 -> KYJ 08:18 -> MAS 23:05/23:35 -> GKP 15:15)',
+  },
 };
 
 /**
@@ -101,6 +169,12 @@ export const EXTRA_STATION_DISPLAY_NAMES: Readonly<Record<string, string>> = {
   MAS: 'MGR Chennai Central',
   NYP: 'Nayudupeta',
   KVZ: 'Kavali',
+  TVCN: 'Thiruvananthapuram North',
+  OTP: 'Ottappalam',
+  VGLJ: 'Virangana Lakshmibai Jhansi',
+  PHN: 'Pokhrayan',
+  ASH: 'Aishbagh',
+  ORAI: 'Orai',
 };
 
 const PRESERVED_UPPER_WORDS = new Set(['MGR', 'CSMT', 'KSR', 'SMVB', 'BZA', 'SBC', 'MAS']);
@@ -323,6 +397,53 @@ export function applyTrainModelTimetableOverride(
   }
 
   const excludedCodes = getExcludedOverrideStationCodes(normNum);
+
+  if (rule.fullStops && rule.fullStops.length >= 2) {
+    const alreadyMatchesFull =
+      cleanStops.length === rule.fullStops.length &&
+      rule.fullStops.every(
+        (fs, idx) => cleanStops[idx]?.stationCode === fs[0].trim().toUpperCase()
+      );
+    if (alreadyMatchesFull) {
+      return {
+        ...train,
+        name: rule.name ?? train.name,
+        runningDays: rule.runningDays ?? train.runningDays,
+        stops: cleanStops.map((s) => {
+          const pf = pickPlatform(s.stationCode, s.platform);
+          const { platform: _drop, ...rest } = s;
+          return pf !== undefined ? { ...rest, platform: pf } : rest;
+        }),
+      };
+    }
+
+    const firstRawKm = cleanStops[0]?.distanceKm ?? 0;
+    const lastRawKm = cleanStops[cleanStops.length - 1]?.distanceKm ?? firstRawKm;
+    const firstFullKm = rule.fullStops[0]![3];
+    const lastFullKm = rule.fullStops[rule.fullStops.length - 1]![3];
+    const spanFullKm = Math.max(1, Math.abs(lastFullKm - firstFullKm));
+    const projectedFull: TrainStop[] = rule.fullStops.map((fs) => {
+      const code = fs[0].trim().toUpperCase();
+      const frac = Math.max(0, Math.min(1, (fs[3] - firstFullKm) / spanFullKm));
+      const distKm = Math.round((firstRawKm + (lastRawKm - firstRawKm) * frac) * 10) / 10;
+      const existingPf = cleanStops.find((cs) => cs.stationCode === code)?.platform;
+      const pf = pickPlatform(code, existingPf);
+      return {
+        stationCode: code,
+        arr: fs[1],
+        dep: fs[2],
+        haltMins: computeTupleHaltMins(fs[1], fs[2]),
+        distanceKm: distKm,
+        ...(pf !== undefined ? { platform: pf } : {}),
+      };
+    });
+    return {
+      ...train,
+      name: rule.name ?? train.name,
+      runningDays: rule.runningDays ?? train.runningDays,
+      stops: projectedFull,
+    };
+  }
 
   if (rule.prefixStops && rule.prefixStops.length > 0) {
     const prefixLen = rule.prefixStops.length;

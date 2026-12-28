@@ -16,6 +16,7 @@ import {
   resolveActiveTelemetryLastUpdated,
   resolveDelayAdjustedTrainProgress,
   resolveLiveFeedStatusForTrain,
+  resolvePreferredFleetActiveTrain,
   resolveSearchFallbackDelayMins,
   resolveTimelineStatusBadge,
 } from './tripMetrics';
@@ -492,5 +493,162 @@ describe('tripMetrics UI trip-odometer conversion', () => {
     expect(preserved.source).toBe('LIVE CACHE');
     expect(preserved.trainOverrides['12759']?.delayMins).toBe(33);
     expect(preserved.trainOverrides['12759']?.nextStationCode).toBe('OGL');
+  });
+
+  it('prefers RailRadar per-stop actual/scheduled times for past halts instead of back-applying downstream delay to origin/passed stops', () => {
+    const train12512: Train = {
+      trainNumber: '12512',
+      name: 'Gorakhpur Rapti Sagar SF Express',
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      stops: [
+        { stationCode: 'TVCN', arr: null, dep: '06:35', haltMins: 0, distanceKm: 0 },
+        { stationCode: 'QLN', arr: '07:32', dep: '07:35', haltMins: 3, distanceKm: 57.7 },
+        { stationCode: 'ERS', arr: '10:30', dep: '10:35', haltMins: 5, distanceKm: 199.1 },
+        { stationCode: 'MAS', arr: '23:05', dep: '23:35', haltMins: 30, distanceKm: 901.6 },
+        { stationCode: 'GDR', arr: '01:13', dep: '01:15', haltMins: 2, distanceKm: 1039.4 },
+      ],
+    };
+
+    const liveFeed12512 = {
+      source: 'LIVE CACHE' as const,
+      provider: 'RAILRADAR' as const,
+      syncedAtIso: '2026-12-27T17:52:00.000Z',
+      trainOverrides: {
+        '12512': {
+          trainNumber: '12512',
+          delayMins: 17,
+          currentKm: 901.6,
+          currentStationCode: 'MAS',
+          nextStationCode: 'GDR',
+          stops: [
+            { stationCode: 'TVCN', scheduledDep: '06:35', actualDep: '06:35', delayMinutes: 0 },
+            { stationCode: 'QLN', actualArr: '07:40', actualDep: '07:56', delayMinutes: 22 },
+            { stationCode: 'ERS', actualArr: '10:19', delayMinutes: -11 },
+            { stationCode: 'MAS', actualArr: '23:22', delayMinutes: 17 },
+          ],
+        },
+      },
+    };
+
+    const bridged = resolveLiveFeedStatusForTrain({
+      trainNumber: '12512',
+      liveFeedStatus: liveFeed12512,
+    });
+    expect(bridged?.stops).toHaveLength(4);
+
+    const rawTimeline = computeCorridorJourneyTimeline(
+      train12512,
+      train12512.stops.map((s) => ({
+        code: s.stationCode,
+        name: s.stationCode,
+        distanceKm: s.distanceKm,
+        isJunction: false,
+        platforms: 4,
+      })),
+      901.6,
+      17,
+      23 * 60 + 25
+    );
+    const reconciled = reconcileTimelineStopsWithDelay(
+      rawTimeline,
+      train12512,
+      901.6,
+      17,
+      23 * 60 + 25,
+      bridged
+    );
+
+    expect(reconciled.find((s) => s.stationCode === 'TVCN')?.estimatedDep).toBe('06:35');
+    expect(reconciled.find((s) => s.stationCode === 'QLN')?.estimatedArr).toBe('07:40');
+    expect(reconciled.find((s) => s.stationCode === 'ERS')?.estimatedArr).toBe('10:19');
+    expect(reconciled.find((s) => s.stationCode === 'MAS')?.estimatedArr).toBe('23:22');
+    // Downstream GDR has no actualArr yet, so +17m current delay propagates cleanly (01:13 -> 01:30)
+    expect(reconciled.find((s) => s.stationCode === 'GDR')?.estimatedArr).toBe('01:30');
+    expect(reconciled.find((s) => s.stationCode === 'GDR')?.status).toBe('UPCOMING');
+  });
+
+  it('promotes stitched overlay train (12512) over proxy fallback (20633) and keys canvas telemetry onto 12512', () => {
+    const stitchedTrains: Train[] = [
+      {
+        trainNumber: '12512',
+        name: 'Gorakhpur Rapti Sagar SF Express',
+        category: 'Mail/Express',
+        direction: 'DOWN',
+        stops: [
+          { stationCode: 'TVCN', arr: null, dep: '06:35', haltMins: 0, distanceKm: 0 },
+          { stationCode: 'MAS', arr: '23:05', dep: '23:35', haltMins: 30, distanceKm: 901.6 },
+        ],
+      },
+      {
+        trainNumber: '20633',
+        name: 'Thiruvananthapuram–Chennai Vande Bharat',
+        category: 'Vande Bharat',
+        direction: 'DOWN',
+        stops: [
+          { stationCode: 'TVC', arr: null, dep: '05:30', haltMins: 0, distanceKm: 0 },
+          { stationCode: 'MAS', arr: '17:45', dep: null, haltMins: 0, distanceKm: 929 },
+        ],
+      },
+    ];
+
+    // Before stitched 12512 loads (un-stitched tvc-mas.json contains only 20633), keep proxy 20633
+    const beforeStitch = resolvePreferredFleetActiveTrain(
+      [stitchedTrains[1]!],
+      '20633',
+      '12512'
+    );
+    expect(beforeStitch?.trainNumber).toBe('20633');
+
+    // Once stitched sceneDataset includes 12512, immediately promote 12512 despite stale selectedTrainNumber='20633'
+    const afterStitch = resolvePreferredFleetActiveTrain(
+      stitchedTrains,
+      '20633',
+      '12512'
+    );
+    expect(afterStitch?.trainNumber).toBe('12512');
+
+    // Unrelated Search overlay keeps selectedTrainNumber untouched when not present in sceneTrains
+    expect(resolvePreferredFleetActiveTrain(stitchedTrains, '20633', '16346')?.trainNumber).toBe('20633');
+    expect(resolvePreferredFleetActiveTrain(stitchedTrains, '20633', null)?.trainNumber).toBe('20633');
+
+    // mergeCanvasTelemetryOverride keys onto promoted '12512' without mutating 20633's schedule
+    const merged = mergeCanvasTelemetryOverride(
+      {
+        '12512': {
+          trainNumber: '12512',
+          currentKm: 900,
+          speedKmph: 80,
+          delayMins: 0,
+          status: 'RUNNING',
+          signalSource: 'GPS',
+          lastUpdated: '2026-12-27T17:50:00.000Z',
+        },
+        '20633': {
+          trainNumber: '20633',
+          currentKm: 410,
+          speedKmph: 110,
+          delayMins: 0,
+          status: 'RUNNING',
+          signalSource: 'GPS',
+          lastUpdated: '2026-12-27T17:50:00.000Z',
+        },
+      },
+      afterStitch?.trainNumber,
+      stitchedTrains[0],
+      {
+        trainNumber: '12512',
+        currentKm: 945.2,
+        speedKmph: 0,
+        delayMins: 17,
+        status: 'HALTED',
+        signalSource: 'GPS',
+        lastUpdated: '2026-12-27T17:52:00.000Z',
+      }
+    );
+    expect(merged['12512']?.currentKm).toBe(945.2);
+    expect(merged['12512']?.delayMins).toBe(17);
+    expect(merged['20633']?.currentKm).toBe(410);
+    expect(merged['20633']?.delayMins).toBe(0);
   });
 });

@@ -47,6 +47,7 @@ import {
   resolveActiveTelemetryLastUpdated,
   resolveDelayAdjustedTrainProgress,
   resolveLiveFeedStatusForTrain,
+  resolvePreferredFleetActiveTrain,
   resolveSearchFallbackDelayMins,
 } from './engine/tripMetrics';
 import {
@@ -65,12 +66,13 @@ import {
   type SimulationState,
   advanceSimulation,
   applyLiveFeedOverridesToSimulation,
-  clampSimDeltaSeconds,
+  clampThrottledSimDeltaSeconds,
   computeFleetTelemetry,
   createSimulationState,
   formatIstClockAndDate,
   getCorridorClockMinutes,
   getTrainEffectiveClockMinutes,
+  resolveSimulationEmitIntervalMs,
   setTrainRunDayOffset,
   summarizeFleetActivity,
   syncSimulationToRealIst,
@@ -81,10 +83,13 @@ import {
   formatClockTime,
   getLocalTodayIsoDate,
   type PanIndiaTransferRoute,
+  RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS,
   type RealTimetableRouteMatch,
   resolveCorridorStationFocus,
   type RunDayOffset,
+  stitchFull12512CorridorDataset,
   stitchTbmSpeWithHybMasDataset,
+  stitchTvcnQlnWithTvcMasDataset,
   type TimeFormat,
 } from './engine/trainSearch';
 import {
@@ -134,6 +139,19 @@ export function App() {
   const [gdrOglConnectorDataset, setGdrOglConnectorDataset] = useState<CorridorDataset | null>(
     null
   );
+  const [tvcnQlnConnectorDataset, setTvcnQlnConnectorDataset] = useState<CorridorDataset | null>(
+    null
+  );
+  const [raptiSagarSegmentsById, setRaptiSagarSegmentsById] = useState<
+    Record<string, CorridorDataset>
+  >({});
+  const raptiSagarFetchingRef = useRef<Set<string>>(new Set());
+  const raptiSagarSegmentCacheRef = useRef<Record<string, CorridorDataset>>({});
+  const stitched12512CacheRef = useRef<{ cacheKey: string; dataset: CorridorDataset } | null>(
+    null
+  );
+  const stitchedSimBaseCacheRef = useRef<{ key: string; state: SimulationState } | null>(null);
+  const simEmitIntervalRef = useRef<number>(56);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [simState, setSimState] = useState<SimulationState | null>(null);
   const [cameraMode, setCameraMode] = useState<CameraMode>('OVERVIEW');
@@ -378,8 +396,9 @@ export function App() {
     let rafId = 0;
 
     const tick = (now: number) => {
-      if (now - lastEmit >= 28) {
-        const dtSec = clampSimDeltaSeconds((now - lastTime) / 1000);
+      const intervalMs = simEmitIntervalRef.current;
+      if (now - lastEmit >= intervalMs) {
+        const dtSec = clampThrottledSimDeltaSeconds((now - lastTime) / 1000, intervalMs);
         lastTime = now;
         lastEmit = now;
         const nowIso = new Date().toISOString();
@@ -432,8 +451,140 @@ export function App() {
     );
   }, [baseFleetActiveTrain, dataset, selectedRealTrainOverlay]);
 
+  const isRaptiSagar12512Active = useMemo(() => {
+    if (!dataset) return false;
+    if (
+      selectedRealTrainOverlay &&
+      selectedRealTrainOverlay.corridorId === dataset.corridor.id
+    ) {
+      return normalizeTrainNumber(selectedRealTrainOverlay.match.trainNumber) === '12512';
+    }
+    if (dataset.corridor.id === 'TVC-MAS' && normalizeTrainNumber(selectedTrainNumber ?? '') === '12512') {
+      return true;
+    }
+    return Boolean(
+      baseFleetActiveTrain && normalizeTrainNumber(baseFleetActiveTrain.trainNumber) === '12512'
+    );
+  }, [baseFleetActiveTrain, dataset, selectedRealTrainOverlay, selectedTrainNumber]);
+
+  const isTvcnConnectorRunActive = useMemo(() => {
+    if (!dataset || dataset.corridor.id !== 'TVC-MAS') return false;
+    if (selectedRealTrainOverlay && selectedRealTrainOverlay.corridorId === 'TVC-MAS') {
+      if (normalizeTrainNumber(selectedRealTrainOverlay.match.trainNumber) === '12512') {
+        return true;
+      }
+      if (selectedRealTrainOverlay.match.fromCode.trim().toUpperCase() === 'TVCN') {
+        return true;
+      }
+      return selectedRealTrainOverlay.match.realStops.some(
+        (stop) => stop[0].trim().toUpperCase() === 'TVCN'
+      );
+    }
+    if (normalizeTrainNumber(selectedTrainNumber ?? '') === '12512') {
+      return true;
+    }
+    return Boolean(
+      baseFleetActiveTrain &&
+        (normalizeTrainNumber(baseFleetActiveTrain.trainNumber) === '12512' ||
+          baseFleetActiveTrain.stops.some((s) => s.stationCode.trim().toUpperCase() === 'TVCN'))
+    );
+  }, [baseFleetActiveTrain, dataset, selectedRealTrainOverlay, selectedTrainNumber]);
+
   useEffect(() => {
-    if (dataset?.corridor.id !== 'HYB-MAS' || !isCharminar12759Active || gdrOglConnectorDataset) {
+    if (
+      dataset?.corridor.id !== 'TVC-MAS' ||
+      !isTvcnConnectorRunActive ||
+      isRaptiSagar12512Active ||
+      tvcnQlnConnectorDataset
+    ) {
+      return;
+    }
+    const cache = raptiSagarSegmentCacheRef.current;
+    if (cache['TVCN-QLN']) {
+      setTvcnQlnConnectorDataset(cache['TVCN-QLN']);
+      return;
+    }
+    if (raptiSagarFetchingRef.current.has('TVCN-QLN')) return;
+    let cancelled = false;
+    raptiSagarFetchingRef.current.add('TVCN-QLN');
+    const entry = getCorridorRegistryEntry('TVCN-QLN');
+    fetch(entry.dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<CorridorDataset>;
+      })
+      .then((data) => {
+        cache['TVCN-QLN'] = data;
+        if (!cancelled) setTvcnQlnConnectorDataset(data);
+      })
+      .catch(() => {
+        // Non-fatal fallback: QLN anchor notice stays active if connector fails to fetch
+      })
+      .finally(() => {
+        raptiSagarFetchingRef.current.delete('TVCN-QLN');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [dataset?.corridor.id, isRaptiSagar12512Active, isTvcnConnectorRunActive, tvcnQlnConnectorDataset]);
+
+  useEffect(() => {
+    if (!isRaptiSagar12512Active) return;
+    const cache = raptiSagarSegmentCacheRef.current;
+    if (dataset && !cache[dataset.corridor.id]) {
+      cache[dataset.corridor.id] = dataset;
+    }
+    if (tvcnQlnConnectorDataset && !cache['TVCN-QLN']) {
+      cache['TVCN-QLN'] = tvcnQlnConnectorDataset;
+    }
+
+    const missingIds = RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS.filter((id) => {
+      if (cache[id] || raptiSagarSegmentsById[id]) return false;
+      if (raptiSagarFetchingRef.current.has(id)) return false;
+      return true;
+    });
+    if (missingIds.length === 0) return;
+
+    let cancelled = false;
+    for (const id of missingIds) {
+      raptiSagarFetchingRef.current.add(id);
+    }
+
+    void Promise.all(
+      missingIds.map(async (id) => {
+        try {
+          const entry = getCorridorRegistryEntry(id);
+          const res = await fetch(entry.dataUrl);
+          if (!res.ok) return null;
+          const data = (await res.json()) as CorridorDataset;
+          return [id, data] as const;
+        } catch {
+          return null;
+        } finally {
+          raptiSagarFetchingRef.current.delete(id);
+        }
+      })
+    ).then((loaded) => {
+      if (cancelled) return;
+      const updates: Record<string, CorridorDataset> = {};
+      for (const item of loaded) {
+        if (item) {
+          cache[item[0]] = item[1];
+          updates[item[0]] = item[1];
+        }
+      }
+      if (Object.keys(updates).length > 0) {
+        setRaptiSagarSegmentsById((prev) => ({ ...prev, ...updates }));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [dataset, isRaptiSagar12512Active, raptiSagarSegmentsById, tvcnQlnConnectorDataset]);
+
+  useEffect(() => {
+    if (!dataset || dataset.corridor.id !== 'HYB-MAS' || !isCharminar12759Active || gdrOglConnectorDataset) {
       return;
     }
     let cancelled = false;
@@ -452,23 +603,76 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [dataset?.corridor.id, gdrOglConnectorDataset, isCharminar12759Active]);
+  }, [dataset, gdrOglConnectorDataset, isCharminar12759Active]);
 
   const sceneDataset = useMemo(() => {
     if (!dataset) return null;
-    if (!isCharminar12759Active || !tbmSpeConnectorDataset) return dataset;
-    return stitchTbmSpeWithHybMasDataset(
-      tbmSpeConnectorDataset,
-      dataset,
-      gdrOglConnectorDataset ?? undefined
-    );
-  }, [dataset, gdrOglConnectorDataset, isCharminar12759Active, tbmSpeConnectorDataset]);
+    if (isCharminar12759Active && tbmSpeConnectorDataset) {
+      return stitchTbmSpeWithHybMasDataset(
+        tbmSpeConnectorDataset,
+        dataset,
+        gdrOglConnectorDataset ?? undefined
+      );
+    }
+    if (isRaptiSagar12512Active) {
+      const mergedSegments: Record<string, CorridorDataset> = {
+        ...raptiSagarSegmentCacheRef.current,
+        ...raptiSagarSegmentsById,
+        ...(tvcnQlnConnectorDataset ? { 'TVCN-QLN': tvcnQlnConnectorDataset } : {}),
+        [dataset.corridor.id]: dataset,
+      };
+      const readyCount = RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS.filter((id) =>
+        Boolean(mergedSegments[id])
+      ).length;
+      if (readyCount === RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS.length) {
+        const cacheKey = `${dataset.corridor.id}|${RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS.join(',')}|${dataset.stations.length}`;
+        if (stitched12512CacheRef.current?.cacheKey === cacheKey) {
+          return stitched12512CacheRef.current.dataset;
+        }
+        const full12512 = stitchFull12512CorridorDataset(
+          dataset.corridor.id,
+          mergedSegments,
+          dataset
+        );
+        if (full12512) {
+          stitched12512CacheRef.current = { cacheKey, dataset: full12512 };
+          return full12512;
+        }
+      }
+      // Gate intermediate builds while segments finish fetching so the 3D scene swaps only once
+      return dataset;
+    }
+    if (isTvcnConnectorRunActive && tvcnQlnConnectorDataset && dataset.corridor.id === 'TVC-MAS') {
+      return stitchTvcnQlnWithTvcMasDataset(tvcnQlnConnectorDataset, dataset);
+    }
+    return dataset;
+  }, [
+    dataset,
+    gdrOglConnectorDataset,
+    isCharminar12759Active,
+    isRaptiSagar12512Active,
+    isTvcnConnectorRunActive,
+    raptiSagarSegmentsById,
+    tbmSpeConnectorDataset,
+    tvcnQlnConnectorDataset,
+  ]);
 
-  const isStitchedCharminar = Boolean(dataset && sceneDataset && sceneDataset !== dataset);
+  simEmitIntervalRef.current = resolveSimulationEmitIntervalMs(
+    sceneDataset?.stations.length ?? dataset?.stations.length ?? 0,
+    viewMode === 'LANDING'
+  );
+
+  const isStitchedCorridor = Boolean(dataset && sceneDataset && sceneDataset !== dataset);
 
   const stitchedSimBase = useMemo(() => {
     if (!sceneDataset || !dataset || sceneDataset === dataset) return null;
-    return createSimulationState(sceneDataset);
+    const cacheKey = `${sceneDataset.corridor.id}:${sceneDataset.stations.length}:${sceneDataset.corridor.totalDistanceKm}`;
+    if (stitchedSimBaseCacheRef.current?.key === cacheKey) {
+      return stitchedSimBaseCacheRef.current.state;
+    }
+    const created = createSimulationState(sceneDataset);
+    stitchedSimBaseCacheRef.current = { key: cacheKey, state: created };
+    return created;
   }, [dataset, sceneDataset]);
 
   const sceneSimState = useMemo(() => {
@@ -486,13 +690,16 @@ export function App() {
   }, [simState, stitchedSimBase]);
 
   useEffect(() => {
-    if (!isStitchedCharminar || !sceneDataset || !timelineSelectedStationCode) return;
+    if (!isStitchedCorridor || !sceneDataset || !timelineSelectedStationCode) return;
     const code = timelineSelectedStationCode.trim().toUpperCase();
-    if (code !== 'TBM' && code !== 'MS' && code !== 'MSB' && code !== 'KVZ') return;
     if (!sceneDataset.stations.some((s) => s.code.toUpperCase() === code)) return;
+    if (selectedStationCode === code) {
+      setOutsideCorridorNotice(null);
+      return;
+    }
     setSelectedStationCode(code);
     setOutsideCorridorNotice(null);
-  }, [isStitchedCharminar, sceneDataset, timelineSelectedStationCode]);
+  }, [isStitchedCorridor, sceneDataset, selectedStationCode, timelineSelectedStationCode]);
 
   const fleetSnapshot = useMemo<FleetTelemetrySnapshot>(() => {
     if (!sceneDataset || !sceneSimState) {
@@ -503,12 +710,42 @@ export function App() {
 
   const fleetActiveTrain = useMemo(() => {
     if (!sceneDataset) return null;
-    return (
-      sceneDataset.trains.find((t) => t.trainNumber === selectedTrainNumber) ??
-      sceneDataset.trains[0] ??
-      null
+    const overlayTrainNumber =
+      selectedRealTrainOverlay &&
+      selectedRealTrainOverlay.corridorId === sceneDataset.corridor.id
+        ? selectedRealTrainOverlay.match.trainNumber
+        : null;
+    return resolvePreferredFleetActiveTrain(
+      sceneDataset.trains,
+      selectedTrainNumber,
+      overlayTrainNumber
     );
-  }, [sceneDataset, selectedTrainNumber]);
+  }, [sceneDataset, selectedRealTrainOverlay, selectedTrainNumber]);
+
+  useEffect(() => {
+    if (!sceneDataset || !selectedRealTrainOverlay) return;
+    if (selectedRealTrainOverlay.corridorId !== sceneDataset.corridor.id) return;
+    const targetNorm = normalizeTrainNumber(selectedRealTrainOverlay.match.trainNumber);
+    const matchedStitchedTrain = sceneDataset.trains.find(
+      (t) => normalizeTrainNumber(t.trainNumber) === targetNorm
+    );
+    if (!matchedStitchedTrain) return;
+    if (selectedTrainNumber !== matchedStitchedTrain.trainNumber) {
+      setSelectedTrainNumber(matchedStitchedTrain.trainNumber);
+      setSelectedCoachUnitIdx(getDefaultPassengerCoachIdx(matchedStitchedTrain));
+      setSelectedSeatNumber(1);
+      setCoachInteriorOpen(false);
+      setCoachSeatPovOpen(false);
+    }
+    if (highlightedTrainNumber && highlightedTrainNumber !== matchedStitchedTrain.trainNumber) {
+      setHighlightedTrainNumber(matchedStitchedTrain.trainNumber);
+    }
+  }, [
+    highlightedTrainNumber,
+    sceneDataset,
+    selectedRealTrainOverlay,
+    selectedTrainNumber,
+  ]);
 
   const telemetryReferenceDistanceKm = useMemo(() => {
     if (!sceneDataset) return 1;
@@ -548,7 +785,7 @@ export function App() {
         sceneDataset.stations,
         overlayForTrain
       );
-      return isStitchedCharminar
+      return isStitchedCorridor
         ? alignTrainModelToStitchedCorridor(
             overriddenModel,
             sceneDataset.stations,
@@ -569,12 +806,12 @@ export function App() {
       sceneDataset.stations,
       fleetLiveOverlay
     );
-    return isStitchedCharminar
+    return isStitchedCorridor
       ? alignTrainModelToStitchedCorridor(overriddenFleet, sceneDataset.stations)
       : overriddenFleet;
   }, [
     fleetActiveTrain,
-    isStitchedCharminar,
+    isStitchedCorridor,
     liveStatusByTrain,
     liveTrainStatus,
     sceneDataset,
@@ -1054,16 +1291,24 @@ export function App() {
     match: RealTimetableRouteMatch,
     dayOffset: RunDayOffset = 0
   ) => {
+    // Unify 12512 Rapti Sagar Express from both train-number search and OD searches (e.g., MAS -> NLR)
+    // onto the shared #30 TVC-MAS base corridor so the full 21-segment TVCN -> GKP stitch loads identically.
+    const is12512Match = normalizeTrainNumber(match.trainNumber) === '12512';
+    const resolvedMatch: RealTimetableRouteMatch =
+      is12512Match && match.corridorId !== 'TVC-MAS'
+        ? { ...match, corridorId: 'TVC-MAS' }
+        : match;
+
     setActiveTransferSession(null);
     setSecondaryHighlightCorridorId(null);
-    setSelectedRealTrainOverlay({ corridorId: match.corridorId, match });
+    setSelectedRealTrainOverlay({ corridorId: resolvedMatch.corridorId, match: resolvedMatch });
     setOutsideCorridorNotice(null);
-    triggerLiveEnrichment(match.trainNumber, false);
+    triggerLiveEnrichment(resolvedMatch.trainNumber, false);
     if (hasLiveApiKey) {
       const cachedTrainFeed = getCachedFeedForQuery({
         scope: 'train',
-        corridorId: match.corridorId,
-        trainNumber: match.trainNumber,
+        corridorId: resolvedMatch.corridorId,
+        trainNumber: resolvedMatch.trainNumber,
       });
       if (cachedTrainFeed.source === 'LIVE CACHE') {
         setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, cachedTrainFeed));
@@ -1073,8 +1318,8 @@ export function App() {
       } else {
         setLiveFeedSyncing(true);
         void syncLiveSingleTrain({
-          corridorId: match.corridorId,
-          trainNumber: match.trainNumber,
+          corridorId: resolvedMatch.corridorId,
+          trainNumber: resolvedMatch.trainNumber,
         })
           .then((result) => {
             setLiveFeedStatus((prev) => mergeLiveFeedResults(prev, result));
@@ -1091,40 +1336,58 @@ export function App() {
     }
     previewIntentRef.current = false;
     setViewMode('CORRIDOR');
+    const isTvcnMatch =
+      resolvedMatch.corridorId === 'TVC-MAS' &&
+      (is12512Match ||
+        resolvedMatch.fromCode.trim().toUpperCase() === 'TVCN' ||
+        resolvedMatch.realStops.some((stop) => stop[0].trim().toUpperCase() === 'TVCN'));
+    const mergedRaptiSegments: Record<string, CorridorDataset> = {
+      ...raptiSagarSegmentsById,
+      ...(tvcnQlnConnectorDataset ? { 'TVCN-QLN': tvcnQlnConnectorDataset } : {}),
+      [dataset.corridor.id]: dataset,
+    };
+    const full12512Target =
+      is12512Match && resolvedMatch.corridorId === dataset.corridor.id
+        ? stitchFull12512CorridorDataset(resolvedMatch.corridorId, mergedRaptiSegments, dataset)
+        : null;
     const activeTargetDataset =
-      match.corridorId === dataset.corridor.id &&
-      normalizeTrainNumber(match.trainNumber) === '12759' &&
+      resolvedMatch.corridorId === dataset.corridor.id &&
+      normalizeTrainNumber(resolvedMatch.trainNumber) === '12759' &&
       tbmSpeConnectorDataset
         ? stitchTbmSpeWithHybMasDataset(
             tbmSpeConnectorDataset,
             dataset,
             gdrOglConnectorDataset ?? undefined
           )
-        : sceneDataset;
+        : full12512Target ??
+          (resolvedMatch.corridorId === dataset.corridor.id && isTvcnMatch && tvcnQlnConnectorDataset
+            ? stitchTvcnQlnWithTvcMasDataset(tvcnQlnConnectorDataset, dataset)
+            : sceneDataset);
     const proxyTrain =
-      match.corridorId === dataset.corridor.id
+      resolvedMatch.corridorId === dataset.corridor.id
         ? (activeTargetDataset.trains.find(
-            (t) => normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(match.trainNumber)
+            (t) =>
+              normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(resolvedMatch.trainNumber)
           ) ??
-          activeTargetDataset.trains.find((t) => t.direction === match.direction) ??
+          activeTargetDataset.trains.find((t) => t.direction === resolvedMatch.direction) ??
           activeTargetDataset.trains[0])
         : undefined;
     const proxyNum = proxyTrain?.trainNumber ?? '';
 
-    if (match.corridorId === dataset.corridor.id) {
+    if (resolvedMatch.corridorId === dataset.corridor.id) {
       setSelectedTrainNumber(proxyNum || null);
-      const routeHighlight = highlightCorridorOnRouteSelect(match.corridorId);
+      const routeHighlight = highlightCorridorOnRouteSelect(resolvedMatch.corridorId);
       setHighlightedTrainNumber(null);
       setHighlightedCorridorId(routeHighlight.highlightedCorridorId);
       setSelectedRunDay(dayOffset);
       if (proxyNum) syncDefaultCoachForTrain(proxyNum);
       const focusRes = resolveCorridorStationFocus(
-        match.fromCode,
+        resolvedMatch.fromCode,
         activeTargetDataset.stations,
-        match.realStops.map((rs) => ({ stationCode: rs[0] }))
+        resolvedMatch.realStops.map((rs) => ({ stationCode: rs[0] }))
       );
       setSelectedStationCode(focusRes.focusStationCode);
-      setTimelineSelectedStationCode(match.fromCode);
+      setTimelineSelectedStationCode(resolvedMatch.fromCode);
       setCameraMode('OVERVIEW');
       setStationBoardOpen((prev) => resolveStationBoardOnCameraChange('OVERVIEW', prev));
       setCameraResetSeq((n) => n + 1);
@@ -1132,15 +1395,15 @@ export function App() {
     }
 
     pendingTrainSwitchRef.current = {
-      corridorId: match.corridorId,
+      corridorId: resolvedMatch.corridorId,
       trainNumber: proxyNum,
       dayOffset,
       nextCameraMode: 'OVERVIEW',
     };
-    const routeHighlight = highlightCorridorOnRouteSelect(match.corridorId);
+    const routeHighlight = highlightCorridorOnRouteSelect(resolvedMatch.corridorId);
     setHighlightedTrainNumber(null);
     setHighlightedCorridorId(routeHighlight.highlightedCorridorId);
-    setSelectedCorridorId(match.corridorId);
+    setSelectedCorridorId(resolvedMatch.corridorId);
   };
 
   const handleSelectTransferJourney = (
@@ -1160,11 +1423,16 @@ export function App() {
     setSelectedRealTrainOverlay(null);
     setOutsideCorridorNotice(null);
     triggerLiveEnrichment(trainNumber, false);
+    const inActiveSceneTrains = sceneDataset.trains.some(
+      (t) =>
+        t.trainNumber === trainNumber ||
+        normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(trainNumber)
+    );
     const resolved = resolveCorridorForTrainNumber(trainNumber, dataset.corridor.id);
     if (
       resolved &&
       resolved.corridorId !== dataset.corridor.id &&
-      !dataset.trains.some((t) => t.trainNumber === trainNumber)
+      !inActiveSceneTrains
     ) {
       handleSelectCrossCorridorTrain(resolved.trainNumber, resolved.corridorId, 0);
       return;
@@ -1203,11 +1471,16 @@ export function App() {
     setSelectedRealTrainOverlay(null);
     setOutsideCorridorNotice(null);
     triggerLiveEnrichment(trainNumber, false);
+    const inActiveSceneTrains = sceneDataset.trains.some(
+      (t) =>
+        t.trainNumber === trainNumber ||
+        normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(trainNumber)
+    );
     const resolved = resolveCorridorForTrainNumber(trainNumber, dataset.corridor.id);
     if (
       resolved &&
       resolved.corridorId !== dataset.corridor.id &&
-      !dataset.trains.some((t) => t.trainNumber === trainNumber)
+      !inActiveSceneTrains
     ) {
       handleSelectCrossCorridorTrain(resolved.trainNumber, resolved.corridorId, dayOffset);
       return;

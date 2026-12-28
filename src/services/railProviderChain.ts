@@ -1,3 +1,4 @@
+import type { LiveNormalizedStop } from '../data/liveRailwayApi';
 import type { TelemetryStatus } from '../types/railway';
 
 export type RailProviderId = 'RAILRADAR' | 'RAILCORE' | 'RAILKIT';
@@ -25,6 +26,7 @@ export interface LiveTrainOverride {
   nextStationCode?: string;
   platform?: string;
   statusText?: string;
+  stops?: readonly LiveNormalizedStop[];
 }
 
 export interface ProviderChainEntry {
@@ -137,6 +139,73 @@ export function buildProviderUrl(entry: ProviderChainEntry, query: RailFeedQuery
     return `${base}/routes/live?${corridorParam}&from=${encodeURIComponent(query.fromCode)}&to=${encodeURIComponent(query.toCode)}`;
   }
   return `${base}/corridors/${encodeURIComponent(query.corridorId)}/live`;
+}
+
+function normalizeRouteClock(val: unknown): string | null | undefined {
+  if (val === undefined) return undefined;
+  if (val === null) return null;
+  const s = String(val).trim();
+  if (!s || s === '--' || s === '--:--' || s.toUpperCase() === 'NONE') return null;
+  const hhmmMatch = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(s);
+  if (hhmmMatch) {
+    return `${String(Number.parseInt(hhmmMatch[1]!, 10)).padStart(2, '0')}:${hhmmMatch[2]}`;
+  }
+  const isoMatch = /T(\d{2}):(\d{2})(?::\d{2})?/.exec(s);
+  if (isoMatch) {
+    return `${isoMatch[1]}:${isoMatch[2]}`;
+  }
+  return undefined;
+}
+
+function parseRouteStops(rawRoute: unknown): LiveNormalizedStop[] {
+  if (!Array.isArray(rawRoute)) return [];
+  const stops: LiveNormalizedStop[] = [];
+  for (const raw of rawRoute) {
+    if (!raw || typeof raw !== 'object') continue;
+    const row = raw as Record<string, unknown>;
+    if (row.isHalt === false) continue;
+    const code = String(row.stationCode ?? row.station_code ?? row.code ?? '')
+      .trim()
+      .toUpperCase();
+    if (!code) continue;
+
+    const scheduledArr = normalizeRouteClock(row.scheduledArr ?? row.scheduledArrival ?? row.sta ?? row.arr);
+    const scheduledDep = normalizeRouteClock(row.scheduledDep ?? row.scheduledDeparture ?? row.std ?? row.dep);
+    const actualArr = normalizeRouteClock(row.actualArr ?? row.actualArrival ?? row.eta);
+    const actualDep = normalizeRouteClock(row.actualDep ?? row.actualDeparture ?? row.etd);
+    const rawDelay = row.delayMinutes ?? row.delayDeparture ?? row.delayArrival ?? row.delay;
+    const delayMinutes =
+      typeof rawDelay === 'number' && Number.isFinite(rawDelay) ? Math.round(rawDelay) : undefined;
+    const platformRaw = row.platform ?? row.platform_number ?? row.expected_platform;
+    const platform =
+      platformRaw !== undefined && platformRaw !== null && String(platformRaw).trim()
+        ? String(platformRaw).trim()
+        : undefined;
+    const distRaw = row.distanceKm ?? row.distance;
+    const distanceKm =
+      typeof distRaw === 'number' && Number.isFinite(distRaw) ? distRaw : undefined;
+    const dayRaw = row.dayOffset ?? row.departureDay ?? row.arrivalDay;
+    const dayOffset =
+      typeof dayRaw === 'number' && Number.isFinite(dayRaw)
+        ? Math.max(0, Math.round(dayRaw) - (row.dayOffset !== undefined ? 0 : 1))
+        : undefined;
+
+    stops.push({
+      stationCode: code,
+      ...(typeof (row.stationName ?? row.station_name) === 'string'
+        ? { stationName: String(row.stationName ?? row.station_name).trim() }
+        : {}),
+      ...(scheduledArr !== undefined ? { scheduledArr } : {}),
+      ...(scheduledDep !== undefined ? { scheduledDep } : {}),
+      ...(actualArr !== undefined ? { actualArr } : {}),
+      ...(actualDep !== undefined ? { actualDep } : {}),
+      ...(delayMinutes !== undefined ? { delayMinutes } : {}),
+      ...(platform ? { platform } : {}),
+      ...(distanceKm !== undefined ? { distanceKm } : {}),
+      ...(dayOffset !== undefined ? { dayOffset } : {}),
+    });
+  }
+  return stops;
 }
 
 export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTrainOverride> | null {
@@ -315,6 +384,8 @@ export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTra
         ? reportedAtRaw.trim()
         : undefined;
 
+    const parsedStops = parseRouteStops(entry.route ?? entry.stops);
+
     overrides[trainNumber] = {
       trainNumber,
       ...(delayMins !== undefined ? { delayMins } : {}),
@@ -327,6 +398,7 @@ export function parseLiveFeedOverrides(payload: unknown): Record<string, LiveTra
       ...(nextStationCode ? { nextStationCode } : {}),
       ...(platform ? { platform } : {}),
       ...(statusText ? { statusText } : {}),
+      ...(parsedStops.length > 0 ? { stops: parsedStops } : {}),
     };
   }
 

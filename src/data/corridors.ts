@@ -2731,6 +2731,22 @@ export const CORRIDOR_REGISTRY: readonly CorridorRegistryEntry[] = [
     totalDistanceKm: 85.2,
     dataUrl: '/data/corridors/tbm-spe.json',
   },
+  {
+    id: 'TVCN-QLN',
+    shortLabel: 'TVCN ↔ QLN',
+    name: 'Thiruvananthapuram North – Kollam Junction Connector',
+    zones: ['SR'],
+    totalDistanceKm: 57.7,
+    dataUrl: '/data/corridors/tvcn-qln.json',
+  },
+  {
+    id: 'WKI-OTP-PGT',
+    shortLabel: 'WKI ↔ OTP ↔ PGT',
+    name: 'Wadakancheri – Ottappalam – Palakkad Connector',
+    zones: ['SR'],
+    totalDistanceKm: 61,
+    dataUrl: '/data/corridors/wki-otp-pgt.json',
+  },
 ] as const;
 
 export const DEFAULT_CORRIDOR_ID = 'SBC-MAS';
@@ -5122,6 +5138,22 @@ export const CORRIDOR_TRAIN_INDEX: readonly CorridorTrainIndexEntry[] = [
   { trainNumber: '16112', name: 'Sullurpeta–Tambaram Intercity Express', corridorId: 'TBM-SPE' },
   { trainNumber: '42801', name: 'Tambaram–Sullurpeta Coastal EMU Express', corridorId: 'TBM-SPE' },
   { trainNumber: '42802', name: 'Sullurpeta–Tambaram Coastal EMU Express', corridorId: 'TBM-SPE' },
+
+  // TVCN-QLN
+  { trainNumber: '20629', name: 'Thiruvananthapuram North–Kollam Vande Bharat Shuttle', corridorId: 'TVCN-QLN' },
+  { trainNumber: '20630', name: 'Kollam–Thiruvananthapuram North Vande Bharat Shuttle', corridorId: 'TVCN-QLN' },
+  { trainNumber: '16355', name: 'Kochuveli–Kollam Intercity Express', corridorId: 'TVCN-QLN' },
+  { trainNumber: '16356', name: 'Kollam–Kochuveli Intercity Express', corridorId: 'TVCN-QLN' },
+  { trainNumber: '22645', name: 'Thiruvananthapuram North–Kollam Superfast Express', corridorId: 'TVCN-QLN' },
+  { trainNumber: '22646', name: 'Kollam–Thiruvananthapuram North Superfast Express', corridorId: 'TVCN-QLN' },
+
+  // WKI-OTP-PGT
+  { trainNumber: '66605', name: 'Wadakancheri–Palakkad MEMU Express', corridorId: 'WKI-OTP-PGT' },
+  { trainNumber: '66606', name: 'Palakkad–Wadakancheri MEMU Express', corridorId: 'WKI-OTP-PGT' },
+  { trainNumber: '56601', name: 'Wadakancheri–Palakkad Fast Passenger', corridorId: 'WKI-OTP-PGT' },
+  { trainNumber: '66607', name: 'Wadakancheri–Palakkad Late Night MEMU', corridorId: 'WKI-OTP-PGT' },
+  { trainNumber: '56605', name: 'Wadakancheri–Palakkad Day Express', corridorId: 'WKI-OTP-PGT' },
+  { trainNumber: '56606', name: 'Palakkad–Wadakancheri Day Express', corridorId: 'WKI-OTP-PGT' },
 ] as const;
 
 export function resolveCorridorForTrainNumber(

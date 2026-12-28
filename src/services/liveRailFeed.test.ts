@@ -320,4 +320,72 @@ describe('liveRailFeed multi-key proxy & quota-safe adapter', () => {
     expect(res.trainOverrides['12759']?.delayMins).toBe(33);
     expect(res.trainOverrides['12759']?.nextStationCode).toBe('OGL');
   });
+
+  it('extracts normalized per-stop actual/scheduled times and delays from RailRadar route[] halts', () => {
+    const parsed = parseLiveFeedOverrides({
+      success: true,
+      data: {
+        trainNumber: '12512',
+        lastUpdatedAt: '2026-12-27T23:12:00+05:30',
+        status: 'running',
+        delayMinutes: 17,
+        currentLocation: { stationCode: 'MAS', status: 'at-station', delayMinutes: 17 },
+        nextHalt: { stationCode: 'GDR' },
+        route: [
+          {
+            stationCode: 'TVCN',
+            isHalt: true,
+            scheduledDeparture: '2026-12-27T06:35:00+05:30',
+            actualDeparture: '2026-12-27T06:35:00+05:30',
+            delayDeparture: 0,
+            platform: '6',
+          },
+          {
+            stationCode: 'ALLP',
+            isHalt: false,
+          },
+          {
+            stationCode: 'QLN',
+            isHalt: true,
+            scheduledArrival: '2026-12-27T07:32:00+05:30',
+            scheduledDeparture: '2026-12-27T07:35:00+05:30',
+            actualArrival: '2026-12-27T07:40:32+05:30',
+            actualDeparture: '2026-12-27T07:56:36+05:30',
+            delayDeparture: 22,
+            platform: '2',
+          },
+          {
+            stationCode: 'ERS',
+            isHalt: true,
+            scheduledArrival: '2026-12-27T10:30:00+05:30',
+            actualArrival: '2026-12-27T10:19:25+05:30',
+            delayArrival: -11,
+            platform: '1',
+          },
+        ],
+      },
+    });
+
+    const stops = parsed?.['12512']?.stops;
+    expect(stops).toHaveLength(3);
+    expect(stops?.[0]).toMatchObject({
+      stationCode: 'TVCN',
+      scheduledDep: '06:35',
+      actualDep: '06:35',
+      delayMinutes: 0,
+      platform: '6',
+    });
+    expect(stops?.[1]).toMatchObject({
+      stationCode: 'QLN',
+      actualArr: '07:40',
+      actualDep: '07:56',
+      delayMinutes: 22,
+      platform: '2',
+    });
+    expect(stops?.[2]).toMatchObject({
+      stationCode: 'ERS',
+      actualArr: '10:19',
+      delayMinutes: -11,
+    });
+  });
 });

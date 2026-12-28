@@ -1,0 +1,172 @@
+{
+  "corridor": {
+    "id": "TVCN-QLN",
+    "name": "Thiruvananthapuram North – Kollam Junction Connector",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 57.7,
+    "waypoints": [
+      {
+        "lat": 8.50925,
+        "lng": 76.8961,
+        "worldX": -901.99,
+        "worldY": 0.22,
+        "worldZ": 1975.93
+      },
+      {
+        "lat": 8.55,
+        "lng": 76.866,
+        "worldX": -914.89,
+        "worldY": 0.22,
+        "worldZ": 1958
+      },
+      {
+        "lat": 8.592,
+        "lng": 76.835,
+        "worldX": -928.18,
+        "worldY": 0.22,
+        "worldZ": 1939.52
+      },
+      {
+        "lat": 8.634,
+        "lng": 76.803,
+        "worldX": -941.9,
+        "worldY": 0.22,
+        "worldZ": 1921.04
+      },
+      {
+        "lat": 8.676,
+        "lng": 76.771,
+        "worldX": -955.62,
+        "worldY": 0.22,
+        "worldZ": 1902.56
+      },
+      {
+        "lat": 8.718,
+        "lng": 76.738,
+        "worldX": -969.77,
+        "worldY": 0.22,
+        "worldZ": 1884.08
+      },
+      {
+        "lat": 8.76,
+        "lng": 76.704,
+        "worldX": -984.35,
+        "worldY": 0.2,
+        "worldZ": 1865.6
+      },
+      {
+        "lat": 8.802,
+        "lng": 76.669,
+        "worldX": -999.35,
+        "worldY": 0.16,
+        "worldZ": 1847.12
+      },
+      {
+        "lat": 8.844,
+        "lng": 76.632,
+        "worldX": -1015.22,
+        "worldY": 0.13,
+        "worldZ": 1828.64
+      },
+      {
+        "lat": 8.8861,
+        "lng": 76.5944,
+        "worldX": -1031.34,
+        "worldY": 0.1,
+        "worldZ": 1810.12
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "TVCN",
+      "name": "Thiruvananthapuram North",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 8.50925,
+      "lng": 76.8961,
+      "elevationM": 12
+    },
+    {
+      "code": "QLN",
+      "name": "Kollam Junction",
+      "distanceKm": 57.7,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 8.8861,
+      "lng": 76.5944,
+      "elevationM": 14
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "20629",
+      "name": "Thiruvananthapuram North–Kollam Vande Bharat Shuttle",
+      "category": "Vande Bharat",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "TVCN", "arr": null, "dep": "16:40", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "QLN", "arr": "17:20", "dep": null, "haltMins": 0, "distanceKm": 57.7, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "20630",
+      "name": "Kollam–Thiruvananthapuram North Vande Bharat Shuttle",
+      "category": "Vande Bharat",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "QLN", "arr": null, "dep": "17:35", "haltMins": 0, "distanceKm": 57.7, "platform": 2 },
+        { "stationCode": "TVCN", "arr": "18:15", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "16355",
+      "name": "Kochuveli–Kollam Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "TVCN", "arr": null, "dep": "00:10", "haltMins": 0, "distanceKm": 0, "platform": 3 },
+        { "stationCode": "QLN", "arr": "01:05", "dep": null, "haltMins": 0, "distanceKm": 57.7, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "16356",
+      "name": "Kollam–Kochuveli Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "QLN", "arr": null, "dep": "00:12", "haltMins": 0, "distanceKm": 57.7, "platform": 4 },
+        { "stationCode": "TVCN", "arr": "01:08", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "22645",
+      "name": "Thiruvananthapuram North–Kollam Superfast Express",
+      "category": "Superfast",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "TVCN", "arr": null, "dep": "00:25", "haltMins": 0, "distanceKm": 0, "platform": 5 },
+        { "stationCode": "QLN", "arr": "01:18", "dep": null, "haltMins": 0, "distanceKm": 57.7, "platform": 5 }
+      ]
+    },
+    {
+      "trainNumber": "22646",
+      "name": "Kollam–Thiruvananthapuram North Superfast Express",
+      "category": "Superfast",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "QLN", "arr": null, "dep": "00:28", "haltMins": 0, "distanceKm": 57.7, "platform": 6 },
+        { "stationCode": "TVCN", "arr": "01:22", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 6 }
+      ]
+    }
+  ]
+}

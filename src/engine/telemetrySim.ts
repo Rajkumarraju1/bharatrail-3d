@@ -486,6 +486,10 @@ export function advanceSimulation(
         ? resolveCorridorPlatformAssignments(contextStations, trains, preStepPositions)
         : {};
     const stationByCode = new Map(contextStations.map((s) => [s.code, s]));
+    const layoutByStationCode = new Map<
+      string,
+      ReturnType<typeof computeStationTrackLayout>
+    >();
 
     trains.forEach((train, idx) => {
       const profile = state.profilesByTrain[train.trainNumber];
@@ -515,7 +519,11 @@ export function advanceSimulation(
       ) {
         const homeStation = stationByCode.get(baseSigCtrl.nextSignal.stationCode);
         if (homeStation && homeStation.platforms > 2) {
-          const layout = computeStationTrackLayout(homeStation, totalDistanceKm, contextStations);
+          let layout = layoutByStationCode.get(homeStation.code);
+          if (!layout) {
+            layout = computeStationTrackLayout(homeStation, totalDistanceKm, contextStations);
+            layoutByStationCode.set(homeStation.code, layout);
+          }
           approachClearance = checkStationThroatPathClear(
             layout,
             homeStation,
@@ -901,4 +909,31 @@ export function summarizeFleetActivity(
     nextDepartureTime,
     nextDepartureInMins,
   };
+}
+
+/**
+ * Computes an adaptive simulation emit interval (ms) from corridor complexity and UI mode
+ * so long stitched pan-India routes avoid excessive 35 Hz fleet/DOM recomputation.
+ */
+export function resolveSimulationEmitIntervalMs(
+  stationCount: number,
+  isLandingMode: boolean
+): number {
+  if (isLandingMode) return 1000;
+  if (stationCount >= 60) return 250;
+  if (stationCount >= 25) return 120;
+  return 56;
+}
+
+/**
+ * Bounds frame delta seconds proportionally to the configured emit interval so 1x IST
+ * progression stays accurate even when UI/telemetry emissions are throttled.
+ */
+export function clampThrottledSimDeltaSeconds(
+  rawDeltaSec: number,
+  emitIntervalMs: number
+): number {
+  if (!Number.isFinite(rawDeltaSec) || rawDeltaSec <= 0) return 0;
+  const maxStepSec = Math.min(2.0, Math.max(MAX_FRAME_DELTA_SECONDS, (emitIntervalMs / 1000) * 1.5));
+  return Math.min(maxStepSec, rawDeltaSec);
 }

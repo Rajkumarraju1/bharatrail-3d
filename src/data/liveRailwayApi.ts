@@ -404,8 +404,14 @@ function normalizeNullableClock(val: unknown): string | null | undefined {
   const s = String(val).trim();
   if (!s || s === '--' || s === '--:--' || s.toUpperCase() === 'NONE') return null;
   const match = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(s);
-  if (!match) return undefined;
-  return `${String(Number.parseInt(match[1]!, 10)).padStart(2, '0')}:${match[2]}`;
+  if (match) {
+    return `${String(Number.parseInt(match[1]!, 10)).padStart(2, '0')}:${match[2]}`;
+  }
+  const isoMatch = /T(\d{2}):(\d{2})(?::\d{2})?/.exec(s);
+  if (isoMatch) {
+    return `${isoMatch[1]}:${isoMatch[2]}`;
+  }
+  return undefined;
 }
 
 function parseNormalizedStops(rawStops: unknown): LiveNormalizedStop[] {

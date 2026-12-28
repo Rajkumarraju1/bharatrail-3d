@@ -1,0 +1,195 @@
+{
+  "corridor": {
+    "id": "WKI-OTP-PGT",
+    "name": "Wadakancheri – Ottappalam – Palakkad Connector",
+    "zones": [
+      "SR"
+    ],
+    "totalDistanceKm": 61,
+    "waypoints": [
+      {
+        "lat": 10.663,
+        "lng": 76.245,
+        "worldX": -1181.13,
+        "worldY": 0.24,
+        "worldZ": 1028.28
+      },
+      {
+        "lat": 10.692,
+        "lng": 76.265,
+        "worldX": -1172.56,
+        "worldY": 0.26,
+        "worldZ": 1015.52
+      },
+      {
+        "lat": 10.72,
+        "lng": 76.29,
+        "worldX": -1161.84,
+        "worldY": 0.28,
+        "worldZ": 1003.2
+      },
+      {
+        "lat": 10.744,
+        "lng": 76.318,
+        "worldX": -1149.83,
+        "worldY": 0.32,
+        "worldZ": 992.64
+      },
+      {
+        "lat": 10.761,
+        "lng": 76.348,
+        "worldX": -1136.97,
+        "worldY": 0.34,
+        "worldZ": 985.16
+      },
+      {
+        "lat": 10.77005,
+        "lng": 76.37799,
+        "worldX": -1124.12,
+        "worldY": 0.36,
+        "worldZ": 981.18
+      },
+      {
+        "lat": 10.776,
+        "lng": 76.425,
+        "worldX": -1103.96,
+        "worldY": 0.41,
+        "worldZ": 978.56
+      },
+      {
+        "lat": 10.783,
+        "lng": 76.48,
+        "worldX": -1080.38,
+        "worldY": 0.49,
+        "worldZ": 975.48
+      },
+      {
+        "lat": 10.791,
+        "lng": 76.535,
+        "worldX": -1056.8,
+        "worldY": 0.56,
+        "worldZ": 971.96
+      },
+      {
+        "lat": 10.799,
+        "lng": 76.59,
+        "worldX": -1033.22,
+        "worldY": 0.64,
+        "worldZ": 968.44
+      },
+      {
+        "lat": 10.8056,
+        "lng": 76.6431,
+        "worldX": -1010.46,
+        "worldY": 0.7,
+        "worldZ": 965.54
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "WKI",
+      "name": "Wadakancheri",
+      "distanceKm": 0,
+      "isJunction": false,
+      "platforms": 2,
+      "lat": 10.663,
+      "lng": 76.245,
+      "elevationM": 32
+    },
+    {
+      "code": "OTP",
+      "name": "Ottappalam",
+      "distanceKm": 29.7,
+      "isJunction": true,
+      "platforms": 3,
+      "lat": 10.77005,
+      "lng": 76.37799,
+      "elevationM": 48
+    },
+    {
+      "code": "PGT",
+      "name": "Palakkad Junction",
+      "distanceKm": 61,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 10.8056,
+      "lng": 76.6431,
+      "elevationM": 94
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "66605",
+      "name": "Wadakancheri–Palakkad MEMU Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "WKI", "arr": null, "dep": "00:05", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "OTP", "arr": "00:32", "dep": "00:34", "haltMins": 2, "distanceKm": 29.7, "platform": 1 },
+        { "stationCode": "PGT", "arr": "01:02", "dep": null, "haltMins": 0, "distanceKm": 61, "platform": 1 }
+      ]
+    },
+    {
+      "trainNumber": "66606",
+      "name": "Palakkad–Wadakancheri MEMU Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "PGT", "arr": null, "dep": "00:08", "haltMins": 0, "distanceKm": 61, "platform": 2 },
+        { "stationCode": "OTP", "arr": "00:35", "dep": "00:37", "haltMins": 2, "distanceKm": 29.7, "platform": 2 },
+        { "stationCode": "WKI", "arr": "01:05", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "56601",
+      "name": "Wadakancheri–Palakkad Fast Passenger",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 90,
+      "stops": [
+        { "stationCode": "WKI", "arr": null, "dep": "00:18", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "OTP", "arr": "00:48", "dep": "00:50", "haltMins": 2, "distanceKm": 29.7, "platform": 2 },
+        { "stationCode": "PGT", "arr": "01:18", "dep": null, "haltMins": 0, "distanceKm": 61, "platform": 2 }
+      ]
+    },
+    {
+      "trainNumber": "66607",
+      "name": "Wadakancheri–Palakkad Late Night MEMU",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        { "stationCode": "WKI", "arr": null, "dep": "00:28", "haltMins": 0, "distanceKm": 0, "platform": 2 },
+        { "stationCode": "OTP", "arr": "00:55", "dep": "00:57", "haltMins": 2, "distanceKm": 29.7, "platform": 3 },
+        { "stationCode": "PGT", "arr": "01:25", "dep": null, "haltMins": 0, "distanceKm": 61, "platform": 3 }
+      ]
+    },
+    {
+      "trainNumber": "56605",
+      "name": "Wadakancheri–Palakkad Day Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "WKI", "arr": null, "dep": "16:40", "haltMins": 0, "distanceKm": 0, "platform": 1 },
+        { "stationCode": "OTP", "arr": "17:08", "dep": "17:10", "haltMins": 2, "distanceKm": 29.7, "platform": 2 },
+        { "stationCode": "PGT", "arr": "17:38", "dep": null, "haltMins": 0, "distanceKm": 61, "platform": 4 }
+      ]
+    },
+    {
+      "trainNumber": "56606",
+      "name": "Palakkad–Wadakancheri Day Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        { "stationCode": "PGT", "arr": null, "dep": "17:55", "haltMins": 0, "distanceKm": 61, "platform": 5 },
+        { "stationCode": "OTP", "arr": "18:25", "dep": "18:27", "haltMins": 2, "distanceKm": 29.7, "platform": 2 },
+        { "stationCode": "WKI", "arr": "18:55", "dep": null, "haltMins": 0, "distanceKm": 0, "platform": 1 }
+      ]
+    }
+  ]
+}

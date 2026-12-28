@@ -10,6 +10,7 @@ import {
   advanceSimulation,
   applyLiveFeedOverridesToSimulation,
   clampSimDeltaSeconds,
+  clampThrottledSimDeltaSeconds,
   computeFleetTelemetry,
   createSimulationState,
   formatIstClockAndDate,
@@ -18,6 +19,7 @@ import {
   getTrainEffectiveClockMinutes,
   rampSpeedKmph,
   resolveLiveSignalSource,
+  resolveSimulationEmitIntervalMs,
   summarizeFleetActivity,
   syncSimulationToRealIst,
 } from './telemetrySim';
@@ -245,5 +247,18 @@ describe('telemetrySim', () => {
     expect(fallbackSnap.telemetryByTrain['16579']!.currentKm).toBeGreaterThan(25);
     expect(fallbackSnap.telemetryByTrain['16579']!.currentKm).toBeLessThan(41);
     expect(fallbackSnap.nextStationByTrain['16579']!.code).toBe('DBL');
+  });
+
+  it('scales emit interval cleanly on long 105-station routes and landing overview while preserving 1x IST delta clamping', () => {
+    expect(resolveSimulationEmitIntervalMs(16, false)).toBe(56);
+    expect(resolveSimulationEmitIntervalMs(32, false)).toBe(120);
+    expect(resolveSimulationEmitIntervalMs(105, false)).toBe(250);
+    expect(resolveSimulationEmitIntervalMs(105, true)).toBe(1000);
+    expect(resolveSimulationEmitIntervalMs(16, true)).toBe(1000);
+
+    expect(clampThrottledSimDeltaSeconds(0.25, 250)).toBe(0.25);
+    expect(clampThrottledSimDeltaSeconds(1.0, 1000)).toBe(1.0);
+    expect(clampThrottledSimDeltaSeconds(10, 250)).toBe(0.375);
+    expect(clampThrottledSimDeltaSeconds(-1, 250)).toBe(0);
   });
 });
