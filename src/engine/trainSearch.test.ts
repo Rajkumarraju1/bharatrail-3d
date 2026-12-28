@@ -22,6 +22,11 @@ import bplBinaVgljRaw from '../../public/data/corridors/bpl-bina-vglj.json';
 import vgljOraiCnbRaw from '../../public/data/corridors/vglj-orai-cnb.json';
 import cnbLkoBbkGdRaw from '../../public/data/corridors/cnb-lko-bbk-gd.json';
 import lkoHjpRaw from '../../public/data/corridors/lko-hjp.json';
+import hwhMasRaw from '../../public/data/corridors/hwh-mas.json';
+import hwhGhyRaw from '../../public/data/corridors/hwh-ghy.json';
+import ruTptyKpdRaw from '../../public/data/corridors/ru-tpty-kpd.json';
+import gdrRuRaw from '../../public/data/corridors/gdr-ru.json';
+import masNdlsRaw from '../../public/data/corridors/mas-ndls.json';
 import { buildJourneyTimelineStations } from '../components/JourneyTimeline';
 import {
   computeCorridorJourneyTimeline,
@@ -52,27 +57,34 @@ import {
 import {
   alignTrainModelToStitchedCorridor,
   buildRealTrainCorridorModel,
+  buildStitchedDatasetFromPlan,
   CITY_STATE_STATION_ALIASES,
   formatClockTime,
   formatDurationMinutes,
   formatJourneyDateDisplay,
   formatRunningDaysBadge,
   getLegDepartureStatus,
+  inferMidCorridorTerminusEnds,
   parseIsoDateToWeekday,
   parseOriginDestinationQuery,
+  planCorridorChainForStops,
   RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS,
   resolveCorridorJunctionHandoff,
   resolveCorridorStationFocus,
   resolveStationQueryCodes,
+  resolveStitchPlanForTrain,
   resolveTrainRunMetadata,
   searchPanIndiaRoutes,
   searchRealTimetableRoutes,
   searchRealTrainsByQuery,
   searchTrainsBetweenStations,
   searchTrainsByQuery,
+  STITCH_TRAIN_PROFILES,
   stitchFull12512CorridorDataset,
+  stitchOrderedCorridorChain,
   stitchTbmSpeWithHybMasDataset,
   stitchTvcnQlnWithTvcMasDataset,
+  TERMINUS_THROAT_HINTS,
 } from './trainSearch';
 
 const dataset = rawDataset as CorridorDataset;
@@ -1329,5 +1341,160 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     const hadFocus = resolveCorridorStationFocus('HAD', stitched.stations, full12512.stops);
     expect(hadFocus.outsideCorridorMap).toBe(true);
     expect(['KYJ', 'AMPA']).toContain(hadFocus.focusStationCode);
+  });
+
+  it('infers START vs END mid-corridor stub termini from TERMINUS_THROAT_HINTS with explicit overrides taking precedence', () => {
+    expect(TERMINUS_THROAT_HINTS.MAS?.throatNeighbors).toContain('ENR');
+
+    // Moving AJJ -> MAS -> ENR (exit onto Basin Bridge throat) infers MAS: 'START'
+    expect(inferMidCorridorTerminusEnds(['KPD', 'AJJ', 'MAS', 'ENR', 'PON'])).toEqual({
+      MAS: 'START',
+    });
+    // Reversed ENR -> MAS -> AJJ (entry from Basin Bridge throat) infers MAS: 'END'
+    expect(inferMidCorridorTerminusEnds(['PON', 'ENR', 'MAS', 'AJJ', 'KPD'])).toEqual({
+      MAS: 'END',
+    });
+    // Unknown or single-ended terminals stay untouched
+    expect(inferMidCorridorTerminusEnds(['MAS', 'ENR', 'GDR'])).toEqual({});
+
+    // Explicit terminusEndByCode overrides ALWAYS take precedence over neighbor-inferred flags
+    const smallById: Record<string, CorridorDataset> = {
+      'TVC-MAS': tvcMasRawDataset as CorridorDataset,
+      'MAS-GDR': masGdrRaw as CorridorDataset,
+    };
+    const inferredChain = stitchOrderedCorridorChain({
+      corridorId: 'TVC-MAS',
+      corridorName: 'Auto Inferred MAS',
+      zones: ['SR'],
+      segmentSpecs: [
+        { corridorId: 'TVC-MAS', fromCode: 'PGT', toCode: 'MAS' },
+        { corridorId: 'MAS-GDR', fromCode: 'MAS', toCode: 'GDR' },
+      ],
+      datasetsById: smallById,
+    })!;
+    expect(inferredChain.stations.find((s) => s.code === 'MAS')?.terminusEnd).toBe('START');
+
+    const overriddenChain = stitchOrderedCorridorChain({
+      corridorId: 'TVC-MAS',
+      corridorName: 'Explicit Override MAS',
+      zones: ['SR'],
+      segmentSpecs: [
+        { corridorId: 'TVC-MAS', fromCode: 'PGT', toCode: 'MAS' },
+        { corridorId: 'MAS-GDR', fromCode: 'MAS', toCode: 'GDR' },
+      ],
+      datasetsById: smallById,
+      terminusEndByCode: { MAS: 'END' },
+    })!;
+    expect(overriddenChain.stations.find((s) => s.code === 'MAS')?.terminusEnd).toBe('END');
+  });
+
+  it('auto-plans multi-corridor routes via planCorridorChainForStops and resolves all 8 curated STITCH_TRAIN_PROFILES', () => {
+    // Single-corridor stops should NOT auto-stitch
+    expect(
+      planCorridorChainForStops(['SBC', 'BWT', 'KPD', 'AJJ', 'MAS'], { baseCorridorId: 'SBC-MAS' })
+    ).toBeNull();
+
+    // Uncurated multi-corridor run (e.g. SBC -> GHY via MAS & HWH) plans ordered >= 2 segments automatically
+    const autoPlan = planCorridorChainForStops(
+      ['SBC', 'KPD', 'AJJ', 'MAS', 'OGL', 'BZA', 'VSKP', 'BBS', 'HWH', 'BWN', 'MLDT', 'NJP', 'GHY'],
+      { trainNumber: '12509', baseCorridorId: 'HWH-MAS' }
+    );
+    expect(autoPlan).not.toBeNull();
+    expect(autoPlan!.segmentSpecs.length).toBeGreaterThanOrEqual(2);
+    expect(autoPlan!.isCurated).toBe(false);
+    expect(autoPlan!.terminusEndByCode.MAS).toBe('START');
+
+    // Every seeded profile resolves deterministically
+    expect(STITCH_TRAIN_PROFILES.length).toBeGreaterThanOrEqual(7);
+    for (const num of ['12511', '12512', '12759', '12760', '12515', '12516', '12625', '12626']) {
+      const plan = resolveStitchPlanForTrain({ trainNumber: num, fromSearchOverlay: true });
+      expect(plan, `Missing stitch plan for ${num}`).not.toBeNull();
+      expect(plan!.isCurated).toBe(true);
+    }
+
+    // 12511 (reverse GKP -> MAS -> TVCN) infers & preserves MAS='END' and passes clearance audit
+    const ds12511Map: Record<string, CorridorDataset> = {
+      'TVCN-QLN': tvcnQlnRawDataset as CorridorDataset,
+      'KYJ-QLN-TVC': kyjQlnTvcRaw as CorridorDataset,
+      'ERS-ALLP-KYJ': ersAllpKyjRaw as CorridorDataset,
+      'TCR-AWY-ERS': tcrAwyErsRaw as CorridorDataset,
+      'PGT-SRR-TCR': pgtSrrTcrRaw as CorridorDataset,
+      'WKI-OTP-PGT': wkiOtpPgtRaw as CorridorDataset,
+      'TVC-MAS': tvcMasRawDataset as CorridorDataset,
+      'MAS-GDR': masGdrRaw as CorridorDataset,
+      'GDR-OGL': gdrOglRawDataset as CorridorDataset,
+      'OGL-BZA': oglBzaRaw as CorridorDataset,
+      'HYB-VSKP': hybVskpRaw as CorridorDataset,
+      'KZJ-KMT-DKJ': kzjKmtDkjRaw as CorridorDataset,
+      'KZJ-RDM-SKZR': kzjRdmSkzrRaw as CorridorDataset,
+      'NGP-HYB': ngpHybRaw as CorridorDataset,
+      'WR-CD-BPQ': wrCdBpqRaw as CorridorDataset,
+      'BPL-BZU-NGP': bplBzuNgpRaw as CorridorDataset,
+      'BPL-BINA-VGLJ': bplBinaVgljRaw as CorridorDataset,
+      'VGLJ-ORAI-CNB': vgljOraiCnbRaw as CorridorDataset,
+      'CNB-LKO-BBK-GD': cnbLkoBbkGdRaw as CorridorDataset,
+      'LKO-HJP': lkoHjpRaw as CorridorDataset,
+      'HWH-MAS': hwhMasRaw as CorridorDataset,
+      'HWH-GHY': hwhGhyRaw as CorridorDataset,
+      'RU-TPTY-KPD': ruTptyKpdRaw as CorridorDataset,
+      'GDR-RU': gdrRuRaw as CorridorDataset,
+      'MAS-NDLS': masNdlsRaw as CorridorDataset,
+      'TBM-SPE': tbmSpeRawDataset as CorridorDataset,
+      'HYB-MAS': hybMasRawDataset as CorridorDataset,
+    };
+
+    const plan12511 = resolveStitchPlanForTrain({ trainNumber: '12511', fromSearchOverlay: true })!;
+    const stitched12511 = buildStitchedDatasetFromPlan({
+      plan: plan12511,
+      datasetsById: ds12511Map,
+      baseDataset: ds12511Map['LKO-HJP'],
+    })!;
+    expect(stitched12511.stations[0]!.code).toBe('GKP');
+    expect(stitched12511.stations[stitched12511.stations.length - 1]!.code).toBe('TVCN');
+    expect(stitched12511.stations.find((s) => s.code === 'MAS')?.terminusEnd).toBe('END');
+    expect(stitched12511.trains.some((t) => t.trainNumber === '12511')).toBe(true);
+    expect(
+      auditCorridorStationClearances(
+        stitched12511.stations,
+        stitched12511.corridor.totalDistanceKm
+      ).filter((a) => !a.passed || a.overlapsNeighbor)
+    ).toHaveLength(0);
+
+    // 12515 (TVC -> MAS -> HWH -> GHY) and 12625 (TVC -> KPD -> RU -> GDR -> NDLS)
+    const plan12515 = resolveStitchPlanForTrain({ trainNumber: '12515', fromSearchOverlay: true })!;
+    const stitched12515 = buildStitchedDatasetFromPlan({
+      plan: plan12515,
+      datasetsById: ds12511Map,
+      baseDataset: ds12511Map['TVC-MAS'],
+    })!;
+    expect(stitched12515.stations.length).toBeGreaterThanOrEqual(45);
+    expect(stitched12515.stations.find((s) => s.code === 'MAS')?.terminusEnd).toBe('START');
+    expect(stitched12515.trains.some((t) => t.trainNumber === '12515')).toBe(true);
+    expect(
+      auditCorridorStationClearances(
+        stitched12515.stations,
+        stitched12515.corridor.totalDistanceKm
+      ).filter((a) => !a.passed || a.overlapsNeighbor)
+    ).toHaveLength(0);
+
+    const plan12625 = resolveStitchPlanForTrain({ trainNumber: '12625', fromSearchOverlay: true })!;
+    const stitched12625 = buildStitchedDatasetFromPlan({
+      plan: plan12625,
+      datasetsById: ds12511Map,
+      baseDataset: ds12511Map['TVC-MAS'],
+    })!;
+    expect(stitched12625.stations[0]!.code).toBe('TVC');
+    expect(stitched12625.stations[stitched12625.stations.length - 1]!.code).toBe('NDLS');
+    expect(stitched12625.stations.some((s) => s.code === 'MAS')).toBe(false);
+    expect(stitched12625.trains.some((t) => t.trainNumber === '12625')).toBe(true);
+
+    // Manual selection on unrelated corridor (SA-ED-CBE) does not hijack into TVC-MAS
+    expect(
+      resolveStitchPlanForTrain({
+        trainNumber: '12512',
+        baseCorridorId: 'SA-ED-CBE',
+        fromSearchOverlay: false,
+      })
+    ).toBeNull();
   });
 });

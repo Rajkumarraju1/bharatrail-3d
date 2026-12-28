@@ -37,6 +37,7 @@ import {
   parseTimeToMinutes,
   resolveScheduleTimeline,
 } from './routeMath';
+import { getTimetableOverrideRule } from '../data/timetableOverrides';
 
 export type RunDayOffset = -1 | 0 | 1;
 
@@ -2095,6 +2096,31 @@ export function stitchTbmSpeWithHybMasDataset(
       });
       continue;
     }
+    if (normNum === '12760') {
+      const upstreamStops: TrainStop[] = t.stops
+        .filter((s) => {
+          const c = s.stationCode.trim().toUpperCase();
+          return c !== 'MAS' && s.distanceKm <= hybSpeKm + 0.01;
+        })
+        .map((s) => ({
+          ...s,
+          distanceKm:
+            s.stationCode.trim().toUpperCase() === 'SPE'
+              ? tbmSpeLenKm
+              : mapHybKmToStitched(s.distanceKm),
+        }));
+      trains.push({
+        ...t,
+        direction: 'UP',
+        stops: [
+          ...upstreamStops,
+          { stationCode: 'MSB', arr: '06:58', dep: '07:00', haltMins: 2, distanceKm: 50 },
+          { stationCode: 'MS', arr: '07:15', dep: '07:20', haltMins: 5, distanceKm: 25 },
+          { stationCode: 'TBM', arr: '07:55', dep: null, haltMins: 0, distanceKm: 0 },
+        ],
+      });
+      continue;
+    }
 
     const mappedStops = t.stops
       .filter((s) => s.distanceKm <= hybSpeKm + 0.01)
@@ -2251,6 +2277,82 @@ export interface CorridorChainSegmentSpec {
  * ET -> BPL -> LAR -> VGLJ -> ORAI -> PHN -> CNB -> ON -> BBK -> GD -> MUR ->
  * BST -> KLD -> GKP`) across existing corridors plus `#341 TVCN-QLN` and `#342 WKI-OTP-PGT`.
  */
+export interface TerminusThroatHint {
+  /** Neighbor station codes situated on the single reversing throat side of this stub-end terminal */
+  readonly throatNeighbors: readonly string[];
+}
+
+/**
+ * Geographic single-throat approach lookup used to automatically infer dead-end orientation
+ * (`START` vs `END`) when stitching pan-India corridors through a mid-route stub terminus.
+ */
+export const TERMINUS_THROAT_HINTS: Readonly<Record<string, TerminusThroatHint>> = {
+  MAS: { throatNeighbors: ['ENR', 'GDR', 'SPE', 'OGL'] },
+  CSMT: { throatNeighbors: ['DR', 'TNA', 'KYN'] },
+  CSTM: { throatNeighbors: ['DR', 'TNA', 'KYN'] },
+  HWH: { throatNeighbors: ['BWN', 'BHP'] },
+  SDAH: { throatNeighbors: ['RHA', 'BRP'] },
+  CAPE: { throatNeighbors: ['NCJ', 'ANY', 'NJT'] },
+  VSKP: { throatNeighbors: ['VZM'] },
+};
+
+/**
+ * Infers `START` vs `END` dead-end concourse orientation for any mid-corridor stub terminus
+ * in an ordered station sequence based on which adjacent station lies on its single throat.
+ */
+export function inferMidCorridorTerminusEnds(
+  stationCodes: readonly string[]
+): Record<string, TerminusEnd> {
+  const inferred: Record<string, TerminusEnd> = {};
+  for (let i = 1; i < stationCodes.length - 1; i++) {
+    const code = stationCodes[i]!.trim().toUpperCase();
+    const hint = TERMINUS_THROAT_HINTS[code];
+    if (!hint) continue;
+    const prevCode = stationCodes[i - 1]!.trim().toUpperCase();
+    const nextCode = stationCodes[i + 1]!.trim().toUpperCase();
+    const throatSet = new Set(hint.throatNeighbors);
+    const prevIsThroat = throatSet.has(prevCode);
+    const nextIsThroat = throatSet.has(nextCode);
+    if (nextIsThroat && !prevIsThroat) {
+      inferred[code] = 'START';
+    } else if (prevIsThroat && !nextIsThroat) {
+      inferred[code] = 'END';
+    }
+  }
+  return inferred;
+}
+
+export interface CorridorOptionalSpliceSpec {
+  readonly corridorId: string;
+  readonly stationCode: string;
+  readonly betweenCodes: readonly [string, string];
+}
+
+export interface CorridorStitchProfile {
+  readonly trainNumbers: readonly string[];
+  readonly baseCorridorId: string;
+  readonly corridorName: string;
+  readonly zones: readonly string[];
+  readonly segmentSpecs: readonly CorridorChainSegmentSpec[];
+  readonly terminusEndByCode?: Readonly<Record<string, TerminusEnd>>;
+  readonly optionalSplices?: readonly CorridorOptionalSpliceSpec[];
+  readonly maxSpeedKmph?: number;
+}
+
+export interface CorridorStitchPlan {
+  readonly planKey: string;
+  readonly baseCorridorId: string;
+  readonly corridorName: string;
+  readonly zones: string[];
+  readonly segmentSpecs: readonly CorridorChainSegmentSpec[];
+  readonly requiredCorridorIds: readonly string[];
+  readonly terminusEndByCode: Readonly<Record<string, TerminusEnd>>;
+  readonly optionalSplices: readonly CorridorOptionalSpliceSpec[];
+  readonly injectTrainNumber: string | null;
+  readonly maxSpeedKmph?: number;
+  readonly isCurated: boolean;
+}
+
 export const RAPTI_SAGAR_12512_SEGMENT_SPECS: readonly CorridorChainSegmentSpec[] = [
   { corridorId: 'TVCN-QLN', fromCode: 'TVCN', toCode: 'QLN' },
   { corridorId: 'KYJ-QLN-TVC', fromCode: 'QLN', toCode: 'KYJ' },
@@ -2278,6 +2380,114 @@ export const RAPTI_SAGAR_12512_SEGMENT_SPECS: readonly CorridorChainSegmentSpec[
 export const RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS: readonly string[] = Array.from(
   new Set(RAPTI_SAGAR_12512_SEGMENT_SPECS.map((s) => s.corridorId))
 );
+
+const RAPTI_SAGAR_12511_SEGMENT_SPECS: readonly CorridorChainSegmentSpec[] = [
+  ...RAPTI_SAGAR_12512_SEGMENT_SPECS,
+]
+  .reverse()
+  .map((s) => ({
+    corridorId: s.corridorId,
+    fromCode: s.toCode,
+    toCode: s.fromCode,
+  }));
+
+/**
+ * Data-driven registry of multi-corridor flagship routes needing curated slice paths,
+ * connector extensions, or explicit stub-end reversing terminus overrides.
+ */
+export const STITCH_TRAIN_PROFILES: readonly CorridorStitchProfile[] = [
+  {
+    trainNumbers: ['12512'],
+    baseCorridorId: 'TVC-MAS',
+    corridorName: 'Thiruvananthapuram North – Gorakhpur Rapti Sagar Corridor',
+    zones: ['SR', 'SCR', 'CR', 'WCR', 'NCR', 'NER'],
+    segmentSpecs: RAPTI_SAGAR_12512_SEGMENT_SPECS,
+    terminusEndByCode: { MAS: 'START' },
+    maxSpeedKmph: 110,
+  },
+  {
+    trainNumbers: ['12511'],
+    baseCorridorId: 'LKO-HJP',
+    corridorName: 'Gorakhpur – Thiruvananthapuram North Rapti Sagar Corridor',
+    zones: ['NER', 'NCR', 'WCR', 'CR', 'SCR', 'SR'],
+    segmentSpecs: RAPTI_SAGAR_12511_SEGMENT_SPECS,
+    terminusEndByCode: { MAS: 'END' },
+    maxSpeedKmph: 110,
+  },
+  {
+    trainNumbers: ['12759', '12760'],
+    baseCorridorId: 'HYB-MAS',
+    corridorName: 'Tambaram – Chennai Beach – Gudur – Hyderabad Corridor',
+    zones: ['SR', 'SCR'],
+    segmentSpecs: [
+      { corridorId: 'TBM-SPE', fromCode: 'TBM', toCode: 'SPE' },
+      { corridorId: 'HYB-MAS', fromCode: 'SPE', toCode: 'HYB' },
+    ],
+    optionalSplices: [
+      { corridorId: 'GDR-OGL', stationCode: 'KVZ', betweenCodes: ['NLR', 'OGL'] },
+    ],
+    maxSpeedKmph: 110,
+  },
+  {
+    trainNumbers: ['12515'],
+    baseCorridorId: 'TVC-MAS',
+    corridorName: 'Thiruvananthapuram – Chennai – Howrah – Guwahati Express Corridor',
+    zones: ['SR', 'SCR', 'ECoR', 'SER', 'ER', 'NFR'],
+    segmentSpecs: [
+      { corridorId: 'TVC-MAS', fromCode: 'TVC', toCode: 'MAS' },
+      { corridorId: 'HWH-MAS', fromCode: 'MAS', toCode: 'HWH' },
+      { corridorId: 'HWH-GHY', fromCode: 'HWH', toCode: 'GHY' },
+    ],
+    terminusEndByCode: { MAS: 'START' },
+    maxSpeedKmph: 110,
+  },
+  {
+    trainNumbers: ['12516'],
+    baseCorridorId: 'HWH-GHY',
+    corridorName: 'Guwahati – Howrah – Chennai – Thiruvananthapuram Express Corridor',
+    zones: ['NFR', 'ER', 'SER', 'ECoR', 'SCR', 'SR'],
+    segmentSpecs: [
+      { corridorId: 'HWH-GHY', fromCode: 'GHY', toCode: 'HWH' },
+      { corridorId: 'HWH-MAS', fromCode: 'HWH', toCode: 'MAS' },
+      { corridorId: 'TVC-MAS', fromCode: 'MAS', toCode: 'TVC' },
+    ],
+    terminusEndByCode: { MAS: 'END' },
+    maxSpeedKmph: 110,
+  },
+  {
+    trainNumbers: ['12625'],
+    baseCorridorId: 'TVC-MAS',
+    corridorName: 'Thiruvananthapuram – Renigunta – Vijayawada – New Delhi Kerala Corridor',
+    zones: ['SR', 'SCR', 'CR', 'WCR', 'NCR', 'NR'],
+    segmentSpecs: [
+      { corridorId: 'TVC-MAS', fromCode: 'TVC', toCode: 'KPD' },
+      { corridorId: 'RU-TPTY-KPD', fromCode: 'KPD', toCode: 'RU' },
+      { corridorId: 'GDR-RU', fromCode: 'RU', toCode: 'GDR' },
+      { corridorId: 'MAS-NDLS', fromCode: 'GDR', toCode: 'NDLS' },
+    ],
+    maxSpeedKmph: 110,
+  },
+  {
+    trainNumbers: ['12626'],
+    baseCorridorId: 'MAS-NDLS',
+    corridorName: 'New Delhi – Vijayawada – Renigunta – Thiruvananthapuram Kerala Corridor',
+    zones: ['NR', 'NCR', 'WCR', 'CR', 'SCR', 'SR'],
+    segmentSpecs: [
+      { corridorId: 'MAS-NDLS', fromCode: 'NDLS', toCode: 'GDR' },
+      { corridorId: 'GDR-RU', fromCode: 'GDR', toCode: 'RU' },
+      { corridorId: 'RU-TPTY-KPD', fromCode: 'RU', toCode: 'KPD' },
+      { corridorId: 'TVC-MAS', fromCode: 'KPD', toCode: 'TVC' },
+    ],
+    maxSpeedKmph: 110,
+  },
+];
+
+const STITCH_PROFILE_BY_TRAIN = new Map<string, CorridorStitchProfile>();
+for (const profile of STITCH_TRAIN_PROFILES) {
+  for (const num of profile.trainNumbers) {
+    STITCH_PROFILE_BY_TRAIN.set(normalizeTrainNumber(num), profile);
+  }
+}
 
 function findNearestWaypointIndexForStation(
   waypoints: readonly Waypoint[],
@@ -2332,7 +2542,7 @@ export function stitchOrderedCorridorChain(params: {
   }
 
   const combinedWaypoints: Waypoint[] = [];
-  const stations: Station[] = [];
+  const rawStations: Station[] = [];
   const seenStationCodes = new Set<string>();
   let cumulativeKm = 0;
 
@@ -2378,17 +2588,29 @@ export function stitchOrderedCorridorChain(params: {
       seenStationCodes.add(code);
       const localKm = Math.abs(st.distanceKm - stFrom.distanceKm);
       const stitchedKm = Math.round((cumulativeKm + localKm) * 10) / 10;
-      const terminusEnd = terminusEndByCode?.[code];
-      stations.push({
+      rawStations.push({
         ...st,
         distanceKm: stitchedKm,
-        ...(terminusEnd ? { isTerminus: true, terminusEnd } : {}),
       });
     }
 
     const segLengthKm = Math.abs(stTo.distanceKm - stFrom.distanceKm);
     cumulativeKm = Math.round((cumulativeKm + segLengthKm) * 10) / 10;
   }
+
+  const inferredTermini = inferMidCorridorTerminusEnds(
+    rawStations.map((s) => s.code.trim().toUpperCase())
+  );
+  // Explicit terminusEndByCode overrides always take precedence over neighbor-inferred flags
+  const effectiveTerminusByCode: Record<string, TerminusEnd> = {
+    ...inferredTermini,
+    ...(terminusEndByCode ?? {}),
+  };
+  const stations: Station[] = rawStations.map((st) => {
+    const code = st.code.trim().toUpperCase();
+    const terminusEnd = effectiveTerminusByCode[code];
+    return terminusEnd ? { ...st, isTerminus: true, terminusEnd } : st;
+  });
 
   const totalDistanceKm = stations[stations.length - 1]?.distanceKm ?? cumulativeKm;
   const stationByCode = new Map(stations.map((s) => [s.code.trim().toUpperCase(), s]));
@@ -2436,6 +2658,412 @@ export function stitchOrderedCorridorChain(params: {
   };
 }
 
+function buildStitchPlanKey(
+  baseCorridorId: string,
+  segmentSpecs: readonly CorridorChainSegmentSpec[],
+  injectTrainNumber: string | null,
+  terminusEndByCode: Readonly<Record<string, TerminusEnd>>
+): string {
+  const segSig = segmentSpecs.map((s) => `${s.corridorId}:${s.fromCode}->${s.toCode}`).join(',');
+  const termSig = Object.entries(terminusEndByCode)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => `${k}=${v}`)
+    .join(';');
+  return `${baseCorridorId}|${injectTrainNumber ?? ''}|${segSig}|${termSig}`;
+}
+
+function collectOrderedStationCodesForSpecs(
+  segmentSpecs: readonly CorridorChainSegmentSpec[],
+  corridorsCatalog: readonly (readonly [string, CompactPanIndiaCorridor])[] = PAN_INDIA_CORRIDORS
+): string[] {
+  const byId = new Map<string, CompactPanIndiaCorridor>(corridorsCatalog);
+  const out: string[] = [];
+  const seen = new Set<string>();
+
+  for (const spec of segmentSpecs) {
+    const cor = byId.get(spec.corridorId);
+    if (!cor) continue;
+    const codes = cor[5];
+    const fromIdx = codes.findIndex((c) => c.toUpperCase() === spec.fromCode.toUpperCase());
+    const toIdx = codes.findIndex((c) => c.toUpperCase() === spec.toCode.toUpperCase());
+    if (fromIdx < 0 || toIdx < 0) continue;
+    const step = toIdx >= fromIdx ? 1 : -1;
+    for (let k = fromIdx; ; k += step) {
+      const code = codes[k]!.toUpperCase();
+      if (!seen.has(code)) {
+        seen.add(code);
+        out.push(code);
+      }
+      if (k === toIdx) break;
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Automatically plans an ordered multi-corridor `CorridorStitchPlan` over `PAN_INDIA_CORRIDORS`
+ * from a train's stop list (`RealTrainStopTuple[]`, `TrainStop[]`, or station codes), returning `null`
+ * if a single corridor already covers the route or no monotonic multi-segment path exists.
+ */
+export function planCorridorChainForStops(
+  stops: readonly (RealTrainStopTuple | TrainStop | string)[],
+  options?: {
+    readonly baseCorridorId?: string;
+    readonly trainNumber?: string | null;
+    readonly corridorsOverride?: readonly (readonly [string, CompactPanIndiaCorridor])[];
+  }
+): CorridorStitchPlan | null {
+  const catalog = options?.corridorsOverride ?? PAN_INDIA_CORRIDORS;
+  const indexedCorridors = catalog.map(([id, cor]) => {
+    const upperCodes = cor[5].map((c) => c.trim().toUpperCase());
+    const idxMap = new Map<string, number>();
+    upperCodes.forEach((c, idx) => idxMap.set(c, idx));
+    return { id, cor, upperCodes, idxMap, totalKm: cor[4], zones: [...cor[3]] };
+  });
+
+  const byStation = new Map<string, typeof indexedCorridors>();
+  for (const item of indexedCorridors) {
+    for (const c of item.upperCodes) {
+      const list = byStation.get(c);
+      if (list) list.push(item);
+      else byStation.set(c, [item]);
+    }
+  }
+
+  const anchors: string[] = [];
+  for (const rawStop of stops) {
+    const code = (
+      typeof rawStop === 'string'
+        ? rawStop
+        : Array.isArray(rawStop)
+          ? rawStop[0]
+          : (rawStop as TrainStop).stationCode
+    )
+      .trim()
+      .toUpperCase();
+    if (!code || anchors[anchors.length - 1] === code) continue;
+    if (byStation.has(code)) {
+      anchors.push(code);
+    }
+  }
+
+  if (anchors.length < 2) return null;
+
+  const firstCode = anchors[0]!;
+  const lastCode = anchors[anchors.length - 1]!;
+  for (const item of byStation.get(firstCode) ?? []) {
+    const sFirst = item.idxMap.get(firstCode);
+    const sLast = item.idxMap.get(lastCode);
+    if (sFirst === undefined || sLast === undefined || sFirst === sLast) continue;
+    const dir = sLast > sFirst ? 1 : -1;
+    let covered = 0;
+    let prevPos = sFirst - dir;
+    for (const a of anchors) {
+      const pos = item.idxMap.get(a);
+      if (pos === undefined) continue;
+      if ((dir > 0 && pos > prevPos && pos <= sLast) || (dir < 0 && pos < prevPos && pos >= sLast)) {
+        covered++;
+        prevPos = pos;
+      }
+    }
+    if (covered >= Math.max(anchors.length - 1, Math.ceil(anchors.length * 0.85))) {
+      return null;
+    }
+  }
+
+  interface DpNode {
+    cost: number;
+    segs: CorridorChainSegmentSpec[];
+  }
+  const n = anchors.length;
+  const dp: (DpNode | null)[] = new Array(n).fill(null);
+  dp[0] = { cost: 0, segs: [] };
+
+  for (let i = 0; i < n - 1; i++) {
+    const cur = dp[i];
+    if (!cur) continue;
+    const fromCode = anchors[i]!;
+    const candidates = byStation.get(fromCode) ?? [];
+
+    for (const item of candidates) {
+      const si = item.idxMap.get(fromCode);
+      if (si === undefined) continue;
+      for (let j = i + 1; j < n; j++) {
+        const toCode = anchors[j]!;
+        const sj = item.idxMap.get(toCode);
+        if (sj === undefined || sj === si) continue;
+        const dir = sj > si ? 1 : -1;
+        let lastPos = si;
+        let covered = 2;
+        let ordered = true;
+        for (let k = i + 1; k < j; k++) {
+          const sk = item.idxMap.get(anchors[k]!);
+          if (sk === undefined) continue;
+          if ((dir > 0 && (sk <= lastPos || sk >= sj)) || (dir < 0 && (sk >= lastPos || sk <= sj))) {
+            ordered = false;
+            break;
+          }
+          lastPos = sk;
+          covered++;
+        }
+        if (!ordered) continue;
+        const missed = j - i + 1 - covered;
+        const segCost = 1000 + missed * 2500 - covered * 120 + item.totalKm * 0.05;
+        const nextCost = cur.cost + segCost;
+        if (!dp[j] || nextCost < dp[j]!.cost) {
+          dp[j] = {
+            cost: nextCost,
+            segs: [...cur.segs, { corridorId: item.id, fromCode, toCode }],
+          };
+        }
+      }
+    }
+
+    // Bridge adjacent un-halted junction pairs across 2 corridors when no direct edge advances i
+    if (!dp[i + 1]) {
+      const nextCode = anchors[i + 1]!;
+      const nextCandidates = byStation.get(nextCode) ?? [];
+      for (const corA of candidates) {
+        const si = corA.idxMap.get(fromCode);
+        if (si === undefined) continue;
+        for (const hub of corA.upperCodes) {
+          if (hub === fromCode || hub === nextCode) continue;
+          for (const corB of nextCandidates) {
+            if (!corB.idxMap.has(hub)) continue;
+            const bridgeCost = cur.cost + 2050 + (corA.totalKm + corB.totalKm) * 0.05;
+            if (!dp[i + 1] || bridgeCost < dp[i + 1]!.cost) {
+              dp[i + 1] = {
+                cost: bridgeCost,
+                segs: [
+                  ...cur.segs,
+                  { corridorId: corA.id, fromCode, toCode: hub },
+                  { corridorId: corB.id, fromCode: hub, toCode: nextCode },
+                ],
+              };
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const finalPlan = dp[n - 1];
+  if (!finalPlan || finalPlan.segs.length <= 1) return null;
+
+  const segmentSpecs = finalPlan.segs;
+  const requiredCorridorIds = Array.from(new Set(segmentSpecs.map((s) => s.corridorId)));
+  const orderedStations = collectOrderedStationCodesForSpecs(segmentSpecs, catalog);
+  const terminusEndByCode = inferMidCorridorTerminusEnds(orderedStations);
+  const baseCorridorId = options?.baseCorridorId ?? segmentSpecs[0]!.corridorId;
+  const normNum = normalizeTrainNumber(options?.trainNumber);
+  const zoneSet = new Set<string>();
+  const corMap = new Map(catalog);
+  for (const id of requiredCorridorIds) {
+    for (const z of corMap.get(id)?.[3] ?? []) zoneSet.add(z);
+  }
+  const fromName = STATION_BY_CODE.get(segmentSpecs[0]!.fromCode)?.name ?? segmentSpecs[0]!.fromCode;
+  const toName =
+    STATION_BY_CODE.get(segmentSpecs[segmentSpecs.length - 1]!.toCode)?.name ??
+    segmentSpecs[segmentSpecs.length - 1]!.toCode;
+
+  return {
+    planKey: buildStitchPlanKey(
+      baseCorridorId,
+      segmentSpecs,
+      normNum || null,
+      terminusEndByCode
+    ),
+    baseCorridorId,
+    corridorName: `${fromName} – ${toName} Stitched Corridor`,
+    zones: zoneSet.size > 0 ? Array.from(zoneSet) : ['IR'],
+    segmentSpecs,
+    requiredCorridorIds,
+    terminusEndByCode,
+    optionalSplices: [],
+    injectTrainNumber: normNum || null,
+    isCurated: false,
+  };
+}
+
+/**
+ * Resolves the active `CorridorStitchPlan` for any curated flagship route, `TVCN` terminal
+ * connector run, or multi-corridor train using `STITCH_TRAIN_PROFILES` + `planCorridorChainForStops`.
+ */
+export function resolveStitchPlanForTrain(params: {
+  readonly trainNumber?: string | null;
+  readonly baseCorridorId?: string | null;
+  readonly stops?: readonly (RealTrainStopTuple | TrainStop | string)[];
+  readonly overlayFromCode?: string | null;
+  readonly fromSearchOverlay?: boolean;
+  readonly corridorsOverride?: readonly (readonly [string, CompactPanIndiaCorridor])[];
+}): CorridorStitchPlan | null {
+  const normTrain = normalizeTrainNumber(params.trainNumber);
+  const catalog = params.corridorsOverride ?? PAN_INDIA_CORRIDORS;
+  const profile = normTrain ? STITCH_PROFILE_BY_TRAIN.get(normTrain) : undefined;
+
+  if (profile) {
+    const allowsManualProfile =
+      params.baseCorridorId === profile.baseCorridorId ||
+      (normTrain === '12512' && params.baseCorridorId === 'TVC-MAS');
+    if (params.fromSearchOverlay || !params.baseCorridorId || allowsManualProfile) {
+      const orderedStations = collectOrderedStationCodesForSpecs(profile.segmentSpecs, catalog);
+      const inferredTermini = inferMidCorridorTerminusEnds(orderedStations);
+      const terminusEndByCode: Record<string, TerminusEnd> = {
+        ...inferredTermini,
+        ...(profile.terminusEndByCode ?? {}),
+      };
+      const requiredCorridorIds = Array.from(
+        new Set(profile.segmentSpecs.map((s) => s.corridorId))
+      );
+      return {
+        planKey: buildStitchPlanKey(
+          profile.baseCorridorId,
+          profile.segmentSpecs,
+          normTrain,
+          terminusEndByCode
+        ),
+        baseCorridorId: profile.baseCorridorId,
+        corridorName: profile.corridorName,
+        zones: [...profile.zones],
+        segmentSpecs: profile.segmentSpecs,
+        requiredCorridorIds,
+        terminusEndByCode,
+        optionalSplices: profile.optionalSplices ?? [],
+        injectTrainNumber: normTrain,
+        maxSpeedKmph: profile.maxSpeedKmph,
+        isCurated: true,
+      };
+    }
+  }
+
+  const cleanFrom = params.overlayFromCode?.trim().toUpperCase() ?? '';
+  const touchesTvcn =
+    cleanFrom === 'TVCN' ||
+    Boolean(
+      params.stops?.some((s) => {
+        const code =
+          typeof s === 'string'
+            ? s
+            : Array.isArray(s)
+              ? s[0]
+              : (s as TrainStop).stationCode;
+        return code.trim().toUpperCase() === 'TVCN';
+      })
+    );
+  if (params.baseCorridorId === 'TVC-MAS' && touchesTvcn) {
+    const segmentSpecs: CorridorChainSegmentSpec[] = [
+      { corridorId: 'TVCN-QLN', fromCode: 'TVCN', toCode: 'QLN' },
+      { corridorId: 'TVC-MAS', fromCode: 'QLN', toCode: 'MAS' },
+    ];
+    return {
+      planKey: buildStitchPlanKey('TVC-MAS', segmentSpecs, normTrain || null, {}),
+      baseCorridorId: 'TVC-MAS',
+      corridorName: 'Thiruvananthapuram North – Chennai Central Corridor',
+      zones: ['SR'],
+      segmentSpecs,
+      requiredCorridorIds: ['TVCN-QLN', 'TVC-MAS'],
+      terminusEndByCode: {},
+      optionalSplices: [],
+      injectTrainNumber: normTrain || null,
+      isCurated: true,
+    };
+  }
+
+  if (params.stops && params.stops.length >= 2) {
+    return planCorridorChainForStops(params.stops, {
+      baseCorridorId: params.baseCorridorId ?? undefined,
+      trainNumber: normTrain || null,
+      corridorsOverride: catalog,
+    });
+  }
+
+  return null;
+}
+
+/**
+ * Stitches a complete runtime `CorridorDataset` from any resolved `CorridorStitchPlan`
+ * while leaving all static corridor JSONs unmodified.
+ */
+export function buildStitchedDatasetFromPlan(params: {
+  readonly plan: CorridorStitchPlan;
+  readonly datasetsById: Readonly<Record<string, CorridorDataset>>;
+  readonly baseDataset?: CorridorDataset;
+  readonly overlayMatch?: RealTimetableRouteMatch | null;
+}): CorridorDataset | null {
+  const { plan, datasetsById, baseDataset, overlayMatch } = params;
+  for (const id of plan.requiredCorridorIds) {
+    if (!datasetsById[id]) return null;
+  }
+
+  if (
+    plan.baseCorridorId === 'HYB-MAS' &&
+    plan.segmentSpecs.some((s) => s.corridorId === 'TBM-SPE') &&
+    datasetsById['TBM-SPE'] &&
+    (baseDataset ?? datasetsById['HYB-MAS'])
+  ) {
+    return stitchTbmSpeWithHybMasDataset(
+      datasetsById['TBM-SPE']!,
+      (baseDataset ?? datasetsById['HYB-MAS'])!,
+      datasetsById['GDR-OGL']
+    );
+  }
+
+  if (
+    plan.segmentSpecs.length === 2 &&
+    plan.segmentSpecs[0]!.corridorId === 'TVCN-QLN' &&
+    plan.segmentSpecs[1]!.corridorId === 'TVC-MAS' &&
+    datasetsById['TVCN-QLN'] &&
+    (baseDataset ?? datasetsById['TVC-MAS'])
+  ) {
+    return stitchTvcnQlnWithTvcMasDataset(
+      datasetsById['TVCN-QLN']!,
+      (baseDataset ?? datasetsById['TVC-MAS'])!
+    );
+  }
+
+  let injectTrain: Train | undefined;
+  const targetNum = plan.injectTrainNumber;
+  if (
+    overlayMatch &&
+    (!targetNum || normalizeTrainNumber(overlayMatch.trainNumber) === targetNum)
+  ) {
+    const rawOverlay = buildRealTrainCorridorModel(overlayMatch, overlayMatch.corridorDistanceKm);
+    injectTrain = applyTrainModelTimetableOverride(rawOverlay);
+  } else if (targetNum) {
+    const overrideRule = getTimetableOverrideRule(targetNum);
+    const firstCode = plan.segmentSpecs[0]!.fromCode;
+    const lastCode = plan.segmentSpecs[plan.segmentSpecs.length - 1]!.toCode;
+    const baseTrainMatch = baseDataset?.trains.find(
+      (t) => normalizeTrainNumber(t.trainNumber) === targetNum
+    );
+    const fallbackTrain: Train = baseTrainMatch ?? {
+      trainNumber: targetNum,
+      name: overrideRule?.name ?? `${targetNum} ${plan.corridorName.replace(' Corridor', '')}`,
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      runningDays: overrideRule?.runningDays,
+      maxSpeedKmph: plan.maxSpeedKmph ?? 110,
+      stops: [
+        { stationCode: firstCode, arr: null, dep: '06:00', haltMins: 0, distanceKm: 0, platform: 1 },
+        { stationCode: lastCode, arr: '18:00', dep: null, haltMins: 0, distanceKm: 1000, platform: 2 },
+      ],
+    };
+    injectTrain = applyTrainModelTimetableOverride(fallbackTrain);
+  }
+
+  return stitchOrderedCorridorChain({
+    corridorId: baseDataset?.corridor.id ?? plan.baseCorridorId,
+    corridorName: plan.corridorName,
+    zones: plan.zones,
+    segmentSpecs: plan.segmentSpecs,
+    datasetsById,
+    baseDataset,
+    injectTrain,
+    terminusEndByCode: plan.terminusEndByCode,
+  });
+}
+
 /**
  * Stitches the complete 21-segment `12512 Gorakhpur Rapti Sagar SF Express` corridor
  * (`TVCN -> QLN -> ... -> MAS -> GDR -> NLR -> ... -> BPL -> VGLJ -> ORAI -> CNB -> GD -> GKP`)
@@ -2446,29 +3074,16 @@ export function stitchFull12512CorridorDataset(
   datasetsById: Readonly<Record<string, CorridorDataset>>,
   baseDataset?: CorridorDataset
 ): CorridorDataset | null {
-  const raw12512: Train = {
+  const plan = resolveStitchPlanForTrain({
     trainNumber: '12512',
-    name: 'Gorakhpur Rapti Sagar SF Express',
-    category: 'Mail/Express',
-    direction: 'DOWN',
-    runningDays: [0, 2, 3],
-    maxSpeedKmph: 110,
-    stops: [
-      { stationCode: 'TVCN', arr: null, dep: '06:35', haltMins: 0, distanceKm: 0, platform: 1 },
-      { stationCode: 'GKP', arr: '15:15', dep: null, haltMins: 0, distanceKm: 3241.7, platform: 2 },
-    ],
-  };
-  const synthetic12512 = applyTrainModelTimetableOverride(raw12512);
-
-  return stitchOrderedCorridorChain({
-    corridorId: baseCorridorId,
-    corridorName: 'Thiruvananthapuram North – Gorakhpur Rapti Sagar Corridor',
-    zones: ['SR', 'SCR', 'CR', 'WCR', 'NCR', 'NER'],
-    segmentSpecs: RAPTI_SAGAR_12512_SEGMENT_SPECS,
+    baseCorridorId,
+    fromSearchOverlay: true,
+  });
+  if (!plan) return null;
+  return buildStitchedDatasetFromPlan({
+    plan: { ...plan, baseCorridorId },
     datasetsById,
-    baseDataset,
-    injectTrain: synthetic12512,
-    terminusEndByCode: { MAS: 'START' },
+    baseDataset: baseDataset ?? datasetsById[baseCorridorId],
   });
 }
 

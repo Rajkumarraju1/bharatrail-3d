@@ -650,5 +650,14 @@ describe('tripMetrics UI trip-odometer conversion', () => {
     expect(merged['12512']?.delayMins).toBe(17);
     expect(merged['20633']?.currentKm).toBe(410);
     expect(merged['20633']?.delayMins).toBe(0);
+
+    // Generalized promotion works identically for any curated/auto-stitched train (12511, 12515, 12625, 12760)
+    const generalizedFleet: Train[] = [
+      { ...stitchedTrains[0]!, trainNumber: '12515', name: 'TVC-GHY Express' },
+      { ...stitchedTrains[0]!, trainNumber: '12625', name: 'Kerala Express' },
+      stitchedTrains[1]!,
+    ];
+    expect(resolvePreferredFleetActiveTrain(generalizedFleet, '20633', '12515')?.trainNumber).toBe('12515');
+    expect(resolvePreferredFleetActiveTrain(generalizedFleet, '20633', '12625')?.trainNumber).toBe('12625');
   });
 });
