@@ -2747,6 +2747,30 @@ export const CORRIDOR_REGISTRY: readonly CorridorRegistryEntry[] = [
     totalDistanceKm: 61,
     dataUrl: '/data/corridors/wki-otp-pgt.json',
   },
+  {
+    id: 'YPR-KJM',
+    shortLabel: 'YPR ↔ KJM',
+    name: 'Yesvantpur – Krishnarajapuram Connector',
+    zones: ['SWR'],
+    totalDistanceKm: 18.5,
+    dataUrl: '/data/corridors/ypr-kjm.json',
+  },
+  {
+    id: 'ADRA-ASN',
+    shortLabel: 'ADRA ↔ ASN',
+    name: 'Adra – Asansol Connector',
+    zones: ['SER', 'ER'],
+    totalDistanceKm: 41.2,
+    dataUrl: '/data/corridors/adra-asn.json',
+  },
+  {
+    id: 'RGDA-VZM',
+    shortLabel: 'RGDA ↔ VZM',
+    name: 'Rayagada – Vizianagaram Connector',
+    zones: ['ECoR'],
+    totalDistanceKm: 124,
+    dataUrl: '/data/corridors/rgda-vzm.json',
+  },
 ] as const;
 
 export const DEFAULT_CORRIDOR_ID = 'SBC-MAS';
@@ -5154,6 +5178,30 @@ export const CORRIDOR_TRAIN_INDEX: readonly CorridorTrainIndexEntry[] = [
   { trainNumber: '66607', name: 'Wadakancheri–Palakkad Late Night MEMU', corridorId: 'WKI-OTP-PGT' },
   { trainNumber: '56605', name: 'Wadakancheri–Palakkad Day Express', corridorId: 'WKI-OTP-PGT' },
   { trainNumber: '56606', name: 'Palakkad–Wadakancheri Day Express', corridorId: 'WKI-OTP-PGT' },
+
+  // YPR-KJM
+  { trainNumber: '12253', name: 'Yesvantpur–Bhagalpur Anga SF Express', corridorId: 'YPR-KJM' },
+  { trainNumber: '12254', name: 'Bhagalpur–Yesvantpur Anga SF Express', corridorId: 'YPR-KJM' },
+  { trainNumber: '12291', name: 'Yesvantpur–Chennai Central SF Express', corridorId: 'YPR-KJM' },
+  { trainNumber: '12292', name: 'Chennai Central–Yesvantpur SF Express', corridorId: 'YPR-KJM' },
+  { trainNumber: '12543', name: 'Yesvantpur–Tirupati Intercity Express', corridorId: 'YPR-KJM' },
+  { trainNumber: '12544', name: 'Tirupati–Yesvantpur Intercity Express', corridorId: 'YPR-KJM' },
+
+  // ADRA-ASN
+  { trainNumber: '13501', name: 'Haldia–Asansol Express', corridorId: 'ADRA-ASN' },
+  { trainNumber: '13502', name: 'Asansol–Haldia Express', corridorId: 'ADRA-ASN' },
+  { trainNumber: '18419', name: 'Puri–Jaynagar Weekly Express', corridorId: 'ADRA-ASN' },
+  { trainNumber: '18420', name: 'Jaynagar–Puri Weekly Express', corridorId: 'ADRA-ASN' },
+  { trainNumber: '58019', name: 'Adra–Asansol Passenger', corridorId: 'ADRA-ASN' },
+  { trainNumber: '58020', name: 'Asansol–Adra Passenger', corridorId: 'ADRA-ASN' },
+
+  // RGDA-VZM
+  { trainNumber: '12835', name: 'Hatia–SMVT Bengaluru SF Express', corridorId: 'RGDA-VZM' },
+  { trainNumber: '12836', name: 'SMVT Bengaluru–Hatia SF Express', corridorId: 'RGDA-VZM' },
+  { trainNumber: '12889', name: 'Tatanagar–SMVT Bengaluru SF Express', corridorId: 'RGDA-VZM' },
+  { trainNumber: '12890', name: 'SMVT Bengaluru–Tatanagar SF Express', corridorId: 'RGDA-VZM' },
+  { trainNumber: '58537', name: 'Rayagada–Visakhapatnam Passenger', corridorId: 'RGDA-VZM' },
+  { trainNumber: '58538', name: 'Visakhapatnam–Rayagada Passenger', corridorId: 'RGDA-VZM' },
 ] as const;
 
 export function resolveCorridorForTrainNumber(

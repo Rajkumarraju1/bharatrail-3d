@@ -1,0 +1,263 @@
+{
+  "corridor": {
+    "id": "RGDA-VZM",
+    "name": "Rayagada – Vizianagaram Connector",
+    "zones": [
+      "ECoR"
+    ],
+    "totalDistanceKm": 124,
+    "waypoints": [
+      {
+        "lat": 19.172,
+        "lng": 83.418,
+        "worldX": 1894.1,
+        "worldY": 1.56,
+        "worldZ": -2715.68
+      },
+      {
+        "lat": 19.06604,
+        "lng": 83.41576,
+        "worldX": 1893.14,
+        "worldY": 1.45,
+        "worldZ": -2669.06
+      },
+      {
+        "lat": 18.96008,
+        "lng": 83.41352,
+        "worldX": 1892.18,
+        "worldY": 1.34,
+        "worldZ": -2622.44
+      },
+      {
+        "lat": 18.85412,
+        "lng": 83.41128,
+        "worldX": 1891.22,
+        "worldY": 1.23,
+        "worldZ": -2575.81
+      },
+      {
+        "lat": 18.74816,
+        "lng": 83.40904,
+        "worldX": 1890.26,
+        "worldY": 1.13,
+        "worldZ": -2529.19
+      },
+      {
+        "lat": 18.6422,
+        "lng": 83.4068,
+        "worldX": 1889.3,
+        "worldY": 1.02,
+        "worldZ": -2482.57
+      },
+      {
+        "lat": 18.53624,
+        "lng": 83.40456,
+        "worldX": 1888.34,
+        "worldY": 0.91,
+        "worldZ": -2435.95
+      },
+      {
+        "lat": 18.43028,
+        "lng": 83.40232,
+        "worldX": 1887.38,
+        "worldY": 0.8,
+        "worldZ": -2389.32
+      },
+      {
+        "lat": 18.32432,
+        "lng": 83.40008,
+        "worldX": 1886.41,
+        "worldY": 0.69,
+        "worldZ": -2342.7
+      },
+      {
+        "lat": 18.21836,
+        "lng": 83.39784,
+        "worldX": 1885.45,
+        "worldY": 0.58,
+        "worldZ": -2296.08
+      },
+      {
+        "lat": 18.1124,
+        "lng": 83.3956,
+        "worldX": 1884.49,
+        "worldY": 0.47,
+        "worldZ": -2249.46
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "RGDA",
+      "name": "Rayagada",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 19.172,
+      "lng": 83.418,
+      "elevationM": 208
+    },
+    {
+      "code": "VZM",
+      "name": "Vizianagaram Junction",
+      "distanceKm": 124,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 18.1124,
+      "lng": 83.3956,
+      "elevationM": 63
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12835",
+      "name": "Hatia–SMVT Bengaluru SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RGDA",
+          "arr": null,
+          "dep": "00:05",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "01:55",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 124,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12836",
+      "name": "SMVT Bengaluru–Hatia SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VZM",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 124,
+          "platform": 2
+        },
+        {
+          "stationCode": "RGDA",
+          "arr": "02:00",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12889",
+      "name": "Tatanagar–SMVT Bengaluru SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "RGDA",
+          "arr": null,
+          "dep": "00:20",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "02:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 124,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12890",
+      "name": "SMVT Bengaluru–Tatanagar SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "VZM",
+          "arr": null,
+          "dep": "00:25",
+          "haltMins": 0,
+          "distanceKm": 124,
+          "platform": 4
+        },
+        {
+          "stationCode": "RGDA",
+          "arr": "02:15",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "58537",
+      "name": "Rayagada–Visakhapatnam Passenger",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "RGDA",
+          "arr": null,
+          "dep": "15:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "VZM",
+          "arr": "17:30",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 124,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "58538",
+      "name": "Visakhapatnam–Rayagada Passenger",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 95,
+      "stops": [
+        {
+          "stationCode": "VZM",
+          "arr": null,
+          "dep": "18:00",
+          "haltMins": 0,
+          "distanceKm": 124,
+          "platform": 4
+        },
+        {
+          "stationCode": "RGDA",
+          "arr": "20:20",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        }
+      ]
+    }
+  ]
+}

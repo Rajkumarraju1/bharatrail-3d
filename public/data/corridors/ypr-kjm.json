@@ -1,0 +1,263 @@
+{
+  "corridor": {
+    "id": "YPR-KJM",
+    "name": "Yesvantpur – Krishnarajapuram Connector",
+    "zones": [
+      "SWR"
+    ],
+    "totalDistanceKm": 18.5,
+    "waypoints": [
+      {
+        "lat": 13.0235,
+        "lng": 77.5504,
+        "worldX": -621.48,
+        "worldY": 6.81,
+        "worldZ": -10.34
+      },
+      {
+        "lat": 13.0212,
+        "lng": 77.56492,
+        "worldX": -615.25,
+        "worldY": 6.8,
+        "worldZ": -9.33
+      },
+      {
+        "lat": 13.0189,
+        "lng": 77.57944,
+        "worldX": -609.03,
+        "worldY": 6.8,
+        "worldZ": -8.32
+      },
+      {
+        "lat": 13.0166,
+        "lng": 77.59396,
+        "worldX": -602.8,
+        "worldY": 6.79,
+        "worldZ": -7.3
+      },
+      {
+        "lat": 13.0143,
+        "lng": 77.60848,
+        "worldX": -596.58,
+        "worldY": 6.79,
+        "worldZ": -6.29
+      },
+      {
+        "lat": 13.012,
+        "lng": 77.623,
+        "worldX": -590.35,
+        "worldY": 6.78,
+        "worldZ": -5.28
+      },
+      {
+        "lat": 13.0097,
+        "lng": 77.63752,
+        "worldX": -584.13,
+        "worldY": 6.77,
+        "worldZ": -4.27
+      },
+      {
+        "lat": 13.0074,
+        "lng": 77.65204,
+        "worldX": -577.9,
+        "worldY": 6.77,
+        "worldZ": -3.26
+      },
+      {
+        "lat": 13.0051,
+        "lng": 77.66656,
+        "worldX": -571.68,
+        "worldY": 6.76,
+        "worldZ": -2.24
+      },
+      {
+        "lat": 13.0028,
+        "lng": 77.68108,
+        "worldX": -565.45,
+        "worldY": 6.76,
+        "worldZ": -1.23
+      },
+      {
+        "lat": 13.0005,
+        "lng": 77.6956,
+        "worldX": -559.23,
+        "worldY": 6.75,
+        "worldZ": -0.22
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "YPR",
+      "name": "Yesvantpur Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 6,
+      "lat": 13.0235,
+      "lng": 77.5504,
+      "elevationM": 908
+    },
+    {
+      "code": "KJM",
+      "name": "Krishnarajapuram",
+      "distanceKm": 18.5,
+      "isJunction": true,
+      "platforms": 4,
+      "lat": 13.0005,
+      "lng": 77.6956,
+      "elevationM": 900
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "12253",
+      "name": "Yesvantpur–Bhagalpur Anga SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YPR",
+          "arr": null,
+          "dep": "00:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "KJM",
+          "arr": "00:42",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 18.5,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12254",
+      "name": "Bhagalpur–Yesvantpur Anga SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KJM",
+          "arr": null,
+          "dep": "00:20",
+          "haltMins": 0,
+          "distanceKm": 18.5,
+          "platform": 2
+        },
+        {
+          "stationCode": "YPR",
+          "arr": "00:48",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "12291",
+      "name": "Yesvantpur–Chennai Central SF Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "YPR",
+          "arr": null,
+          "dep": "00:32",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        },
+        {
+          "stationCode": "KJM",
+          "arr": "00:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 18.5,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "12292",
+      "name": "Chennai Central–Yesvantpur SF Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "KJM",
+          "arr": null,
+          "dep": "00:36",
+          "haltMins": 0,
+          "distanceKm": 18.5,
+          "platform": 3
+        },
+        {
+          "stationCode": "YPR",
+          "arr": "01:02",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "12543",
+      "name": "Yesvantpur–Tirupati Intercity Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "YPR",
+          "arr": null,
+          "dep": "16:15",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "KJM",
+          "arr": "16:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 18.5,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "12544",
+      "name": "Tirupati–Yesvantpur Intercity Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 105,
+      "stops": [
+        {
+          "stationCode": "KJM",
+          "arr": null,
+          "dep": "17:20",
+          "haltMins": 0,
+          "distanceKm": 18.5,
+          "platform": 2
+        },
+        {
+          "stationCode": "YPR",
+          "arr": "17:46",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    }
+  ]
+}

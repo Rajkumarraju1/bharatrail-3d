@@ -341,6 +341,9 @@ import tbmSpeRaw from '../../public/data/corridors/tbm-spe.json';
 import tvcnQlnRaw from '../../public/data/corridors/tvcn-qln.json';
 import wkiOtpPgtRaw from '../../public/data/corridors/wki-otp-pgt.json';
 import yprVsgRaw from '../../public/data/corridors/ypr-vsg.json';
+import yprKjmRaw from '../../public/data/corridors/ypr-kjm.json';
+import adraAsnRaw from '../../public/data/corridors/adra-asn.json';
+import rgdaVzmRaw from '../../public/data/corridors/rgda-vzm.json';
 import {
   getProjectedIndiaStates,
   isStateCapitalClearOfStations,
@@ -734,9 +737,12 @@ const yprVsg = yprVsgRaw as CorridorDataset;
 const tbmSpe = tbmSpeRaw as CorridorDataset;
 const tvcnQln = tvcnQlnRaw as CorridorDataset;
 const wkiOtpPgt = wkiOtpPgtRaw as CorridorDataset;
+const yprKjm = yprKjmRaw as CorridorDataset;
+const adraAsn = adraAsnRaw as CorridorDataset;
+const rgdaVzm = rgdaVzmRaw as CorridorDataset;
 describe('multi-corridor registry and compatibility', () => {
-  it('registers all 342 corridors (SBC-MAS through WKI-OTP-PGT) cleanly and resolves cache without automatic bulk API calls', () => {
-    expect(CORRIDOR_REGISTRY.length).toBeGreaterThanOrEqual(342);
+  it('registers all 345 corridors (SBC-MAS through RGDA-VZM) cleanly and resolves cache without automatic bulk API calls', () => {
+    expect(CORRIDOR_REGISTRY.length).toBeGreaterThanOrEqual(345);
     expect(CORRIDOR_REGISTRY.map((c) => c.id)).toEqual(
       expect.arrayContaining([
         'SBC-MAS',
@@ -1081,6 +1087,9 @@ describe('multi-corridor registry and compatibility', () => {
         'TBM-SPE',
         'TVCN-QLN',
         'WKI-OTP-PGT',
+        'YPR-KJM',
+        'ADRA-ASN',
+        'RGDA-VZM',
       ])
     );
     expect(getCorridorRegistryEntry(DEFAULT_CORRIDOR_ID).dataUrl).toBe(
@@ -2109,6 +2118,15 @@ describe('multi-corridor registry and compatibility', () => {
     expect(getCorridorRegistryEntry('WKI-OTP-PGT').dataUrl).toBe(
       '/data/corridors/wki-otp-pgt.json'
     );
+    expect(getCorridorRegistryEntry('YPR-KJM').dataUrl).toBe(
+      '/data/corridors/ypr-kjm.json'
+    );
+    expect(getCorridorRegistryEntry('ADRA-ASN').dataUrl).toBe(
+      '/data/corridors/adra-asn.json'
+    );
+    expect(getCorridorRegistryEntry('RGDA-VZM').dataUrl).toBe(
+      '/data/corridors/rgda-vzm.json'
+    );
     expect(getCorridorRegistryEntry('UNKNOWN-CORRIDOR').id).toBe(DEFAULT_CORRIDOR_ID);
 
     const fetchSpy = vi.fn();
@@ -2456,6 +2474,9 @@ describe('multi-corridor registry and compatibility', () => {
         'TBM-SPE',
         'TVCN-QLN',
         'WKI-OTP-PGT',
+        'YPR-KJM',
+        'ADRA-ASN',
+        'RGDA-VZM',
       ]) {
         const cached = getCachedCorridorStatus(id, Date.now(), null);
         expect(cached.source).toBe('SIMULATION');
@@ -2467,11 +2488,15 @@ describe('multi-corridor registry and compatibility', () => {
     }
   });
 
-  it('builds finite splines and matching geo projections across all 342 registered corridors', () => {
-    for (const dataset of [sbcMas, masCbe, sbcHyb, hybMas, sbcMys, masMdu, cbeTvc, sbcUbl, hybVskp, masVskp, hybPune, sbcCsmt, csmtAdi, masCsmt, sbcErs, csmtHwh, sbcVskp, hwhNdls, ndlsCsmt, masNdls, ndlsSbc, hwhMas, csmtSbc, puneNdls, sbcHwh, adiMas, hwhPune, maoMaq, ghyNdls, tvcMas, hwhPuri, jbpNdls, bplIndb, jpAdi, lkoNdls, pnqSur, sbcPnq, adiUdz, rncHwh, ndlsAsr, pnbeHwh, bzaSc, ngpHyb, lkoHjp, ndlsJat, ndlsDdn, bplNgp, ghyAgtl, ghyNhln, cdgKlk, hwhGhy, bbsVskp, jpJu, cdgAsr, asrJat, vskpBza, sbcMdu, rncPnbe, indbAdi, csmtPune, masMys, bplJbp, adiRjt, rjtBvc, rjtBhuj, gimbPnu, pnuAii, udzAii, aiiJp, jpBki, bknJsm, jsmJu, juBme, bmeGimb, gimbAdi, adiBrc, brcSt, stBct, puneKlbg, klbgGtl, gtlUbl, ublBgm, bgmMrj, mrjPune, puneSur, surGtl, ublVsg, maoRn, rnPnvl, maqClt, cltSrr, pnvlCsmt, pgtCbe, cbeEd, edSa, saKpd, kpdMas, saTpj, tpjMdu, masGdr, gdrRu, ruTptyKpd, gdrOgl, oglBza, bzaRjy, rjyVskp, vskpVzmChe, bzaGntNdkd, ruHxGtl, gtlDmmAtp, gtlDhneKrnt, gntNdlDhne, dmmPak, kpdJtjSa, saEdCbe, msVm, vmVriTpj, mduTen, edKrrTpj, vmMvTj, tpjTjTvrKik, tpjKkdiMnmRmm, mejTn, cbePtjPgt, saKrrDg, cbePoyPlniDg, vptSvksSct, scKzjWl, kzjRdmSkzr, kzjKmtDkj, scNzbBmo, pdplKrmrNzb, scVkbTdu, hybMbnrGwd, dkjBdcrMgu, scNldaMrg, sbcTkAsk, sbcYnkHup, sbcRmgmMys, smvbBwtKjm, sbcHsrHsra, ynkKolarBwt, ynkSspHup, maqCanClt, cltTirSrr, pgtSrrTcr, tcrAwyErs, ersKtymKyj, ersAllpKyj, kyjQlnTvc, qlnPuuSct, srrNil, tvcNcjCape, tenNcj, tenTcn, askDvgUbl, ublBgmMrj, ublGdgBay, gdgBgkBjp, wadiKlbgBdr, rcYgWadi, rrbBdvtSmet, mysHasMajn, majnUdKawr, kawrMaoVsg, maoThvmSwv, vsgQlmClr, swvRnChi, chiRohaPnvl, csmtKynPune, kynNkMmrBsl, puneMrjKop, puneDdSur, bslAkBdNgp, mmrAwbNed, wrCdBpq, pnvlStBrc, brcAnndAdi, adiMshPnu, adiSunrRjt, rjtHapaJamOkha, rjtJndVrl, sunrBvcGuv, adiGimbBhuj, brcGdaDhd, pnuAbrAii, aiiJpBki, mjJuJsm, aiiCorUdz, corKotaSwm, luniBme, juMtdBkn, bknLghSgnr, jpBdiAwrRe, kotaNadBpl, nadRtmIndb, bplRkmpEt, etPpiJbp, bplBinaVglj, binaSgoKte, vgljDbaGwl, kteStaRewa, jbpBtcG, gRigBsp, bspKrba, bspRigJsg, durgDrzKrdl, rMsmdTig, durgG, bspAprAbkp, aprSgrl, rDbec, jsgRou, jsgSbpTlhd, tlhdCtcBbsKur, kurPuri, kurBamPsa, tigBlgrSbp, tigRgdaKrpuJdb, ctcBhcBls, ctcPrdp, blsKgpHwh, kgpMdnAdra, hwhBwnAsn, sdahRhaLgl, sdahBrpCg, bwnRphMldt, mldtNjp, njpSgujApdj, njpCobApdj, asnJsmeKiulPnbe, pnbeDnrBxrDdu, kiulGayaDdu, kiulBjuSpjMfp, spjDbgJyg, mfpBthRxl, bjuKggKir, kiulJmpBgp, spjShcPrna, asnDhnGmo, gmoBkscRou, kgpTataCkp, gayaKqrDhn, brkaRncHte, dosGhdDtoBrka, jsmeDumkRph, tataCniAdra, bkscMhqDhn, dduMzpPryj, pryjCnbAgc, agcMtjKsv, dduBsbLko, bsbAycGdGkp, cnbLkoBbkGd, lkoBeMbGzb, vgljOraiCnb, gkpMauBsb, mbLrjHwDdn, hwYnrk, mbHdwKgm, beLkuKgm, lkuTpu, mbKpvRmr, lrjSre, bprPbeTpu, kpvBlqr, klkSml, ptkKgraBjpl, umbCdgKlk, umbRparNldm, nldmUhlDlpc, cdgRparUhl, ptkNrmJmkr, rparAnsbNldm, klkDmpSol, umbLdhJucAsr, jrcPtkc, asrPtk, umbPtaBti, ldhDuiJhl, ldhFzr, btiFzr, jucFzr, btiAbsSgnr, ndlsPnpUmb, kkdeJhl, rokJindNrw, reBnwHsrSsa, rokBnwRe, hsrSsaSgnr, ndlsFdbPwl, ggnReNnl, pnpJindHsr, ptkcKthuJatSvdk, jatBdddMctm, mctmSvdk, bhlQazgAnhSina, sinaBdgmSprBrml, bhlSinaBrml, jatSmbxKthu, ptkKthuJat, svdkJatPtkc, juMjAbrAdi, bknJuBme, sgnrLghBkn, jpAiiUdz, jpSwmKota, aiiRtm, reAwrJp, sikrJjnLhu, juPokJsm, adiRjtJamOkha, rjtJlrVrl, rjtPbr, adiBvc, adiBrcStVapi, udnNdbBsl, gimbBhuj, adiMshGimb, brcGdaRtm, rtmUjnIndb, ujnGuna, indbDwxBpl, bplEtJbp, jbpKteSgrl, kteDmoBina, gwlBix, indbKnwAk, bplBzuNgp, njpNbqGhy, ghyLmgTskDbrg, ghyRnyNbq, lmgBpbScl, bpbDmrAgtl, rnyRpanNhln, lmgDmvMjn, ghyMend, sclBhrb, yprVsg, tbmSpe, tvcnQln, wkiOtpPgt]) {
+  it('builds finite splines and matching geo projections across all 345 registered corridors', () => {
+    for (const dataset of [sbcMas, masCbe, sbcHyb, hybMas, sbcMys, masMdu, cbeTvc, sbcUbl, hybVskp, masVskp, hybPune, sbcCsmt, csmtAdi, masCsmt, sbcErs, csmtHwh, sbcVskp, hwhNdls, ndlsCsmt, masNdls, ndlsSbc, hwhMas, csmtSbc, puneNdls, sbcHwh, adiMas, hwhPune, maoMaq, ghyNdls, tvcMas, hwhPuri, jbpNdls, bplIndb, jpAdi, lkoNdls, pnqSur, sbcPnq, adiUdz, rncHwh, ndlsAsr, pnbeHwh, bzaSc, ngpHyb, lkoHjp, ndlsJat, ndlsDdn, bplNgp, ghyAgtl, ghyNhln, cdgKlk, hwhGhy, bbsVskp, jpJu, cdgAsr, asrJat, vskpBza, sbcMdu, rncPnbe, indbAdi, csmtPune, masMys, bplJbp, adiRjt, rjtBvc, rjtBhuj, gimbPnu, pnuAii, udzAii, aiiJp, jpBki, bknJsm, jsmJu, juBme, bmeGimb, gimbAdi, adiBrc, brcSt, stBct, puneKlbg, klbgGtl, gtlUbl, ublBgm, bgmMrj, mrjPune, puneSur, surGtl, ublVsg, maoRn, rnPnvl, maqClt, cltSrr, pnvlCsmt, pgtCbe, cbeEd, edSa, saKpd, kpdMas, saTpj, tpjMdu, masGdr, gdrRu, ruTptyKpd, gdrOgl, oglBza, bzaRjy, rjyVskp, vskpVzmChe, bzaGntNdkd, ruHxGtl, gtlDmmAtp, gtlDhneKrnt, gntNdlDhne, dmmPak, kpdJtjSa, saEdCbe, msVm, vmVriTpj, mduTen, edKrrTpj, vmMvTj, tpjTjTvrKik, tpjKkdiMnmRmm, mejTn, cbePtjPgt, saKrrDg, cbePoyPlniDg, vptSvksSct, scKzjWl, kzjRdmSkzr, kzjKmtDkj, scNzbBmo, pdplKrmrNzb, scVkbTdu, hybMbnrGwd, dkjBdcrMgu, scNldaMrg, sbcTkAsk, sbcYnkHup, sbcRmgmMys, smvbBwtKjm, sbcHsrHsra, ynkKolarBwt, ynkSspHup, maqCanClt, cltTirSrr, pgtSrrTcr, tcrAwyErs, ersKtymKyj, ersAllpKyj, kyjQlnTvc, qlnPuuSct, srrNil, tvcNcjCape, tenNcj, tenTcn, askDvgUbl, ublBgmMrj, ublGdgBay, gdgBgkBjp, wadiKlbgBdr, rcYgWadi, rrbBdvtSmet, mysHasMajn, majnUdKawr, kawrMaoVsg, maoThvmSwv, vsgQlmClr, swvRnChi, chiRohaPnvl, csmtKynPune, kynNkMmrBsl, puneMrjKop, puneDdSur, bslAkBdNgp, mmrAwbNed, wrCdBpq, pnvlStBrc, brcAnndAdi, adiMshPnu, adiSunrRjt, rjtHapaJamOkha, rjtJndVrl, sunrBvcGuv, adiGimbBhuj, brcGdaDhd, pnuAbrAii, aiiJpBki, mjJuJsm, aiiCorUdz, corKotaSwm, luniBme, juMtdBkn, bknLghSgnr, jpBdiAwrRe, kotaNadBpl, nadRtmIndb, bplRkmpEt, etPpiJbp, bplBinaVglj, binaSgoKte, vgljDbaGwl, kteStaRewa, jbpBtcG, gRigBsp, bspKrba, bspRigJsg, durgDrzKrdl, rMsmdTig, durgG, bspAprAbkp, aprSgrl, rDbec, jsgRou, jsgSbpTlhd, tlhdCtcBbsKur, kurPuri, kurBamPsa, tigBlgrSbp, tigRgdaKrpuJdb, ctcBhcBls, ctcPrdp, blsKgpHwh, kgpMdnAdra, hwhBwnAsn, sdahRhaLgl, sdahBrpCg, bwnRphMldt, mldtNjp, njpSgujApdj, njpCobApdj, asnJsmeKiulPnbe, pnbeDnrBxrDdu, kiulGayaDdu, kiulBjuSpjMfp, spjDbgJyg, mfpBthRxl, bjuKggKir, kiulJmpBgp, spjShcPrna, asnDhnGmo, gmoBkscRou, kgpTataCkp, gayaKqrDhn, brkaRncHte, dosGhdDtoBrka, jsmeDumkRph, tataCniAdra, bkscMhqDhn, dduMzpPryj, pryjCnbAgc, agcMtjKsv, dduBsbLko, bsbAycGdGkp, cnbLkoBbkGd, lkoBeMbGzb, vgljOraiCnb, gkpMauBsb, mbLrjHwDdn, hwYnrk, mbHdwKgm, beLkuKgm, lkuTpu, mbKpvRmr, lrjSre, bprPbeTpu, kpvBlqr, klkSml, ptkKgraBjpl, umbCdgKlk, umbRparNldm, nldmUhlDlpc, cdgRparUhl, ptkNrmJmkr, rparAnsbNldm, klkDmpSol, umbLdhJucAsr, jrcPtkc, asrPtk, umbPtaBti, ldhDuiJhl, ldhFzr, btiFzr, jucFzr, btiAbsSgnr, ndlsPnpUmb, kkdeJhl, rokJindNrw, reBnwHsrSsa, rokBnwRe, hsrSsaSgnr, ndlsFdbPwl, ggnReNnl, pnpJindHsr, ptkcKthuJatSvdk, jatBdddMctm, mctmSvdk, bhlQazgAnhSina, sinaBdgmSprBrml, bhlSinaBrml, jatSmbxKthu, ptkKthuJat, svdkJatPtkc, juMjAbrAdi, bknJuBme, sgnrLghBkn, jpAiiUdz, jpSwmKota, aiiRtm, reAwrJp, sikrJjnLhu, juPokJsm, adiRjtJamOkha, rjtJlrVrl, rjtPbr, adiBvc, adiBrcStVapi, udnNdbBsl, gimbBhuj, adiMshGimb, brcGdaRtm, rtmUjnIndb, ujnGuna, indbDwxBpl, bplEtJbp, jbpKteSgrl, kteDmoBina, gwlBix, indbKnwAk, bplBzuNgp, njpNbqGhy, ghyLmgTskDbrg, ghyRnyNbq, lmgBpbScl, bpbDmrAgtl, rnyRpanNhln, lmgDmvMjn, ghyMend, sclBhrb, yprVsg, tbmSpe, tvcnQln, wkiOtpPgt, yprKjm, adraAsn, rgdaVzm]) {
       expect(dataset.corridor.waypoints.length).toBeGreaterThanOrEqual(10);
       const minStationCount =
-        dataset.corridor.id === 'TVCN-QLN' ? 2 : dataset.corridor.totalDistanceKm < 160 ? 3 : 9;
+        ['TVCN-QLN', 'YPR-KJM', 'ADRA-ASN', 'RGDA-VZM'].includes(dataset.corridor.id)
+          ? 2
+          : dataset.corridor.totalDistanceKm < 160
+            ? 3
+            : 9;
       expect(dataset.stations.length).toBeGreaterThanOrEqual(minStationCount);
       expect(dataset.trains.length).toBeGreaterThanOrEqual(4);
 
@@ -5029,9 +5054,12 @@ describe('multi-corridor registry and compatibility', () => {
       }
     }
 
-    expect(CORRIDOR_TRAIN_INDEX.length).toBeGreaterThanOrEqual(2052);
+    expect(CORRIDOR_TRAIN_INDEX.length).toBeGreaterThanOrEqual(2070);
 
     // Cross-corridor direct train number lookup
+    expect(resolveCorridorForTrainNumber('12253', 'SBC-MAS')?.corridorId).toBe('YPR-KJM');
+    expect(resolveCorridorForTrainNumber('13501', 'SBC-MAS')?.corridorId).toBe('ADRA-ASN');
+    expect(resolveCorridorForTrainNumber('12835', 'SBC-MAS')?.corridorId).toBe('RGDA-VZM');
     expect(resolveCorridorForTrainNumber('66605', 'SBC-MAS')?.corridorId).toBe('WKI-OTP-PGT');
     expect(resolveCorridorForTrainNumber('56601', 'SBC-MAS')?.corridorId).toBe('WKI-OTP-PGT');
     expect(resolveCorridorForTrainNumber('56606', 'SBC-MAS')?.corridorId).toBe('WKI-OTP-PGT');
@@ -58556,6 +58584,118 @@ describe('multi-corridor registry and compatibility', () => {
           `${station.code} duplicate PF ${pf} for ${train.trainNumber}`
         ).toBe(false);
         usedPlatforms.add(pf);
+      }
+    }
+  });
+
+  it('validates YPR-KJM (#343), ADRA-ASN (#344), and RGDA-VZM (#345) connector corridors for spacing, endpoint parity, mainland containment, smooth throats, clearances, and zero platform collisions', () => {
+    const connectorCases = [
+      {
+        dataset: yprKjm,
+        expectedId: 'YPR-KJM',
+        codes: ['YPR', 'KJM'],
+        platforms: [6, 4],
+        refLeft: yprVsg.stations.find((s) => s.code === 'YPR')!,
+        refRight: sbcMas.stations.find((s) => s.code === 'KJM')!,
+      },
+      {
+        dataset: adraAsn,
+        expectedId: 'ADRA-ASN',
+        codes: ['ADRA', 'ASN'],
+        platforms: [5, 7],
+        refLeft: kgpMdnAdra.stations.find((s) => s.code === 'ADRA')!,
+        refRight: hwhBwnAsn.stations.find((s) => s.code === 'ASN')!,
+      },
+      {
+        dataset: rgdaVzm,
+        expectedId: 'RGDA-VZM',
+        codes: ['RGDA', 'VZM'],
+        platforms: [4, 5],
+        refLeft: tigRgdaKrpuJdb.stations.find((s) => s.code === 'RGDA')!,
+        refRight: vskpVzmChe.stations.find((s) => s.code === 'VZM')!,
+      },
+    ];
+
+    for (const c of connectorCases) {
+      expect(c.dataset.corridor.id).toBe(c.expectedId);
+      const deduped = dedupeStationsByCode(c.dataset.stations);
+      expect(deduped).toHaveLength(2);
+      expect(deduped.map((s) => s.code)).toEqual(c.codes);
+      expect(c.dataset.stations[0]!.platforms).toBe(c.platforms[0]);
+      expect(c.dataset.stations[1]!.platforms).toBe(c.platforms[1]);
+      expect(
+        c.dataset.stations[1]!.distanceKm - c.dataset.stations[0]!.distanceKm
+      ).toBeGreaterThanOrEqual(15);
+
+      expect(c.dataset.stations[0]!.lat).toBe(c.refLeft.lat);
+      expect(c.dataset.stations[0]!.lng).toBe(c.refLeft.lng);
+      expect(c.dataset.stations[1]!.lat).toBe(c.refRight.lat);
+      expect(c.dataset.stations[1]!.lng).toBe(c.refRight.lng);
+
+      for (const wp of c.dataset.corridor.waypoints) {
+        expect(isLatLngInsideIndiaMainland(wp.lat, wp.lng)).toBe(true);
+        expect(wp.worldY).toBeGreaterThanOrEqual(0.04);
+      }
+
+      const wps = c.dataset.corridor.waypoints;
+      for (let i = 1; i < wps.length - 1; i++) {
+        const a = wps[i - 1]!;
+        const b = wps[i]!;
+        const v1x = b.worldX - a.worldX;
+        const v1z = b.worldZ - a.worldZ;
+        const v2x = wps[i + 1]!.worldX - b.worldX;
+        const v2z = wps[i + 1]!.worldZ - b.worldZ;
+        const dot = (v1x * v2x + v1z * v2z) / (Math.hypot(v1x, v1z) * Math.hypot(v2x, v2z));
+        const deltaDeg = (Math.acos(Math.max(-1, Math.min(1, dot))) * 180) / Math.PI;
+        expect(deltaDeg).toBeLessThan(20);
+      }
+
+      const audits = auditCorridorStationClearances(
+        c.dataset.stations,
+        c.dataset.corridor.totalDistanceKm
+      );
+      for (const audit of audits) {
+        expect(audit.passed).toBe(true);
+        expect(audit.overlapsNeighbor).toBe(false);
+        expect(audit.hasValidThroat).toBe(true);
+      }
+
+      const throatMetrics = auditStationThroatSmoothness(
+        c.dataset.stations,
+        c.dataset.corridor.totalDistanceKm
+      );
+      for (const metric of throatMetrics) {
+        expect(metric.maxLadderAngleDeg).toBeLessThanOrEqual(12.5);
+        expect(metric.maxCrossoverAngleDeg).toBeLessThanOrEqual(11);
+      }
+
+      const nightSim = createSimulationState(c.dataset, '2026-12-20T19:15:00.000Z');
+      const nightSnapshot = computeFleetTelemetry(
+        c.dataset,
+        nightSim,
+        '2026-12-20T19:15:00.000Z'
+      );
+      const summary = summarizeFleetActivity(
+        c.dataset.trains,
+        nightSnapshot.telemetryByTrain,
+        getCorridorClockMinutes(nightSim)
+      );
+      expect(summary.totalTrains).toBe(6);
+      expect(summary.runningCount).toBeGreaterThanOrEqual(4);
+
+      const platformMap = resolveCorridorPlatformAssignments(
+        c.dataset.stations,
+        c.dataset.trains,
+        nightSnapshot.telemetryByTrain
+      );
+      for (const station of c.dataset.stations) {
+        const usedPlatforms = new Set<number>();
+        for (const train of c.dataset.trains) {
+          const pf = platformMap[train.trainNumber]?.[station.code];
+          if (pf === undefined) continue;
+          expect(usedPlatforms.has(pf)).toBe(false);
+          usedPlatforms.add(pf);
+        }
       }
     }
   });

@@ -1,0 +1,264 @@
+{
+  "corridor": {
+    "id": "ADRA-ASN",
+    "name": "Adra – Asansol Connector",
+    "zones": [
+      "SER",
+      "ER"
+    ],
+    "totalDistanceKm": 41.2,
+    "waypoints": [
+      {
+        "lat": 23.495,
+        "lng": 86.685,
+        "worldX": 3294.73,
+        "worldY": 1.19,
+        "worldZ": -4617.8
+      },
+      {
+        "lat": 23.51463,
+        "lng": 86.71396,
+        "worldX": 3307.15,
+        "worldY": 1.15,
+        "worldZ": -4626.44
+      },
+      {
+        "lat": 23.53426,
+        "lng": 86.74292,
+        "worldX": 3319.57,
+        "worldY": 1.12,
+        "worldZ": -4635.07
+      },
+      {
+        "lat": 23.55389,
+        "lng": 86.77188,
+        "worldX": 3331.98,
+        "worldY": 1.08,
+        "worldZ": -4643.71
+      },
+      {
+        "lat": 23.57352,
+        "lng": 86.80084,
+        "worldX": 3344.4,
+        "worldY": 1.05,
+        "worldZ": -4652.35
+      },
+      {
+        "lat": 23.59315,
+        "lng": 86.8298,
+        "worldX": 3356.81,
+        "worldY": 1.01,
+        "worldZ": -4660.99
+      },
+      {
+        "lat": 23.61278,
+        "lng": 86.85876,
+        "worldX": 3369.23,
+        "worldY": 0.98,
+        "worldZ": -4669.62
+      },
+      {
+        "lat": 23.63241,
+        "lng": 86.88772,
+        "worldX": 3381.65,
+        "worldY": 0.94,
+        "worldZ": -4678.26
+      },
+      {
+        "lat": 23.65204,
+        "lng": 86.91668,
+        "worldX": 3394.06,
+        "worldY": 0.91,
+        "worldZ": -4686.9
+      },
+      {
+        "lat": 23.67167,
+        "lng": 86.94564,
+        "worldX": 3406.48,
+        "worldY": 0.87,
+        "worldZ": -4695.53
+      },
+      {
+        "lat": 23.6913,
+        "lng": 86.9746,
+        "worldX": 3418.89,
+        "worldY": 0.84,
+        "worldZ": -4704.17
+      }
+    ]
+  },
+  "stations": [
+    {
+      "code": "ADRA",
+      "name": "Adra Junction",
+      "distanceKm": 0,
+      "isJunction": true,
+      "platforms": 5,
+      "lat": 23.495,
+      "lng": 86.685,
+      "elevationM": 158
+    },
+    {
+      "code": "ASN",
+      "name": "Asansol Junction",
+      "distanceKm": 41.2,
+      "isJunction": true,
+      "platforms": 7,
+      "lat": 23.6913,
+      "lng": 86.9746,
+      "elevationM": 112
+    }
+  ],
+  "trains": [
+    {
+      "trainNumber": "13501",
+      "name": "Haldia–Asansol Express",
+      "category": "Intercity",
+      "direction": "DOWN",
+      "maxSpeedKmph": 100,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "00:10",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 1
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "00:58",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 41.2,
+          "platform": 1
+        }
+      ]
+    },
+    {
+      "trainNumber": "13502",
+      "name": "Asansol–Haldia Express",
+      "category": "Intercity",
+      "direction": "UP",
+      "maxSpeedKmph": 100,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "00:15",
+          "haltMins": 0,
+          "distanceKm": 41.2,
+          "platform": 2
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "01:05",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 2
+        }
+      ]
+    },
+    {
+      "trainNumber": "18419",
+      "name": "Puri–Jaynagar Weekly Express",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "00:25",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 3
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "01:12",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 41.2,
+          "platform": 3
+        }
+      ]
+    },
+    {
+      "trainNumber": "18420",
+      "name": "Jaynagar–Puri Weekly Express",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 110,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "00:30",
+          "haltMins": 0,
+          "distanceKm": 41.2,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "01:18",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 4
+        }
+      ]
+    },
+    {
+      "trainNumber": "58019",
+      "name": "Adra–Asansol Passenger",
+      "category": "Mail/Express",
+      "direction": "DOWN",
+      "maxSpeedKmph": 90,
+      "stops": [
+        {
+          "stationCode": "ADRA",
+          "arr": null,
+          "dep": "15:40",
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 5
+        },
+        {
+          "stationCode": "ASN",
+          "arr": "16:40",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 41.2,
+          "platform": 5
+        }
+      ]
+    },
+    {
+      "trainNumber": "58020",
+      "name": "Asansol–Adra Passenger",
+      "category": "Mail/Express",
+      "direction": "UP",
+      "maxSpeedKmph": 90,
+      "stops": [
+        {
+          "stationCode": "ASN",
+          "arr": null,
+          "dep": "17:10",
+          "haltMins": 0,
+          "distanceKm": 41.2,
+          "platform": 4
+        },
+        {
+          "stationCode": "ADRA",
+          "arr": "18:10",
+          "dep": null,
+          "haltMins": 0,
+          "distanceKm": 0,
+          "platform": 6
+        }
+      ]
+    }
+  ]
+}

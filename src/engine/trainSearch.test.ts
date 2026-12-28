@@ -1497,4 +1497,64 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       })
     ).toBeNull();
   });
+
+  it('resolves curated trunk stitch plans for 12507/12508 & 12509/12510, suppresses false HWH terminus flips, and auto-chains 15227/15905/13351 using new connectors', () => {
+    expect(TERMINUS_THROAT_HINTS.HWH).toBeUndefined();
+    expect(inferMidCorridorTerminusEnds(['KGP', 'HWH', 'BWN']).HWH).toBeUndefined();
+    expect(inferMidCorridorTerminusEnds(['SRC', 'HWH', 'BHP']).HWH).toBeUndefined();
+
+    for (const [num, expectedSegments, masEnd] of [
+      ['12507', 4, 'START'],
+      ['12508', 4, 'END'],
+      ['12509', 3, 'START'],
+      ['12510', 3, 'END'],
+    ] as const) {
+      const plan = resolveStitchPlanForTrain({ trainNumber: num, fromSearchOverlay: true });
+      expect(plan, `Missing curated plan for ${num}`).not.toBeNull();
+      expect(plan!.isCurated).toBe(true);
+      expect(plan!.segmentSpecs).toHaveLength(expectedSegments);
+      expect(plan!.terminusEndByCode.MAS).toBe(masEnd);
+      expect(plan!.terminusEndByCode.HWH).toBeUndefined();
+    }
+
+    const sbcMas = rawDataset as CorridorDataset;
+    const stitched12509 = buildStitchedDatasetFromPlan({
+      plan: resolveStitchPlanForTrain({ trainNumber: '12509', fromSearchOverlay: true })!,
+      datasetsById: {
+        'SBC-MAS': sbcMas,
+        'HWH-MAS': hwhMasRaw as CorridorDataset,
+        'HWH-GHY': hwhGhyRaw as CorridorDataset,
+      },
+      baseDataset: sbcMas,
+    })!;
+    expect(stitched12509.stations[0]!.code).toBe('SBC');
+    expect(stitched12509.stations[stitched12509.stations.length - 1]!.code).toBe('GHY');
+    expect(stitched12509.stations.find((s) => s.code === 'MAS')?.terminusEnd).toBe('START');
+    expect(stitched12509.stations.find((s) => s.code === 'HWH')?.isTerminus).toBeUndefined();
+
+    // New connectors YPR-KJM, ADRA-ASN, and RGDA-VZM unlock full DP chains for 15227, 15905, and 13351
+    const plan15227 = planCorridorChainForStops(
+      ['YPR', 'KJM', 'KPD', 'MAS', 'VSKP', 'PSA', 'KUR', 'CTC', 'BLS', 'HWH', 'MLDT', 'KNE', 'KIR', 'BJU', 'MFP'],
+      { trainNumber: '15227', baseCorridorId: 'SBC-MAS' }
+    );
+    expect(plan15227).not.toBeNull();
+    expect(plan15227!.segmentSpecs[0]!.corridorId).toBe('YPR-KJM');
+    expect(plan15227!.terminusEndByCode.MAS).toBe('START');
+    expect(plan15227!.terminusEndByCode.HWH).toBeUndefined();
+
+    const plan15905 = planCorridorChainForStops(
+      ['CAPE', 'TVC', 'CBE', 'JTJ', 'NLR', 'VZM', 'PSA', 'KUR', 'CTC', 'BLS', 'KGP', 'MDN', 'ADRA', 'ASN', 'DGR', 'BWN', 'RPH', 'NJP', 'GHY', 'LMG', 'DBRG'],
+      { trainNumber: '15905', baseCorridorId: 'TVC-NCJ-CAPE' }
+    );
+    expect(plan15905).not.toBeNull();
+    expect(plan15905!.segmentSpecs.some((s) => s.corridorId === 'ADRA-ASN')).toBe(true);
+
+    const plan13351 = planCorridorChainForStops(
+      ['DHN', 'BKSC', 'CRP', 'ROU', 'JSG', 'SBP', 'TIG', 'RGDA', 'VZM', 'VSKP', 'RJY', 'BZA', 'OGL', 'GDR', 'MAS', 'KPD', 'SA', 'TCR', 'ERS', 'ALLP'],
+      { trainNumber: '13351', baseCorridorId: 'MAS-GDR' }
+    );
+    expect(plan13351).not.toBeNull();
+    expect(plan13351!.segmentSpecs.some((s) => s.corridorId === 'RGDA-VZM')).toBe(true);
+    expect(plan13351!.terminusEndByCode.MAS).toBe('END');
+  });
 });
