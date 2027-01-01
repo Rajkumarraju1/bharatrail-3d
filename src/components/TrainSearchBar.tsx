@@ -14,6 +14,7 @@ import {
 } from '../data/realTimetable';
 import type { LiveTrainEnrichment } from '../data/liveRailwayApi';
 import type { NextStationInfo } from '../engine/telemetrySim';
+import type { TrainRunLifecycleState } from '../engine/tripMetrics';
 import {
   CITY_STATE_STATION_ALIASES,
   type PanIndiaLegMatch,
@@ -63,6 +64,8 @@ export interface TrainSearchBarProps {
   highlightedTrainNumber?: string | null;
   highlightedCorridorId?: string | null;
   selectedRunDay: RunDayOffset;
+  activeLifecycleState?: TrainRunLifecycleState;
+  onChangeRunDay?: (dayOffset: RunDayOffset) => void;
   elapsedSimMins: number;
   corridorClockMins?: number;
   /** Optional current app IST clock in minutes [0, 1440) */
@@ -270,6 +273,8 @@ export function TrainSearchBar({
   highlightedTrainNumber = null,
   highlightedCorridorId = null,
   selectedRunDay,
+  activeLifecycleState,
+  onChangeRunDay,
   elapsedSimMins,
   corridorClockMins,
   currentTimeMinutes,
@@ -314,6 +319,10 @@ export function TrainSearchBar({
   const [trainQuery, setTrainQuery] = useState('');
   const [submittedTrainQuery, setSubmittedTrainQuery] = useState<string | null>(null);
   const [draftDayOffset, setDraftDayOffset] = useState<RunDayOffset>(selectedRunDay);
+
+  useEffect(() => {
+    setDraftDayOffset(selectedRunDay);
+  }, [selectedRunDay]);
 
   const [realTimetable, setRealTimetable] = useState<RealTimetableData | null>(
     () => realTimetableOverride ?? getCachedRealTimetable()
@@ -1260,7 +1269,12 @@ export function TrainSearchBar({
                 <button
                   key={dayOffset}
                   type="button"
-                  onClick={() => setDraftDayOffset(dayOffset)}
+                  onClick={() => {
+                    setDraftDayOffset(dayOffset);
+                    if (!landingMode && activeTrain) {
+                      onChangeRunDay?.(dayOffset);
+                    }
+                  }}
                   className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     draftDayOffset === dayOffset
                       ? 'bg-amber-400 text-slate-950'
@@ -1439,17 +1453,30 @@ export function TrainSearchBar({
         ? 'bg-rose-400'
         : 'bg-amber-400';
 
-  const stationSummary = activeNextStation?.currentStationCode
-    ? `At ${activeNextStation.currentStationCode}${
-        activeNextStation.currentPlatform !== null ? ` PF ${activeNextStation.currentPlatform}` : ''
-      }`
-    : activeNextStation?.code
-      ? `→ ${activeNextStation.code}${
-          activeNextStation.platform !== null ? ` PF ${activeNextStation.platform}` : ''
-        }`
-      : activeRunMeta?.destinationCode
-        ? `At ${activeRunMeta.destinationCode}`
-        : '--';
+  const isPreDepartureUnstarted =
+    activeLifecycleState === 'PRE_DEPARTURE' &&
+    (liveTrainStatus?.source !== 'live' || Boolean(liveTrainStatus.notStarted));
+
+  const stationSummary =
+    activeLifecycleState === 'NOT_RUNNING_TODAY'
+      ? 'Not running today'
+      : isPreDepartureUnstarted
+        ? activeRunMeta?.scheduledDep && activeRunMeta.scheduledDep !== '--:--'
+          ? `Departs ${activeRunMeta.originCode} ${formatClockTime(activeRunMeta.scheduledDep, timeFormat)}`
+          : 'Yet to start'
+        : activeNextStation?.currentStationCode
+          ? `At ${activeNextStation.currentStationCode}${
+              activeNextStation.currentPlatform !== null
+                ? ` PF ${activeNextStation.currentPlatform}`
+                : ''
+            }`
+          : activeNextStation?.code
+            ? `→ ${activeNextStation.code}${
+                activeNextStation.platform !== null ? ` PF ${activeNextStation.platform}` : ''
+              }`
+            : activeRunMeta?.destinationCode
+              ? `At ${activeRunMeta.destinationCode}`
+              : '--';
 
   return (
     <div className="pointer-events-none flex flex-col items-center">
@@ -1498,9 +1525,19 @@ export function TrainSearchBar({
               <span className="max-w-[170px] truncate font-medium text-slate-100">
                 {activeTrain.name}
               </span>
-              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+              <button
+                type="button"
+                onClick={() => {
+                  setModeTab('TRAIN');
+                  setDraftDayOffset(selectedRunDay);
+                  setExpanded(true);
+                  onSearchExpandChange?.(true);
+                }}
+                title="Change Run Start Day (Yesterday / Today / Tomorrow)"
+                className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-300 transition-colors hover:bg-slate-700"
+              >
                 {getRunDayLabel(selectedRunDay)}
-              </span>
+              </button>
               <span className="text-[11px] text-slate-300">{stationSummary}</span>
               {false && (
                 <span className="rounded bg-slate-950/90 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">

@@ -10,8 +10,12 @@ import {
   STATIC_SCHEDULE_PING_ANCHOR_ISO,
   computeRemainingStopKm,
   computeStopTripKm,
+  computeTimelineDayDividers,
   computeTripKmProgress,
   evaluateTrainOperatingCalendar,
+  filterLiveStatusForSelectedRunDay,
+  formatJourneyDayDividerLabel,
+  getRunStartDateIsoForOffset,
   getTrainOriginChainageKm,
   mergeCanvasTelemetryOverride,
   mergeLiveFeedResults,
@@ -1375,5 +1379,266 @@ describe('tripMetrics UI trip-odometer conversion', () => {
     expect(badge.kind).toBe('legacy_not_in_live');
     expect(badge.label).toBe('Legacy / Not in Live Feed');
     expect(badge.title).toContain('17230');
+  });
+
+  it('gates 14708 live rake at PNU (Day 2, runStartDate=2027-01-01) by Yesterday vs Today vs Tomorrow at 01:15 AM IST on Jan 02, 2027 and computes Day dividers', () => {
+    // Saturday, Jan 02, 2027 at 01:15 AM IST = 2027-01-01T19:45:00.000Z
+    const satJan2At0115Ist = new Date('2027-01-01T19:45:00.000Z');
+    const sim0115 = 1 * 60 + 15; // 75 mins
+
+    expect(getRunStartDateIsoForOffset(satJan2At0115Ist, -1)).toBe('2027-01-01');
+    expect(getRunStartDateIsoForOffset(satJan2At0115Ist, 0)).toBe('2027-01-02');
+    expect(getRunStartDateIsoForOffset(satJan2At0115Ist, 1)).toBe('2027-01-03');
+
+    const train14708: Train = {
+      trainNumber: '14708',
+      name: 'Ranakpur Express',
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      stops: [
+        { stationCode: 'DDR', arr: null, dep: '12:35', haltMins: 0, distanceKm: 0, platform: 1 },
+        { stationCode: 'BVI', arr: '13:02', dep: '13:05', haltMins: 3, distanceKm: 25, platform: 6 },
+        { stationCode: 'ST', arr: '17:05', dep: '17:10', haltMins: 5, distanceKm: 252, platform: 2 },
+        { stationCode: 'ADI', arr: '21:45', dep: '22:00', haltMins: 15, distanceKm: 480, platform: 3 },
+        { stationCode: 'MSH', arr: '23:30', dep: '23:32', haltMins: 2, distanceKm: 548, platform: 1 },
+        { stationCode: 'PNU', arr: '01:10', dep: '01:20', haltMins: 10, distanceKm: 613, platform: 2 },
+        { stationCode: 'ABR', arr: '02:05', dep: '02:15', haltMins: 10, distanceKm: 665, platform: 1 },
+        { stationCode: 'JU', arr: '06:45', dep: '07:00', haltMins: 15, distanceKm: 935, platform: 2 },
+        { stationCode: 'HMH', arr: '11:30', dep: null, haltMins: 0, distanceKm: 1212, platform: 1 },
+      ],
+    };
+
+    const stations14708 = train14708.stops.map((s) => ({
+      code: s.stationCode,
+      name: s.stationCode,
+      distanceKm: s.distanceKm,
+      isJunction: s.stationCode === 'ADI' || s.stationCode === 'PNU' || s.stationCode === 'JU',
+      platforms: 4,
+    }));
+
+    const liveYesterdayRake: LiveTrainEnrichment = {
+      trainNumber: '14708',
+      trainName: 'Ranakpur Express',
+      journeyDate: '2027-01-01',
+      runStartDateIso: '2027-01-01',
+      delayMinutes: 0,
+      delayMins: 0,
+      currentStationCode: 'PNU',
+      currentStationName: 'Palanpur Jn',
+      nextStationCode: 'ABR',
+      distanceFromOriginKm: 613,
+      platform: '2',
+      statusText: 'PNU (at-station)',
+      fetchedAtIso: satJan2At0115Ist.toISOString(),
+      status: 'live',
+      source: 'live',
+      stops: [
+        { stationCode: 'DDR', scheduledDep: '12:35', actualDep: '12:35', delayMinutes: 0, distanceKm: 0, dayOffset: 0 },
+        { stationCode: 'MSH', scheduledArr: '23:30', scheduledDep: '23:32', actualArr: '23:30', actualDep: '23:32', delayMinutes: 0, distanceKm: 548, dayOffset: 0 },
+        { stationCode: 'PNU', scheduledArr: '01:10', scheduledDep: '01:20', actualArr: '01:10', actualDep: null, delayMinutes: 0, platform: '2', distanceKm: 613, dayOffset: 1 },
+      ],
+    };
+
+    // 1) Selected "Yesterday" (-1 -> 2027-01-01): matches active live rake at PNU (Day 2, Jan 02)
+    const gatedYesterday = filterLiveStatusForSelectedRunDay({
+      liveStatus: liveYesterdayRake,
+      selectedRunDay: -1,
+      istNowDate: satJan2At0115Ist,
+    });
+    expect(gatedYesterday).not.toBeNull();
+    expect(gatedYesterday?.currentStationCode).toBe('PNU');
+
+    const progYesterday = resolveDelayAdjustedTrainProgress(
+      train14708,
+      sim0115,
+      0,
+      1212,
+      liveYesterdayRake,
+      { nowDate: satJan2At0115Ist, selectedRunDay: -1 }
+    );
+    expect(progYesterday.lifecycleState).toBe('AT_STATION');
+    expect(progYesterday.status).toBe('HALTED');
+    expect(progYesterday.currentStationCode).toBe('PNU');
+    expect(progYesterday.currentPlatform).toBe(2);
+    expect(progYesterday.currentKm).toBe(613);
+    expect(progYesterday.hasLiveDelay).toBe(true);
+    expect(progYesterday.livePositionApplied).toBe(true);
+
+    const badgeYesterday = resolveTimelineStatusBadge({
+      liveMatchesTrain: true,
+      liveStatus: gatedYesterday,
+      delayMins: progYesterday.delayMins,
+      signalSource: 'GPS',
+      lifecycleState: progYesterday.lifecycleState,
+      originCode: 'DDR',
+      scheduledDep: '12:35',
+      timeFormat: '12h',
+    });
+    expect(badgeYesterday.kind).toBe('live');
+    expect(badgeYesterday.label).toBe('At PNU · On Time Live · PF 2');
+
+    const rawYesterday = computeCorridorJourneyTimeline(
+      train14708,
+      stations14708,
+      progYesterday.currentKm,
+      progYesterday.delayMins,
+      sim0115
+    );
+    const timelineYesterday = reconcileTimelineStopsWithDelay(
+      rawYesterday,
+      train14708,
+      progYesterday.currentKm,
+      progYesterday.delayMins,
+      sim0115,
+      gatedYesterday,
+      progYesterday.status,
+      progYesterday.lifecycleState,
+      -1
+    );
+    expect(timelineYesterday.slice(0, 5).every((s) => s.status === 'PASSED')).toBe(true);
+    expect(timelineYesterday[5]?.stationCode).toBe('PNU');
+    expect(timelineYesterday[5]?.status).toBe('AT_STATION');
+    expect(timelineYesterday[6]?.stationCode).toBe('ABR');
+    expect(timelineYesterday[6]?.status).toBe('UPCOMING');
+    expect(timelineYesterday[6]?.etaMinsFromNow).toBe(50);
+
+    const dividersYesterday = computeTimelineDayDividers(timelineYesterday, '2027-01-01');
+    expect(dividersYesterday.size).toBe(1);
+    expect(dividersYesterday.get(5)).toEqual({
+      dayNumber: 2,
+      dayOffset: 1,
+      dateIso: '2027-01-02',
+      label: 'Day 2 · Jan 02, Sat',
+    });
+
+    // 2) Selected "Today" (0 -> 2027-01-02): strips Yesterday's PNU rake; stays scheduled PRE_DEPARTURE at DDR
+    const gatedToday = filterLiveStatusForSelectedRunDay({
+      liveStatus: liveYesterdayRake,
+      selectedRunDay: 0,
+      istNowDate: satJan2At0115Ist,
+    });
+    expect(gatedToday).toBeNull();
+
+    const progToday = resolveDelayAdjustedTrainProgress(
+      train14708,
+      sim0115,
+      25, // stale delay must NOT bleed when live rake belonged to Yesterday
+      1212,
+      liveYesterdayRake,
+      { nowDate: satJan2At0115Ist, selectedRunDay: 0 }
+    );
+    expect(progToday.lifecycleState).toBe('PRE_DEPARTURE');
+    expect(progToday.status).toBe('HALTED');
+    expect(progToday.currentStationCode).toBe('DDR');
+    expect(progToday.currentKm).toBe(0);
+    expect(progToday.speedKmph).toBe(0);
+    expect(progToday.delayMins).toBe(0);
+    expect(progToday.hasLiveDelay).toBe(false);
+    expect(progToday.livePositionApplied).toBe(false);
+
+    const badgeToday = resolveTimelineStatusBadge({
+      liveMatchesTrain: false,
+      liveStatus: gatedToday,
+      delayMins: progToday.delayMins,
+      signalSource: 'SCHEDULE_INTERPOLATED',
+      lifecycleState: progToday.lifecycleState,
+      originCode: 'DDR',
+      scheduledDep: '12:35',
+      timeFormat: '12h',
+    });
+    expect(badgeToday.kind).toBe('pre_departure');
+    expect(badgeToday.label).toBe('Yet to start · Departs DDR at 12:35 PM');
+
+    const rawToday = computeCorridorJourneyTimeline(
+      train14708,
+      stations14708,
+      progToday.currentKm,
+      progToday.delayMins,
+      sim0115
+    );
+    const timelineToday = reconcileTimelineStopsWithDelay(
+      rawToday,
+      train14708,
+      progToday.currentKm,
+      progToday.delayMins,
+      sim0115,
+      gatedToday,
+      progToday.status,
+      progToday.lifecycleState,
+      0
+    );
+    expect(timelineToday[0]?.stationCode).toBe('DDR');
+    expect(timelineToday[0]?.status).toBe('AT_STATION');
+    expect(timelineToday.slice(1).every((s) => s.status === 'UPCOMING')).toBe(true);
+    expect(timelineToday.some((s) => s.status === 'PASSED')).toBe(false);
+    expect(timelineToday[5]?.stationCode).toBe('PNU');
+    expect(timelineToday[5]?.status).toBe('UPCOMING');
+
+    const dividersToday = computeTimelineDayDividers(timelineToday, '2027-01-02');
+    expect(dividersToday.get(5)).toEqual({
+      dayNumber: 2,
+      dayOffset: 1,
+      dateIso: '2027-01-03',
+      label: 'Day 2 · Jan 03, Sun',
+    });
+
+    // 3) Selected "Tomorrow" (+1 -> 2027-01-03): also strips Yesterday's live rake and advances Day 2 divider to Jan 04, Mon
+    expect(
+      filterLiveStatusForSelectedRunDay({
+        liveStatus: liveYesterdayRake,
+        selectedRunDay: 1,
+        istNowDate: satJan2At0115Ist,
+      })
+    ).toBeNull();
+    const progTomorrow = resolveDelayAdjustedTrainProgress(
+      train14708,
+      sim0115,
+      0,
+      1212,
+      liveYesterdayRake,
+      { nowDate: satJan2At0115Ist, selectedRunDay: 1 }
+    );
+    expect(progTomorrow.lifecycleState).toBe('PRE_DEPARTURE');
+    expect(progTomorrow.currentStationCode).toBe('DDR');
+    expect(progTomorrow.currentKm).toBe(0);
+    expect(computeTimelineDayDividers(timelineToday, '2027-01-03').get(5)?.label).toBe(
+      'Day 2 · Jan 04, Mon'
+    );
+  });
+
+  it('computes Day 2 & Day 3 dividers cleanly across multi-day routes and intermediate passing stops without false delay jumps', () => {
+    expect(formatJourneyDayDividerLabel('2027-01-01', 1)).toBe('Day 2 · Jan 02, Sat');
+    expect(formatJourneyDayDividerLabel('2027-01-01', 2)).toBe('Day 3 · Jan 03, Sun');
+    expect(formatJourneyDayDividerLabel(null, 1)).toBe('Day 2');
+
+    const multiDayTimeline = [
+      { stationCode: 'TVCN', stationName: 'TVCN', distanceKm: 0, scheduledArr: null, scheduledDep: '06:35', estimatedArr: null, estimatedDep: '06:35', haltMins: 0, status: 'PASSED' as const, etaMinsFromNow: null },
+      { stationCode: 'MAS', stationName: 'MAS', distanceKm: 901, scheduledArr: '23:05', scheduledDep: '23:35', estimatedArr: '23:25', estimatedDep: '23:55', haltMins: 30, status: 'PASSED' as const, etaMinsFromNow: null },
+      // Delayed intermediate passing stop right before midnight (estimated 00:08 due to +20m delay, scheduled span is 23:35 -> 23:55)
+      { stationCode: 'ENR', stationName: 'ENR', distanceKm: 916, scheduledArr: null, scheduledDep: null, estimatedArr: '00:08', estimatedDep: '00:08', haltMins: 0, isIntermediate: true, status: 'PASSED' as const, etaMinsFromNow: null },
+      { stationCode: 'SPE', stationName: 'SPE', distanceKm: 984, scheduledArr: '23:55', scheduledDep: '23:57', estimatedArr: '00:15', estimatedDep: '00:17', haltMins: 2, status: 'PASSED' as const, etaMinsFromNow: null },
+      { stationCode: 'GDR', stationName: 'GDR', distanceKm: 1038, scheduledArr: '01:38', scheduledDep: '01:40', estimatedArr: '01:58', estimatedDep: '02:00', haltMins: 2, status: 'AT_STATION' as const, etaMinsFromNow: 0 },
+      { stationCode: 'NGP', stationName: 'NGP', distanceKm: 1995, scheduledArr: '16:40', scheduledDep: '16:45', estimatedArr: '17:00', estimatedDep: '17:05', haltMins: 5, status: 'UPCOMING' as const, etaMinsFromNow: 900 },
+      { stationCode: 'VGLJ', stationName: 'VGLJ', distanceKm: 2670, scheduledArr: '04:08', scheduledDep: '04:16', estimatedArr: '04:28', estimatedDep: '04:36', haltMins: 8, status: 'UPCOMING' as const, etaMinsFromNow: 1588 },
+      { stationCode: 'GKP', stationName: 'GKP', distanceKm: 3259, scheduledArr: '15:15', scheduledDep: null, estimatedArr: '15:35', estimatedDep: null, haltMins: 0, status: 'UPCOMING' as const, etaMinsFromNow: 2255 },
+    ];
+
+    const dividers = computeTimelineDayDividers(multiDayTimeline, '2027-01-01');
+    // ENR & SPE stay on Day 1 despite delayed estimated times; Day 2 starts cleanly at GDR and Day 3 at VGLJ
+    expect(dividers.has(2)).toBe(false);
+    expect(dividers.has(3)).toBe(false);
+    expect(dividers.get(4)).toEqual({
+      dayNumber: 2,
+      dayOffset: 1,
+      dateIso: '2027-01-02',
+      label: 'Day 2 · Jan 02, Sat',
+    });
+    expect(dividers.get(6)).toEqual({
+      dayNumber: 3,
+      dayOffset: 2,
+      dateIso: '2027-01-03',
+      label: 'Day 3 · Jan 03, Sun',
+    });
   });
 });

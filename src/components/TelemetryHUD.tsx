@@ -662,6 +662,29 @@ export function TelemetryHUD({
                     </span>
                   );
                 }
+                const isPreDepartureUnstarted =
+                  activeLifecycleState === 'PRE_DEPARTURE' &&
+                  (liveTrainStatus?.source !== 'live' || Boolean(liveTrainStatus.notStarted));
+                if (isPreDepartureUnstarted) {
+                  const originCode = activeTrain.stops[0]?.stationCode ?? '';
+                  const firstDep =
+                    activeTrain.stops[0]?.dep ?? activeTrain.stops[0]?.arr ?? null;
+                  const depFormatted = firstDep ? formatClockTime(firstDep, timeFormat) : null;
+                  return (
+                    <span
+                      title={
+                        originCode && depFormatted
+                          ? `Scheduled to depart ${originCode} at ${depFormatted}`
+                          : 'This run has not started yet'
+                      }
+                      className="rounded-lg border border-amber-400/45 bg-amber-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-amber-200"
+                    >
+                      {originCode && depFormatted
+                        ? `Yet to start · Departs ${originCode} at ${depFormatted}`
+                        : 'Yet to start'}
+                    </span>
+                  );
+                }
                 const isScheduleFallback =
                   delayMins === 0 &&
                   liveTrainStatus?.source !== 'live' &&
@@ -783,9 +806,12 @@ export function TelemetryHUD({
                 <div className="text-[10px] uppercase tracking-wider text-slate-500">
                   {activeLifecycleState === 'NOT_RUNNING_TODAY'
                     ? 'Next Run'
-                    : nextStation?.currentStationCode
-                      ? 'At Platform'
-                      : 'Next Station'}
+                    : activeLifecycleState === 'PRE_DEPARTURE' &&
+                        (liveTrainStatus?.source !== 'live' || Boolean(liveTrainStatus.notStarted))
+                      ? 'Scheduled Departure'
+                      : nextStation?.currentStationCode
+                        ? 'At Platform'
+                        : 'Next Station'}
                 </div>
                 <div className="flex items-center justify-end gap-1.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-100">
                   {activeLifecycleState === 'NOT_RUNNING_TODAY' ? (
@@ -793,6 +819,20 @@ export function TelemetryHUD({
                       <span>{nextStation?.currentStationCode ?? activeTrain.stops[0]?.stationCode ?? '---'}</span>
                       <span className="text-indigo-300">
                         · {activeNextRunLabel ?? 'Not running today'}
+                      </span>
+                    </>
+                  ) : activeLifecycleState === 'PRE_DEPARTURE' &&
+                    (liveTrainStatus?.source !== 'live' || Boolean(liveTrainStatus.notStarted)) ? (
+                    <>
+                      <span>{activeTrain.stops[0]?.stationCode ?? '---'}</span>
+                      <span className="text-amber-300">
+                        ·{' '}
+                        {activeTrain.stops[0]?.dep || activeTrain.stops[0]?.arr
+                          ? `Departs ${formatClockTime(
+                              (activeTrain.stops[0]?.dep ?? activeTrain.stops[0]?.arr)!,
+                              timeFormat
+                            )}`
+                          : 'Yet to start'}
                       </span>
                     </>
                   ) : nextStation?.currentStationCode ? (

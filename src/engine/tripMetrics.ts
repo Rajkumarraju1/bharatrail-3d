@@ -10,6 +10,7 @@ import {
   parseTimeToMinutes,
   resolveScheduleTimeline,
 } from './routeMath';
+import { formatClockTime, type RunDayOffset, type TimeFormat } from './trainSearch';
 
 export interface TripKmProgress {
   originKm: number;
@@ -512,27 +513,228 @@ function findNextRunningDate(
   return null;
 }
 
+function parseIsoCalendarParts(isoDate: string | null | undefined): {
+  year: number;
+  month: number;
+  day: number;
+} | null {
+  if (!isoDate) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return null;
+  const year = Number.parseInt(match[1]!, 10);
+  const month = Number.parseInt(match[2]!, 10);
+  const day = Number.parseInt(match[3]!, 10);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return { year, month, day };
+}
+
+function addDaysToIsoDate(
+  isoDate: string | null | undefined,
+  dayOffset: number
+): { iso: string; monthShort: string; dayPadded: string; weekdayShort: string } | null {
+  const parts = parseIsoCalendarParts(isoDate);
+  if (!parts) return null;
+  const dt = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + Math.trunc(dayOffset)));
+  const year = dt.getUTCFullYear();
+  const monthIdx0 = dt.getUTCMonth();
+  const day = dt.getUTCDate();
+  const weekday = dt.getUTCDay();
+  const dayPadded = String(day).padStart(2, '0');
+  const monthPadded = String(monthIdx0 + 1).padStart(2, '0');
+  return {
+    iso: `${String(year).padStart(4, '0')}-${monthPadded}-${dayPadded}`,
+    monthShort: CALENDAR_MONTHS_SHORT[monthIdx0] ?? 'Jan',
+    dayPadded,
+    weekdayShort: CALENDAR_WEEKDAYS_SHORT[weekday] ?? 'Day',
+  };
+}
+
+/**
+ * Resolves the IST (`YYYY-MM-DD`) run start date corresponding to the user's selected
+ * `RunDayOffset` (`-1` Yesterday, `0` Today, `+1` Tomorrow).
+ */
+export function getRunStartDateIsoForOffset(
+  istNowDate: Date = new Date(),
+  runDayOffset: RunDayOffset = 0
+): string {
+  const today = getIstCalendarDate(istNowDate);
+  const target = new Date(today.shiftedMs + runDayOffset * 86_400_000);
+  return formatShortCalendarDate(
+    target.getUTCFullYear(),
+    target.getUTCMonth(),
+    target.getUTCDate(),
+    target.getUTCDay()
+  ).iso;
+}
+
+/**
+ * Gates a live rake payload against the user's selected `RunDayOffset` (`Yesterday / Today / Tomorrow`)
+ * so an older live rake (e.g. yesterday's Day-2 rake currently at PNU) never bleeds its live
+ * position, delay, or platform into Today's or Tomorrow's un-started run.
+ *
+ * - Exact date match (`liveStartIso === selectedDateIso`): returns `liveStatus`.
+ * - Older live rake (`liveStartIso < selectedDateIso`): returns `null`.
+ * - Future rolled live date (`liveStartIso > selectedDateIso`): allowed only on `selectedRunDay === 0`
+ *   so `evaluateTrainOperatingCalendar` preserves completed-today (`17238`) vs off-day (`22856`) handling.
+ * - `notFoundInLiveFeed` / non-live notices pass through unchanged.
+ */
+export function filterLiveStatusForSelectedRunDay(params: {
+  liveStatus?: LiveTrainEnrichment | null;
+  selectedRunDay?: RunDayOffset;
+  istNowDate?: Date;
+}): LiveTrainEnrichment | null {
+  const { liveStatus, selectedRunDay, istNowDate = new Date() } = params;
+  if (!liveStatus) return null;
+  if (liveStatus.notFoundInLiveFeed || liveStatus.source !== 'live') {
+    return liveStatus;
+  }
+  if (selectedRunDay === undefined) {
+    return liveStatus;
+  }
+
+  const selectedDateIso = getRunStartDateIsoForOffset(istNowDate, selectedRunDay);
+  const liveStartIso = (liveStatus.runStartDateIso ?? liveStatus.journeyDate ?? '').trim();
+  const hasValidLiveDate = /^\d{4}-\d{2}-\d{2}$/.test(liveStartIso);
+
+  if (hasValidLiveDate) {
+    if (liveStartIso === selectedDateIso) {
+      return liveStatus;
+    }
+    if (liveStartIso < selectedDateIso) {
+      return null;
+    }
+    return selectedRunDay === 0 ? liveStatus : null;
+  }
+
+  return selectedRunDay === 0 ? liveStatus : null;
+}
+
+export interface TimelineDayDivider {
+  dayNumber: number;
+  dayOffset: number;
+  dateIso: string | null;
+  label: string;
+}
+
+/**
+ * Formats a subtle journey-day separator label derived from the selected run start date
+ * and 0-based stop day offset (e.g., `"Day 2 · Jan 02, Sat"`).
+ */
+export function formatJourneyDayDividerLabel(
+  runStartDateIso: string | null | undefined,
+  dayOffset: number
+): string {
+  const safeOffset = Math.max(0, Math.floor(dayOffset));
+  const dayNumber = safeOffset + 1;
+  const shifted = addDaysToIsoDate(runStartDateIso, safeOffset);
+  if (!shifted) {
+    return `Day ${dayNumber}`;
+  }
+  return `Day ${dayNumber} · ${shifted.monthShort} ${shifted.dayPadded}, ${shifted.weekdayShort}`;
+}
+
+/**
+ * Computes a map from `timelineStops` index -> `TimelineDayDivider` for every stop where the
+ * journey crosses into a new calendar day (Day 2, Day 3, ...), immune to delay jitter on
+ * intermediate passing stops.
+ */
+export function computeTimelineDayDividers(
+  timelineStops: readonly StationEta[],
+  runStartDateIso?: string | null
+): Map<number, TimelineDayDivider> {
+  const dividers = new Map<number, TimelineDayDivider>();
+  if (timelineStops.length === 0) return dividers;
+
+  let firstAnchor = 0;
+  for (const eta of timelineStops) {
+    const raw = eta.scheduledDep ?? eta.scheduledArr ?? eta.estimatedDep ?? eta.estimatedArr;
+    if (raw) {
+      firstAnchor = parseTimeToMinutes(raw);
+      break;
+    }
+  }
+
+  const monotonicSched = buildMonotonicEtaScheduleMinutes(timelineStops, firstAnchor);
+  const stopRefMins: Array<number | null> = monotonicSched.map(
+    (m) => m.arrMins ?? m.depMins ?? null
+  );
+
+  // Interpolate intermediate passing stops (no scheduled times) between surrounding scheduled stops
+  for (let i = 0; i < timelineStops.length; i++) {
+    if (stopRefMins[i] !== null) continue;
+    let prevIdx = i - 1;
+    while (prevIdx >= 0 && stopRefMins[prevIdx] === null) prevIdx--;
+    let nextIdx = i + 1;
+    while (nextIdx < timelineStops.length && stopRefMins[nextIdx] === null) nextIdx++;
+
+    if (prevIdx >= 0 && nextIdx < timelineStops.length) {
+      const prevMins = monotonicSched[prevIdx]!.depMins ?? stopRefMins[prevIdx]!;
+      const nextMins = monotonicSched[nextIdx]!.arrMins ?? stopRefMins[nextIdx]!;
+      const prevKm = timelineStops[prevIdx]!.distanceKm;
+      const nextKm = timelineStops[nextIdx]!.distanceKm;
+      const spanKm = Math.abs(nextKm - prevKm);
+      const frac =
+        spanKm > 1e-4
+          ? Math.min(1, Math.max(0, Math.abs(timelineStops[i]!.distanceKm - prevKm) / spanKm))
+          : (i - prevIdx) / (nextIdx - prevIdx);
+      stopRefMins[i] = prevMins + frac * Math.max(0, nextMins - prevMins);
+    } else if (prevIdx >= 0) {
+      stopRefMins[i] = stopRefMins[prevIdx]!;
+    } else if (nextIdx < timelineStops.length) {
+      stopRefMins[i] = stopRefMins[nextIdx]!;
+    }
+  }
+
+  let prevDayOffset = 0;
+  for (let i = 0; i < timelineStops.length; i++) {
+    const mins = stopRefMins[i] ?? null;
+    const dayOffset =
+      mins !== null ? Math.max(prevDayOffset, Math.floor(mins / MINUTES_PER_DAY)) : prevDayOffset;
+    if (i > 0 && dayOffset > prevDayOffset) {
+      const shifted = addDaysToIsoDate(runStartDateIso, dayOffset);
+      dividers.set(i, {
+        dayNumber: dayOffset + 1,
+        dayOffset,
+        dateIso: shifted?.iso ?? null,
+        label: formatJourneyDayDividerLabel(runStartDateIso, dayOffset),
+      });
+    }
+    prevDayOffset = dayOffset;
+  }
+
+  return dividers;
+}
+
 /**
  * Evaluates a train's calendar operating state in IST (UTC+05:30), combining upstream live
  * future-start / not-started signals with multi-day-aware `runningDays` checks (`daysAgo in [0..5]`)
  * so off-day weekly/bi-weekly trains stay `NOT_RUNNING_TODAY` while overnight/multi-day trains
  * that started on an earlier valid weekday remain legitimately active.
+ *
+ * When `selectedRunDay` (`-1` Yesterday / `0` Today / `+1` Tomorrow) is provided, evaluates the
+ * exact selected run-start date without folding Day-1 pre-departure into Day 2.
  */
 export function evaluateTrainOperatingCalendar(
   train: Pick<Train, 'trainNumber' | 'stops' | 'runningDays'>,
   istNowDate: Date = new Date(),
   simMinutes: number = 0,
   liveStatus?: LiveTrainEnrichment | null,
-  delayMins = 0
+  delayMins = 0,
+  selectedRunDay?: RunDayOffset
 ): TrainOperatingCalendarResult {
   const today = getIstCalendarDate(istNowDate);
   const safeDelay = Math.max(0, Math.round(delayMins || 0));
   const normSimClock = ((simMinutes % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
   const normNum = normalizeTrainNumber(train.trainNumber);
+  const effectiveLive = filterLiveStatusForSelectedRunDay({
+    liveStatus,
+    selectedRunDay,
+    istNowDate,
+  });
   const liveMatches = Boolean(
-    liveStatus &&
-      liveStatus.source === 'live' &&
-      normalizeTrainNumber(liveStatus.trainNumber) === normNum
+    effectiveLive &&
+      effectiveLive.source === 'live' &&
+      normalizeTrainNumber(effectiveLive.trainNumber) === normNum
   );
 
   const rd = train.runningDays;
@@ -542,9 +744,157 @@ export function evaluateTrainOperatingCalendar(
   const firstDep = resolved[0]?.depMinutes ?? resolved[0]?.arrMinutes ?? 0;
   const lastArr = resolved[resolved.length - 1]?.arrMinutes ?? firstDep;
 
+  // Explicit run-start-day evaluation (Yesterday = -1, Today = 0, Tomorrow = +1)
+  if (selectedRunDay !== undefined) {
+    const selectedShiftedMs = today.shiftedMs + selectedRunDay * 86_400_000;
+    const selectedDt = new Date(selectedShiftedMs);
+    const selectedWeekday = selectedDt.getUTCDay();
+    const selectedFmt = formatShortCalendarDate(
+      selectedDt.getUTCFullYear(),
+      selectedDt.getUTCMonth(),
+      selectedDt.getUTCDate(),
+      selectedWeekday
+    );
+    const selectedRunElapsedMins = normSimClock - selectedRunDay * MINUTES_PER_DAY;
+    const upstreamStartIso = liveMatches ? effectiveLive?.runStartDateIso?.trim() : undefined;
+
+    if (
+      upstreamStartIso &&
+      /^\d{4}-\d{2}-\d{2}$/.test(upstreamStartIso) &&
+      upstreamStartIso > selectedFmt.iso
+    ) {
+      const nextLabel = formatIsoDateShortLabel(upstreamStartIso) ?? upstreamStartIso;
+      const operatesOnSelectedDay =
+        Array.isArray(rd) && rd.length > 0 ? rd.includes(selectedWeekday) : true;
+      if (
+        selectedRunDay === 0 &&
+        operatesOnSelectedDay &&
+        resolved.length >= 2 &&
+        selectedRunElapsedMins >= lastArr + safeDelay
+      ) {
+        return {
+          lifecycleState: 'COMPLETED',
+          isOperatingToday: true,
+          todayIstIso: today.iso,
+          todayIstWeekday: today.weekday,
+          activeRunDaysAgo: 0,
+          nextRunDateIso: upstreamStartIso,
+          nextRunLabel: nextLabel,
+        };
+      }
+      return {
+        lifecycleState: 'NOT_RUNNING_TODAY',
+        isOperatingToday: false,
+        todayIstIso: today.iso,
+        todayIstWeekday: today.weekday,
+        activeRunDaysAgo: null,
+        nextRunDateIso: upstreamStartIso,
+        nextRunLabel: nextLabel,
+      };
+    }
+
+    if (isNonDaily && !rd.includes(selectedWeekday)) {
+      const next = findNextRunningDate(rd, selectedShiftedMs, false);
+      return {
+        lifecycleState: 'NOT_RUNNING_TODAY',
+        isOperatingToday: false,
+        todayIstIso: today.iso,
+        todayIstWeekday: today.weekday,
+        activeRunDaysAgo: null,
+        nextRunDateIso: next?.iso ?? null,
+        nextRunLabel: next?.label ?? null,
+      };
+    }
+
+    const liveNotStarted = Boolean(
+      liveMatches &&
+        (effectiveLive?.notStarted ||
+          (effectiveLive?.statusText && LIVE_NOT_STARTED_RE.test(effectiveLive.statusText)))
+    );
+    if (liveNotStarted) {
+      return {
+        lifecycleState: 'PRE_DEPARTURE',
+        isOperatingToday: true,
+        todayIstIso: today.iso,
+        todayIstWeekday: today.weekday,
+        activeRunDaysAgo: selectedRunDay === -1 ? 1 : 0,
+        nextRunDateIso: selectedFmt.iso,
+        nextRunLabel: selectedFmt.label,
+      };
+    }
+
+    const originCode = train.stops[0]?.stationCode?.trim().toUpperCase();
+    const destCode = train.stops[train.stops.length - 1]?.stationCode?.trim().toUpperCase();
+    const liveCurCode = liveMatches
+      ? effectiveLive?.currentStationCode?.trim().toUpperCase()
+      : undefined;
+    const liveNextCode = liveMatches
+      ? effectiveLive?.nextStationCode?.trim().toUpperCase()
+      : undefined;
+    const originLiveStop =
+      liveMatches && originCode
+        ? effectiveLive?.stops.find((s) => s.stationCode.trim().toUpperCase() === originCode)
+        : undefined;
+    const liveConfirmsDepartedOnSelectedDate = Boolean(
+      liveMatches &&
+        (!upstreamStartIso || upstreamStartIso === selectedFmt.iso) &&
+        ((liveCurCode && originCode && liveCurCode !== originCode) ||
+          (typeof effectiveLive?.distanceFromOriginKm === 'number' &&
+            Number.isFinite(effectiveLive.distanceFromOriginKm) &&
+            effectiveLive.distanceFromOriginKm > 0.25) ||
+          Boolean(originLiveStop?.actualDep))
+    );
+
+    if (selectedRunElapsedMins < firstDep + safeDelay && !liveConfirmsDepartedOnSelectedDate) {
+      return {
+        lifecycleState: 'PRE_DEPARTURE',
+        isOperatingToday: true,
+        todayIstIso: today.iso,
+        todayIstWeekday: today.weekday,
+        activeRunDaysAgo: selectedRunDay === -1 ? 1 : 0,
+        nextRunDateIso: selectedFmt.iso,
+        nextRunLabel: selectedFmt.label,
+      };
+    }
+
+    const liveConfirmsStillEnRoute = Boolean(
+      liveMatches &&
+        (!upstreamStartIso || upstreamStartIso === selectedFmt.iso) &&
+        ((liveNextCode && (!destCode || liveCurCode !== destCode)) ||
+          (liveCurCode && destCode && liveCurCode !== destCode))
+    );
+
+    if (selectedRunElapsedMins >= lastArr + safeDelay && !liveConfirmsStillEnRoute) {
+      const next = findNextRunningDate(
+        Array.isArray(rd) && rd.length > 0 ? rd : [0, 1, 2, 3, 4, 5, 6],
+        selectedShiftedMs,
+        false
+      );
+      return {
+        lifecycleState: 'COMPLETED',
+        isOperatingToday: true,
+        todayIstIso: today.iso,
+        todayIstWeekday: today.weekday,
+        activeRunDaysAgo: selectedRunDay === -1 ? 1 : 0,
+        nextRunDateIso: next?.iso ?? null,
+        nextRunLabel: next?.label ?? null,
+      };
+    }
+
+    return {
+      lifecycleState: 'RUNNING',
+      isOperatingToday: true,
+      todayIstIso: today.iso,
+      todayIstWeekday: today.weekday,
+      activeRunDaysAgo: selectedRunDay === -1 ? 1 : 0,
+      nextRunDateIso: null,
+      nextRunLabel: null,
+    };
+  }
+
   // 1. Live payload references a future run start date (e.g., 22856's 04 Jan run on 01 Jan,
   //    or 17238 after its Friday 16:30 -> 20:55 run already finished and RailRadar rolled to 04 Jan).
-  const upstreamStartIso = liveMatches ? liveStatus?.runStartDateIso?.trim() : undefined;
+  const upstreamStartIso = liveMatches ? effectiveLive?.runStartDateIso?.trim() : undefined;
   if (upstreamStartIso && /^\d{4}-\d{2}-\d{2}$/.test(upstreamStartIso) && upstreamStartIso > today.iso) {
     const nextLabel = formatIsoDateShortLabel(upstreamStartIso) ?? upstreamStartIso;
     const completedTodayWindow =
@@ -727,6 +1077,7 @@ export interface TimelineStatusBadge {
     | 'legacy_not_in_live'
     | 'live'
     | 'not_running'
+    | 'pre_departure'
     | 'schedule_delayed'
     | 'schedule_fallback'
     | 'sim_delayed'
@@ -737,8 +1088,8 @@ export interface TimelineStatusBadge {
 
 /**
  * Resolves the JourneyTimeline header status pill consistently across live API,
- * legacy/not-found feed misses, calendar non-operating days, CORRIDOR FLEET simulation
- * (`GPS` / `CELL_TOWER`), and schedule fallback states.
+ * legacy/not-found feed misses, calendar non-operating days, pre-departure runs,
+ * CORRIDOR FLEET simulation (`GPS` / `CELL_TOWER`), and schedule fallback states.
  */
 export function resolveTimelineStatusBadge(params: {
   liveMatchesTrain: boolean;
@@ -747,6 +1098,9 @@ export function resolveTimelineStatusBadge(params: {
   signalSource?: SignalSource;
   lifecycleState?: TrainRunLifecycleState;
   nextRunLabel?: string | null;
+  originCode?: string | null;
+  scheduledDep?: string | null;
+  timeFormat?: TimeFormat;
 }): TimelineStatusBadge {
   if (params.liveMatchesTrain && params.liveStatus?.notFoundInLiveFeed) {
     return {
@@ -777,6 +1131,31 @@ export function resolveTimelineStatusBadge(params: {
       title: params.nextRunLabel
         ? `Today's run has completed at its destination. Next scheduled departure: ${params.nextRunLabel}.`
         : "Today's run has completed at its destination.",
+    };
+  }
+  const hasLiveActiveNotUnstarted = Boolean(
+    params.liveMatchesTrain &&
+      params.liveStatus?.source === 'live' &&
+      !params.liveStatus.notStarted
+  );
+  if (params.lifecycleState === 'PRE_DEPARTURE' && !hasLiveActiveNotUnstarted) {
+    const cleanOrigin = params.originCode?.trim().toUpperCase() || '';
+    const depDisplay = params.scheduledDep
+      ? formatClockTime(params.scheduledDep, params.timeFormat ?? '12h')
+      : null;
+    const label =
+      cleanOrigin && depDisplay
+        ? `Yet to start · Departs ${cleanOrigin} at ${depDisplay}`
+        : cleanOrigin
+          ? `Yet to start · Origin ${cleanOrigin}`
+          : 'Yet to start';
+    return {
+      kind: 'pre_departure',
+      label,
+      title:
+        cleanOrigin && depDisplay
+          ? `Scheduled to depart ${cleanOrigin} at ${depDisplay}. Live tracking activates once this run begins.`
+          : 'This run has not started yet.',
     };
   }
   const safeDelay = Math.max(0, Math.round(params.delayMins || 0));
@@ -896,6 +1275,93 @@ export interface LiveProgressStationContext {
   }[];
   stationIndex?: Readonly<Record<string, { lat?: number; lng?: number }>> | null;
   nowDate?: Date;
+  selectedRunDay?: RunDayOffset;
+}
+
+function interpolateTimelineAtElapsedMins(
+  train: Train,
+  resolved: ReturnType<typeof resolveScheduleTimeline>,
+  elapsedEvalMins: number,
+  totalDistanceKm: number
+): ReturnType<typeof interpolateScheduledState> {
+  const first = resolved[0];
+  const last = resolved[resolved.length - 1];
+  if (!first || !last) {
+    return interpolateScheduledState(train, elapsedEvalMins, totalDistanceKm);
+  }
+  const second = resolved[1] ?? null;
+
+  if (elapsedEvalMins <= first.depMinutes) {
+    return {
+      currentKm: first.distanceKm,
+      speedKmph: 0,
+      status: 'HALTED',
+      currentStationCode: first.stationCode,
+      currentPlatform: first.platform ?? null,
+      nextStationCode: second?.stationCode ?? null,
+      nextStationPlatform: second?.platform ?? null,
+      nextStationEtaMins: second
+        ? Math.max(1, Math.round(second.arrMinutes - elapsedEvalMins))
+        : null,
+      progressRatio: 0,
+    };
+  }
+
+  if (elapsedEvalMins >= last.arrMinutes) {
+    return {
+      currentKm: last.distanceKm,
+      speedKmph: 0,
+      status: 'HALTED',
+      currentStationCode: last.stationCode,
+      currentPlatform: last.platform ?? null,
+      nextStationCode: null,
+      nextStationPlatform: null,
+      nextStationEtaMins: null,
+      progressRatio: 1,
+    };
+  }
+
+  const tripSpanKm = Math.max(1, Math.abs(last.distanceKm - first.distanceKm));
+
+  for (let i = 0; i < resolved.length; i++) {
+    const cur = resolved[i]!;
+    const next = resolved[i + 1] ?? null;
+    if (elapsedEvalMins >= cur.arrMinutes && elapsedEvalMins <= cur.depMinutes) {
+      return {
+        currentKm: cur.distanceKm,
+        speedKmph: 0,
+        status: 'HALTED',
+        currentStationCode: cur.stationCode,
+        currentPlatform: cur.platform ?? null,
+        nextStationCode: next?.stationCode ?? null,
+        nextStationPlatform: next?.platform ?? null,
+        nextStationEtaMins: next
+          ? Math.max(1, Math.round(next.arrMinutes - elapsedEvalMins))
+          : null,
+        progressRatio: Math.min(1, Math.max(0, Math.abs(cur.distanceKm - first.distanceKm) / tripSpanKm)),
+      };
+    }
+    if (next && elapsedEvalMins > cur.depMinutes && elapsedEvalMins < next.arrMinutes) {
+      const legMins = Math.max(1, next.arrMinutes - cur.depMinutes);
+      const ratio = Math.min(1, Math.max(0, (elapsedEvalMins - cur.depMinutes) / legMins));
+      const currentKm = cur.distanceKm + ratio * (next.distanceKm - cur.distanceKm);
+      const legKm = Math.abs(next.distanceKm - cur.distanceKm);
+      const speedKmph = Math.round((legKm / (legMins / 60)) * 10) / 10;
+      return {
+        currentKm,
+        speedKmph,
+        status: 'RUNNING',
+        currentStationCode: null,
+        currentPlatform: null,
+        nextStationCode: next.stationCode,
+        nextStationPlatform: next.platform ?? null,
+        nextStationEtaMins: Math.max(1, Math.round(next.arrMinutes - elapsedEvalMins)),
+        progressRatio: Math.min(1, Math.max(0, Math.abs(currentKm - first.distanceKm) / tripSpanKm)),
+      };
+    }
+  }
+
+  return interpolateScheduledState(train, elapsedEvalMins, totalDistanceKm);
 }
 
 function lookupStationLatLng(
@@ -960,21 +1426,36 @@ export function resolveDelayAdjustedTrainProgress(
   stationContext?: LiveProgressStationContext
 ): DelayAdjustedProgressResult {
   const normNum = normalizeTrainNumber(train.trainNumber);
-  const liveMatches = Boolean(
+  const selectedRunDay = stationContext?.selectedRunDay;
+  const effectiveLiveStatus = filterLiveStatusForSelectedRunDay({
+    liveStatus,
+    selectedRunDay,
+    istNowDate: stationContext?.nowDate,
+  });
+  const liveWasGatedOut = Boolean(
     liveStatus &&
       liveStatus.source === 'live' &&
-      normalizeTrainNumber(liveStatus.trainNumber) === normNum
+      normalizeTrainNumber(liveStatus.trainNumber) === normNum &&
+      !effectiveLiveStatus
+  );
+  const liveMatches = Boolean(
+    effectiveLiveStatus &&
+      effectiveLiveStatus.source === 'live' &&
+      normalizeTrainNumber(effectiveLiveStatus.trainNumber) === normNum
   );
   const delayMins = liveMatches
-    ? Math.max(0, Math.round(liveStatus!.delayMinutes ?? 0))
-    : Math.max(0, Math.round(fallbackDelayMins || 0));
+    ? Math.max(0, Math.round(effectiveLiveStatus!.delayMinutes ?? 0))
+    : liveWasGatedOut
+      ? 0
+      : Math.max(0, Math.round(fallbackDelayMins || 0));
 
   const calendar = evaluateTrainOperatingCalendar(
     train,
     stationContext?.nowDate ?? new Date(),
     simMinutes,
-    liveStatus,
-    delayMins
+    effectiveLiveStatus,
+    delayMins,
+    selectedRunDay
   );
   const firstStop = train.stops[0];
   const secondStop = train.stops[1] ?? null;
@@ -982,7 +1463,9 @@ export function resolveDelayAdjustedTrainProgress(
 
   if (calendar.lifecycleState === 'NOT_RUNNING_TODAY') {
     const parsedPf =
-      liveMatches && liveStatus?.platform ? Number.parseInt(liveStatus.platform, 10) : Number.NaN;
+      liveMatches && effectiveLiveStatus?.platform
+        ? Number.parseInt(effectiveLiveStatus.platform, 10)
+        : Number.NaN;
     const originPlatform =
       Number.isInteger(parsedPf) && parsedPf > 0 ? parsedPf : (firstStop?.platform ?? null);
     return {
@@ -1008,12 +1491,12 @@ export function resolveDelayAdjustedTrainProgress(
   if (calendar.lifecycleState === 'COMPLETED' && lastStop) {
     const liveRolledToFutureRun = Boolean(
       liveMatches &&
-        liveStatus?.runStartDateIso &&
-        liveStatus.runStartDateIso > calendar.todayIstIso
+        effectiveLiveStatus?.runStartDateIso &&
+        effectiveLiveStatus.runStartDateIso > calendar.todayIstIso
     );
     const destLiveStop =
       liveMatches && !liveRolledToFutureRun
-        ? liveStatus?.stops.find(
+        ? effectiveLiveStatus?.stops.find(
             (s) => s.stationCode.trim().toUpperCase() === lastStop.stationCode.trim().toUpperCase()
           )
         : undefined;
@@ -1045,13 +1528,24 @@ export function resolveDelayAdjustedTrainProgress(
 
   const liveExplicitNotStarted = Boolean(
     liveMatches &&
-      (liveStatus?.notStarted ||
-        (liveStatus?.statusText && LIVE_NOT_STARTED_RE.test(liveStatus.statusText)))
+      (effectiveLiveStatus?.notStarted ||
+        (effectiveLiveStatus?.statusText && LIVE_NOT_STARTED_RE.test(effectiveLiveStatus.statusText)))
   );
-  if (calendar.lifecycleState === 'PRE_DEPARTURE' && liveExplicitNotStarted) {
-    const resolved = resolveScheduleTimeline(train.stops);
-    const normSim = normalizeSimMinutesForTimeline(resolved, simMinutes);
-    const parsedPf = liveStatus?.platform ? Number.parseInt(liveStatus.platform, 10) : Number.NaN;
+  const resolved = resolveScheduleTimeline(train.stops);
+  const normClock = ((simMinutes % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+  const normSim =
+    selectedRunDay !== undefined
+      ? normClock - selectedRunDay * MINUTES_PER_DAY
+      : normalizeSimMinutesForTimeline(resolved, simMinutes);
+
+  if (
+    calendar.lifecycleState === 'PRE_DEPARTURE' &&
+    (liveExplicitNotStarted || selectedRunDay !== undefined)
+  ) {
+    const parsedPf =
+      liveMatches && effectiveLiveStatus?.platform
+        ? Number.parseInt(effectiveLiveStatus.platform, 10)
+        : Number.NaN;
     const originPlatform =
       Number.isInteger(parsedPf) && parsedPf > 0 ? parsedPf : (firstStop?.platform ?? null);
     const nextEta =
@@ -1068,8 +1562,8 @@ export function resolveDelayAdjustedTrainProgress(
       nextStationPlatform: secondStop?.platform ?? null,
       nextStationEtaMins: nextEta,
       delayMins,
-      hasLiveDelay: true,
-      livePositionApplied: true,
+      hasLiveDelay: liveMatches,
+      livePositionApplied: liveMatches && liveExplicitNotStarted,
       lifecycleState: 'PRE_DEPARTURE',
       nextRunDateIso: calendar.nextRunDateIso,
       nextRunLabel: calendar.nextRunLabel,
@@ -1077,9 +1571,10 @@ export function resolveDelayAdjustedTrainProgress(
   }
 
   const delayedEvalMins = ((simMinutes - delayMins) % MINUTES_PER_DAY + MINUTES_PER_DAY) % MINUTES_PER_DAY;
-  const baseState = interpolateScheduledState(train, delayedEvalMins, totalDistanceKm);
-  const resolved = resolveScheduleTimeline(train.stops);
-  const normSim = normalizeSimMinutesForTimeline(resolved, simMinutes);
+  const baseState =
+    selectedRunDay !== undefined
+      ? interpolateTimelineAtElapsedMins(train, resolved, normSim - delayMins, totalDistanceKm)
+      : interpolateScheduledState(train, delayedEvalMins, totalDistanceKm);
   const isDescending =
     train.direction === 'UP' ||
     ((lastStop?.distanceKm ?? 0) < (firstStop?.distanceKm ?? 0));
@@ -1094,7 +1589,8 @@ export function resolveDelayAdjustedTrainProgress(
   let nextStationEtaMins = baseState.nextStationEtaMins;
   let livePositionApplied = false;
 
-  if (liveMatches && liveStatus) {
+  if (liveMatches && effectiveLiveStatus) {
+    const liveStatus = effectiveLiveStatus;
     const stops = train.stops;
     const hint = parseShortOfDistanceHint(liveStatus.statusText, stops);
     const liveCurCode = liveStatus.currentStationCode?.trim().toUpperCase();
@@ -1505,7 +2001,8 @@ export function reconcileTimelineStopsWithDelay(
   simMinutes: number,
   liveStatus?: LiveTrainEnrichment | null,
   telemetryStatus?: TelemetryStatus,
-  lifecycleState?: TrainRunLifecycleState
+  lifecycleState?: TrainRunLifecycleState,
+  selectedRunDay?: RunDayOffset
 ): StationEta[] {
   if (timelineStops.length === 0) return [];
   if (lifecycleState === 'NOT_RUNNING_TODAY') {
@@ -1528,8 +2025,15 @@ export function reconcileTimelineStopsWithDelay(
   const safeDelay = Math.max(0, Math.round(delayMins || 0));
   const resolved = resolveScheduleTimeline(train.stops);
   const firstTrainAnchor = resolved[0]?.depMinutes ?? resolved[0]?.arrMinutes ?? 0;
-  const normSim = normalizeSimMinutesForTimeline(resolved, simMinutes);
+  const normClock = ((simMinutes % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+  const normSim =
+    selectedRunDay !== undefined
+      ? normClock - selectedRunDay * MINUTES_PER_DAY
+      : normalizeSimMinutesForTimeline(resolved, simMinutes);
   const monotonicSched = buildMonotonicEtaScheduleMinutes(timelineStops, firstTrainAnchor);
+  const isDescending =
+    train.direction === 'UP' ||
+    ((train.stops[train.stops.length - 1]?.distanceKm ?? 0) < (train.stops[0]?.distanceKm ?? 0));
 
   const normNum = normalizeTrainNumber(train.trainNumber);
   const liveMatches = Boolean(
@@ -1668,6 +2172,29 @@ export function reconcileTimelineStopsWithDelay(
         status = Math.abs(currentKm - eta.distanceKm) <= 0.25 && idx === liveMinUpcomingIdx
           ? 'AT_STATION'
           : 'UPCOMING';
+      }
+    } else if (selectedRunDay !== undefined) {
+      const checkDelay =
+        liveStop?.delayMinutes !== undefined ? Math.round(liveStop.delayMinutes) : safeDelay;
+      const arrRef = sched?.arrMins ?? null;
+      const depRef = sched?.depMins ?? null;
+      if (Math.abs(currentKm - eta.distanceKm) <= 0.25) {
+        status = 'AT_STATION';
+      } else if (depRef !== null || arrRef !== null) {
+        const passRef = (depRef ?? arrRef)! + checkDelay;
+        const arrCheck = (arrRef ?? depRef)! + checkDelay;
+        if (normSim >= passRef) {
+          status = 'PASSED';
+        } else if (normSim >= arrCheck) {
+          status = 'AT_STATION';
+        } else {
+          status = 'UPCOMING';
+        }
+      } else {
+        const passedByKm = isDescending
+          ? eta.distanceKm > currentKm + 0.25
+          : eta.distanceKm < currentKm - 0.25;
+        status = passedByKm ? 'PASSED' : 'UPCOMING';
       }
     } else {
       const checkDelay =

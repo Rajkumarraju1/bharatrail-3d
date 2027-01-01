@@ -8,10 +8,11 @@ import {
   resolveStationDisplayName,
 } from '../data/timetableOverrides';
 import { computeCorridorJourneyTimeline } from '../engine/routeMath';
-import { formatClockTime, type TimeFormat } from '../engine/trainSearch';
+import { formatClockTime, type RunDayOffset, type TimeFormat } from '../engine/trainSearch';
 import {
   type TrainRunLifecycleState,
   computeStopTripKm,
+  computeTimelineDayDividers,
   getTrainOriginChainageKm,
   reconcileTimelineStopsWithDelay,
   resolveTimelineStatusBadge,
@@ -37,6 +38,8 @@ export interface JourneyTimelineProps {
   liveStatus?: LiveTrainEnrichment | null;
   lifecycleState?: TrainRunLifecycleState;
   nextRunLabel?: string | null;
+  selectedRunDay?: RunDayOffset;
+  runStartDateIso?: string | null;
   onRetryLiveStatus?: () => void;
   onSelectStation: (stationCode: string) => void;
 }
@@ -162,6 +165,8 @@ export function JourneyTimeline({
   liveStatus = null,
   lifecycleState,
   nextRunLabel = null,
+  selectedRunDay,
+  runStartDateIso = null,
   onRetryLiveStatus,
   onSelectStation,
 }: JourneyTimelineProps) {
@@ -225,7 +230,8 @@ export function JourneyTimeline({
       quantizedSimMins,
       liveStatus,
       telemetry?.status,
-      lifecycleState
+      lifecycleState,
+      selectedRunDay
     );
   }, [
     effectiveDelayMins,
@@ -234,9 +240,15 @@ export function JourneyTimeline({
     liveStatus,
     quantizedCurrentKm,
     quantizedSimMins,
+    selectedRunDay,
     telemetryStatusKey,
     timelineInputStations,
   ]);
+
+  const dayDividers = useMemo(
+    () => computeTimelineDayDividers(timelineStops, runStartDateIso),
+    [runStartDateIso, timelineStops]
+  );
 
   const liveStopsByCode = useMemo(() => {
     const map = new Map<
@@ -260,6 +272,8 @@ export function JourneyTimeline({
   }
 
   const originCode = effectiveTrain.stops[0]?.stationCode ?? '---';
+  const originScheduledDep =
+    effectiveTrain.stops[0]?.dep ?? effectiveTrain.stops[0]?.arr ?? null;
   const destCode = effectiveTrain.stops[effectiveTrain.stops.length - 1]?.stationCode ?? '---';
   const originChainageKm = getTrainOriginChainageKm(
     effectiveTrain,
@@ -275,6 +289,9 @@ export function JourneyTimeline({
     signalSource: telemetry.signalSource,
     lifecycleState,
     nextRunLabel,
+    originCode,
+    scheduledDep: originScheduledDep,
+    timeFormat,
   });
 
   const activeLiveCurCode =
@@ -339,15 +356,17 @@ export function JourneyTimeline({
                   ? 'border-rose-400/50 bg-rose-500/15 text-rose-200'
                   : headerStatusBadge.kind === 'not_running'
                     ? 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200'
-                    : headerStatusBadge.kind === 'live'
-                      ? delayMins > 0
-                        ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                        : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                      : headerStatusBadge.kind === 'sim_delayed' || headerStatusBadge.kind === 'schedule_delayed'
-                        ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                        : headerStatusBadge.kind === 'sim_ontime'
-                          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                          : 'border-slate-700 bg-slate-900/80 text-slate-400';
+                    : headerStatusBadge.kind === 'pre_departure'
+                      ? 'border-amber-400/45 bg-amber-500/15 text-amber-200'
+                      : headerStatusBadge.kind === 'live'
+                        ? delayMins > 0
+                          ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                          : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                        : headerStatusBadge.kind === 'sim_delayed' || headerStatusBadge.kind === 'schedule_delayed'
+                          ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                          : headerStatusBadge.kind === 'sim_ontime'
+                            ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                            : 'border-slate-700 bg-slate-900/80 text-slate-400';
               return (
                 <span
                   className={`rounded border px-1 py-0.5 font-mono text-[9px] font-semibold ${badgeClass}`}
@@ -431,6 +450,29 @@ export function JourneyTimeline({
               const isDelayedStop = delayMins > 0 && eta.status !== 'PASSED';
               const dotVariant = getTimelineDotVariant(eta);
               const stopTripKm = computeStopTripKm(eta.distanceKm, originChainageKm);
+              const dayDivider = dayDividers.get(idx);
+              const dayDividerBanner = dayDivider ? (
+                <li
+                  key={`__day_divider_${dayDivider.dayNumber}_${eta.stationCode}`}
+                  data-day-divider={dayDivider.label}
+                  className="relative my-1.5 flex items-center gap-2.5"
+                >
+                  <div className="flex w-4 shrink-0 flex-col items-center">
+                    <span className="h-4 w-0.5 bg-slate-700/70" />
+                  </div>
+                  <div className="flex flex-1 items-center gap-2 py-0.5">
+                    <span className="h-px flex-1 bg-slate-700/70" />
+                    <span className="rounded-full border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wide text-slate-300">
+                      {dayDivider.label}
+                    </span>
+                    <span className="h-px flex-1 bg-slate-700/70" />
+                  </div>
+                </li>
+              ) : null;
+              const isUnstartedOrigin =
+                idx === 0 &&
+                !isLiveAtStation &&
+                (lifecycleState === 'PRE_DEPARTURE' || lifecycleState === 'NOT_RUNNING_TODAY');
               const showEnRouteMarkerHere = idx === enRouteInsertBeforeIdx;
               const enRouteRemainingKm = showEnRouteMarkerHere
                 ? Math.max(0, Math.round(Math.abs(eta.distanceKm - telemetry.currentKm) * 10) / 10)
@@ -459,6 +501,7 @@ export function JourneyTimeline({
               if (eta.isIntermediate) {
                 return (
                   <li key={eta.stationCode} className="contents">
+                    {dayDividerBanner}
                     {enRouteBanner}
                     <div className="relative flex gap-2.5">
                       {/* Vertical route connector with smaller green/unfilled intermediate dot */}
@@ -541,6 +584,7 @@ export function JourneyTimeline({
 
               return (
                 <li key={eta.stationCode} className="contents">
+                  {dayDividerBanner}
                   {enRouteBanner}
                   <div className="relative flex gap-2.5">
                     {/* Vertical route connector */}
@@ -603,7 +647,7 @@ export function JourneyTimeline({
                               Selected{cameraStationCode ? ` · Cam @ ${cameraStationCode}` : ''}
                             </span>
                           )}
-                          {isTrainAtStop && (
+                          {isTrainAtStop && !isUnstartedOrigin && (
                             <span className="shrink-0 rounded border border-emerald-400/50 bg-emerald-500/20 px-1 py-0.5 font-mono text-[8px] font-semibold text-emerald-200">
                               {isLiveAtStation ? 'LIVE HERE' : 'TRAIN HERE'}
                             </span>
@@ -643,12 +687,20 @@ export function JourneyTimeline({
                                 className={`rounded px-1.5 py-0.5 font-semibold ${
                                   lifecycleState === 'NOT_RUNNING_TODAY' && idx === 0
                                     ? 'bg-indigo-500/20 text-indigo-200'
-                                    : 'bg-sky-500/20 text-sky-300'
+                                    : lifecycleState === 'PRE_DEPARTURE' &&
+                                        idx === 0 &&
+                                        !isLiveAtStation
+                                      ? 'bg-amber-500/20 text-amber-200'
+                                      : 'bg-sky-500/20 text-sky-300'
                                 }`}
                               >
                                 {lifecycleState === 'NOT_RUNNING_TODAY' && idx === 0
                                   ? 'Not started'
-                                  : 'HALTED'}
+                                  : lifecycleState === 'PRE_DEPARTURE' &&
+                                      idx === 0 &&
+                                      !isLiveAtStation
+                                    ? 'Yet to start'
+                                    : 'HALTED'}
                               </span>
                             )}
                             {eta.status === 'UPCOMING' && eta.etaMinsFromNow !== null && (

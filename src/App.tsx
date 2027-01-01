@@ -44,6 +44,8 @@ import {
   type DelayAdjustedProgressResult,
   type TrainRunLifecycleState,
   computeRemainingStopKm,
+  filterLiveStatusForSelectedRunDay,
+  getRunStartDateIsoForOffset,
   mergeCanvasTelemetryOverride,
   mergeLiveFeedResults,
   resolveActiveTelemetryLastUpdated,
@@ -1011,7 +1013,7 @@ export function App() {
       dynamicRouteResolution.waypoints.length >= 2
   );
 
-  const activeLiveStatus = useMemo(() => {
+  const rawActiveLiveStatus = useMemo(() => {
     if (!activeTrain || isPartialLiveMismatchBlocked) return null;
     const activeNorm = normalizeTrainNumber(activeTrain.trainNumber);
     const directLiveStatus =
@@ -1038,18 +1040,38 @@ export function App() {
     liveTrainStatus,
   ]);
 
+  const activeLiveStatus = useMemo(
+    () =>
+      filterLiveStatusForSelectedRunDay({
+        liveStatus: rawActiveLiveStatus,
+        selectedRunDay,
+      }),
+    [rawActiveLiveStatus, selectedRunDay]
+  );
+
+  const liveGatedOutForSelectedRunDay = Boolean(
+    rawActiveLiveStatus?.source === 'live' && !activeLiveStatus
+  );
+
   const realTrainScheduledState = useMemo<DelayAdjustedProgressResult | null>(() => {
-    if ((!isRealTrainActive && !hasTrainTimetableOverride) || !activeTrain || !sceneDataset) {
+    const needsRunDayOrRealProgress =
+      isRealTrainActive ||
+      hasTrainTimetableOverride ||
+      selectedRunDay !== 0 ||
+      liveGatedOutForSelectedRunDay;
+    if (!needsRunDayOrRealProgress || !activeTrain || !sceneDataset) {
       return null;
     }
     const fleetBaseDelay = fleetActiveTrain
       ? (fleetSnapshot.telemetryByTrain[fleetActiveTrain.trainNumber]?.delayMins ?? 0)
       : 0;
-    const fallbackDelay = resolveSearchFallbackDelayMins({
-      isRealTrainActive,
-      fleetBaseDelayMins: fleetBaseDelay,
-      liveFeedSource: liveFeedStatus.source,
-    });
+    const fallbackDelay = liveGatedOutForSelectedRunDay
+      ? 0
+      : resolveSearchFallbackDelayMins({
+          isRealTrainActive,
+          fleetBaseDelayMins: fleetBaseDelay,
+          liveFeedSource: liveFeedStatus.source,
+        });
     const normNum = normalizeTrainNumber(activeTrain.trainNumber);
     const enrichedRunningDays =
       activeTrain.runningDays ??
@@ -1068,6 +1090,7 @@ export function App() {
       {
         corridorStations: sceneDataset.stations,
         stationIndex: effectiveStationIndex,
+        selectedRunDay,
       }
     );
   }, [
@@ -1080,8 +1103,10 @@ export function App() {
     hasTrainTimetableOverride,
     isRealTrainActive,
     liveFeedStatus.source,
+    liveGatedOutForSelectedRunDay,
     realRunningDaysByTrain,
     sceneDataset,
+    selectedRunDay,
     telemetryReferenceDistanceKm,
   ]);
 
@@ -1126,11 +1151,14 @@ export function App() {
       ? fleetSnapshot.telemetryByTrain[fleetActiveTrain.trainNumber]
       : undefined;
 
-    if ((isRealTrainActive || hasTrainTimetableOverride) && activeTrain && realTrainScheduledState) {
+    if (activeTrain && realTrainScheduledState) {
       const deadZoneActive = Boolean(sceneSimState?.deadZoneActive);
       const signalSource = realTrainScheduledState.hasLiveDelay
         ? ('GPS' as const)
-        : deadZoneActive || isRealTrainActive
+        : deadZoneActive ||
+            isRealTrainActive ||
+            liveGatedOutForSelectedRunDay ||
+            selectedRunDay !== 0
           ? ('SCHEDULE_INTERPOLATED' as const)
           : (fleetBase?.signalSource ?? ('GPS' as const));
       const status =
@@ -1169,11 +1197,12 @@ export function App() {
     activeTrain,
     fleetActiveTrain,
     fleetSnapshot.telemetryByTrain,
-    hasTrainTimetableOverride,
     isRealTrainActive,
+    liveGatedOutForSelectedRunDay,
     realTrainScheduledState,
     sceneSimState?.deadZoneActive,
     schedulePingAnchorIso,
+    selectedRunDay,
   ]);
 
   const canvasTelemetryByTrain = useMemo(
@@ -1260,12 +1289,7 @@ export function App() {
   }, [activeTrain, hasTrainTimetableOverride, isRealTrainActive, sceneDataset]);
 
   const activeNextStation = useMemo(() => {
-    if (
-      (isRealTrainActive || hasTrainTimetableOverride) &&
-      activeTrain &&
-      realTrainScheduledState &&
-      sceneDataset
-    ) {
+    if (activeTrain && realTrainScheduledState && sceneDataset) {
       const code =
         realTrainScheduledState.currentStationCode ??
         realTrainScheduledState.nextStationCode ??
@@ -1311,8 +1335,6 @@ export function App() {
     activeTrain,
     fleetActiveTrain,
     fleetSnapshot.nextStationByTrain,
-    hasTrainTimetableOverride,
-    isRealTrainActive,
     realTrainScheduledState,
     effectiveStationIndex,
     sceneDataset,
@@ -1553,7 +1575,10 @@ export function App() {
       setHighlightedTrainNumber(null);
       setHighlightedCorridorId(routeHighlight.highlightedCorridorId);
       setSelectedRunDay(dayOffset);
-      if (proxyNum) syncDefaultCoachForTrain(proxyNum);
+      if (proxyNum) {
+        syncDefaultCoachForTrain(proxyNum);
+        setSimState((prev) => (prev ? setTrainRunDayOffset(prev, proxyNum, dayOffset) : prev));
+      }
       const focusRes = resolveCorridorStationFocus(
         resolvedMatch.fromCode,
         activeTargetDataset.stations,
@@ -1794,8 +1819,18 @@ export function App() {
     setSimState((prev) => (prev ? { ...prev, deadZoneActive: !prev.deadZoneActive } : prev));
   };
 
+  const handleChangeRunDay = (dayOffset: RunDayOffset) => {
+    setSelectedRunDay(dayOffset);
+    const targetNum = fleetActiveTrain?.trainNumber ?? selectedTrainNumber;
+    if (targetNum) {
+      setSimState((prev) => (prev ? setTrainRunDayOffset(prev, targetNum, dayOffset) : prev));
+    }
+  };
+
   const corridorClockMins = getCorridorClockMinutes(sceneSimState);
-  const istSnapshotInfo = formatIstClockAndDate(new Date());
+  const nowIstDate = new Date();
+  const istSnapshotInfo = formatIstClockAndDate(nowIstDate);
+  const selectedRunStartDateIso = getRunStartDateIsoForOffset(nowIstDate, selectedRunDay);
 
   const activeSignalAspect =
     fleetActiveTrain && canvasTelemetryByTrain[fleetActiveTrain.trainNumber] && evaluatedSignals
@@ -1976,6 +2011,8 @@ export function App() {
               highlightedTrainNumber={highlightedTrainNumber}
               highlightedCorridorId={highlightedCorridorId}
               selectedRunDay={selectedRunDay}
+              activeLifecycleState={activeLifecycleInfo.state}
+              onChangeRunDay={handleChangeRunDay}
               elapsedSimMins={sceneSimState.elapsedSimMins}
               corridorClockMins={corridorClockMins}
               currentTimeMinutes={corridorClockMins}
@@ -2077,6 +2114,8 @@ export function App() {
           liveStatus={activeLiveStatus}
           lifecycleState={activeLifecycleInfo.state}
           nextRunLabel={activeLifecycleInfo.nextRunLabel}
+          selectedRunDay={selectedRunDay}
+          runStartDateIso={selectedRunStartDateIso}
           onRetryLiveStatus={handleRetryLiveTrainStatus}
           onSelectStation={handleSelectStation}
         />
