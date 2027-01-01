@@ -1,15 +1,45 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import { isLatLngInsideIndiaMainland } from './IndiaMap';
+import {
+  buildStitchedDatasetFromPlan,
+  resolveStitchPlanForTrain,
+} from '../engine/trainSearch';
+import tvcnQlnRaw from '../../public/data/corridors/tvcn-qln.json';
+import kyjQlnTvcRaw from '../../public/data/corridors/kyj-qln-tvc.json';
+import ersAllpKyjRaw from '../../public/data/corridors/ers-allp-kyj.json';
+import tcrAwyErsRaw from '../../public/data/corridors/tcr-awy-ers.json';
+import pgtSrrTcrRaw from '../../public/data/corridors/pgt-srr-tcr.json';
+import wkiOtpPgtRaw from '../../public/data/corridors/wki-otp-pgt.json';
+import tvcMasRaw from '../../public/data/corridors/tvc-mas.json';
+import masGdrRaw from '../../public/data/corridors/mas-gdr.json';
+import gdrOglRaw from '../../public/data/corridors/gdr-ogl.json';
+import oglBzaRaw from '../../public/data/corridors/ogl-bza.json';
+import hybVskpRaw from '../../public/data/corridors/hyb-vskp.json';
+import kzjKmtDkjRaw from '../../public/data/corridors/kzj-kmt-dkj.json';
+import kzjRdmSkzrRaw from '../../public/data/corridors/kzj-rdm-skzr.json';
+import ngpHybRaw from '../../public/data/corridors/ngp-hyb.json';
+import wrCdBpqRaw from '../../public/data/corridors/wr-cd-bpq.json';
+import bplBzuNgpRaw from '../../public/data/corridors/bpl-bzu-ngp.json';
+import bplBinaVgljRaw from '../../public/data/corridors/bpl-bina-vglj.json';
+import vgljOraiCnbRaw from '../../public/data/corridors/vglj-orai-cnb.json';
+import cnbLkoBbkGdRaw from '../../public/data/corridors/cnb-lko-bbk-gd.json';
+import lkoHjpRaw from '../../public/data/corridors/lko-hjp.json';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import ghyAgtlRaw from '../../public/data/corridors/ghy-agtl.json';
 import masCbeRaw from '../../public/data/corridors/mas-cbe.json';
 import sbcTkAskRaw from '../../public/data/corridors/sbc-tk-ask.json';
 import ublBgmRaw from '../../public/data/corridors/ubl-bgm.json';
 import {
+  GEO_ORIGIN_LAT,
+  GEO_ORIGIN_LNG,
   KM_PER_WORLD_UNIT,
   PLATFORM_DECK_WIDTH,
+  WORLD_UNITS_PER_DEG_LAT,
+  WORLD_UNITS_PER_DEG_LNG,
   buildCorridorCurve,
   computeStationTrackLayout,
+  isKmInIntervals,
   sampleRouteAtKm,
 } from '../engine/routeMath';
 import type { CorridorDataset, Station } from '../types/railway';
@@ -956,18 +986,225 @@ describe('CorridorTrack platform benches', () => {
     expect(crossovers).toHaveLength(2);
     expect(crossovers.every((c) => c.startKm >= masLayout.exitStartKm)).toBe(true);
 
-    // Every turnout rail vertex & deck vertex lies forward of the 901.7 km concourse dead end (no entry ladder)
-    const railPos = stubScene.trackGeometries.turnoutRails.getAttribute('position');
-    const pt = new THREE.Vector3();
-    for (let i = 0; i < railPos.count; i++) {
-      pt.fromBufferAttribute(railPos, i).sub(concourseOrigin);
-      expect(pt.dot(concourseTan)).toBeGreaterThan(-0.35);
-    }
+    // Every turnout rail vertex & mainline spine vertex near 901.7 km stops cleanly at the concourse dead end
+    const startGaps = stubScene.deadEndGapsKm;
+    expect(startGaps).toHaveLength(1);
+    expect(stubScene.reversingConnectors).toHaveLength(1);
+    const startConn = stubScene.reversingConnectors[0]!;
+    const startThroatSample = sampleRouteAtKm(stubScene.baseCurve, startConn.throatKm, 3300, 'DOWN', 0);
+    const startResumeSample = sampleRouteAtKm(stubScene.baseCurve, startConn.resumeKm, 3300, 'DOWN', 0);
+    expect(
+      startConn.curve
+        .getPointAt(0)
+        .distanceTo(
+          new THREE.Vector3(
+            startThroatSample.position.x,
+            startThroatSample.position.y,
+            startThroatSample.position.z
+          )
+        )
+    ).toBeLessThan(0.05);
+    expect(
+      startConn.curve
+        .getPointAt(1)
+        .distanceTo(
+          new THREE.Vector3(
+            startResumeSample.position.x,
+            startResumeSample.position.y,
+            startResumeSample.position.z
+          )
+        )
+    ).toBeLessThan(0.05);
+
+    const startGapFarSample = sampleRouteAtKm(stubScene.baseCurve, startGaps[0]!.minKm, 3300, 'DOWN', 0);
+    const startGapMaxCheckDist =
+      concourseOrigin.distanceTo(
+        new THREE.Vector3(startGapFarSample.position.x, startGapFarSample.position.y, startGapFarSample.position.z)
+      ) - 4.5;
+    expect(startGapMaxCheckDist).toBeGreaterThan(20);
+    const concourseLat = new THREE.Vector3(
+      concourseSample.lateral.x,
+      0,
+      concourseSample.lateral.z
+    ).normalize();
+    const startConcourseApronCheckDist = Math.min(16, startGapMaxCheckDist * 0.45);
+    const checkNoVertexBehindStartTerminus = (geo: THREE.BufferGeometry, name: string) => {
+      const pos = geo.getAttribute('position');
+      const v = new THREE.Vector3();
+      const rel = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        if (v.distanceTo(concourseOrigin) > startConcourseApronCheckDist) continue;
+        rel.copy(v).sub(concourseOrigin);
+        // Only reject vertices directly exiting behind the concourse bay corridor (bypass wye runs >= 20 wu to the side)
+        if (Math.abs(rel.dot(concourseLat)) > 6.5) continue;
+        expect(rel.dot(concourseTan), `${name} leaked behind START concourse`).toBeGreaterThan(-0.35);
+      }
+    };
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.turnoutRails, 'turnoutRails');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.downRailL, 'downRailL');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.downRailR, 'downRailR');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.upRailL, 'upRailL');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.upRailR, 'upRailR');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.downBed, 'downBed');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.upBed, 'upBed');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.embankment, 'embankment');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.oheWireDown, 'oheWireDown');
+    checkNoVertexBehindStartTerminus(stubScene.trackGeometries.oheWireUp, 'oheWireUp');
 
     for (const g of Object.values(stubScene.trackGeometries)) {
       if (g instanceof THREE.BufferGeometry) g.dispose();
     }
     for (const g of Object.values(stubScene.trackGeometries.stationDeckByCode)) {
+      g.dispose();
+    }
+
+    // 12511-style mid-corridor END terminus (MAS at 2357 km): clips mainline spine/ballast/sleepers/OHE past concourse buffer stops
+    // and connects the single open Basin Bridge throat continuously to the outgoing AJJ mainline via a smooth reversing wye
+    const endStations: Station[] = [
+      { code: 'ENR', name: 'Ennore', distanceKm: 2337, isJunction: false, platforms: 2 },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 2357,
+        isJunction: true,
+        platforms: 12,
+        isTerminus: true,
+        terminusEnd: 'END',
+      },
+      { code: 'AJJ', name: 'Arakkonam Jn', distanceKm: 2426, isJunction: true, platforms: 6 },
+    ];
+    const endCorridor = { ...corridor, id: 'TEST-12511' };
+    const endScene = buildCorridorTrackSceneData(endCorridor, endStations, new Set(['MAS']));
+    const endMasLayout = endScene.stationLayouts.find((l) => l.stationCode === 'MAS')!;
+    expect(endMasLayout.entryStartKm).toBeGreaterThan(2337);
+    expect(endMasLayout.entryEndKm).toBeGreaterThan(endMasLayout.entryStartKm);
+    expect(endMasLayout.exitStartKm).toBe(2357);
+    expect(endMasLayout.exitEndKm).toBe(2357);
+
+    expect(endScene.bufferStopMatrices).toHaveLength(12);
+    const endConcourseSample = sampleRouteAtKm(endScene.baseCurve, 2357, 3300, 'DOWN', 0);
+    const endConcourseOrigin = new THREE.Vector3(
+      endConcourseSample.position.x,
+      endConcourseSample.position.y,
+      endConcourseSample.position.z
+    );
+    const endConcourseTan = new THREE.Vector3(
+      endConcourseSample.tangent.x,
+      0,
+      endConcourseSample.tangent.z
+    ).normalize();
+    const endConcourseLat = new THREE.Vector3(
+      endConcourseSample.lateral.x,
+      0,
+      endConcourseSample.lateral.z
+    ).normalize();
+    for (const mat of endScene.bufferStopMatrices) {
+      const p = new THREE.Vector3().setFromMatrixPosition(mat);
+      expect(p.distanceTo(endConcourseOrigin)).toBeLessThan(6.0);
+    }
+
+    const endCrossovers = computeMultiPlatformCrossoverSegments(endMasLayout);
+    expect(endCrossovers).toHaveLength(2);
+    expect(endCrossovers.every((c) => c.endKm <= endMasLayout.entryEndKm)).toBe(true);
+
+    const endGaps = endScene.deadEndGapsKm;
+    expect(endGaps).toHaveLength(1);
+    expect(endScene.reversingConnectors).toHaveLength(1);
+    const endConn = endScene.reversingConnectors[0]!;
+    const endThroatSample = sampleRouteAtKm(endScene.baseCurve, endConn.throatKm, 3300, 'DOWN', 0);
+    const endResumeSample = sampleRouteAtKm(endScene.baseCurve, endConn.resumeKm, 3300, 'DOWN', 0);
+    expect(
+      endConn.curve
+        .getPointAt(0)
+        .distanceTo(
+          new THREE.Vector3(
+            endThroatSample.position.x,
+            endThroatSample.position.y,
+            endThroatSample.position.z
+          )
+        )
+    ).toBeLessThan(0.05);
+    expect(
+      endConn.curve
+        .getPointAt(1)
+        .distanceTo(
+          new THREE.Vector3(
+            endResumeSample.position.x,
+            endResumeSample.position.y,
+            endResumeSample.position.z
+          )
+        )
+    ).toBeLessThan(0.05);
+
+    const endGapFarSample = sampleRouteAtKm(endScene.baseCurve, endGaps[0]!.maxKm, 3300, 'DOWN', 0);
+    const endGapMaxCheckDist =
+      endConcourseOrigin.distanceTo(
+        new THREE.Vector3(endGapFarSample.position.x, endGapFarSample.position.y, endGapFarSample.position.z)
+      ) - 4.5;
+    expect(endGapMaxCheckDist).toBeGreaterThan(20);
+
+    const endConcourseApronCheckDist = Math.min(16, endGapMaxCheckDist * 0.45);
+    const checkNoVertexBeyondEndTerminus = (geo: THREE.BufferGeometry, name: string) => {
+      const pos = geo.getAttribute('position');
+      const v = new THREE.Vector3();
+      const rel = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        if (v.distanceTo(endConcourseOrigin) > endConcourseApronCheckDist) continue;
+        rel.copy(v).sub(endConcourseOrigin);
+        if (Math.abs(rel.dot(endConcourseLat)) > 6.5) continue;
+        expect(rel.dot(endConcourseTan), `${name} exited past END concourse`).toBeLessThan(0.35);
+      }
+    };
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.turnoutRails, 'turnoutRails');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.downRailL, 'downRailL');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.downRailR, 'downRailR');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.upRailL, 'upRailL');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.upRailR, 'upRailR');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.downBed, 'downBed');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.upBed, 'upBed');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.embankment, 'embankment');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.oheWireDown, 'oheWireDown');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.oheWireUp, 'oheWireUp');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.guideLeft, 'guideLeft');
+    checkNoVertexBeyondEndTerminus(endScene.trackGeometries.guideRight, 'guideRight');
+
+    const sleeperCount = endScene.trackBudgets.mainlineSleeperCount;
+    const leakedSleepers: number[] = [];
+    forEachMainlineSleeperMatrix(
+      endScene.baseCurve,
+      sleeperCount,
+      (_idx, mat) => {
+        const e = mat.elements;
+        if (e[0] === 0 && e[5] === 0 && e[10] === 0) return;
+        const p = new THREE.Vector3().setFromMatrixPosition(mat);
+        if (p.distanceTo(endConcourseOrigin) <= endGapMaxCheckDist) {
+          const forward = p.clone().sub(endConcourseOrigin).dot(endConcourseTan);
+          if (forward > 0.25) leakedSleepers.push(forward);
+        }
+      },
+      null,
+      endGaps,
+      3300
+    );
+    expect(leakedSleepers).toEqual([]);
+
+    const ohePortals = buildOhePortalMatrices(
+      endScene.baseCurve,
+      endCorridor,
+      endScene.stationLayouts,
+      endScene.trackBudgets.mainlineGantryCount,
+      endScene.spurOhePortals,
+      endGaps,
+      endScene.reversingConnectors
+    );
+    expect(ohePortals.portalKms.some((km) => isKmInIntervals(km, endGaps))).toBe(false);
+
+    for (const g of Object.values(endScene.trackGeometries)) {
+      if (g instanceof THREE.BufferGeometry) g.dispose();
+    }
+    for (const g of Object.values(endScene.trackGeometries.stationDeckByCode)) {
       g.dispose();
     }
 
@@ -985,6 +1222,125 @@ describe('CorridorTrack platform benches', () => {
       if (g instanceof THREE.BufferGeometry) g.dispose();
     }
     for (const g of Object.values(throughScene.trackGeometries.stationDeckByCode)) {
+      g.dispose();
+    }
+  });
+
+  it('keeps stitched 12511 continuous across all 21 segments (GKP through TVCN) with a smooth MAS Basin Bridge reversing connector and zero disconnected track gaps', () => {
+    const plan = resolveStitchPlanForTrain({ trainNumber: '12511', fromSearchOverlay: true })!;
+    expect(plan).not.toBeNull();
+    const datasetsById: Record<string, CorridorDataset> = {
+      'TVCN-QLN': tvcnQlnRaw as CorridorDataset,
+      'KYJ-QLN-TVC': kyjQlnTvcRaw as CorridorDataset,
+      'ERS-ALLP-KYJ': ersAllpKyjRaw as CorridorDataset,
+      'TCR-AWY-ERS': tcrAwyErsRaw as CorridorDataset,
+      'PGT-SRR-TCR': pgtSrrTcrRaw as CorridorDataset,
+      'WKI-OTP-PGT': wkiOtpPgtRaw as CorridorDataset,
+      'TVC-MAS': tvcMasRaw as CorridorDataset,
+      'MAS-GDR': masGdrRaw as CorridorDataset,
+      'GDR-OGL': gdrOglRaw as CorridorDataset,
+      'OGL-BZA': oglBzaRaw as CorridorDataset,
+      'HYB-VSKP': hybVskpRaw as CorridorDataset,
+      'KZJ-KMT-DKJ': kzjKmtDkjRaw as CorridorDataset,
+      'KZJ-RDM-SKZR': kzjRdmSkzrRaw as CorridorDataset,
+      'NGP-HYB': ngpHybRaw as CorridorDataset,
+      'WR-CD-BPQ': wrCdBpqRaw as CorridorDataset,
+      'BPL-BZU-NGP': bplBzuNgpRaw as CorridorDataset,
+      'BPL-BINA-VGLJ': bplBinaVgljRaw as CorridorDataset,
+      'VGLJ-ORAI-CNB': vgljOraiCnbRaw as CorridorDataset,
+      'CNB-LKO-BBK-GD': cnbLkoBbkGdRaw as CorridorDataset,
+      'LKO-HJP': lkoHjpRaw as CorridorDataset,
+    };
+
+    const stitched = buildStitchedDatasetFromPlan({
+      plan,
+      datasetsById,
+      baseDataset: datasetsById[plan.baseCorridorId],
+    })!;
+    expect(stitched).not.toBeNull();
+
+    const scene = buildCorridorTrackSceneData(
+      stitched.corridor,
+      stitched.stations,
+      new Set(['GKP', 'MAS'])
+    );
+    const totalKm = stitched.corridor.totalDistanceKm;
+
+    // Only MAS triggers a mid-corridor reversing gap; GKP and all other 102 intermediate stations remain continuous
+    expect(scene.reversingConnectors).toHaveLength(1);
+    expect(scene.reversingConnectors[0]!.stationCode).toBe('MAS');
+    expect(scene.openSpansKm).toEqual([
+      { minKm: 0, maxKm: 2357 },
+      { minKm: scene.reversingConnectors[0]!.resumeKm, maxKm: totalKm },
+    ]);
+
+    // The single reversing connector bridges MAS Basin Bridge throat cleanly to the resumed AJJ mainline with 0.00 wu gap
+    const conn = scene.reversingConnectors[0]!;
+    const throatSample = sampleRouteAtKm(scene.baseCurve, conn.throatKm, totalKm, 'DOWN', 0);
+    const resumeSample = sampleRouteAtKm(scene.baseCurve, conn.resumeKm, totalKm, 'DOWN', 0);
+    const concourseSample = sampleRouteAtKm(scene.baseCurve, conn.deadEndKm, totalKm, 'DOWN', 0);
+    const concourseOrigin = new THREE.Vector3(
+      concourseSample.position.x,
+      concourseSample.position.y,
+      concourseSample.position.z
+    );
+    expect(
+      conn.curve
+        .getPointAt(0)
+        .distanceTo(new THREE.Vector3(throatSample.position.x, throatSample.position.y, throatSample.position.z))
+    ).toBeLessThan(0.05);
+    expect(
+      conn.curve
+        .getPointAt(1)
+        .distanceTo(new THREE.Vector3(resumeSample.position.x, resumeSample.position.y, resumeSample.position.z))
+    ).toBeLessThan(0.05);
+
+    // Connector curve stays inside India mainland, clear of MAS concourse, and smooth (< 18 deg per step)
+    const connPts = conn.curve.getSpacedPoints(80);
+    for (let i = 0; i < connPts.length; i++) {
+      const p = connPts[i]!;
+      expect(p.distanceTo(concourseOrigin)).toBeGreaterThan(35);
+      const lat = GEO_ORIGIN_LAT - p.z / WORLD_UNITS_PER_DEG_LAT;
+      const lng = GEO_ORIGIN_LNG + p.x / WORLD_UNITS_PER_DEG_LNG;
+      expect(isLatLngInsideIndiaMainland(lat, lng)).toBe(true);
+      if (i > 0 && i < connPts.length - 1) {
+        const v1 = p.clone().sub(connPts[i - 1]!).setY(0).normalize();
+        const v2 = connPts[i + 1]!.clone().sub(p).setY(0).normalize();
+        const deg = (Math.acos(Math.max(-1, Math.min(1, v1.dot(v2)))) * 180) / Math.PI;
+        expect(deg).toBeLessThan(18);
+      }
+    }
+
+    // Zero track vertices exiting out the MAS concourse dead end (within 40 wu of MAS concourse)
+    const concourseTan = new THREE.Vector3(
+      concourseSample.tangent.x,
+      0,
+      concourseSample.tangent.z
+    ).normalize();
+    for (const [name, geo] of [
+      ['downRailL', scene.trackGeometries.downRailL],
+      ['upRailR', scene.trackGeometries.upRailR],
+      ['embankment', scene.trackGeometries.embankment],
+      ['oheWireDown', scene.trackGeometries.oheWireDown],
+    ] as const) {
+      const pos = geo.getAttribute('position');
+      const v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        if (v.distanceTo(concourseOrigin) > 40) continue;
+        expect(v.sub(concourseOrigin).dot(concourseTan), `${name} exited MAS concourse`).toBeLessThan(
+          0.35
+        );
+      }
+    }
+
+    // GKP (10 PF) + MAS (12 PF) = 22 terminal buffer stops in the active {GKP, MAS} window
+    expect(scene.bufferStopMatrices).toHaveLength(22);
+
+    for (const g of Object.values(scene.trackGeometries)) {
+      if (g instanceof THREE.BufferGeometry) g.dispose();
+    }
+    for (const g of Object.values(scene.trackGeometries.stationDeckByCode)) {
       g.dispose();
     }
   });

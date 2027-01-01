@@ -15,11 +15,17 @@ import {
   PLATFORM_DECK_WIDTH,
   buildCorridorCurve,
   computeStationTrackLayout,
+  computeTerminusReversingConnectors,
   evaluateTurnoutLateralAtKm,
   getLadderSwitchWindow,
+  isKmInIntervals,
   kmToProgress,
   sampleRouteAtKm,
   smootherstep01,
+  subtractKmIntervals,
+  type KmInterval,
+  type TerminusDeadEndGap,
+  type TerminusReversingConnector,
 } from '../engine/routeMath';
 import {
   ASPECT_CODE_DOUBLE_YELLOW,
@@ -31,7 +37,7 @@ import {
 } from '../engine/signaling';
 import { isMajorCorridorHub } from '../engine/stationBoard';
 import { type CameraMode, isMapOrbitMode } from './CameraRig';
-import { computeDeccanTerrainY } from './IndiaMap';
+import { computeDeccanTerrainY, isLatLngInsideIndiaMainland } from './IndiaMap';
 import type {
   Corridor,
   PlatformTrackSlot,
@@ -576,18 +582,24 @@ export function createBlockSignalGeometries(): {
   };
 }
 
-function buildParallelRailCurve(
+function buildParallelRailCurveSpan(
   baseCurve: THREE.CatmullRomCurve3,
+  minKm: number,
+  maxKm: number,
+  totalDistanceKm: number,
   lateralOffset: number,
   verticalOffset = 0,
   samples = 1280
 ): THREE.CatmullRomCurve3 {
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  const uMin = kmToProgress(minKm, safeTotal);
+  const uMax = kmToProgress(maxKm, safeTotal);
   const pts: THREE.Vector3[] = [];
   const tangent = new THREE.Vector3();
   const lateral = new THREE.Vector3();
 
   for (let i = 0; i <= samples; i++) {
-    const u = i / samples;
+    const u = uMin + (i / samples) * (uMax - uMin);
     const center = baseCurve.getPointAt(u);
     baseCurve.getTangentAt(u, tangent).normalize();
     lateral.crossVectors(tangent, WORLD_UP);
@@ -602,6 +614,90 @@ function buildParallelRailCurve(
   }
 
   return new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
+}
+
+function buildParallelRailCurveFromCurve(
+  curve: THREE.CatmullRomCurve3,
+  lateralOffset: number,
+  verticalOffset = 0,
+  samples = 96
+): THREE.CatmullRomCurve3 {
+  const pts: THREE.Vector3[] = [];
+  const tangent = new THREE.Vector3();
+  const lateral = new THREE.Vector3();
+
+  for (let i = 0; i <= samples; i++) {
+    const u = i / samples;
+    const center = curve.getPointAt(u);
+    curve.getTangentAt(u, tangent).normalize();
+    lateral.crossVectors(tangent, WORLD_UP);
+    if (lateral.lengthSq() < 1e-6) {
+      lateral.set(0, 0, 1);
+    } else {
+      lateral.normalize();
+    }
+    center.addScaledVector(lateral, lateralOffset);
+    center.y += verticalOffset;
+    pts.push(center);
+  }
+
+  return new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
+}
+
+function buildMultiSpanRailTubeGeometry(
+  baseCurve: THREE.CatmullRomCurve3,
+  openSpans: readonly KmInterval[],
+  totalDistanceKm: number,
+  lateralOffset: number,
+  verticalOffset: number,
+  radius: number,
+  radialSegs: number,
+  totalSamples: number,
+  label: string,
+  extraCurves: readonly THREE.CatmullRomCurve3[] = []
+): THREE.BufferGeometry {
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  const parts: THREE.BufferGeometry[] = [];
+
+  for (const span of openSpans) {
+    const spanKm = span.maxKm - span.minKm;
+    if (spanKm <= 1e-3) continue;
+    const isFullCorridorSpan =
+      openSpans.length === 1 &&
+      extraCurves.length === 0 &&
+      span.minKm <= 1e-3 &&
+      span.maxKm >= safeTotal - 1e-3;
+    const spanSamples = isFullCorridorSpan
+      ? totalSamples
+      : Math.max(24, Math.round(totalSamples * (spanKm / safeTotal)));
+    const curve = buildParallelRailCurveSpan(
+      baseCurve,
+      span.minKm,
+      span.maxKm,
+      safeTotal,
+      lateralOffset,
+      verticalOffset,
+      spanSamples
+    );
+    parts.push(new THREE.TubeGeometry(curve, spanSamples, radius, radialSegs, false));
+  }
+
+  for (const extraCurve of extraCurves) {
+    const len = extraCurve.getLength();
+    if (len <= 0.2) continue;
+    const curveSamples = Math.max(48, Math.min(240, Math.round(len / 0.85)));
+    const offsetCurve = buildParallelRailCurveFromCurve(
+      extraCurve,
+      lateralOffset,
+      verticalOffset,
+      curveSamples
+    );
+    parts.push(new THREE.TubeGeometry(offsetCurve, curveSamples, radius, radialSegs, false));
+  }
+
+  return parts.length === 1
+    ? finalizeGeometry(parts[0]!, label)
+    : finalizeGeometry(mergeAndDispose(parts, label), label);
 }
 
 /**
@@ -1163,110 +1259,171 @@ function buildEmbankmentGeometry(
   baseCurve: THREE.CatmullRomCurve3,
   stationLayouts: StationTrackLayout[],
   totalDistanceKm: number,
-  samples = Math.min(3000, Math.max(1900, Math.round(totalDistanceKm * 4.5)))
+  samples = Math.min(3000, Math.max(1900, Math.round(totalDistanceKm * 4.5))),
+  openSpans: readonly KmInterval[] = [{ minKm: 0, maxKm: Math.max(0.01, totalDistanceKm) }],
+  extraCurves: readonly THREE.CatmullRomCurve3[] = []
 ): THREE.BufferGeometry {
   const baseTopHalf = 0.48;
   const bottomY = TRACK_SURFACE_SPEC.embankmentBottomY;
   const topY = TRACK_SURFACE_SPEC.embankmentTopY;
 
-  const positions: number[] = [];
-  const indices: number[] = [];
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  const parts: THREE.BufferGeometry[] = [];
   const center = new THREE.Vector3();
   const tangent = new THREE.Vector3();
   const lateral = new THREE.Vector3();
 
-  for (let i = 0; i <= samples; i++) {
-    const u = i / samples;
-    const km = u * totalDistanceKm;
-    baseCurve.getPointAt(u, center);
-    baseCurve.getTangentAt(u, tangent).normalize();
-    lateral.crossVectors(tangent, WORLD_UP);
-    if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
-    else lateral.normalize();
+  for (const span of openSpans) {
+    const spanKm = span.maxKm - span.minKm;
+    if (spanKm <= 1e-3) continue;
+    const isFullCorridorSpan =
+      openSpans.length === 1 && span.minKm <= 1e-3 && span.maxKm >= safeTotal - 1e-3;
+    const spanSamples = isFullCorridorSpan
+      ? samples
+      : Math.max(24, Math.round(samples * (spanKm / safeTotal)));
 
-    let leftTopHalf = baseTopHalf;
-    let rightTopHalf = baseTopHalf;
+    const positions: number[] = [];
+    const indices: number[] = [];
 
-    for (const layout of stationLayouts) {
-      if (!layout.isMultiPlatform) continue;
-      const taperKm = 0.65;
-      if (km < layout.entryStartKm - taperKm || km > layout.exitEndKm + taperKm) continue;
+    for (let i = 0; i <= spanSamples; i++) {
+      const km = span.minKm + (i / spanSamples) * spanKm;
+      const u = kmToProgress(km, safeTotal);
+      baseCurve.getPointAt(u, center);
+      baseCurve.getTangentAt(u, tangent).normalize();
+      lateral.crossVectors(tangent, WORLD_UP);
+      if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
+      else lateral.normalize();
 
-      let taperWeight = 1;
-      if (km < layout.entryStartKm) {
-        taperWeight = smootherstep01((km - (layout.entryStartKm - taperKm)) / taperKm);
-      } else if (km > layout.exitEndKm) {
-        taperWeight = smootherstep01(((layout.exitEndKm + taperKm) - km) / taperKm);
+      let leftTopHalf = baseTopHalf;
+      let rightTopHalf = baseTopHalf;
+
+      for (const layout of stationLayouts) {
+        if (!layout.isMultiPlatform) continue;
+        const taperKm = 0.65;
+        if (km < layout.entryStartKm - taperKm || km > layout.exitEndKm + taperKm) continue;
+
+        let taperWeight = 1;
+        if (km < layout.entryStartKm) {
+          taperWeight = smootherstep01((km - (layout.entryStartKm - taperKm)) / taperKm);
+        } else if (km > layout.exitEndKm) {
+          taperWeight = smootherstep01(((layout.exitEndKm + taperKm) - km) / taperKm);
+        }
+        const clampedLayoutKm = Math.min(layout.exitEndKm, Math.max(layout.entryStartKm, km));
+
+        const oddTracks = layout.platformTracks.filter((t) => t.side === -1);
+        const evenTracks = layout.platformTracks.filter((t) => t.side === 1);
+        const maxOdd = oddTracks[oddTracks.length - 1];
+        const maxEven = evenTracks[evenTracks.length - 1];
+
+        if (maxOdd) {
+          const curLeft = Math.abs(
+            evaluateTurnoutLateralAtKm(
+              layout,
+              maxOdd.platformNumber,
+              clampedLayoutKm,
+              -DEFAULT_TRACK_HALF_SPACING,
+              maxOdd.trackOffset
+            )
+          );
+          const targetLeft = Math.max(baseTopHalf, curLeft + 0.42);
+          leftTopHalf = Math.max(leftTopHalf, baseTopHalf + (targetLeft - baseTopHalf) * taperWeight);
+        }
+
+        if (maxEven) {
+          const curRight = Math.abs(
+            evaluateTurnoutLateralAtKm(
+              layout,
+              maxEven.platformNumber,
+              clampedLayoutKm,
+              DEFAULT_TRACK_HALF_SPACING,
+              maxEven.trackOffset
+            )
+          );
+          const targetRight = Math.max(baseTopHalf, curRight + 0.42);
+          rightTopHalf = Math.max(rightTopHalf, baseTopHalf + (targetRight - baseTopHalf) * taperWeight);
+        }
       }
-      const clampedLayoutKm = Math.min(layout.exitEndKm, Math.max(layout.entryStartKm, km));
 
-      const oddTracks = layout.platformTracks.filter((t) => t.side === -1);
-      const evenTracks = layout.platformTracks.filter((t) => t.side === 1);
-      const maxOdd = oddTracks[oddTracks.length - 1];
-      const maxEven = evenTracks[evenTracks.length - 1];
+      const leftBottomHalf = leftTopHalf + 0.22;
+      const rightBottomHalf = rightTopHalf + 0.22;
 
-      if (maxOdd) {
-        const curLeft = Math.abs(
-          evaluateTurnoutLateralAtKm(
-            layout,
-            maxOdd.platformNumber,
-            clampedLayoutKm,
-            -DEFAULT_TRACK_HALF_SPACING,
-            maxOdd.trackOffset
-          )
-        );
-        const targetLeft = Math.max(baseTopHalf, curLeft + 0.42);
-        leftTopHalf = Math.max(leftTopHalf, baseTopHalf + (targetLeft - baseTopHalf) * taperWeight);
-      }
+      const blx = center.x - lateral.x * leftBottomHalf;
+      const blz = center.z - lateral.z * leftBottomHalf;
+      const tlx = center.x - lateral.x * leftTopHalf;
+      const tlz = center.z - lateral.z * leftTopHalf;
+      const trx = center.x + lateral.x * rightTopHalf;
+      const trz = center.z + lateral.z * rightTopHalf;
+      const brx = center.x + lateral.x * rightBottomHalf;
+      const brz = center.z + lateral.z * rightBottomHalf;
 
-      if (maxEven) {
-        const curRight = Math.abs(
-          evaluateTurnoutLateralAtKm(
-            layout,
-            maxEven.platformNumber,
-            clampedLayoutKm,
-            DEFAULT_TRACK_HALF_SPACING,
-            maxEven.trackOffset
-          )
-        );
-        const targetRight = Math.max(baseTopHalf, curRight + 0.42);
-        rightTopHalf = Math.max(rightTopHalf, baseTopHalf + (targetRight - baseTopHalf) * taperWeight);
+      positions.push(
+        blx, center.y + bottomY, blz,
+        tlx, center.y + topY, tlz,
+        trx, center.y + topY, trz,
+        brx, center.y + bottomY, brz
+      );
+
+      if (i < spanSamples) {
+        const a = i * 4;
+        const b = (i + 1) * 4;
+        indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
+        indices.push(a + 1, a + 2, b + 2, a + 1, b + 2, b + 1);
+        indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
       }
     }
 
-    const leftBottomHalf = leftTopHalf + 0.22;
-    const rightBottomHalf = rightTopHalf + 0.22;
-
-    const blx = center.x - lateral.x * leftBottomHalf;
-    const blz = center.z - lateral.z * leftBottomHalf;
-    const tlx = center.x - lateral.x * leftTopHalf;
-    const tlz = center.z - lateral.z * leftTopHalf;
-    const trx = center.x + lateral.x * rightTopHalf;
-    const trz = center.z + lateral.z * rightTopHalf;
-    const brx = center.x + lateral.x * rightBottomHalf;
-    const brz = center.z + lateral.z * rightBottomHalf;
-
-    positions.push(
-      blx, center.y + bottomY, blz,
-      tlx, center.y + topY, tlz,
-      trx, center.y + topY, trz,
-      brx, center.y + bottomY, brz
-    );
-
-    if (i < samples) {
-      const a = i * 4;
-      const b = (i + 1) * 4;
-      indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
-      indices.push(a + 1, a + 2, b + 2, a + 1, b + 2, b + 1);
-      indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
+    if (!isFullCorridorSpan && spanSamples > 0) {
+      const last = spanSamples * 4;
+      indices.push(0, 3, 2, 0, 2, 1);
+      indices.push(last + 0, last + 1, last + 2, last + 0, last + 2, last + 3);
     }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    parts.push(geo);
   }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return geo;
+  for (const extraCurve of extraCurves) {
+    const len = extraCurve.getLength();
+    if (len <= 0.2) continue;
+    const curveSamples = Math.max(48, Math.min(240, Math.round(len / 0.85)));
+    const positions: number[] = [];
+    const indices: number[] = [];
+    const botHalf = baseTopHalf + 0.22;
+
+    for (let i = 0; i <= curveSamples; i++) {
+      const u = i / curveSamples;
+      extraCurve.getPointAt(u, center);
+      extraCurve.getTangentAt(u, tangent).normalize();
+      lateral.crossVectors(tangent, WORLD_UP);
+      if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
+      else lateral.normalize();
+
+      positions.push(
+        center.x - lateral.x * botHalf, center.y + bottomY, center.z - lateral.z * botHalf,
+        center.x - lateral.x * baseTopHalf, center.y + topY, center.z - lateral.z * baseTopHalf,
+        center.x + lateral.x * baseTopHalf, center.y + topY, center.z + lateral.z * baseTopHalf,
+        center.x + lateral.x * botHalf, center.y + bottomY, center.z + lateral.z * botHalf
+      );
+      if (i < curveSamples) {
+        const a = i * 4;
+        const b = (i + 1) * 4;
+        indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
+        indices.push(a + 1, a + 2, b + 2, a + 1, b + 2, b + 1);
+        indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    parts.push(geo);
+  }
+
+  return parts.length === 1 ? parts[0]! : mergeAndDispose(parts, 'embankment');
 }
 
 /**
@@ -1342,11 +1499,24 @@ export function computeStationFobPlacement(
   };
 }
 
+function buildSleeperBlockedSpansKm(
+  gaps: readonly TerminusDeadEndGap[],
+  totalDistanceKm: number
+): KmInterval[] {
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  return gaps.map((gap) => ({
+    minKm: gap.terminusEnd === 'END' ? Math.max(0, gap.minKm - 0.03) : gap.minKm,
+    maxKm: gap.terminusEnd === 'START' ? Math.min(safeTotal, gap.maxKm + 0.03) : gap.maxKm,
+  }));
+}
+
 export function forEachMainlineSleeperMatrix(
   baseCurve: THREE.CatmullRomCurve3,
   sleeperCount: number,
   onMatrix: (instanceIndex: number, matrix: THREE.Matrix4) => void,
-  uRange?: { minU: number; maxU: number } | null
+  uRange?: { minU: number; maxU: number } | null,
+  blockedSpansKm?: readonly KmInterval[],
+  totalDistanceKm?: number
 ): number {
   const dummy = new THREE.Object3D();
   const pos = new THREE.Vector3();
@@ -1356,6 +1526,8 @@ export function forEachMainlineSleeperMatrix(
   // from overlapping adjacent ties into a flat solid grey ribbon inside station yards.
   const avgPitch = baseCurve.getLength() / Math.max(1, sleeperCount - 1);
   const stride = avgPitch < 0.22 ? Math.ceil(0.22 / Math.max(0.01, avgPitch)) : 1;
+  const hasBlockedSpans =
+    blockedSpansKm !== undefined && blockedSpansKm.length > 0 && totalDistanceKm !== undefined;
 
   let instanceIdx = 0;
   for (let i = 0; i < sleeperCount; i++) {
@@ -1363,7 +1535,9 @@ export function forEachMainlineSleeperMatrix(
     if (uRange && (u < uRange.minU || u > uRange.maxU)) {
       continue;
     }
-    if (stride > 1 && i % stride !== 0) {
+    const isBlocked =
+      hasBlockedSpans && isKmInIntervals(u * totalDistanceKm!, blockedSpansKm!);
+    if ((stride > 1 && i % stride !== 0) || isBlocked) {
       if (!uRange) {
         onMatrix(instanceIdx++, _hiddenStatePinMatrix);
         onMatrix(instanceIdx++, _hiddenStatePinMatrix);
@@ -1458,7 +1632,9 @@ export function buildOhePortalMatrices(
   corridor: Corridor,
   stationLayouts: readonly StationTrackLayout[],
   mainlineGantryCount: number,
-  spurOhePortals: readonly SpurOhePortalEntry[] = []
+  spurOhePortals: readonly SpurOhePortalEntry[] = [],
+  deadEndGapsKm: readonly KmInterval[] = [],
+  reversingConnectors: readonly TerminusReversingConnector[] = []
 ): { mastMatrices: THREE.Matrix4[]; beamMatrices: THREE.Matrix4[]; portalKms: number[] } {
   const mastMatrices: THREE.Matrix4[] = [];
   const beamMatrices: THREE.Matrix4[] = [];
@@ -1531,7 +1707,8 @@ export function buildOhePortalMatrices(
     const insideStationOrThroat = stationLayouts.some(
       (layout) => km >= layout.entryStartKm - 0.5 && km <= layout.exitEndKm + 0.5
     );
-    if (!insideStationOrThroat && km - lastMainlineKm >= minMainlineGapKm) {
+    const insideDeadEndGap = isKmInIntervals(km, deadEndGapsKm);
+    if (!insideStationOrThroat && !insideDeadEndGap && km - lastMainlineKm >= minMainlineGapKm) {
       addPortalAtKm(km, 0.5, 0.5);
       lastMainlineKm = km;
     }
@@ -1612,6 +1789,47 @@ export function buildOhePortalMatrices(
   for (const spurPortal of spurOhePortals) {
     mastMatrices.push(spurPortal.mastMatrix);
     beamMatrices.push(spurPortal.beamMatrix);
+  }
+
+  // 4) Standard double-track OHE portals along reversing-throat connector branches
+  for (const connector of reversingConnectors) {
+    const len = connector.curve.getLength();
+    if (len < 10) continue;
+    const stepWorld = 5.13;
+    const count = Math.max(1, Math.floor((len - 7.0) / stepWorld));
+    for (let i = 0; i <= count; i++) {
+      const dist = 3.5 + (i / Math.max(1, count)) * Math.max(0.1, len - 7.0);
+      const u = Math.min(0.98, Math.max(0.02, dist / len));
+      connector.curve.getPointAt(u, pos);
+      connector.curve.getTangentAt(u, tangent).normalize();
+      lateral.crossVectors(tangent, WORLD_UP);
+      if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
+      else lateral.normalize();
+
+      const yaw = Math.atan2(tangent.x, tangent.z);
+      const span = 0.5;
+
+      dummy.position.copy(pos).addScaledVector(lateral, -span);
+      dummy.position.y += 0.275;
+      dummy.rotation.set(0, yaw, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      mastMatrices.push(dummy.matrix.clone());
+
+      dummy.position.copy(pos).addScaledVector(lateral, span);
+      dummy.position.y += 0.275;
+      dummy.rotation.set(0, yaw, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      mastMatrices.push(dummy.matrix.clone());
+
+      dummy.position.copy(pos);
+      dummy.position.y += 0.55;
+      dummy.rotation.set(0, yaw, 0);
+      dummy.scale.set(span * 2 + 0.1, 1, 1);
+      dummy.updateMatrix();
+      beamMatrices.push(dummy.matrix.clone());
+    }
   }
 
   return { mastMatrices, beamMatrices, portalKms };
@@ -1695,70 +1913,32 @@ export function buildCorridorMainlineData(
     computeStationTrackLayout(s, corridor.totalDistanceKm, uniqueStations)
   );
 
+  const reversingConnectors = computeTerminusReversingConnectors(
+    baseCurve,
+    stationLayouts,
+    corridor.totalDistanceKm,
+    isLatLngInsideIndiaMainland
+  );
+  const deadEndGapsKm = reversingConnectors.map((c) => c.gap);
+  const openSpansKm = subtractKmIntervals(corridor.totalDistanceKm, deadEndGapsKm);
+  const connectorCurves = reversingConnectors.map((c) => c.curve);
+  const sleeperBlockedSpansKm = buildSleeperBlockedSpansKm(
+    deadEndGapsKm,
+    corridor.totalDistanceKm
+  );
+
   const embankment = buildEmbankmentGeometry(
     baseCurve,
     stationLayouts,
     corridor.totalDistanceKm,
-    trackBudgets.embankmentSamples
+    trackBudgets.embankmentSamples,
+    openSpansKm,
+    connectorCurves
   );
 
   const railCurveSamples = trackBudgets.railCurveSamples;
   const bedSegs = trackBudgets.bedSegs;
 
-  // Seat ballast crown cleanly below sleepers (bottom 0.074, center 0.095) and rail heads (y=0.144)
-  const downBed = buildParallelRailCurve(
-    baseCurve,
-    -DEFAULT_TRACK_HALF_SPACING,
-    TRACK_SURFACE_SPEC.ballastCenterY,
-    bedSegs
-  );
-  const upBed = buildParallelRailCurve(
-    baseCurve,
-    DEFAULT_TRACK_HALF_SPACING,
-    TRACK_SURFACE_SPEC.ballastCenterY,
-    bedSegs
-  );
-
-  const guideLeft = buildParallelRailCurve(baseCurve, -0.54, 0.04, bedSegs);
-  const guideRight = buildParallelRailCurve(baseCurve, 0.54, 0.04, bedSegs);
-
-  const downRailLeft = buildParallelRailCurve(
-    baseCurve,
-    -DEFAULT_TRACK_HALF_SPACING - RAIL_HALF_GAUGE,
-    0.12,
-    railCurveSamples
-  );
-  const downRailRight = buildParallelRailCurve(
-    baseCurve,
-    -DEFAULT_TRACK_HALF_SPACING + RAIL_HALF_GAUGE,
-    0.12,
-    railCurveSamples
-  );
-  const upRailLeft = buildParallelRailCurve(
-    baseCurve,
-    DEFAULT_TRACK_HALF_SPACING - RAIL_HALF_GAUGE,
-    0.12,
-    railCurveSamples
-  );
-  const upRailRight = buildParallelRailCurve(
-    baseCurve,
-    DEFAULT_TRACK_HALF_SPACING + RAIL_HALF_GAUGE,
-    0.12,
-    railCurveSamples
-  );
-
-  const oheWireDown = buildParallelRailCurve(
-    baseCurve,
-    -DEFAULT_TRACK_HALF_SPACING,
-    OHE_WIRE_HEIGHT,
-    railCurveSamples
-  );
-  const oheWireUp = buildParallelRailCurve(
-    baseCurve,
-    DEFAULT_TRACK_HALF_SPACING,
-    OHE_WIRE_HEIGHT,
-    railCurveSamples
-  );
   const highlightSegs = Math.min(640, Math.max(220, Math.round(corridor.totalDistanceKm * 0.3)));
   const highlightHaloHalfWidth = Math.max(10, corridor.totalDistanceKm * 0.015);
   const highlightCoreHalfWidth = Math.max(4.5, corridor.totalDistanceKm * 0.0072);
@@ -1766,34 +1946,91 @@ export function buildCorridorMainlineData(
   // Pre-seed mainline sleeper spatial hash once so window shifts skip rescanning all mainline sleepers
   const sleeperCellSize = 0.22;
   const mainlineSleeperGrid = new Map<string, Array<[number, number, number]>>();
-  forEachMainlineSleeperMatrix(baseCurve, trackBudgets.mainlineSleeperCount, (_idx, m) => {
-    const e = m.elements;
-    const x = e[12]!;
-    const y = e[13]!;
-    const z = e[14]!;
-    if (y > -50) {
-      const key = `${Math.floor(x / sleeperCellSize)},${Math.floor(z / sleeperCellSize)}`;
-      let bucket = mainlineSleeperGrid.get(key);
-      if (!bucket) {
-        bucket = [];
-        mainlineSleeperGrid.set(key, bucket);
+  forEachMainlineSleeperMatrix(
+    baseCurve,
+    trackBudgets.mainlineSleeperCount,
+    (_idx, m) => {
+      const e = m.elements;
+      if (e[0] === 0 && e[5] === 0 && e[10] === 0) return;
+      const x = e[12]!;
+      const y = e[13]!;
+      const z = e[14]!;
+      if (y > -50) {
+        const key = `${Math.floor(x / sleeperCellSize)},${Math.floor(z / sleeperCellSize)}`;
+        let bucket = mainlineSleeperGrid.get(key);
+        if (!bucket) {
+          bucket = [];
+          mainlineSleeperGrid.set(key, bucket);
+        }
+        bucket.push([x, y, z]);
       }
-      bucket.push([x, y, z]);
-    }
-  });
+    },
+    null,
+    sleeperBlockedSpansKm,
+    corridor.totalDistanceKm
+  );
 
   return {
     uniqueStations,
     baseCurve,
     trackBudgets,
     stationLayouts,
+    reversingConnectors,
+    deadEndGapsKm,
+    openSpansKm,
+    sleeperBlockedSpansKm,
     mainlineSleeperGrid,
     mainlineGeometries: {
       embankment: finalizeGeometry(embankment, 'embankment'),
-      downBed: finalizeGeometry(new THREE.TubeGeometry(downBed, bedSegs, 0.11, 6, false), 'downBed'),
-      upBed: finalizeGeometry(new THREE.TubeGeometry(upBed, bedSegs, 0.11, 6, false), 'upBed'),
-      guideLeft: finalizeGeometry(new THREE.TubeGeometry(guideLeft, bedSegs, 0.024, 5, false), 'guideLeft'),
-      guideRight: finalizeGeometry(new THREE.TubeGeometry(guideRight, bedSegs, 0.024, 5, false), 'guideRight'),
+      // Seat ballast crown cleanly below sleepers (bottom 0.074, center 0.095) and rail heads (y=0.144)
+      downBed: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        -DEFAULT_TRACK_HALF_SPACING,
+        TRACK_SURFACE_SPEC.ballastCenterY,
+        0.11,
+        6,
+        bedSegs,
+        'downBed',
+        connectorCurves
+      ),
+      upBed: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        DEFAULT_TRACK_HALF_SPACING,
+        TRACK_SURFACE_SPEC.ballastCenterY,
+        0.11,
+        6,
+        bedSegs,
+        'upBed',
+        connectorCurves
+      ),
+      guideLeft: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        -0.54,
+        0.04,
+        0.024,
+        5,
+        bedSegs,
+        'guideLeft',
+        connectorCurves
+      ),
+      guideRight: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        0.54,
+        0.04,
+        0.024,
+        5,
+        bedSegs,
+        'guideRight',
+        connectorCurves
+      ),
       highlightHalo: buildHighlightRibbonGeometry(
         baseCurve,
         highlightSegs,
@@ -1808,17 +2045,77 @@ export function buildCorridorMainlineData(
         HIGHLIGHT_RIBBON_CONFIG.coreYOffset,
         'highlightCore'
       ),
-      downRailL: finalizeGeometry(new THREE.TubeGeometry(downRailLeft, railCurveSamples, 0.024, 6, false), 'downRailL'),
-      downRailR: finalizeGeometry(new THREE.TubeGeometry(downRailRight, railCurveSamples, 0.024, 6, false), 'downRailR'),
-      upRailL: finalizeGeometry(new THREE.TubeGeometry(upRailLeft, railCurveSamples, 0.024, 6, false), 'upRailL'),
-      upRailR: finalizeGeometry(new THREE.TubeGeometry(upRailRight, railCurveSamples, 0.024, 6, false), 'upRailR'),
-      oheWireDown: finalizeGeometry(
-        new THREE.TubeGeometry(oheWireDown, railCurveSamples, OHE_WIRE_RADIUS, 5, false),
-        'oheWireDown'
+      downRailL: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        -DEFAULT_TRACK_HALF_SPACING - RAIL_HALF_GAUGE,
+        0.12,
+        0.024,
+        6,
+        railCurveSamples,
+        'downRailL',
+        connectorCurves
       ),
-      oheWireUp: finalizeGeometry(
-        new THREE.TubeGeometry(oheWireUp, railCurveSamples, OHE_WIRE_RADIUS, 5, false),
-        'oheWireUp'
+      downRailR: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        -DEFAULT_TRACK_HALF_SPACING + RAIL_HALF_GAUGE,
+        0.12,
+        0.024,
+        6,
+        railCurveSamples,
+        'downRailR',
+        connectorCurves
+      ),
+      upRailL: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        DEFAULT_TRACK_HALF_SPACING - RAIL_HALF_GAUGE,
+        0.12,
+        0.024,
+        6,
+        railCurveSamples,
+        'upRailL',
+        connectorCurves
+      ),
+      upRailR: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        DEFAULT_TRACK_HALF_SPACING + RAIL_HALF_GAUGE,
+        0.12,
+        0.024,
+        6,
+        railCurveSamples,
+        'upRailR',
+        connectorCurves
+      ),
+      oheWireDown: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        -DEFAULT_TRACK_HALF_SPACING,
+        OHE_WIRE_HEIGHT,
+        OHE_WIRE_RADIUS,
+        5,
+        railCurveSamples,
+        'oheWireDown',
+        connectorCurves
+      ),
+      oheWireUp: buildMultiSpanRailTubeGeometry(
+        baseCurve,
+        openSpansKm,
+        corridor.totalDistanceKm,
+        DEFAULT_TRACK_HALF_SPACING,
+        OHE_WIRE_HEIGHT,
+        OHE_WIRE_RADIUS,
+        5,
+        railCurveSamples,
+        'oheWireUp',
+        connectorCurves
       ),
     },
   };
@@ -2249,6 +2546,34 @@ export function buildCorridorStationWindowData(
     stationDeckByCode[layout.stationCode] = mergeAndDispose(deckParts);
   }
 
+  // Place double-track concrete sleepers along reversing-throat connector curves
+  const connDummy = new THREE.Object3D();
+  const connPos = new THREE.Vector3();
+  const connTan = new THREE.Vector3();
+  const connLat = new THREE.Vector3();
+  for (const connector of mainline.reversingConnectors) {
+    const len = connector.curve.getLength();
+    if (len < 1.5) continue;
+    const count = Math.max(2, Math.floor((len - 1.2) / 0.36));
+    for (let i = 0; i <= count; i++) {
+      const dist = 0.6 + (i / count) * Math.max(0.1, len - 1.2);
+      const u = Math.min(0.995, Math.max(0.005, dist / len));
+      connector.curve.getPointAt(u, connPos);
+      connector.curve.getTangentAt(u, connTan).normalize();
+      connLat.crossVectors(connTan, WORLD_UP);
+      if (connLat.lengthSq() < 1e-6) connLat.set(0, 0, 1);
+      else connLat.normalize();
+      const yaw = Math.atan2(connTan.x, connTan.z);
+      for (const sign of [-1, 1]) {
+        connDummy.position.copy(connPos).addScaledVector(connLat, sign * DEFAULT_TRACK_HALF_SPACING);
+        connDummy.position.y += TRACK_SURFACE_SPEC.sleeperCenterY;
+        connDummy.rotation.set(0, yaw, 0);
+        connDummy.updateMatrix();
+        sleeperMatrices.push(connDummy.matrix.clone());
+      }
+    }
+  }
+
   // Deduplicate turnout/crossover sleepers against mainline grid + converging frog branches
   const sleeperCellSize = 0.22;
   const sleeperMinDistSq = 0.16 * 0.16;
@@ -2334,6 +2659,9 @@ export function buildCorridorTrackSceneData(
     baseCurve: mainline.baseCurve,
     trackBudgets: mainline.trackBudgets,
     stationLayouts: mainline.stationLayouts,
+    reversingConnectors: mainline.reversingConnectors,
+    deadEndGapsKm: mainline.deadEndGapsKm,
+    openSpansKm: mainline.openSpansKm,
     turnoutSleeperMatrices: windowData.turnoutSleeperMatrices,
     bufferStopMatrices: windowData.bufferStopMatrices,
     benchMatrices: windowData.benchMatrices,
@@ -2432,8 +2760,16 @@ export function CorridorTrack({
     () => buildCorridorMainlineData(corridor, stations),
     [corridor, stations]
   );
-  const { uniqueStations, baseCurve, trackBudgets, stationLayouts, mainlineGeometries } =
-    mainlineScene;
+  const {
+    uniqueStations,
+    baseCurve,
+    trackBudgets,
+    stationLayouts,
+    reversingConnectors,
+    deadEndGapsKm,
+    sleeperBlockedSpansKm,
+    mainlineGeometries,
+  } = mainlineScene;
 
   const isLongCorridorLod = uniqueStations.length >= LONG_CORRIDOR_LOD_STATION_THRESHOLD;
   const resolveAnchorStation = (code: string | null | undefined) => {
@@ -2862,9 +3198,16 @@ export function CorridorTrack({
 
     if (!isLongCorridorLod) {
       mesh.count = trackBudgets.mainlineSleeperCount * 2;
-      forEachMainlineSleeperMatrix(baseCurve, trackBudgets.mainlineSleeperCount, (idx, matrix) => {
-        mesh.setMatrixAt(idx, matrix);
-      });
+      forEachMainlineSleeperMatrix(
+        baseCurve,
+        trackBudgets.mainlineSleeperCount,
+        (idx, matrix) => {
+          mesh.setMatrixAt(idx, matrix);
+        },
+        null,
+        sleeperBlockedSpansKm,
+        corridor.totalDistanceKm
+      );
       mesh.instanceMatrix.needsUpdate = true;
       return;
     }
@@ -2885,7 +3228,9 @@ export function CorridorTrack({
       {
         minU: THREE.MathUtils.clamp(minKm / safeTotalKm, 0, 1),
         maxU: THREE.MathUtils.clamp(maxKm / safeTotalKm, 0, 1),
-      }
+      },
+      sleeperBlockedSpansKm,
+      corridor.totalDistanceKm
     );
     mesh.count = activeCount;
     mesh.instanceMatrix.needsUpdate = true;
@@ -2897,6 +3242,7 @@ export function CorridorTrack({
     baseCurve,
     corridor.totalDistanceKm,
     isLongCorridorLod,
+    sleeperBlockedSpansKm,
     trackBudgets.mainlineSleeperCount,
     uniqueStations,
   ]);
@@ -3006,9 +3352,19 @@ export function CorridorTrack({
         corridor,
         stationLayouts,
         trackBudgets.mainlineGantryCount,
-        spurOhePortals
+        spurOhePortals,
+        deadEndGapsKm,
+        reversingConnectors
       ),
-    [baseCurve, corridor, spurOhePortals, stationLayouts, trackBudgets.mainlineGantryCount]
+    [
+      baseCurve,
+      corridor,
+      deadEndGapsKm,
+      reversingConnectors,
+      spurOhePortals,
+      stationLayouts,
+      trackBudgets.mainlineGantryCount,
+    ]
   );
 
   // Populate InstancedMesh OHE catenary portals (mainlines + wide yard portals + spur cantilevers)
@@ -3031,8 +3387,8 @@ export function CorridorTrack({
   }, [ohePortalMatrices]);
 
   const corridorSignals = useMemo(
-    () => buildCorridorSignals(uniqueStations, corridor.totalDistanceKm),
-    [corridor.totalDistanceKm, uniqueStations]
+    () => buildCorridorSignals(uniqueStations, corridor.totalDistanceKm, undefined, deadEndGapsKm),
+    [corridor.totalDistanceKm, deadEndGapsKm, uniqueStations]
   );
 
   // Precompute transform matrices & zero-allocation aspect evaluation scratch buffers

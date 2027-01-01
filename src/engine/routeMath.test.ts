@@ -16,8 +16,10 @@ import {
   buildSmoothedCurvePoints,
   computeCorridorJourneyTimeline,
   computeDelayMinutes,
+  computeOpenMainlineSpansKm,
   computeStationETAs,
   computeStationTrackLayout,
+  computeTerminusDeadEndGapsKm,
   computeTrainTrackOffset,
   evaluateTurnoutLateralAtKm,
   formatMinutesToTime,
@@ -462,5 +464,60 @@ describe('rule-based station track layout and platform routing', () => {
     expect(throughLayout.terminusEnd).toBeUndefined();
     expect(throughLayout.entryEndKm).toBeGreaterThan(throughLayout.entryStartKm);
     expect(throughLayout.exitEndKm).toBeGreaterThan(throughLayout.exitStartKm);
+
+    // Endpoint-only corridors emit no mid-corridor dead-end exclusion gaps
+    const sbcMasLayouts = dataset.stations.map((s) =>
+      computeStationTrackLayout(s, dataset.corridor.totalDistanceKm, dataset.stations)
+    );
+    expect(computeTerminusDeadEndGapsKm(sbcMasLayouts, dataset.corridor.totalDistanceKm)).toEqual([]);
+    expect(computeOpenMainlineSpansKm(sbcMasLayouts, dataset.corridor.totalDistanceKm)).toEqual([
+      { minKm: 0, maxKm: 362 },
+    ]);
+
+    // Mid-corridor START terminus (901.7 km) clips [863.7, 901.7] behind concourse
+    const startLayouts = stations.map((s) => computeStationTrackLayout(s, 3258.7, stations));
+    const startGaps = computeTerminusDeadEndGapsKm(startLayouts, 3258.7);
+    expect(startGaps).toEqual([
+      {
+        stationCode: 'MAS',
+        deadEndKm: 901.7,
+        terminusEnd: 'START',
+        minKm: 863.7,
+        maxKm: 901.7,
+      },
+    ]);
+    expect(computeOpenMainlineSpansKm(startLayouts, 3258.7)).toEqual([
+      { minKm: 0, maxKm: 863.7 },
+      { minKm: 901.7, maxKm: 3258.7 },
+    ]);
+
+    // Mid-corridor END terminus (12511 MAS at 2357 km) clips [2357, 2395] past buffer stops
+    const endStations: Station[] = [
+      { code: 'ENR', name: 'Ennore', distanceKm: 2337, isJunction: false, platforms: 2 },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 2357,
+        isJunction: true,
+        platforms: 12,
+        isTerminus: true,
+        terminusEnd: 'END',
+      },
+      { code: 'AJJ', name: 'Arakkonam Jn', distanceKm: 2426, isJunction: true, platforms: 6 },
+    ];
+    const endLayouts = endStations.map((s) => computeStationTrackLayout(s, 3258.7, endStations));
+    expect(computeTerminusDeadEndGapsKm(endLayouts, 3258.7)).toEqual([
+      {
+        stationCode: 'MAS',
+        deadEndKm: 2357,
+        terminusEnd: 'END',
+        minKm: 2357,
+        maxKm: 2395,
+      },
+    ]);
+    expect(computeOpenMainlineSpansKm(endLayouts, 3258.7)).toEqual([
+      { minKm: 0, maxKm: 2357 },
+      { minKm: 2395, maxKm: 3258.7 },
+    ]);
   });
 });

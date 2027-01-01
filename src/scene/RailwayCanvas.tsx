@@ -15,7 +15,9 @@ import {
   DEFAULT_TRACK_HALF_SPACING,
   buildCorridorCurve,
   computeStationTrackLayout,
+  computeTerminusReversingConnectors,
   evaluateTurnoutLateralAtKm,
+  subtractKmIntervals,
 } from '../engine/routeMath';
 import type { Corridor, CorridorDataset, Station, TrainTelemetry, Waypoint } from '../types/railway';
 import {
@@ -28,14 +30,14 @@ import {
 } from './CameraRig';
 import { CorridorTrack } from './CorridorTrack';
 import { HorizontalRakeScene } from './HorizontalRakeScene';
-import { IndiaMap, computeDeccanTerrainY } from './IndiaMap';
+import { IndiaMap, computeDeccanTerrainY, isLatLngInsideIndiaMainland } from './IndiaMap';
 import {
   type SeatCameraPose,
   TrainFleet,
   type TrainPose,
   shouldRenderCorridorHtmlLabels,
 } from './TrainFleet';
-import { finalizeGeometry } from './geometryUtils';
+import { finalizeGeometry, mergeAndDispose } from './geometryUtils';
 
 export interface RailwayCanvasProps {
   dataset: CorridorDataset;
@@ -94,9 +96,18 @@ function buildTerrainSkirtGeometry(
   const baseCurve = buildCorridorCurve(corridor.waypoints);
   const stationLayouts = useMemoOrLocal(stations, corridor.totalDistanceKm);
   const multiPfLayouts = stationLayouts.filter((l) => l.isMultiPlatform);
-  const positions: number[] = [];
-  const colors: number[] = [];
-  const indices: number[] = [];
+  const reversingConnectors = computeTerminusReversingConnectors(
+    baseCurve,
+    stationLayouts,
+    corridor.totalDistanceKm,
+    isLatLngInsideIndiaMainland
+  );
+  const openSpansKm = subtractKmIntervals(
+    corridor.totalDistanceKm,
+    reversingConnectors.map((c) => c.gap)
+  );
+  const safeTotal = Math.max(0.01, corridor.totalDistanceKm);
+  const parts: THREE.BufferGeometry[] = [];
 
   const center = new THREE.Vector3();
   const tangent = new THREE.Vector3();
@@ -104,109 +115,180 @@ function buildTerrainSkirtGeometry(
 
   const topColor = new THREE.Color('#1a273d');
   const botColor = new THREE.Color('#0c1526');
-  let activeStartIdx = 0;
 
-  for (let i = 0; i <= samples; i++) {
-    const u = i / samples;
-    const km = u * corridor.totalDistanceKm;
-    baseCurve.getPointAt(u, center);
-    baseCurve.getTangentAt(u, tangent).normalize();
-    lateral.crossVectors(tangent, WORLD_UP);
-    if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
-    else lateral.normalize();
+  for (const span of openSpansKm) {
+    const spanKm = span.maxKm - span.minKm;
+    if (spanKm <= 1e-3) continue;
+    const isFullCorridorSpan =
+      openSpansKm.length === 1 && span.minKm <= 1e-3 && span.maxKm >= safeTotal - 1e-3;
+    const spanSamples = isFullCorridorSpan
+      ? samples
+      : Math.max(24, Math.round(samples * (spanKm / safeTotal)));
 
-    let leftTopHalf = 0.56;
-    let rightTopHalf = 0.56;
+    const positions: number[] = [];
+    const colors: number[] = [];
+    const indices: number[] = [];
+    let activeStartIdx = 0;
 
-    while (
-      activeStartIdx < multiPfLayouts.length &&
-      km > multiPfLayouts[activeStartIdx]!.exitEndKm + 0.35
-    ) {
-      activeStartIdx += 1;
-    }
+    for (let i = 0; i <= spanSamples; i++) {
+      const km = span.minKm + (i / spanSamples) * spanKm;
+      const u = Math.min(1, Math.max(0, km / safeTotal));
+      baseCurve.getPointAt(u, center);
+      baseCurve.getTangentAt(u, tangent).normalize();
+      lateral.crossVectors(tangent, WORLD_UP);
+      if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
+      else lateral.normalize();
 
-    for (let j = activeStartIdx; j < multiPfLayouts.length; j++) {
-      const layout = multiPfLayouts[j]!;
-      if (km < layout.entryStartKm - 0.35) break;
-      if (km > layout.exitEndKm + 0.35) continue;
+      let leftTopHalf = 0.56;
+      let rightTopHalf = 0.56;
 
-      const oddTracks = layout.platformTracks.filter((t) => t.side === -1);
-      const evenTracks = layout.platformTracks.filter((t) => t.side === 1);
-      const maxOdd = oddTracks[oddTracks.length - 1];
-      const maxEven = evenTracks[evenTracks.length - 1];
-
-      if (maxOdd) {
-        const curLeft = Math.abs(
-          evaluateTurnoutLateralAtKm(
-            layout,
-            maxOdd.platformNumber,
-            km,
-            -DEFAULT_TRACK_HALF_SPACING,
-            maxOdd.trackOffset
-          )
-        );
-        leftTopHalf = Math.max(leftTopHalf, curLeft + 0.56);
+      while (
+        activeStartIdx < multiPfLayouts.length &&
+        km > multiPfLayouts[activeStartIdx]!.exitEndKm + 0.35
+      ) {
+        activeStartIdx += 1;
       }
-      if (maxEven) {
-        const curRight = Math.abs(
-          evaluateTurnoutLateralAtKm(
-            layout,
-            maxEven.platformNumber,
-            km,
-            DEFAULT_TRACK_HALF_SPACING,
-            maxEven.trackOffset
-          )
-        );
-        rightTopHalf = Math.max(rightTopHalf, curRight + 0.56);
+
+      for (let j = activeStartIdx; j < multiPfLayouts.length; j++) {
+        const layout = multiPfLayouts[j]!;
+        if (km < layout.entryStartKm - 0.35) break;
+        if (km > layout.exitEndKm + 0.35) continue;
+
+        const oddTracks = layout.platformTracks.filter((t) => t.side === -1);
+        const evenTracks = layout.platformTracks.filter((t) => t.side === 1);
+        const maxOdd = oddTracks[oddTracks.length - 1];
+        const maxEven = evenTracks[evenTracks.length - 1];
+
+        if (maxOdd) {
+          const curLeft = Math.abs(
+            evaluateTurnoutLateralAtKm(
+              layout,
+              maxOdd.platformNumber,
+              km,
+              -DEFAULT_TRACK_HALF_SPACING,
+              maxOdd.trackOffset
+            )
+          );
+          leftTopHalf = Math.max(leftTopHalf, curLeft + 0.56);
+        }
+        if (maxEven) {
+          const curRight = Math.abs(
+            evaluateTurnoutLateralAtKm(
+              layout,
+              maxEven.platformNumber,
+              km,
+              DEFAULT_TRACK_HALF_SPACING,
+              maxEven.trackOffset
+            )
+          );
+          rightTopHalf = Math.max(rightTopHalf, curRight + 0.56);
+        }
+      }
+
+      const { topY, baseGroundY } = computeTerrainSkirtVerticalSpan(
+        center.y,
+        computeDeccanTerrainY(center.x, center.z)
+      );
+      const drop = Math.max(0.12, topY - baseGroundY);
+      const leftBotHalf = leftTopHalf + 0.5 + drop * 0.65;
+      const rightBotHalf = rightTopHalf + 0.5 + drop * 0.65;
+
+      const blx = center.x - lateral.x * leftBotHalf;
+      const blz = center.z - lateral.z * leftBotHalf;
+      const tlx = center.x - lateral.x * leftTopHalf;
+      const tlz = center.z - lateral.z * leftTopHalf;
+      const trx = center.x + lateral.x * rightTopHalf;
+      const trz = center.z + lateral.z * rightTopHalf;
+      const brx = center.x + lateral.x * rightBotHalf;
+      const brz = center.z + lateral.z * rightBotHalf;
+
+      positions.push(
+        blx, baseGroundY, blz,
+        tlx, topY, tlz,
+        trx, topY, trz,
+        brx, baseGroundY, brz
+      );
+
+      colors.push(
+        botColor.r, botColor.g, botColor.b,
+        topColor.r, topColor.g, topColor.b,
+        topColor.r, topColor.g, topColor.b,
+        botColor.r, botColor.g, botColor.b
+      );
+
+      if (i < spanSamples) {
+        const a = i * 4;
+        const b = (i + 1) * 4;
+        indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
+        indices.push(a + 1, a + 2, b + 2, a + 1, b + 2, b + 1);
+        indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
       }
     }
 
-    const { topY, baseGroundY } = computeTerrainSkirtVerticalSpan(
-      center.y,
-      computeDeccanTerrainY(center.x, center.z)
-    );
-    const drop = Math.max(0.12, topY - baseGroundY);
-    const leftBotHalf = leftTopHalf + 0.5 + drop * 0.65;
-    const rightBotHalf = rightTopHalf + 0.5 + drop * 0.65;
-
-    const blx = center.x - lateral.x * leftBotHalf;
-    const blz = center.z - lateral.z * leftBotHalf;
-    const tlx = center.x - lateral.x * leftTopHalf;
-    const tlz = center.z - lateral.z * leftTopHalf;
-    const trx = center.x + lateral.x * rightTopHalf;
-    const trz = center.z + lateral.z * rightTopHalf;
-    const brx = center.x + lateral.x * rightBotHalf;
-    const brz = center.z + lateral.z * rightBotHalf;
-
-    positions.push(
-      blx, baseGroundY, blz,
-      tlx, topY, tlz,
-      trx, topY, trz,
-      brx, baseGroundY, brz
-    );
-
-    colors.push(
-      botColor.r, botColor.g, botColor.b,
-      topColor.r, topColor.g, topColor.b,
-      topColor.r, topColor.g, topColor.b,
-      botColor.r, botColor.g, botColor.b
-    );
-
-    if (i < samples) {
-      const a = i * 4;
-      const b = (i + 1) * 4;
-      indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
-      indices.push(a + 1, a + 2, b + 2, a + 1, b + 2, b + 1);
-      indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
-    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    parts.push(geo);
   }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return finalizeGeometry(geo, 'terrainSkirt');
+  for (const connector of reversingConnectors) {
+    const len = connector.curve.getLength();
+    if (len <= 0.2) continue;
+    const curveSamples = Math.max(48, Math.min(200, Math.round(len / 0.9)));
+    const positions: number[] = [];
+    const colors: number[] = [];
+    const indices: number[] = [];
+    const topHalf = 0.56;
+
+    for (let i = 0; i <= curveSamples; i++) {
+      const u = i / curveSamples;
+      connector.curve.getPointAt(u, center);
+      connector.curve.getTangentAt(u, tangent).normalize();
+      lateral.crossVectors(tangent, WORLD_UP);
+      if (lateral.lengthSq() < 1e-6) lateral.set(0, 0, 1);
+      else lateral.normalize();
+
+      const { topY, baseGroundY } = computeTerrainSkirtVerticalSpan(
+        center.y,
+        computeDeccanTerrainY(center.x, center.z)
+      );
+      const drop = Math.max(0.12, topY - baseGroundY);
+      const botHalf = topHalf + 0.5 + drop * 0.65;
+
+      positions.push(
+        center.x - lateral.x * botHalf, baseGroundY, center.z - lateral.z * botHalf,
+        center.x - lateral.x * topHalf, topY, center.z - lateral.z * topHalf,
+        center.x + lateral.x * topHalf, topY, center.z + lateral.z * topHalf,
+        center.x + lateral.x * botHalf, baseGroundY, center.z + lateral.z * botHalf
+      );
+      colors.push(
+        botColor.r, botColor.g, botColor.b,
+        topColor.r, topColor.g, topColor.b,
+        topColor.r, topColor.g, topColor.b,
+        botColor.r, botColor.g, botColor.b
+      );
+      if (i < curveSamples) {
+        const a = i * 4;
+        const b = (i + 1) * 4;
+        indices.push(a + 0, a + 1, b + 1, a + 0, b + 1, b + 0);
+        indices.push(a + 1, a + 2, b + 2, a + 1, b + 2, b + 1);
+        indices.push(a + 2, a + 3, b + 3, a + 2, b + 3, b + 2);
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    parts.push(geo);
+  }
+
+  return parts.length === 1
+    ? finalizeGeometry(parts[0]!, 'terrainSkirt')
+    : finalizeGeometry(mergeAndDispose(parts, 'terrainSkirt'), 'terrainSkirt');
 }
 
 function CorridorTerrainSkirt({

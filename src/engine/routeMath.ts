@@ -43,6 +43,418 @@ export function resolveStationTerminusEnd(
   return undefined;
 }
 
+export interface KmInterval {
+  minKm: number;
+  maxKm: number;
+}
+
+export interface TerminusDeadEndGap extends KmInterval {
+  stationCode: string;
+  deadEndKm: number;
+  terminusEnd: TerminusEnd;
+}
+
+/**
+ * Computes mainline exclusion intervals behind mid-corridor stub-end reversing termini
+ * (`0.5 < stationKm < totalDistanceKm - 0.5`, e.g. MAS on stitched 12511 / 12512) so no
+ * continuous track spine, ballast, sleepers, OHE, or signals exit past the concourse buffer stops.
+ */
+export function computeTerminusDeadEndGapsKm(
+  stationLayouts: readonly Pick<
+    StationTrackLayout,
+    'stationCode' | 'stationKm' | 'entryStartKm' | 'entryEndKm' | 'exitStartKm' | 'exitEndKm' | 'terminusEnd'
+  >[],
+  totalDistanceKm: number
+): TerminusDeadEndGap[] {
+  if (stationLayouts.length === 0 || totalDistanceKm <= 1) return [];
+  const sorted = [...stationLayouts].sort((a, b) => a.stationKm - b.stationKm);
+  const rawGaps: TerminusDeadEndGap[] = [];
+
+  for (let i = 0; i < sorted.length; i++) {
+    const layout = sorted[i]!;
+    if (layout.stationKm <= 0.5 || layout.stationKm >= totalDistanceKm - 0.5) continue;
+
+    if (layout.entryStartKm === layout.entryEndKm && layout.terminusEnd === 'START') {
+      const deadEndKm = layout.entryEndKm;
+      const prevExitEndKm = i > 0 ? sorted[i - 1]!.exitEndKm : 0;
+      const availKm = Math.max(0, deadEndKm - prevExitEndKm);
+      if (availKm <= 0.5) continue;
+      const approachMarginKm = i > 0 ? Math.min(availKm * 0.35, 12.0) : 0;
+      const gapSpanKm = Math.min(38.0, Math.max(0, availKm - approachMarginKm));
+      if (gapSpanKm > 0.25) {
+        rawGaps.push({
+          stationCode: layout.stationCode,
+          deadEndKm,
+          terminusEnd: 'START',
+          minKm: deadEndKm - gapSpanKm,
+          maxKm: deadEndKm,
+        });
+      }
+    } else if (layout.exitStartKm === layout.exitEndKm && layout.terminusEnd === 'END') {
+      const deadEndKm = layout.exitStartKm;
+      const nextEntryStartKm = i < sorted.length - 1 ? sorted[i + 1]!.entryStartKm : totalDistanceKm;
+      const availKm = Math.max(0, nextEntryStartKm - deadEndKm);
+      if (availKm <= 0.5) continue;
+      const approachMarginKm = i < sorted.length - 1 ? Math.min(availKm * 0.35, 12.0) : 0;
+      const gapSpanKm = Math.min(38.0, Math.max(0, availKm - approachMarginKm));
+      if (gapSpanKm > 0.25) {
+        rawGaps.push({
+          stationCode: layout.stationCode,
+          deadEndKm,
+          terminusEnd: 'END',
+          minKm: deadEndKm,
+          maxKm: deadEndKm + gapSpanKm,
+        });
+      }
+    }
+  }
+
+  return rawGaps.sort((a, b) => a.minKm - b.minKm);
+}
+
+export function subtractKmIntervals(
+  totalDistanceKm: number,
+  gaps: readonly KmInterval[]
+): KmInterval[] {
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  if (gaps.length === 0) {
+    return [{ minKm: 0, maxKm: safeTotal }];
+  }
+
+  const sortedGaps = [...gaps].sort((a, b) => a.minKm - b.minKm);
+  const mergedGaps: KmInterval[] = [];
+  for (const gap of sortedGaps) {
+    const gMin = Math.max(0, Math.min(safeTotal, gap.minKm));
+    const gMax = Math.max(0, Math.min(safeTotal, gap.maxKm));
+    if (gMax - gMin <= 1e-4) continue;
+    const prev = mergedGaps[mergedGaps.length - 1];
+    if (prev && gMin <= prev.maxKm + 1e-4) {
+      prev.maxKm = Math.max(prev.maxKm, gMax);
+    } else {
+      mergedGaps.push({ minKm: gMin, maxKm: gMax });
+    }
+  }
+
+  const spans: KmInterval[] = [];
+  let cursor = 0;
+  for (const gap of mergedGaps) {
+    if (gap.minKm - cursor > 1e-3) {
+      spans.push({ minKm: cursor, maxKm: gap.minKm });
+    }
+    cursor = Math.max(cursor, gap.maxKm);
+  }
+  if (safeTotal - cursor > 1e-3) {
+    spans.push({ minKm: cursor, maxKm: safeTotal });
+  }
+  return spans;
+}
+
+/**
+ * Splits `[0, totalDistanceKm]` into continuous open mainline intervals excluding
+ * all mid-corridor terminus dead-end concourse gaps.
+ */
+export function computeOpenMainlineSpansKm(
+  stationLayouts: readonly Pick<
+    StationTrackLayout,
+    'stationCode' | 'stationKm' | 'entryStartKm' | 'entryEndKm' | 'exitStartKm' | 'exitEndKm' | 'terminusEnd'
+  >[],
+  totalDistanceKm: number
+): KmInterval[] {
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  const gaps = computeTerminusDeadEndGapsKm(stationLayouts, safeTotal);
+  return subtractKmIntervals(safeTotal, gaps);
+}
+
+export interface TerminusReversingConnector {
+  stationCode: string;
+  terminusEnd: TerminusEnd;
+  throatKm: number;
+  deadEndKm: number;
+  resumeKm: number;
+  gap: TerminusDeadEndGap;
+  curve: THREE.CatmullRomCurve3;
+}
+
+function evaluateConnectorCurveQuality(
+  curve: THREE.Curve<THREE.Vector3>,
+  pBay: THREE.Vector3,
+  pDead: THREE.Vector3,
+  isInsideLand?: (lat: number, lng: number) => boolean
+): { minDead: number; minBay: number; maxStepDeg: number; outsideLandCount: number; length: number } {
+  const samples = 64;
+  const pts = curve.getSpacedPoints(samples);
+  let minDead = Number.POSITIVE_INFINITY;
+  let minBay = Number.POSITIVE_INFINITY;
+  let maxStepDeg = 0;
+  let outsideLandCount = 0;
+
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]!;
+    const dd = Math.hypot(p.x - pDead.x, p.z - pDead.z);
+    const db = Math.hypot(p.x - pBay.x, p.z - pBay.z);
+    if (dd < minDead) minDead = dd;
+    if (db < minBay) minBay = db;
+    if (isInsideLand) {
+      const lat = GEO_ORIGIN_LAT - p.z / WORLD_UNITS_PER_DEG_LAT;
+      const lng = GEO_ORIGIN_LNG + p.x / WORLD_UNITS_PER_DEG_LNG;
+      if (!isInsideLand(lat, lng)) outsideLandCount++;
+    }
+    if (i > 0 && i < pts.length - 1) {
+      const prev = pts[i - 1]!;
+      const next = pts[i + 1]!;
+      const v1x = p.x - prev.x;
+      const v1z = p.z - prev.z;
+      const v2x = next.x - p.x;
+      const v2z = next.z - p.z;
+      const l1 = Math.hypot(v1x, v1z);
+      const l2 = Math.hypot(v2x, v2z);
+      if (l1 > 1e-5 && l2 > 1e-5) {
+        const dot = Math.max(-1, Math.min(1, (v1x * v2x + v1z * v2z) / (l1 * l2)));
+        const deg = (Math.acos(dot) * 180) / Math.PI;
+        if (deg > maxStepDeg) maxStepDeg = deg;
+      }
+    }
+  }
+
+  return {
+    minDead,
+    minBay,
+    maxStepDeg,
+    outsideLandCount,
+    length: curve.getLength(),
+  };
+}
+
+function buildBestReversingCurveForEndpoints(
+  p0: THREE.Vector3,
+  t0: THREE.Vector3,
+  p1: THREE.Vector3,
+  t1: THREE.Vector3,
+  pBay: THREE.Vector3,
+  pDead: THREE.Vector3,
+  maxDeckAbs: number,
+  isInsideLand?: (lat: number, lng: number) => boolean
+): { curve: THREE.CatmullRomCurve3; score: number } {
+  const minClear = Math.max(14, maxDeckAbs + 10);
+  const scoreQuality = (q: ReturnType<typeof evaluateConnectorCurveQuality>) =>
+    q.outsideLandCount * 500 +
+    Math.max(0, minClear - q.minDead) * 60 +
+    Math.max(0, minClear - q.minBay) * 60 +
+    q.maxStepDeg * 8 +
+    q.length * 0.04;
+
+  const chord = p0.distanceTo(p1);
+  let bestCurve: THREE.Curve<THREE.Vector3> | null = null;
+  let bestScore = Number.POSITIVE_INFINITY;
+
+  for (const h0Frac of [0.2, 0.34, 0.5, 0.65]) {
+    for (const h1Frac of [0.2, 0.34, 0.5, 0.65]) {
+      const h0 = Math.max(8, Math.min(chord * h0Frac, 95));
+      const h1 = Math.max(8, Math.min(chord * h1Frac, 95));
+      const direct = new THREE.CubicBezierCurve3(
+        p0.clone(),
+        p0.clone().addScaledVector(t0, h0),
+        p1.clone().addScaledVector(t1, -h1),
+        p1.clone()
+      );
+      const s = scoreQuality(evaluateConnectorCurveQuality(direct, pBay, pDead, isInsideLand));
+      if (s < bestScore) {
+        bestScore = s;
+        bestCurve = direct;
+      }
+    }
+  }
+
+  const chordDir = p1.clone().sub(p0).setY(0);
+  if (chordDir.lengthSq() > 1e-4) {
+    chordDir.normalize();
+    const perpA = new THREE.Vector3(-chordDir.z, 0, chordDir.x).normalize();
+    const perpB = perpA.clone().negate();
+
+    for (const side of [perpA, perpB]) {
+      for (const sideOffset of [0, 18, 36, 56, 76]) {
+        const pMid = p0.clone().lerp(p1, 0.5).addScaledVector(side, sideOffset);
+        pMid.y = (p0.y + p1.y) * 0.5;
+        const d0 = p0.distanceTo(pMid);
+        const d1 = pMid.distanceTo(p1);
+        const h0 = Math.min(d0 * 0.44, 52);
+        const h1 = Math.min(d1 * 0.44, 52);
+        const cStart = p0.clone().addScaledVector(t0, h0);
+        const cEnd = p1.clone().addScaledVector(t1, -h1);
+        const tMid = cEnd.clone().sub(cStart).setY(0);
+        if (tMid.lengthSq() > 1e-4) tMid.normalize();
+        else tMid.copy(chordDir);
+
+        for (const hEndScale of [0.35, 0.55]) {
+          const hEnd = Math.min(d1 * hEndScale, 58);
+          const path = new THREE.CurvePath<THREE.Vector3>();
+          path.add(
+            new THREE.CubicBezierCurve3(
+              p0.clone(),
+              cStart,
+              pMid.clone().addScaledVector(tMid, -h0),
+              pMid.clone()
+            )
+          );
+          path.add(
+            new THREE.CubicBezierCurve3(
+              pMid.clone(),
+              pMid.clone().addScaledVector(tMid, h1),
+              p1.clone().addScaledVector(t1, -hEnd),
+              p1.clone()
+            )
+          );
+
+          const q = evaluateConnectorCurveQuality(path, pBay, pDead, isInsideLand);
+          const s = scoreQuality(q);
+          if (s < bestScore) {
+            bestScore = s;
+            bestCurve = path;
+          }
+        }
+      }
+    }
+  }
+
+  const chosenCurve = bestCurve!;
+  // Resample smoothly along arc length into a single C2 CatmullRomCurve3 pinning exact p0 & p1
+  const sampleCount = 72;
+  const sampledPts: THREE.Vector3[] = [];
+  for (let i = 0; i <= sampleCount; i++) {
+    const pt =
+      i === 0
+        ? p0.clone()
+        : i === sampleCount
+          ? p1.clone()
+          : chosenCurve.getPointAt(i / sampleCount);
+    pt.y = Math.max(0.04, pt.y);
+    sampledPts.push(pt);
+  }
+  return {
+    curve: new THREE.CatmullRomCurve3(sampledPts, false, 'centripetal', 0.5),
+    score: bestScore,
+  };
+}
+
+/**
+ * For every mid-corridor stub-end reversing terminus (e.g. MAS on stitched 12511/12512,
+ * VSKP on 12507-12510), computes both the concourse dead-end clip interval and a continuous,
+ * tangent-matched double-track reversing-throat connector curve from the station's single
+ * open throat back onto the resumed outgoing mainline — eliminating both through-tracks past
+ * the buffer stops and disconnected track gaps.
+ */
+export function computeTerminusReversingConnectors(
+  baseCurve: THREE.CatmullRomCurve3,
+  stationLayouts: readonly StationTrackLayout[],
+  totalDistanceKm: number,
+  isInsideLand?: (lat: number, lng: number) => boolean
+): TerminusReversingConnector[] {
+  const safeTotal = Math.max(0.01, totalDistanceKm);
+  if (stationLayouts.length === 0 || safeTotal <= 1) return [];
+  const sorted = [...stationLayouts].sort((a, b) => a.stationKm - b.stationKm);
+  const connectors: TerminusReversingConnector[] = [];
+
+  for (let i = 0; i < sorted.length; i++) {
+    const layout = sorted[i]!;
+    if (layout.stationKm <= 0.5 || layout.stationKm >= safeTotal - 0.5) continue;
+
+    const isStart = layout.entryStartKm === layout.entryEndKm && layout.terminusEnd === 'START';
+    const isEnd = layout.exitStartKm === layout.exitEndKm && layout.terminusEnd === 'END';
+    if (!isStart && !isEnd) continue;
+
+    const deadEndKm = isStart ? layout.entryEndKm : layout.exitStartKm;
+    const neighborBoundKm = isStart
+      ? i > 0
+        ? sorted[i - 1]!.exitEndKm
+        : 0
+      : i < sorted.length - 1
+        ? sorted[i + 1]!.entryStartKm
+        : safeTotal;
+    const availKm = Math.max(0, Math.abs(neighborBoundKm - deadEndKm));
+    if (availKm <= 0.5) continue;
+
+    const throatKm = isStart
+      ? Math.min(safeTotal, layout.exitEndKm + 0.8)
+      : Math.max(0, layout.entryStartKm - 0.8);
+    const approachMarginKm = (isStart ? i > 0 : i < sorted.length - 1)
+      ? Math.min(availKm * 0.15, 6.0)
+      : 0;
+    const maxGapKm = Math.min(56.0, Math.max(0, availKm - approachMarginKm));
+    if (maxGapKm <= 0.25) continue;
+    const minGapKm = Math.min(maxGapKm, Math.max(8.0, availKm * 0.35));
+
+    const s0 = sampleRouteAtKm(baseCurve, throatKm, safeTotal, 'DOWN', 0);
+    const sDead = sampleRouteAtKm(baseCurve, deadEndKm, safeTotal, 'DOWN', 0);
+    const sBay = sampleRouteAtKm(
+      baseCurve,
+      (layout.entryEndKm + layout.exitStartKm) * 0.5,
+      safeTotal,
+      'DOWN',
+      0
+    );
+    const p0 = new THREE.Vector3(s0.position.x, s0.position.y, s0.position.z);
+    const pDead = new THREE.Vector3(sDead.position.x, sDead.position.y, sDead.position.z);
+    const pBay = new THREE.Vector3(sBay.position.x, sBay.position.y, sBay.position.z);
+    const t0 = new THREE.Vector3(s0.tangent.x, 0, s0.tangent.z).normalize();
+    if (isEnd) t0.negate();
+    const maxDeckAbs = layout.deckOffsets.reduce((m, d) => Math.max(m, Math.abs(d)), 1);
+
+    let best: { gapKm: number; resumeKm: number; curve: THREE.CatmullRomCurve3; score: number } | null =
+      null;
+    for (const frac of [0.35, 0.55, 0.75, 0.9, 1.0]) {
+      const gapKm = minGapKm + (maxGapKm - minGapKm) * frac;
+      const resumeKm = isEnd ? deadEndKm + gapKm : deadEndKm - gapKm;
+      const s1 = sampleRouteAtKm(baseCurve, resumeKm, safeTotal, 'DOWN', 0);
+      const p1 = new THREE.Vector3(s1.position.x, s1.position.y, s1.position.z);
+      const t1 = new THREE.Vector3(s1.tangent.x, 0, s1.tangent.z).normalize();
+      if (isStart) t1.negate();
+      const cand = buildBestReversingCurveForEndpoints(
+        p0,
+        t0,
+        p1,
+        t1,
+        pBay,
+        pDead,
+        maxDeckAbs,
+        isInsideLand
+      );
+      if (!best || cand.score < best.score) {
+        best = { gapKm, resumeKm, curve: cand.curve, score: cand.score };
+      }
+    }
+
+    if (!best) continue;
+    const gap: TerminusDeadEndGap = {
+      stationCode: layout.stationCode,
+      deadEndKm,
+      terminusEnd: isStart ? 'START' : 'END',
+      minKm: isStart ? best.resumeKm : deadEndKm,
+      maxKm: isStart ? deadEndKm : best.resumeKm,
+    };
+    connectors.push({
+      stationCode: layout.stationCode,
+      terminusEnd: isStart ? 'START' : 'END',
+      throatKm,
+      deadEndKm,
+      resumeKm: best.resumeKm,
+      gap,
+      curve: best.curve,
+    });
+  }
+
+  return connectors.sort((a, b) => a.gap.minKm - b.gap.minKm);
+}
+
+export function isKmInIntervals(km: number, intervals: readonly KmInterval[]): boolean {
+  for (let i = 0; i < intervals.length; i++) {
+    const span = intervals[i]!;
+    if (km >= span.minKm && km <= span.maxKm) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export const MINUTES_PER_DAY = 1440;
 export const DEFAULT_TRACK_HALF_SPACING = 0.28;
 export const PLATFORM_BAY_STEP = 0.68;

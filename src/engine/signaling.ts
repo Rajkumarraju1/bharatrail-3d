@@ -8,8 +8,11 @@ import type {
 import {
   DEFAULT_TRACK_HALF_SPACING,
   computeStationTrackLayout,
+  computeTerminusDeadEndGapsKm,
   evaluateTurnoutLateralAtKm,
+  isKmInIntervals,
   kmToProgress,
+  type KmInterval,
 } from './routeMath';
 
 export type SignalAspect = 'RED' | 'YELLOW' | 'DOUBLE_YELLOW' | 'GREEN';
@@ -123,7 +126,8 @@ function buildDirectionSignals(
   stations: Station[],
   stationLayouts: StationTrackLayout[],
   totalDistanceKm: number,
-  absBlockKm: number
+  absBlockKm: number,
+  deadEndGapsOverride?: readonly KmInterval[]
 ): BlockSignalDef[] {
   const layoutByCode = new Map<string, StationTrackLayout>();
   for (const l of stationLayouts) {
@@ -144,14 +148,14 @@ function buildDirectionSignals(
     if (!layout) continue;
 
     if (direction === 'DOWN') {
-      if (station.distanceKm > 1.5) {
+      if (station.distanceKm > 1.5 && layout.terminusEnd !== 'START') {
         anchors.push({
           km: Math.max(0.5, layout.entryStartKm - 0.35),
           kind: 'HOME',
           stationCode: station.code,
         });
       }
-      if (station.distanceKm < totalDistanceKm - 1.5) {
+      if (station.distanceKm < totalDistanceKm - 1.5 && layout.terminusEnd !== 'END') {
         anchors.push({
           km: Math.min(totalDistanceKm - 1.5, Math.max(station.distanceKm + 0.4, layout.exitStartKm + 0.35)),
           kind: 'STARTER',
@@ -159,14 +163,14 @@ function buildDirectionSignals(
         });
       }
     } else {
-      if (station.distanceKm < totalDistanceKm - 1.5) {
+      if (station.distanceKm < totalDistanceKm - 1.5 && layout.terminusEnd !== 'END') {
         anchors.push({
           km: Math.min(totalDistanceKm - 0.5, layout.exitEndKm + 0.35),
           kind: 'HOME',
           stationCode: station.code,
         });
       }
-      if (station.distanceKm > 1.5) {
+      if (station.distanceKm > 1.5 && layout.terminusEnd !== 'START') {
         anchors.push({
           km: Math.max(1.5, Math.min(station.distanceKm - 0.4, layout.entryEndKm - 0.35)),
           kind: 'STARTER',
@@ -234,8 +238,16 @@ function buildDirectionSignals(
     cleanList.push(item);
   }
 
-  return cleanList.map((entry, idx) => {
-    const nextEntry = cleanList[idx + 1];
+  // Exclude any signals falling inside a mid-corridor stub terminus dead-end gap
+  const deadEndGaps =
+    deadEndGapsOverride ?? computeTerminusDeadEndGapsKm(stationLayouts, totalDistanceKm);
+  const gapCheckedList =
+    deadEndGaps.length === 0
+      ? cleanList
+      : cleanList.filter((item) => !isKmInIntervals(item.km, deadEndGaps));
+
+  return gapCheckedList.map((entry, idx) => {
+    const nextEntry = gapCheckedList[idx + 1];
     const blockEndKm = nextEntry
       ? nextEntry.km
       : direction === 'DOWN'
@@ -264,13 +276,28 @@ function buildDirectionSignals(
 export function buildCorridorSignals(
   stations: Station[],
   totalDistanceKm: number,
-  absBlockKm: number = DEFAULT_ABS_BLOCK_KM
+  absBlockKm: number = DEFAULT_ABS_BLOCK_KM,
+  deadEndGapsOverride?: readonly KmInterval[]
 ): CorridorSignalsByDirection {
   const stationLayouts = stations.map((s) =>
     computeStationTrackLayout(s, totalDistanceKm, stations)
   );
-  const downSignals = buildDirectionSignals('DOWN', stations, stationLayouts, totalDistanceKm, absBlockKm);
-  const upSignals = buildDirectionSignals('UP', stations, stationLayouts, totalDistanceKm, absBlockKm);
+  const downSignals = buildDirectionSignals(
+    'DOWN',
+    stations,
+    stationLayouts,
+    totalDistanceKm,
+    absBlockKm,
+    deadEndGapsOverride
+  );
+  const upSignals = buildDirectionSignals(
+    'UP',
+    stations,
+    stationLayouts,
+    totalDistanceKm,
+    absBlockKm,
+    deadEndGapsOverride
+  );
 
   return {
     DOWN: downSignals,

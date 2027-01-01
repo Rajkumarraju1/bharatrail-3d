@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
-import type { CorridorDataset, TrainTelemetry } from '../types/railway';
-import { MINUTES_PER_DAY, computeStationTrackLayout, parseTimeToMinutes } from './routeMath';
+import type { CorridorDataset, Station, TrainTelemetry } from '../types/railway';
+import {
+  MINUTES_PER_DAY,
+  computeStationTrackLayout,
+  computeTerminusDeadEndGapsKm,
+  isKmInIntervals,
+  parseTimeToMinutes,
+} from './routeMath';
 import {
   ASPECT_CODE_DOUBLE_YELLOW,
   ASPECT_CODE_GREEN,
@@ -317,5 +323,30 @@ describe('Indian Railways 4-aspect ABS block signaling', () => {
     );
     expect(starterBlocked.clear).toBe(false);
     expect(starterBlocked.reason).toBe('THROAT_OCCUPIED');
+  });
+
+  it('omits dead-end starter/home/ABS signals inside mid-corridor END terminus concourse gaps (e.g. 12511 MAS)', () => {
+    const stations: Station[] = [
+      { code: 'ENR', name: 'Ennore', distanceKm: 2337, isJunction: false, platforms: 2 },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 2357,
+        isJunction: true,
+        platforms: 12,
+        isTerminus: true,
+        terminusEnd: 'END',
+      },
+      { code: 'AJJ', name: 'Arakkonam Jn', distanceKm: 2426, isJunction: true, platforms: 6 },
+    ];
+    const layouts = stations.map((s) => computeStationTrackLayout(s, 3258.7, stations));
+    const gaps = computeTerminusDeadEndGapsKm(layouts, 3258.7);
+    const signals = buildCorridorSignals(stations, 3258.7);
+
+    expect(signals.DOWN.some((s) => s.stationCode === 'MAS' && s.kind === 'HOME')).toBe(true);
+    expect(signals.DOWN.some((s) => s.stationCode === 'MAS' && s.kind === 'STARTER')).toBe(false);
+    expect(signals.UP.some((s) => s.stationCode === 'MAS' && s.kind === 'STARTER')).toBe(true);
+    expect(signals.UP.some((s) => s.stationCode === 'MAS' && s.kind === 'HOME')).toBe(false);
+    expect(signals.all.some((s) => isKmInIntervals(s.km, gaps))).toBe(false);
   });
 });
