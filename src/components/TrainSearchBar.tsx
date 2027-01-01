@@ -7,6 +7,7 @@ import {
 import { PAN_INDIA_STATIONS } from '../data/panIndiaRouteIndex';
 import { applyTrainModelTimetableOverride } from '../data/timetableOverrides';
 import {
+  type RealStationIndexEntry,
   type RealTimetableData,
   getCachedRealTimetable,
   loadRealTimetable,
@@ -23,6 +24,8 @@ import {
   type RealTimetableRouteSearchResult,
   type RunDayOffset,
   type TimeFormat,
+  buildRealTrainFromLiveOverride,
+  extractStationMetaFromLiveOverride,
   formatClockTime,
   formatJourneyDateDisplay,
   formatRunningDaysBadge,
@@ -39,6 +42,10 @@ import {
   searchRealTrainsByQuery,
   searchTrainsByQuery,
 } from '../engine/trainSearch';
+import {
+  hasConfiguredLiveFeedProviders,
+  syncLiveSingleTrain,
+} from '../services/liveRailFeed';
 import type { Station, Train, TrainTelemetry } from '../types/railway';
 
 export interface SearchRoutePreview {
@@ -142,6 +149,116 @@ function buildPreviewFromSearchResult(
     };
   }
   return null;
+}
+
+export function formatTrainNotFoundMessage(query: string): string {
+  const clean = query.trim();
+  return clean
+    ? `Train "${clean}" isn't in the offline timetable yet.`
+    : "That train isn't in the offline timetable yet.";
+}
+
+export function resolveTrainTabFallbackMatches(params: {
+  query: string;
+  isRealTimetableActive: boolean;
+  realDirectMatchCount: number;
+  trains: Train[];
+  corridorId?: string;
+}): {
+  directMatches: Train[];
+  crossCorridorMatches: ReturnType<typeof searchAllCorridorTrains>;
+} {
+  const clean = params.query.trim();
+  if (!clean) {
+    return { directMatches: [], crossCorridorMatches: [] };
+  }
+  const shouldFallback = !params.isRealTimetableActive || params.realDirectMatchCount === 0;
+  if (!shouldFallback) {
+    return { directMatches: [], crossCorridorMatches: [] };
+  }
+  return {
+    directMatches: searchTrainsByQuery(params.trains, clean),
+    crossCorridorMatches: searchAllCorridorTrains(clean, params.corridorId).filter(
+      (m) => m.corridorId !== params.corridorId
+    ),
+  };
+}
+
+const FIVE_DIGIT_TRAIN_RE = /^\d{5}$/;
+
+export function isFiveDigitTrainQuery(query: string): boolean {
+  return FIVE_DIGIT_TRAIN_RE.test(query.trim());
+}
+
+const inFlightLiveTrainLookups = new Map<string, Promise<RealTimetableRouteMatch[]>>();
+
+export function clearInFlightLiveTrainLookups(): void {
+  inFlightLiveTrainLookups.clear();
+}
+
+/**
+ * Deduplicated, cached live 5-digit train lookup fallback invoked only when local
+ * `realTrains.json` and `CORRIDOR_TRAIN_INDEX` return zero matches for a 5-digit train query.
+ */
+export async function lookupLiveTrainByFiveDigitNumber(params: {
+  trainNumber: string;
+  corridorId: string;
+  stationIndex?: Readonly<Record<string, RealStationIndexEntry>> | null;
+  syncTrainFn?: typeof syncLiveSingleTrain;
+  hasProvidersFn?: () => boolean;
+}): Promise<RealTimetableRouteMatch[]> {
+  const cleanNum = params.trainNumber.trim();
+  if (!isFiveDigitTrainQuery(cleanNum)) return [];
+
+  const canQuery = params.hasProvidersFn
+    ? params.hasProvidersFn()
+    : hasConfiguredLiveFeedProviders();
+  if (!canQuery) return [];
+
+  const pending = inFlightLiveTrainLookups.get(cleanNum);
+  if (pending) return pending;
+
+  const syncFn = params.syncTrainFn ?? syncLiveSingleTrain;
+  const promise = (async (): Promise<RealTimetableRouteMatch[]> => {
+    try {
+      const feed = await syncFn({
+        corridorId: params.corridorId,
+        trainNumber: cleanNum,
+      });
+      if (feed.source !== 'LIVE CACHE') return [];
+
+      const stripped = cleanNum.replace(/^0+/, '');
+      const override =
+        feed.trainOverrides[cleanNum] ??
+        Object.values(feed.trainOverrides).find(
+          (ov) => ov.trainNumber.trim().replace(/^0+/, '') === stripped
+        );
+      if (!override) return [];
+
+      const liveRealTrain = buildRealTrainFromLiveOverride(override);
+      if (!liveRealTrain) return [];
+
+      const mergedStationIndex: Record<string, RealStationIndexEntry> = {
+        ...(params.stationIndex ?? {}),
+        ...extractStationMetaFromLiveOverride(override),
+      };
+      const matches = searchRealTrainsByQuery([liveRealTrain], cleanNum, {
+        activeCorridorId: params.corridorId,
+        stationIndex: mergedStationIndex,
+      });
+      return matches.map((m) => ({
+        ...m,
+        isLiveTimetable: true,
+      }));
+    } catch {
+      return [];
+    } finally {
+      inFlightLiveTrainLookups.delete(cleanNum);
+    }
+  })();
+
+  inFlightLiveTrainLookups.set(cleanNum, promise);
+  return promise;
 }
 
 export function TrainSearchBar({
@@ -332,22 +449,102 @@ export function TrainSearchBar({
     });
   }, [activeSubmittedTrainTerm, corridorId, isRealTimetableActive, parsedOdInTrainTab, realTimetable]);
 
-  const directMatches = useMemo(() => {
-    if (!activeSubmittedTrainTerm || parsedOdInTrainTab || isRealTimetableActive) return [];
-    return searchTrainsByQuery(trains, activeSubmittedTrainTerm);
-  }, [activeSubmittedTrainTerm, isRealTimetableActive, parsedOdInTrainTab, trains]);
-
-  const crossCorridorMatches = useMemo(() => {
-    if (!activeSubmittedTrainTerm || parsedOdInTrainTab || isRealTimetableActive) return [];
-    return searchAllCorridorTrains(activeSubmittedTrainTerm, corridorId).filter(
-      (m) => m.corridorId !== corridorId
-    );
-  }, [activeSubmittedTrainTerm, corridorId, isRealTimetableActive, parsedOdInTrainTab]);
+  const { directMatches, crossCorridorMatches } = useMemo(() => {
+    if (!activeSubmittedTrainTerm || parsedOdInTrainTab) {
+      return { directMatches: [] as Train[], crossCorridorMatches: [] as ReturnType<typeof searchAllCorridorTrains> };
+    }
+    return resolveTrainTabFallbackMatches({
+      query: activeSubmittedTrainTerm,
+      isRealTimetableActive,
+      realDirectMatchCount: realDirectTrainMatches.length,
+      trains,
+      corridorId,
+    });
+  }, [
+    activeSubmittedTrainTerm,
+    corridorId,
+    isRealTimetableActive,
+    parsedOdInTrainTab,
+    realDirectTrainMatches.length,
+    trains,
+  ]);
 
   const matchingCorridors = useMemo(() => {
     if (!activeSubmittedTrainTerm || parsedOdInTrainTab) return [];
     return searchCorridors(activeSubmittedTrainTerm).slice(0, 8);
   }, [activeSubmittedTrainTerm, parsedOdInTrainTab]);
+
+  const [liveTrainFallback, setLiveTrainFallback] = useState<{
+    query: string;
+    status: 'idle' | 'loading' | 'done';
+    matches: RealTimetableRouteMatch[];
+  }>({ query: '', status: 'idle', matches: [] });
+
+  const hasLocalTrainMatches =
+    realDirectTrainMatches.length > 0 ||
+    directMatches.length > 0 ||
+    crossCorridorMatches.length > 0;
+
+  useEffect(() => {
+    if (
+      modeTab !== 'TRAIN' ||
+      !activeSubmittedTrainTerm ||
+      parsedOdInTrainTab ||
+      hasLocalTrainMatches ||
+      !isFiveDigitTrainQuery(activeSubmittedTrainTerm) ||
+      !hasConfiguredLiveFeedProviders()
+    ) {
+      setLiveTrainFallback((prev) =>
+        prev.status === 'idle' && prev.matches.length === 0
+          ? prev
+          : { query: '', status: 'idle', matches: [] }
+      );
+      return;
+    }
+
+    let cancelled = false;
+    setLiveTrainFallback({
+      query: activeSubmittedTrainTerm,
+      status: 'loading',
+      matches: [],
+    });
+
+    void lookupLiveTrainByFiveDigitNumber({
+      trainNumber: activeSubmittedTrainTerm,
+      corridorId: corridorId ?? 'SBC-MAS',
+      stationIndex: realTimetable?.stationIndex ?? null,
+    }).then((matches) => {
+      if (cancelled) return;
+      setLiveTrainFallback({
+        query: activeSubmittedTrainTerm,
+        status: 'done',
+        matches,
+      });
+      if (matches[0]) {
+        onPreviewSearchRoute?.({
+          primaryCorridorId: matches[0].corridorId,
+          secondaryCorridorId: null,
+        });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    activeSubmittedTrainTerm,
+    corridorId,
+    hasLocalTrainMatches,
+    modeTab,
+    onPreviewSearchRoute,
+    parsedOdInTrainTab,
+    realTimetable?.stationIndex,
+  ]);
+
+  const liveFallbackMatches =
+    liveTrainFallback.query === activeSubmittedTrainTerm ? liveTrainFallback.matches : [];
+  const isLiveLookupLoading =
+    liveTrainFallback.query === activeSubmittedTrainTerm && liveTrainFallback.status === 'loading';
 
   const effectiveCorridorClockMins = corridorClockMins ?? 9 * 60 + elapsedSimMins;
 
@@ -554,6 +751,9 @@ export function TrainSearchBar({
       : null;
     const realMatch = 'dataSource' in m && m.dataSource === 'REAL_TIMETABLE' ? m : undefined;
 
+    const displayName =
+      (liveCardOverlay?.source === 'live' && liveCardOverlay.trainName?.trim()) || m.name;
+
     return (
       <button
         key={`${m.corridorId}:${m.trainNumber}:${m.fromCode}:${m.toCode}`}
@@ -566,7 +766,12 @@ export function TrainSearchBar({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-mono text-xs font-bold text-sky-300">{m.trainNumber}</span>
-            <span className="truncate text-xs font-semibold text-slate-100">{m.name}</span>
+            <span className="truncate text-xs font-semibold text-slate-100">{displayName}</span>
+            {realMatch?.isLiveTimetable && (
+              <span className="rounded border border-emerald-400/50 bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-200">
+                Live Timetable
+              </span>
+            )}
             <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[9px] text-slate-300">
               {m.category}
             </span>
@@ -1075,17 +1280,30 @@ export function TrainSearchBar({
               <div className="rail-scrollbar flex max-h-56 flex-col gap-1.5 overflow-y-auto pr-2">
                 {directMatches.length === 0 &&
                 realDirectTrainMatches.length === 0 &&
+                liveFallbackMatches.length === 0 &&
                 crossCorridorMatches.length === 0 &&
                 matchingCorridors.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-slate-700 bg-slate-900/60 px-4 py-4 text-center">
-                    <div className="text-xs font-semibold text-slate-200">
-                      No direct or 1-transfer route found
+                  isLiveLookupLoading ? (
+                    <div className="rounded-lg border border-sky-500/35 bg-sky-950/20 px-4 py-4 text-center">
+                      <div className="text-xs font-semibold text-sky-200">
+                        Fetching live schedule for {activeSubmittedTrainTerm}…
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-400">
+                        Not found in the offline snapshot — checking live Indian Railways timetable.
+                      </p>
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-400">
-                      Try a train number (e.g. 20661, 17311), a city pair (&ldquo;Bengaluru to
-                      Goa&rdquo;), or a city hub like Bengaluru, Goa, Mumbai, Delhi, or Chennai.
-                    </p>
-                  </div>
+                  ) : (
+                    <div className="rounded-lg border border-dashed border-slate-700 bg-slate-900/60 px-4 py-4 text-center">
+                      <div className="text-xs font-semibold text-slate-200">
+                        {formatTrainNotFoundMessage(activeSubmittedTrainTerm)}
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-400">
+                        Newer or renumbered services may be missing from the local timetable
+                        snapshot. Try another train number (e.g. 12623, 12759, 22646) or switch to{' '}
+                        <span className="text-sky-300">Station to Station</span> search.
+                      </p>
+                    </div>
+                  )
                 ) : (
                   <>
                     {onSelectCorridor &&
@@ -1121,6 +1339,7 @@ export function TrainSearchBar({
                       ))}
 
                     {realDirectTrainMatches.map((m) => renderDirectLegCard(m, draftDayOffset))}
+                    {liveFallbackMatches.map((m) => renderDirectLegCard(m, draftDayOffset))}
 
                     {directMatches.map((rawTrain) => {
                       const train = applyTrainModelTimetableOverride(rawTrain);

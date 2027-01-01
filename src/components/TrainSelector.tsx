@@ -6,6 +6,7 @@ import {
   searchCorridors,
 } from '../data/corridors';
 import { applyTrainModelTimetableOverride } from '../data/timetableOverrides';
+import type { TrainRunLifecycleState } from '../engine/tripMetrics';
 import type {
   TelemetryStatus,
   Train,
@@ -18,6 +19,9 @@ export interface TrainSelectorProps {
   corridorId?: string;
   trains: Train[];
   telemetryByTrain: Record<string, TrainTelemetry>;
+  lifecycleByTrain?: Readonly<
+    Record<string, { state: TrainRunLifecycleState; nextRunLabel: string | null }>
+  >;
   selectedTrainNumber: string | null;
   highlightedTrainNumber?: string | null;
   onSelectTrain: (trainNumber: string) => void;
@@ -50,6 +54,7 @@ export function TrainSelector({
   corridorId,
   trains,
   telemetryByTrain,
+  lifecycleByTrain,
   selectedTrainNumber,
   highlightedTrainNumber = null,
   onSelectTrain,
@@ -325,6 +330,8 @@ export function TrainSelector({
                 const arrTime = lastStop?.arr ?? '';
                 const status = telemetry?.status ?? 'HALTED';
                 const delayMins = telemetry?.delayMins ?? 0;
+                const lifecycle = lifecycleByTrain?.[rawTrain.trainNumber];
+                const isNotRunningToday = lifecycle?.state === 'NOT_RUNNING_TODAY';
 
                 return (
                   <button
@@ -365,7 +372,18 @@ export function TrainSelector({
                             {Math.round(telemetry?.speedKmph ?? 0)} km/h
                           </span>
                         )}
-                        {status === 'HALTED' ? (
+                        {isNotRunningToday ? (
+                          <span
+                            title={
+                              lifecycle?.nextRunLabel
+                                ? `Next scheduled departure: ${lifecycle.nextRunLabel}`
+                                : 'Does not operate today'
+                            }
+                            className="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] text-indigo-200"
+                          >
+                            Not running today
+                          </span>
+                        ) : status === 'HALTED' ? (
                           <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
                             Scheduled
                           </span>
@@ -377,7 +395,7 @@ export function TrainSelector({
                                 : 'bg-emerald-500/15 text-emerald-300'
                             }`}
                           >
-                            {delayMins > 0 ? `+${delayMins}m` : 'On Time'}
+                            {delayMins > 0 ? `Delayed by ${delayMins} min` : 'On Time'}
                           </span>
                         )}
                       </div>

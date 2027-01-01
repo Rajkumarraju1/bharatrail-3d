@@ -15,10 +15,15 @@ import {
   resolveStationViewThroatExclusions,
 } from '../engine/platformConflict';
 import {
+  DEFAULT_TRACK_HALF_SPACING,
   buildCorridorCurve,
+  computeStationTrackLayout,
+  computeTerminusReversingConnectors,
   computeTrainTrackOffset,
   kmToProgress,
+  type TerminusReversingConnector,
 } from '../engine/routeMath';
+import { isLatLngInsideIndiaMainland } from './IndiaMap';
 import {
   COACH_BODY_UNSCALED_LEN,
   COACH_LONGITUDINAL_SCALE,
@@ -40,6 +45,7 @@ import { finalizeGeometry, mergeAndDispose } from './geometryUtils';
 import type {
   Corridor,
   Station,
+  StationTrackLayout,
   Train,
   TrainCategory,
   TrainTelemetry,
@@ -100,6 +106,8 @@ export interface DeclutteredBadgeDecision {
  * - Selected, non-HALTED (running/delayed), and mid-corridor trains are always visible.
  * - At corridor termini (0 or totalDistanceKm), hides completed/excess idle HALTED rakes so only
  *   at most one active/imminent rake per track side (ODD/EVEN) occupies a terminus unless selected.
+ * - At mid-corridor stub termini (e.g. MAS on stitched 12512), also hides already-completed idle
+ *   HALTED rakes parked at their own final destination stop unless explicitly selected.
  */
 export function computeTerminalTrainVisibilityMask(
   trains: readonly Train[],
@@ -113,6 +121,18 @@ export function computeTerminalTrainVisibilityMask(
   const startTerminal = stations[0];
   const endTerminal = stations[stations.length - 1];
   const terminalToleranceKm = 0.35;
+
+  const midTerminusByCode = new Map<string, Station>();
+  for (let s = 0; s < stations.length; s++) {
+    const st = stations[s]!;
+    if (
+      st.distanceKm > terminalToleranceKm &&
+      st.distanceKm < totalDistanceKm - terminalToleranceKm &&
+      (st.isTerminus || st.terminusEnd === 'START' || st.terminusEnd === 'END')
+    ) {
+      midTerminusByCode.set(st.code, st);
+    }
+  }
 
   // Group non-selected HALTED trains parked at START / END termini by track side (ODD vs EVEN)
   const startOdd: number[] = [];
@@ -130,7 +150,24 @@ export function computeTerminalTrainVisibilityMask(
     const atStart = km <= terminalToleranceKm;
     const atEnd = km >= totalDistanceKm - terminalToleranceKm;
 
-    if (isSelected || status !== 'HALTED' || (!atStart && !atEnd)) {
+    if (isSelected || status !== 'HALTED') {
+      mask |= 1 << i;
+      continue;
+    }
+
+    if (!atStart && !atEnd) {
+      const firstStop = train.stops[0];
+      const lastStop = train.stops[train.stops.length - 1];
+      const isCompletedAtMidTerminus =
+        train.stops.length >= 2 &&
+        lastStop !== undefined &&
+        firstStop !== undefined &&
+        lastStop.stationCode !== firstStop.stationCode &&
+        midTerminusByCode.has(lastStop.stationCode) &&
+        Math.abs(km - lastStop.distanceKm) <= terminalToleranceKm;
+      if (isCompletedAtMidTerminus) {
+        continue;
+      }
       mask |= 1 << i;
       continue;
     }
@@ -614,6 +651,70 @@ const _lookWorldPos = new THREE.Vector3();
 const _dummy = new THREE.Object3D();
 const _hiddenMatrix = new THREE.Matrix4().makeScale(0, 0, 0);
 
+export interface MidTerminusStopBound {
+  stationCode: string;
+  terminusEnd: 'START' | 'END';
+  deadEndKm: number;
+  bayStartKm: number;
+  bayEndKm: number;
+  gapMinKm: number;
+  gapMaxKm: number;
+}
+
+/**
+ * Extracts mid-corridor stub-end terminus clamping bounds from precomputed station track layouts
+ * and C1 reversing-throat connectors so trains never cross concourse buffer stops or straddle
+ * dead-end discontinuities.
+ */
+export function buildMidTerminusStopBounds(
+  stationLayouts: readonly StationTrackLayout[],
+  reversingConnectors: readonly TerminusReversingConnector[],
+  totalDistanceKm: number
+): MidTerminusStopBound[] {
+  if (stationLayouts.length === 0 || totalDistanceKm <= 1) return [];
+  const connectorByCode = new Map<string, TerminusReversingConnector>();
+  for (let i = 0; i < reversingConnectors.length; i++) {
+    const conn = reversingConnectors[i]!;
+    connectorByCode.set(conn.stationCode, conn);
+  }
+
+  const bounds: MidTerminusStopBound[] = [];
+  for (let i = 0; i < stationLayouts.length; i++) {
+    const layout = stationLayouts[i]!;
+    if (layout.stationKm <= 0.5 || layout.stationKm >= totalDistanceKm - 0.5) continue;
+    const isStart = layout.entryStartKm === layout.entryEndKm && layout.terminusEnd === 'START';
+    const isEnd = layout.exitStartKm === layout.exitEndKm && layout.terminusEnd === 'END';
+    if (!isStart && !isEnd) continue;
+
+    const deadEndKm = isStart ? layout.entryEndKm : layout.exitStartKm;
+    const conn = connectorByCode.get(layout.stationCode);
+    bounds.push({
+      stationCode: layout.stationCode,
+      terminusEnd: isStart ? 'START' : 'END',
+      deadEndKm,
+      bayStartKm: layout.entryEndKm,
+      bayEndKm: layout.exitStartKm,
+      gapMinKm: conn ? conn.gap.minKm : deadEndKm,
+      gapMaxKm: conn ? conn.gap.maxKm : deadEndKm,
+    });
+  }
+  return bounds;
+}
+
+function findReversingConnectorForKm(
+  km: number,
+  reversingConnectors?: readonly TerminusReversingConnector[]
+): TerminusReversingConnector | null {
+  if (!reversingConnectors || reversingConnectors.length === 0) return null;
+  for (let i = 0; i < reversingConnectors.length; i++) {
+    const conn = reversingConnectors[i]!;
+    if (km > conn.gap.minKm + 1e-4 && km < conn.gap.maxKm - 1e-4) {
+      return conn;
+    }
+  }
+  return null;
+}
+
 function computeSamplePointInto(
   curve: THREE.CatmullRomCurve3,
   train: Train,
@@ -623,8 +724,41 @@ function computeSamplePointInto(
   outPos: THREE.Vector3,
   outTan: THREE.Vector3,
   outLat: THREE.Vector3,
-  platformOverridesByStation?: Record<string, number>
+  platformOverridesByStation?: Record<string, number>,
+  reversingConnectors?: readonly TerminusReversingConnector[]
 ): void {
+  const conn = findReversingConnectorForKm(km, reversingConnectors);
+  if (conn !== null) {
+    const span = Math.max(1e-6, conn.gap.maxKm - conn.gap.minKm);
+    const rawU =
+      conn.terminusEnd === 'END'
+        ? (km - conn.gap.minKm) / span
+        : (conn.gap.maxKm - km) / span;
+    const u = Math.min(1, Math.max(0, rawU));
+    conn.curve.getPointAt(u, outPos);
+    conn.curve.getTangentAt(u, outTan).normalize();
+    if (conn.terminusEnd === 'START') {
+      outTan.negate();
+    }
+
+    outLat.crossVectors(outTan, WORLD_UP);
+    if (outLat.lengthSq() < 1e-6) {
+      outLat.set(0, 0, 1);
+    } else {
+      outLat.normalize();
+    }
+
+    const offset =
+      train.direction === 'DOWN' ? -DEFAULT_TRACK_HALF_SPACING : DEFAULT_TRACK_HALF_SPACING;
+    outPos.addScaledVector(outLat, offset);
+    outPos.y += TRAIN_RAIL_ELEVATION;
+
+    if (train.direction === 'UP') {
+      outTan.negate();
+    }
+    return;
+  }
+
   const u = kmToProgress(km, totalDistanceKm);
   curve.getPointAt(u, outPos);
   curve.getTangentAt(u, outTan).normalize();
@@ -666,12 +800,36 @@ export function computeTrackPoseInto(
   outTan: THREE.Vector3,
   outLat: THREE.Vector3,
   halfSpanKm: number = BOGIE_HALF_SPAN_KM,
-  platformOverridesByStation?: Record<string, number>
+  platformOverridesByStation?: Record<string, number>,
+  reversingConnectors?: readonly TerminusReversingConnector[]
 ): void {
   const dirSign = train.direction === 'DOWN' ? 1 : -1;
   const clampedKm = Math.min(totalDistanceKm, Math.max(0, km));
-  const kmFront = Math.min(totalDistanceKm, Math.max(0, clampedKm + dirSign * halfSpanKm));
-  const kmRear = Math.min(totalDistanceKm, Math.max(0, clampedKm - dirSign * halfSpanKm));
+
+  let minBound = 0;
+  let maxBound = totalDistanceKm;
+  if (reversingConnectors && reversingConnectors.length > 0) {
+    const activeConn = findReversingConnectorForKm(clampedKm, reversingConnectors);
+    if (activeConn !== null) {
+      if (activeConn.terminusEnd === 'START') {
+        maxBound = Math.min(maxBound, activeConn.gap.maxKm - 2e-4);
+      } else {
+        minBound = Math.max(minBound, activeConn.gap.minKm + 2e-4);
+      }
+    } else {
+      for (let i = 0; i < reversingConnectors.length; i++) {
+        const c = reversingConnectors[i]!;
+        if (c.terminusEnd === 'START' && clampedKm >= c.gap.maxKm - 1e-4) {
+          minBound = Math.max(minBound, c.gap.maxKm);
+        } else if (c.terminusEnd === 'END' && clampedKm <= c.gap.minKm + 1e-4) {
+          maxBound = Math.min(maxBound, c.gap.minKm);
+        }
+      }
+    }
+  }
+
+  const kmFront = Math.min(maxBound, Math.max(minBound, clampedKm + dirSign * halfSpanKm));
+  const kmRear = Math.min(maxBound, Math.max(minBound, clampedKm - dirSign * halfSpanKm));
 
   computeSamplePointInto(
     curve,
@@ -682,7 +840,8 @@ export function computeTrackPoseInto(
     _frontPos,
     outTan,
     outLat,
-    platformOverridesByStation
+    platformOverridesByStation,
+    reversingConnectors
   );
   computeSamplePointInto(
     curve,
@@ -693,7 +852,8 @@ export function computeTrackPoseInto(
     _rearPos,
     _aheadTan,
     _aheadLat,
-    platformOverridesByStation
+    platformOverridesByStation,
+    reversingConnectors
   );
 
   outPos.addVectors(_frontPos, _rearPos).multiplyScalar(0.5);
@@ -722,12 +882,41 @@ export function advanceCoupledUnitKm(
   carSpacingKm: number,
   worldCarSpacing: number,
   totalDistanceKm: number,
-  platformOverridesByStation?: Record<string, number>
+  platformOverridesByStation?: Record<string, number>,
+  reversingConnectors?: readonly TerminusReversingConnector[],
+  minClampKm: number = 0,
+  maxClampKm: number = totalDistanceKm
 ): number {
   const dirSign = train.direction === 'DOWN' ? 1 : -1;
+  let loKm = Math.max(0, minClampKm);
+  let hiKm = Math.min(totalDistanceKm, maxClampKm);
+  if (reversingConnectors && reversingConnectors.length > 0) {
+    const activeConn = findReversingConnectorForKm(prevKm, reversingConnectors);
+    if (activeConn !== null) {
+      if (activeConn.terminusEnd === 'START') {
+        hiKm = Math.min(hiKm, activeConn.gap.maxKm - 2e-4);
+      } else {
+        loKm = Math.max(loKm, activeConn.gap.minKm + 2e-4);
+      }
+    } else {
+      for (let i = 0; i < reversingConnectors.length; i++) {
+        const c = reversingConnectors[i]!;
+        if (c.terminusEnd === 'START' && prevKm >= c.gap.maxKm - 1e-4) {
+          loKm = Math.max(loKm, c.gap.maxKm);
+        } else if (c.terminusEnd === 'END' && prevKm <= c.gap.minKm + 1e-4) {
+          hiKm = Math.min(hiKm, c.gap.minKm);
+        }
+      }
+    }
+  }
+  if (loKm > hiKm) {
+    loKm = 0;
+    hiKm = totalDistanceKm;
+  }
+
   let kmStep = carSpacingKm;
   for (let iter = 0; iter < 2; iter++) {
-    const trialKm = Math.min(totalDistanceKm, Math.max(0, prevKm - dirSign * kmStep));
+    const trialKm = Math.min(hiKm, Math.max(loKm, prevKm - dirSign * kmStep));
     computeSamplePointInto(
       curve,
       train,
@@ -737,7 +926,8 @@ export function advanceCoupledUnitKm(
       _aheadPos,
       _aheadTan,
       _aheadLat,
-      platformOverridesByStation
+      platformOverridesByStation,
+      reversingConnectors
     );
     const dist = _aheadPos.distanceTo(prevPos);
     if (dist <= 1e-4) {
@@ -746,7 +936,7 @@ export function advanceCoupledUnitKm(
     const ratio = Math.min(1.45, Math.max(0.55, worldCarSpacing / dist));
     kmStep = Math.min(carSpacingKm * 1.45, Math.max(carSpacingKm * 0.55, kmStep * ratio));
   }
-  return Math.min(totalDistanceKm, Math.max(0, prevKm - dirSign * kmStep));
+  return Math.min(hiKm, Math.max(loKm, prevKm - dirSign * kmStep));
 }
 
 export function clampFrameDelta(rawDelta: number, maxStep = 0.05): number {
@@ -806,12 +996,19 @@ export function mapConsistLeadKm(
   totalUnits: number,
   carSpacingKm: number,
   direction: Train['direction'],
-  totalDistanceKm: number
+  totalDistanceKm: number,
+  wuPerKm?: number,
+  midTerminusBounds?: readonly MidTerminusStopBound[]
 ): number {
   const consistLengthKm = Math.max(0, totalUnits - 1) * carSpacingKm;
   const halfConsistKm = consistLengthKm * 0.5;
-  const endMarginKm =
+  const baseEndMarginKm =
     totalDistanceKm >= 120 ? 0.28 : Math.max(0.06, Math.min(0.28, totalDistanceKm * 0.0015));
+  const worldClearanceKm =
+    wuPerKm !== undefined && Number.isFinite(wuPerKm) && wuPerKm > 0
+      ? (Math.max(COACH_SCENE_HALF_LEN, LOCOMOTIVE_SCENE_HALF_LEN) + 0.14) / wuPerKm + 0.03
+      : 0;
+  const endMarginKm = Math.max(baseEndMarginKm, worldClearanceKm);
   const minCenterKm = Math.min(totalDistanceKm * 0.5, halfConsistKm + endMarginKm);
   const maxCenterKm = Math.max(
     totalDistanceKm * 0.5,
@@ -831,6 +1028,73 @@ export function mapConsistLeadKm(
   } else {
     const ratio = totalDistanceKm > 0 ? clampedRaw / totalDistanceKm : 0;
     centerKm = minCenterKm + ratio * (maxCenterKm - minCenterKm);
+  }
+
+  // Enforce concourse buffer clearance and dead-end seam isolation at every mid-corridor stub terminus
+  if (midTerminusBounds && midTerminusBounds.length > 0) {
+    const deadEndTolKm = 0.05;
+    for (let i = 0; i < midTerminusBounds.length; i++) {
+      const b = midTerminusBounds[i]!;
+      if (b.terminusEnd === 'START') {
+        const bayBlendSpan = Math.max(blendSpanKm, halfConsistKm + endMarginKm + 1.0);
+        const bayEndBlendKm = Math.min(totalDistanceKm, b.deadEndKm + bayBlendSpan);
+        const minMidCenterKm = Math.min(bayEndBlendKm, b.deadEndKm + halfConsistKm + endMarginKm);
+        if (clampedRaw >= b.deadEndKm - deadEndTolKm && clampedRaw < bayEndBlendKm) {
+          const span = Math.max(1e-6, bayEndBlendKm - b.deadEndKm);
+          const t = Math.min(1, Math.max(0, (clampedRaw - b.deadEndKm) / span));
+          centerKm = minMidCenterKm + t * (bayEndBlendKm - minMidCenterKm);
+          break;
+        }
+        if (
+          b.deadEndKm - b.gapMinKm > 0.5 &&
+          clampedRaw > b.gapMinKm &&
+          clampedRaw < b.deadEndKm - deadEndTolKm
+        ) {
+          const gapMarginKm = Math.min(0.45, Math.max(0.15, halfConsistKm * 0.2));
+          const gapBlendSpan = Math.max(blendSpanKm, halfConsistKm + gapMarginKm + 0.5);
+          const gapStartBlendKm = Math.max(b.gapMinKm, b.deadEndKm - gapBlendSpan);
+          const maxGapCenterKm = Math.max(
+            gapStartBlendKm,
+            b.deadEndKm - halfConsistKm - gapMarginKm
+          );
+          if (clampedRaw > gapStartBlendKm) {
+            const span = Math.max(1e-6, b.deadEndKm - deadEndTolKm - gapStartBlendKm);
+            const t = Math.min(1, Math.max(0, (clampedRaw - gapStartBlendKm) / span));
+            centerKm = gapStartBlendKm + t * (maxGapCenterKm - gapStartBlendKm);
+          }
+          break;
+        }
+      } else {
+        const bayBlendSpan = Math.max(blendSpanKm, halfConsistKm + endMarginKm + 1.0);
+        const bayStartBlendKm = Math.max(0, b.deadEndKm - bayBlendSpan);
+        const maxMidCenterKm = Math.max(bayStartBlendKm, b.deadEndKm - halfConsistKm - endMarginKm);
+        if (clampedRaw > bayStartBlendKm && clampedRaw <= b.deadEndKm + deadEndTolKm) {
+          const span = Math.max(1e-6, b.deadEndKm - bayStartBlendKm);
+          const t = Math.min(1, Math.max(0, (clampedRaw - bayStartBlendKm) / span));
+          centerKm = bayStartBlendKm + t * (maxMidCenterKm - bayStartBlendKm);
+          break;
+        }
+        if (
+          b.gapMaxKm - b.deadEndKm > 0.5 &&
+          clampedRaw > b.deadEndKm + deadEndTolKm &&
+          clampedRaw < b.gapMaxKm
+        ) {
+          const gapMarginKm = Math.min(0.45, Math.max(0.15, halfConsistKm * 0.2));
+          const gapBlendSpan = Math.max(blendSpanKm, halfConsistKm + gapMarginKm + 0.5);
+          const gapEndBlendKm = Math.min(b.gapMaxKm, b.deadEndKm + gapBlendSpan);
+          const minGapCenterKm = Math.min(
+            gapEndBlendKm,
+            b.deadEndKm + halfConsistKm + gapMarginKm
+          );
+          if (clampedRaw < gapEndBlendKm) {
+            const span = Math.max(1e-6, gapEndBlendKm - (b.deadEndKm + deadEndTolKm));
+            const t = Math.min(1, Math.max(0, (clampedRaw - (b.deadEndKm + deadEndTolKm)) / span));
+            centerKm = minGapCenterKm + t * (gapEndBlendKm - minGapCenterKm);
+          }
+          break;
+        }
+      }
+    }
   }
 
   const dirSign = direction === 'DOWN' ? 1 : -1;
@@ -3670,6 +3934,28 @@ export function TrainFleet({
     () => curve.getLength() / Math.max(1, corridor.totalDistanceKm),
     [corridor.totalDistanceKm, curve]
   );
+  const stationLayouts = useMemo(
+    () => stations.map((s) => computeStationTrackLayout(s, corridor.totalDistanceKm, stations)),
+    [corridor.totalDistanceKm, stations]
+  );
+  const reversingConnectors = useMemo(
+    () =>
+      computeTerminusReversingConnectors(
+        curve,
+        stationLayouts,
+        corridor.totalDistanceKm,
+        isLatLngInsideIndiaMainland
+      ),
+    [corridor.totalDistanceKm, curve, stationLayouts]
+  );
+  const midTerminusBounds = useMemo(
+    () => buildMidTerminusStopBounds(stationLayouts, reversingConnectors, corridor.totalDistanceKm),
+    [corridor.totalDistanceKm, reversingConnectors, stationLayouts]
+  );
+  const reversingConnectorsRef = useRef(reversingConnectors);
+  reversingConnectorsRef.current = reversingConnectors;
+  const midTerminusBoundsRef = useRef(midTerminusBounds);
+  midTerminusBoundsRef.current = midTerminusBounds;
 
   const leadGroupRefs = useRef<Record<string, THREE.Group | null>>({});
   const bogieMeshRef = useRef<THREE.InstancedMesh>(null);
@@ -3911,6 +4197,7 @@ export function TrainFleet({
 
   // Pre-seed pose entries so CameraRig always has valid vectors even on frame 0
   useEffect(() => {
+    const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
     trains.forEach((train, trainIdx) => {
       if (!trainPoseMapRef.current[train.trainNumber]) {
         trainPoseMapRef.current[train.trainNumber] = {
@@ -3926,12 +4213,16 @@ export function TrainFleet({
       const rawKm = throatHold
         ? throatHold.heldRawKm
         : (telemetryRef.current[train.trainNumber]?.currentKm ?? fallbackKm);
+      const leadSpacingKm =
+        computeCoupledWorldSpacing(spec.carSpacingKm, safeWuPerKm, false) / safeWuPerKm;
       let leadKm = mapConsistLeadKm(
         rawKm,
         activeUnits,
-        spec.carSpacingKm,
+        leadSpacingKm,
         train.direction,
-        corridor.totalDistanceKm
+        corridor.totalDistanceKm,
+        safeWuPerKm,
+        midTerminusBounds
       );
       if (throatHold?.maxLeadKm !== undefined) {
         leadKm = Math.min(leadKm, throatHold.maxLeadKm);
@@ -3951,10 +4242,22 @@ export function TrainFleet({
         pose.lateral,
         spec.isEmu ? BOGIE_HALF_SPAN_KM : LOCO_BOGIE_HALF_SPAN_KM,
         stationThroatExclusionsRef.current.stickyPlatformByTrain[train.trainNumber] ??
-          assignedPlatformsRef.current?.[train.trainNumber]
+          assignedPlatformsRef.current?.[train.trainNumber],
+        reversingConnectors
       );
     });
-  }, [consistLayout, corridor.totalDistanceKm, curve, stations, trainPoseMapRef, trains]);
+  }, [
+    berthUnitsByTrain,
+    consistLayout,
+    corridor.totalDistanceKm,
+    curve,
+    midTerminusBounds,
+    reversingConnectors,
+    stations,
+    trainPoseMapRef,
+    trains,
+    wuPerKm,
+  ]);
 
   useFrame((rootState, rawDelta) => {
     const dtSec = clampFrameDelta(rawDelta);
@@ -4054,7 +4357,15 @@ export function TrainFleet({
     const headlightMesh = headlightMeshRef.current;
     const emuHeadlightMesh = emuHeadlightMeshRef.current;
 
+    const activeReversingConnectors = reversingConnectorsRef.current;
+    const activeMidTerminusBounds = midTerminusBoundsRef.current;
+    const safeWuPerKmFrame = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
+    const bodyBufferClearanceKm =
+      (Math.max(COACH_SCENE_HALF_LEN, LOCOMOTIVE_SCENE_HALF_LEN) + 0.08) / safeWuPerKmFrame;
+
     let curUnitKm = 0;
+    let trainMinClampKm = 0;
+    let trainMaxClampKm = corridor.totalDistanceKm;
     let prevGangwaySlot: number | null = null;
     let prevLocoCouplerSlot: number | null = null;
 
@@ -4089,15 +4400,17 @@ export function TrainFleet({
               corridor.totalDistanceKm
             );
         smoothKmMap[train.trainNumber] = smoothRawKm;
-        const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
         const leadSpacingKm =
-          computeCoupledWorldSpacing(spec.carSpacingKm, safeWuPerKm, false) / safeWuPerKm;
+          computeCoupledWorldSpacing(spec.carSpacingKm, safeWuPerKmFrame, false) /
+          safeWuPerKmFrame;
         curUnitKm = mapConsistLeadKm(
           smoothRawKm,
           activeUnits,
           leadSpacingKm,
           train.direction,
-          corridor.totalDistanceKm
+          corridor.totalDistanceKm,
+          safeWuPerKmFrame,
+          activeMidTerminusBounds
         );
         if (throatHold?.maxLeadKm !== undefined) {
           curUnitKm = Math.min(curUnitKm, throatHold.maxLeadKm);
@@ -4105,15 +4418,28 @@ export function TrainFleet({
         if (throatHold?.minLeadKm !== undefined) {
           curUnitKm = Math.max(curUnitKm, throatHold.minLeadKm);
         }
+
+        trainMinClampKm = Math.min(corridor.totalDistanceKm * 0.5, bodyBufferClearanceKm);
+        trainMaxClampKm = Math.max(
+          corridor.totalDistanceKm * 0.5,
+          corridor.totalDistanceKm - bodyBufferClearanceKm
+        );
+        for (let bIdx = 0; bIdx < activeMidTerminusBounds.length; bIdx++) {
+          const b = activeMidTerminusBounds[bIdx]!;
+          if (b.terminusEnd === 'START' && curUnitKm >= b.deadEndKm) {
+            trainMinClampKm = Math.max(trainMinClampKm, b.deadEndKm + bodyBufferClearanceKm);
+          } else if (b.terminusEnd === 'END' && curUnitKm <= b.deadEndKm) {
+            trainMaxClampKm = Math.min(trainMaxClampKm, b.deadEndKm - bodyBufferClearanceKm);
+          }
+        }
       } else {
-        const safeWuPerKm = Number.isFinite(wuPerKm) && wuPerKm > 0 ? wuPerKm : 3.5;
         const isLocoToCoachGap = slot.unitIdx === 1 && !spec.isEmu;
         const worldCarSpacing = computeCoupledWorldSpacing(
           slot.carSpacingKm,
-          safeWuPerKm,
+          safeWuPerKmFrame,
           isLocoToCoachGap
         );
-        const spacingKm = worldCarSpacing / safeWuPerKm;
+        const spacingKm = worldCarSpacing / safeWuPerKmFrame;
         curUnitKm = advanceCoupledUnitKm(
           curve,
           train,
@@ -4123,7 +4449,10 @@ export function TrainFleet({
           spacingKm,
           worldCarSpacing,
           corridor.totalDistanceKm,
-          trainPlatformOverrides
+          trainPlatformOverrides,
+          activeReversingConnectors,
+          trainMinClampKm,
+          trainMaxClampKm
         );
       }
 
@@ -4137,7 +4466,8 @@ export function TrainFleet({
         _tan,
         _lat,
         slot.locoSlot !== null ? LOCO_BOGIE_HALF_SPAN_KM : BOGIE_HALF_SPAN_KM,
-        trainPlatformOverrides
+        trainPlatformOverrides,
+        activeReversingConnectors
       );
 
       if (slot.unitIdx === 0) {

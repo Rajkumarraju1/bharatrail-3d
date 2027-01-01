@@ -1,8 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  clearInFlightLiveTrainLookups,
+  formatTrainNotFoundMessage,
+  lookupLiveTrainByFiveDigitNumber,
+  resolveTrainTabFallbackMatches,
+} from '../components/TrainSearchBar';
 import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import hybMasRawDataset from '../../public/data/corridors/hyb-mas.json';
 import tbmSpeRawDataset from '../../public/data/corridors/tbm-spe.json';
 import gdrOglRawDataset from '../../public/data/corridors/gdr-ogl.json';
+import bzaGntNdkdRaw from '../../public/data/corridors/bza-gnt-ndkd.json';
 import tvcMasRawDataset from '../../public/data/corridors/tvc-mas.json';
 import tvcnQlnRawDataset from '../../public/data/corridors/tvcn-qln.json';
 import kyjQlnTvcRaw from '../../public/data/corridors/kyj-qln-tvc.json';
@@ -57,20 +64,25 @@ import {
 import {
   alignTrainModelToStitchedCorridor,
   buildRealTrainCorridorModel,
+  buildRealTrainFromLiveOverride,
   buildStitchedDatasetFromPlan,
   CITY_STATE_STATION_ALIASES,
+  extractStationMetaFromLiveOverride,
   formatClockTime,
   formatDurationMinutes,
   formatJourneyDateDisplay,
   formatRunningDaysBadge,
   getLegDepartureStatus,
   inferMidCorridorTerminusEnds,
+  isLiveTrainEndpointConsistentWithLocal,
+  mergeLiveMetadataIntoRealMatch,
   parseIsoDateToWeekday,
   parseOriginDestinationQuery,
   planCorridorChainForStops,
   RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS,
   resolveCorridorJunctionHandoff,
   resolveCorridorStationFocus,
+  resolveFleetTrainWithLiveOverlay,
   resolveStationQueryCodes,
   resolveStitchPlanForTrain,
   resolveTrainRunMetadata,
@@ -86,6 +98,8 @@ import {
   stitchTvcnQlnWithTvcMasDataset,
   TERMINUS_THROAT_HINTS,
 } from './trainSearch';
+import { resolveLiveFeedStatusForTrain } from './tripMetrics';
+import type { LiveCorridorFeedResult } from '../services/liveRailFeed';
 
 const dataset = rawDataset as CorridorDataset;
 
@@ -1550,11 +1564,942 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     expect(plan15905!.segmentSpecs.some((s) => s.corridorId === 'ADRA-ASN')).toBe(true);
 
     const plan13351 = planCorridorChainForStops(
-      ['DHN', 'BKSC', 'CRP', 'ROU', 'JSG', 'SBP', 'TIG', 'RGDA', 'VZM', 'VSKP', 'RJY', 'BZA', 'OGL', 'GDR', 'MAS', 'KPD', 'SA', 'TCR', 'ERS', 'ALLP'],
+      ['DHN', 'CRP', 'BKSC', 'ROU', 'JSG', 'SBP', 'TIG', 'RGDA', 'VZM', 'VSKP', 'RJY', 'BZA', 'OGL', 'GDR', 'MAS', 'KPD', 'SA', 'TCR', 'ERS', 'ALLP'],
       { trainNumber: '13351', baseCorridorId: 'MAS-GDR' }
     );
     expect(plan13351).not.toBeNull();
     expect(plan13351!.segmentSpecs.some((s) => s.corridorId === 'RGDA-VZM')).toBe(true);
     expect(plan13351!.terminusEndByCode.MAS).toBe('END');
+  });
+
+  it('falls back to CORRIDOR_TRAIN_INDEX when realTrains.json has no match (22646 -> #341 TVCN-QLN) and formats train-specific empty state for 17238/22826/18042', () => {
+    const sbcMas = rawDataset as CorridorDataset;
+    const tvcnQln = tvcnQlnRawDataset as CorridorDataset;
+
+    // 1) 22646 absent from realTrains.json -> falls back cleanly to #341 TVCN-QLN when viewing another corridor
+    const fallback22646 = resolveTrainTabFallbackMatches({
+      query: '22646',
+      isRealTimetableActive: true,
+      realDirectMatchCount: 0,
+      trains: sbcMas.trains,
+      corridorId: 'SBC-MAS',
+    });
+    expect(fallback22646.directMatches).toHaveLength(0);
+    expect(fallback22646.crossCorridorMatches).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          trainNumber: '22646',
+          corridorId: 'TVCN-QLN',
+        }),
+      ])
+    );
+
+    // When already on TVCN-QLN, 22646 appears once in directMatches without duplicating in crossCorridorMatches
+    const direct22646 = resolveTrainTabFallbackMatches({
+      query: '22646',
+      isRealTimetableActive: true,
+      realDirectMatchCount: 0,
+      trains: tvcnQln.trains,
+      corridorId: 'TVCN-QLN',
+    });
+    expect(direct22646.directMatches.map((t) => t.trainNumber)).toEqual(['22646']);
+    expect(direct22646.crossCorridorMatches).toHaveLength(0);
+
+    // 2) When realDirectTrainMatches already has results, corridor fallback returns empty to avoid duplicates
+    const suppressedWhenRealFound = resolveTrainTabFallbackMatches({
+      query: '12623',
+      isRealTimetableActive: true,
+      realDirectMatchCount: 1,
+      trains: (tvcMasRawDataset as CorridorDataset).trains,
+      corridorId: 'TVC-MAS',
+    });
+    expect(suppressedWhenRealFound.directMatches).toHaveLength(0);
+    expect(suppressedWhenRealFound.crossCorridorMatches).toHaveLength(0);
+
+    // 3) Missing trains (17238, 22826, 18042) produce empty fallback matches and train-specific empty-state text
+    for (const missingNum of ['17238', '22826', '18042']) {
+      const res = resolveTrainTabFallbackMatches({
+        query: missingNum,
+        isRealTimetableActive: true,
+        realDirectMatchCount: 0,
+        trains: sbcMas.trains,
+        corridorId: 'SBC-MAS',
+      });
+      expect(res.directMatches).toHaveLength(0);
+      expect(res.crossCorridorMatches).toHaveLength(0);
+      expect(formatTrainNotFoundMessage(missingNum)).toBe(
+        `Train "${missingNum}" isn't in the offline timetable yet.`
+      );
+    }
+  });
+
+  it('stitches 12603 (MAS -> HYB) and 12604 (HYB -> MAS) monotonically without U-turns, hub detours, or interleaved timelines', () => {
+    const train12603: RealTrain = {
+      number: '12603',
+      name: 'Chennai - Hyderabad Express',
+      type: 'SF',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      stops: [
+        ['MAS', null, '16:45', 0, 0],
+        ['SPE', '17:59', '18:00', 68, 0],
+        ['NYP', '18:24', '18:25', 91, 0],
+        ['GDR', '19:15', '19:18', 138, 0],
+        ['NLR', '19:44', '19:45', 164, 0],
+        ['BTTR', '20:14', '20:15', 192, 0],
+        ['KVZ', '20:29', '20:30', 205, 0],
+        ['SKM', '20:54', '20:55', 228, 0],
+        ['OGL', '21:26', '21:27', 258, 0],
+        ['CLX', '22:02', '22:03', 291, 0],
+        ['BPP', '22:14', '22:15', 302, 0],
+        ['NDO', '22:32', '22:33', 318, 0],
+        ['TEL', '23:20', '23:22', 362, 0],
+        ['GNT', '23:50', '00:10', 390, 0],
+        ['SAP', '00:50', '00:51', 445, 1],
+        ['PGRL', '01:16', '01:17', 468, 1],
+        ['NDKD', '01:40', '01:41', 490, 1],
+        ['VNUP', '01:57', '01:58', 506, 1],
+        ['MRGA', '02:20', '02:21', 527, 1],
+        ['NLDA', '02:50', '02:51', 555, 1],
+        ['SC', '05:15', '05:20', 688, 1],
+        ['HYB', '05:45', null, 715, 1],
+      ],
+    };
+    const train12604: RealTrain = {
+      number: '12604',
+      name: 'Hyderabad - Chennai Express',
+      type: 'SF',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      stops: [
+        ['HYB', null, '16:55', 0, 0],
+        ['SC', '17:15', '17:20', 18, 0],
+        ['NLDA', '18:59', '19:00', 114, 0],
+        ['MRGA', '19:30', '19:31', 142, 0],
+        ['NDKD', '20:10', '20:11', 179, 0],
+        ['PGRL', '20:35', '20:36', 202, 0],
+        ['SAP', '21:05', '21:06', 229, 0],
+        ['GNT', '22:00', '22:10', 280, 0],
+        ['TEL', '22:45', '22:47', 321, 0],
+        ['NDO', '23:12', '23:13', 346, 0],
+        ['BPP', '23:31', '23:32', 363, 0],
+        ['CLX', '23:44', '23:45', 375, 0],
+        ['OGL', '00:20', '00:22', 408, 1],
+        ['SKM', '00:50', '00:51', 436, 1],
+        ['KVZ', '01:15', '01:16', 459, 1],
+        ['BTTR', '01:30', '01:31', 473, 1],
+        ['NLR', '02:04', '02:05', 504, 1],
+        ['GDR', '03:00', '03:05', 555, 1],
+        ['NYP', '03:39', '03:40', 591, 1],
+        ['SPE', '04:04', '04:05', 614, 1],
+        ['MAS', '05:55', null, 715, 1],
+      ],
+    };
+
+    const expectedOrder = ['MAS', 'SPE', 'GDR', 'NLR', 'OGL', 'TEL', 'GNT', 'HYB'];
+
+    // 1) Auto-stitching 12603 and 12604 produces clean revisit-free chains (no Vikarabad / coastal U-turns)
+    const plan12603 = planCorridorChainForStops(train12603.stops, {
+      trainNumber: '12603',
+      baseCorridorId: 'HYB-MAS',
+    });
+    expect(plan12603).not.toBeNull();
+    expect(plan12603!.segmentSpecs[0]!.fromCode).toBe('MAS');
+    expect(plan12603!.segmentSpecs[plan12603!.segmentSpecs.length - 1]!.toCode).toBe('HYB');
+
+    const plan12604 = planCorridorChainForStops(train12604.stops, {
+      trainNumber: '12604',
+      baseCorridorId: 'HYB-MAS',
+    });
+    expect(plan12604).not.toBeNull();
+    expect(plan12604!.segmentSpecs[0]!.fromCode).toBe('HYB');
+    expect(plan12604!.segmentSpecs[plan12604!.segmentSpecs.length - 1]!.toCode).toBe('MAS');
+    // Must not take the 144 km HYB -> VKB -> SC hub-bridge detour
+    expect(plan12604!.segmentSpecs.some((s) => s.toCode === 'VKB' || s.fromCode === 'VKB')).toBe(
+      false
+    );
+
+    const ds12603Map: Record<string, CorridorDataset> = {
+      'MAS-GDR': masGdrRaw as CorridorDataset,
+      'GDR-OGL': gdrOglRawDataset as CorridorDataset,
+      'OGL-BZA': oglBzaRaw as CorridorDataset,
+      'HYB-MAS': hybMasRawDataset as CorridorDataset,
+      'BZA-GNT-NDKD': bzaGntNdkdRaw as CorridorDataset,
+    };
+    const match12603 = searchRealTimetableRoutes([train12603], 'MAS', 'HYB').directMatches[0]!;
+    expect(match12603).toBeDefined();
+    const stitched12603 = buildStitchedDatasetFromPlan({
+      plan: plan12603!,
+      datasetsById: ds12603Map,
+      baseDataset: ds12603Map['HYB-MAS'],
+      overlayMatch: match12603,
+    });
+    expect(stitched12603).not.toBeNull();
+    expect(stitched12603!.stations[0]!.code).toBe('MAS');
+    expect(stitched12603!.stations[stitched12603!.stations.length - 1]!.code).toBe('HYB');
+    // Zero duplicate station codes and strictly increasing station distances
+    const uniqueStitchedCodes = new Set(stitched12603!.stations.map((s) => s.code));
+    expect(uniqueStitchedCodes.size).toBe(stitched12603!.stations.length);
+    for (let i = 1; i < stitched12603!.stations.length; i++) {
+      expect(stitched12603!.stations[i]!.distanceKm).toBeGreaterThan(
+        stitched12603!.stations[i - 1]!.distanceKm
+      );
+    }
+
+    // Aligned train model & JourneyTimeline stay strictly ordered MAS -> SPE -> GDR -> NLR -> OGL -> TEL -> GNT -> HYB
+    const aligned12603 = stitched12603!.trains.find((t) => t.trainNumber === '12603')!;
+    expect(aligned12603).toBeDefined();
+    for (let i = 1; i < aligned12603.stops.length; i++) {
+      expect(aligned12603.stops[i]!.distanceKm).toBeGreaterThanOrEqual(
+        aligned12603.stops[i - 1]!.distanceKm
+      );
+    }
+    const timelineStations = buildJourneyTimelineStations(
+      aligned12603,
+      stitched12603!.stations,
+      true
+    );
+    const timeline = computeCorridorJourneyTimeline(
+      aligned12603,
+      timelineStations,
+      150,
+      0,
+      20 * 60
+    );
+    const timelineCodes = timeline.map((row) => row.stationCode);
+    const tlIndices = expectedOrder.map((code) => timelineCodes.indexOf(code));
+    for (let i = 0; i < tlIndices.length; i++) {
+      expect(tlIndices[i], `Missing ${expectedOrder[i]} in 12603 timeline`).toBeGreaterThanOrEqual(
+        0
+      );
+      if (i > 0) {
+        expect(tlIndices[i]!).toBeGreaterThan(tlIndices[i - 1]!);
+      }
+    }
+  });
+
+  it('rejects DP U-turn chains, hub-bridge backtracking loops, revisiting stitch specs, and non-monotonic anchor jumps', () => {
+    // 1) Corrupted 12603-style anchor order (GNT ahead of SPE -> GDR -> NLR -> OGL -> TEL -> HYB) must NEVER produce the coastal U-turn loop
+    const corruptedPlan = planCorridorChainForStops(
+      ['GNT', 'SPE', 'NYP', 'GDR', 'NLR', 'BTTR', 'KVZ', 'SKM', 'OGL', 'CLX', 'BPP', 'NDO', 'TEL', 'NDKD', 'MRGA', 'NLDA', 'HYB'],
+      { trainNumber: '12603', baseCorridorId: 'HYB-MAS' }
+    );
+    if (corruptedPlan) {
+      // Must not backtrack south to SPE and U-turn back north through GDR/NLR/OGL/TEL
+      expect(
+        corruptedPlan.segmentSpecs.some((s) =>
+          ['SPE', 'GDR', 'NLR', 'OGL', 'TEL'].includes(s.fromCode) ||
+          ['SPE', 'GDR', 'NLR', 'OGL', 'TEL'].includes(s.toCode)
+        )
+      ).toBe(false);
+    }
+
+    // Pure backtracking coastal U-turn with no direct shortcut (GNT -> SPE -> GDR -> NLR -> OGL -> TEL) returns null
+    const pureUturnPlan = planCorridorChainForStops(
+      ['GNT', 'SPE', 'NYP', 'GDR', 'NLR', 'BTTR', 'KVZ', 'SKM', 'OGL', 'CLX', 'BPP', 'NDO', 'TEL'],
+      { trainNumber: '12603', baseCorridorId: 'HYB-MAS' }
+    );
+    expect(pureUturnPlan).toBeNull();
+
+    // 2) Hub-bridge backtracking via phantom stub-end terminus (e.g., 11058 ending at DR via TNA -> phantom CSMT -> DR) must be rejected
+    const phantomCsmtBridgePlan = planCorridorChainForStops(
+      [
+        ['BSL', null, '18:00', 0, 0],
+        ['KYN', '22:00', '22:05', 390, 0],
+        ['TNA', '22:25', '22:27', 410, 0],
+        ['DR', '22:55', null, 434, 0],
+      ],
+      { trainNumber: '11058' }
+    );
+    expect(phantomCsmtBridgePlan).toBeNull();
+
+    // 3) stitchOrderedCorridorChain directly rejects segment specs that fold back onto already-visited stations
+    const foldedChain = stitchOrderedCorridorChain({
+      corridorId: 'HYB-MAS',
+      corridorName: 'Folded Coastal U-turn',
+      zones: ['SCR', 'SR'],
+      segmentSpecs: [
+        { corridorId: 'HYB-MAS', fromCode: 'GNT', toCode: 'SPE' },
+        { corridorId: 'MAS-GDR', fromCode: 'SPE', toCode: 'GDR' },
+        { corridorId: 'GDR-OGL', fromCode: 'GDR', toCode: 'OGL' },
+      ],
+      datasetsById: {
+        'HYB-MAS': hybMasRawDataset as CorridorDataset,
+        'MAS-GDR': masGdrRaw as CorridorDataset,
+        'GDR-OGL': gdrOglRawDataset as CorridorDataset,
+      },
+    });
+    expect(foldedChain).toBeNull();
+
+    // 4) alignTrainModelToStitchedCorridor ignores a backwards out-of-order anchor instead of interleaving distances
+    const ds12603Map: Record<string, CorridorDataset> = {
+      'MAS-GDR': masGdrRaw as CorridorDataset,
+      'GDR-OGL': gdrOglRawDataset as CorridorDataset,
+      'OGL-BZA': oglBzaRaw as CorridorDataset,
+      'HYB-MAS': hybMasRawDataset as CorridorDataset,
+      'BZA-GNT-NDKD': bzaGntNdkdRaw as CorridorDataset,
+    };
+    const cleanStitched = stitchOrderedCorridorChain({
+      corridorId: 'HYB-MAS',
+      corridorName: 'MAS - HYB Clean',
+      zones: ['SR', 'SCR'],
+      segmentSpecs: [
+        { corridorId: 'MAS-GDR', fromCode: 'MAS', toCode: 'GDR' },
+        { corridorId: 'GDR-OGL', fromCode: 'GDR', toCode: 'OGL' },
+        { corridorId: 'OGL-BZA', fromCode: 'OGL', toCode: 'TEL' },
+        { corridorId: 'HYB-MAS', fromCode: 'TEL', toCode: 'GNT' },
+        { corridorId: 'BZA-GNT-NDKD', fromCode: 'GNT', toCode: 'NDKD' },
+        { corridorId: 'HYB-MAS', fromCode: 'NDKD', toCode: 'HYB' },
+      ],
+      datasetsById: ds12603Map,
+    })!;
+    expect(cleanStitched).not.toBeNull();
+
+    const trainWithOutlier = {
+      trainNumber: '99603',
+      name: 'Synthetic Outlier Express',
+      category: 'Mail/Express' as const,
+      direction: 'DOWN' as const,
+      stops: [
+        { stationCode: 'MAS', distanceKm: 0, arr: null, dep: '16:45', haltMins: 0 },
+        { stationCode: 'SPE', distanceKm: 68, arr: '17:59', dep: '18:00', haltMins: 1 },
+        { stationCode: 'GDR', distanceKm: 138, arr: '19:15', dep: '19:18', haltMins: 3 },
+        // Deliberately inject a backwards mid-route anchor (SPE at 86 km) after GDR (136 km)
+        { stationCode: 'SPE', distanceKm: 200, arr: '20:00', dep: '20:01', haltMins: 1 },
+        { stationCode: 'OGL', distanceKm: 258, arr: '21:26', dep: '21:27', haltMins: 1 },
+        { stationCode: 'GNT', distanceKm: 390, arr: '23:50', dep: '00:10', haltMins: 20 },
+        { stationCode: 'HYB', distanceKm: 715, arr: '05:45', dep: null, haltMins: 0 },
+      ],
+    };
+    const alignedOutlier = alignTrainModelToStitchedCorridor(
+      trainWithOutlier,
+      cleanStitched.stations
+    );
+    // Distance must remain strictly non-decreasing across every stop (no backward jump from GDR@136 to SPE@86)
+    for (let i = 1; i < alignedOutlier.stops.length; i++) {
+      expect(alignedOutlier.stops[i]!.distanceKm).toBeGreaterThanOrEqual(
+        alignedOutlier.stops[i - 1]!.distanceKm
+      );
+    }
+  });
+
+  it('overrides 12603 static metadata to live Charlapalli SF Express (MAS -> CHZ) and falls back cleanly when live stops are partial/offline', () => {
+    const static12603: RealTrain = {
+      number: '12603',
+      name: 'Chennai - Hyderabad Express',
+      type: 'SF',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      stops: [
+        ['MAS', null, '16:45', 0, 0],
+        ['SPE', '17:59', '18:00', 68, 0],
+        ['GDR', '19:15', '19:18', 138, 0],
+        ['NLR', '19:44', '19:45', 164, 0],
+        ['OGL', '21:26', '21:27', 258, 0],
+        ['TEL', '23:20', '23:22', 362, 0],
+        ['GNT', '23:50', '00:10', 390, 0],
+        ['NDKD', '01:40', '01:41', 490, 1],
+        ['NLDA', '02:50', '02:51', 555, 1],
+        ['HYB', '05:45', null, 715, 1],
+      ],
+    };
+    const staticMatch = searchRealTrainsByQuery([static12603], '12603', {
+      activeCorridorId: 'HYB-MAS',
+    })[0]!;
+    expect(staticMatch.name).toBe('Chennai - Hyderabad Express');
+    expect(staticMatch.toCode).toBe('HYB');
+
+    const liveFeed12603: LiveCorridorFeedResult = {
+      source: 'LIVE CACHE',
+      provider: 'RAILRADAR',
+      syncedAtIso: '2027-01-01T23:00:00+05:30',
+      cacheExpiresAtMs: Date.now() + 60_000,
+      fromCache: false,
+      trainOverrides: {
+        '12603': {
+          trainNumber: '12603',
+          trainName: 'Charlapalli SF Express',
+          trainType: 'Superfast Express',
+          sourceCode: 'MAS',
+          sourceName: 'MGR Chennai Central',
+          destinationCode: 'CHZ',
+          destinationName: 'Charlapalli',
+          runningDays: [0, 1, 2, 3, 4, 5, 6],
+          totalDistanceKm: 694.7,
+          delayMins: 29,
+          currentStationCode: 'GNT',
+          stops: [
+            { stationCode: 'MAS', stationName: 'MGR Chennai Central', scheduledDep: '16:45', distanceKm: 0, dayOffset: 0, platform: '3', lat: 13.083847, lng: 80.275512 },
+            { stationCode: 'SPE', stationName: 'Sullurupeta', scheduledArr: '17:59', scheduledDep: '18:00', distanceKm: 83.2, dayOffset: 0 },
+            { stationCode: 'GDR', stationName: 'Gudur Junction', scheduledArr: '19:15', scheduledDep: '19:18', distanceKm: 137.4, dayOffset: 0 },
+            { stationCode: 'NLR', stationName: 'Nellore', scheduledArr: '19:44', scheduledDep: '19:45', distanceKm: 175.8, dayOffset: 0 },
+            { stationCode: 'OGL', stationName: 'Ongole', scheduledArr: '21:26', scheduledDep: '21:27', distanceKm: 292.0, dayOffset: 0 },
+            { stationCode: 'TEL', stationName: 'Tenali Junction', scheduledArr: '23:20', scheduledDep: '23:22', distanceKm: 396.3, dayOffset: 0 },
+            { stationCode: 'GNT', stationName: 'Guntur Junction', scheduledArr: '23:50', scheduledDep: '00:10', distanceKm: 421.8, dayOffset: 0, platform: '1' },
+            { stationCode: 'NDKD', stationName: 'Nadikude Junction', scheduledArr: '01:40', scheduledDep: '01:41', distanceKm: 517.2, dayOffset: 1 },
+            { stationCode: 'NLDA', stationName: 'Nalgonda', scheduledArr: '02:50', scheduledDep: '02:51', distanceKm: 583.5, dayOffset: 1 },
+            { stationCode: 'CHZ', stationName: 'Charlapalli', scheduledArr: '05:05', distanceKm: 694.7, dayOffset: 1, platform: '1', lat: 17.4577, lng: 78.6062 },
+          ],
+        },
+      },
+    };
+
+    const resolvedLive = resolveLiveFeedStatusForTrain({
+      trainNumber: '12603',
+      liveFeedStatus: liveFeed12603,
+    })!;
+    expect(resolvedLive).not.toBeNull();
+    expect(resolvedLive.trainName).toBe('Charlapalli SF Express');
+    expect(resolvedLive.destinationCode).toBe('CHZ');
+    expect(resolvedLive.destinationName).toBe('Charlapalli');
+    expect(resolvedLive.runningDays).toEqual([0, 1, 2, 3, 4, 5, 6]);
+
+    // buildRealTrainFromLiveOverride validates monotonic km & dayOffset
+    const liveRealTrain = buildRealTrainFromLiveOverride(resolvedLive)!;
+    expect(liveRealTrain).not.toBeNull();
+    expect(liveRealTrain.name).toBe('Charlapalli SF Express');
+    expect(liveRealTrain.stops[0]![0]).toBe('MAS');
+    expect(liveRealTrain.stops[liveRealTrain.stops.length - 1]).toEqual([
+      'CHZ',
+      '05:05',
+      null,
+      694.7,
+      1,
+    ]);
+
+    const liveStations = extractStationMetaFromLiveOverride(resolvedLive);
+    expect(liveStations['CHZ']).toMatchObject({
+      code: 'CHZ',
+      name: 'Charlapalli',
+      lat: 17.4577,
+      lng: 78.6062,
+    });
+
+    // mergeLiveMetadataIntoRealMatch & buildRealTrainCorridorModel override name & destination to CHZ
+    const mergedMatch = mergeLiveMetadataIntoRealMatch(staticMatch, resolvedLive, liveStations);
+    expect(mergedMatch.name).toBe('Charlapalli SF Express');
+    expect(mergedMatch.fromCode).toBe('MAS');
+    expect(mergedMatch.toCode).toBe('CHZ');
+    expect(mergedMatch.toName).toBe('Charlapalli');
+    expect(mergedMatch.distanceKm).toBe(695);
+    expect(mergedMatch.isLiveTimetable).toBe(true);
+
+    const liveCorridorModel = buildRealTrainCorridorModel(mergedMatch, 704, resolvedLive);
+    expect(liveCorridorModel.name).toBe('Charlapalli SF Express');
+    expect(liveCorridorModel.stops[0]!.stationCode).toBe('MAS');
+    expect(liveCorridorModel.stops[liveCorridorModel.stops.length - 1]!.stationCode).toBe('CHZ');
+    expect(liveCorridorModel.stops[liveCorridorModel.stops.length - 1]!.platform).toBe(1);
+
+    // Partial live payload (< 2 timed halts or no positive distance span) falls back cleanly to static realTrains stops
+    expect(
+      buildRealTrainFromLiveOverride({
+        trainNumber: '12603',
+        stops: [{ stationCode: 'GNT', delayMinutes: 29 }],
+      })
+    ).toBeNull();
+    const fallbackModel = buildRealTrainCorridorModel(staticMatch, 704, {
+      ...resolvedLive,
+      stops: [{ stationCode: 'GNT', delayMinutes: 29 }],
+      totalDistanceKm: undefined,
+    });
+    expect(fallbackModel.name).toBe('Charlapalli SF Express');
+    expect(fallbackModel.stops[fallbackModel.stops.length - 1]!.stationCode).toBe('HYB');
+  });
+
+  it('fetches live timetables for missing 5-digit trains (17238, 22826, 18042) with deduplication and falls back cleanly on miss', async () => {
+    clearInFlightLiveTrainLookups();
+
+    const mockFeedsByTrain: Record<string, LiveCorridorFeedResult> = {
+      '17238': {
+        source: 'LIVE CACHE',
+        provider: 'RAILRADAR',
+        syncedAtIso: '2027-01-01T23:00:00+05:30',
+        cacheExpiresAtMs: Date.now() + 60_000,
+        fromCache: false,
+        trainOverrides: {
+          '17238': {
+            trainNumber: '17238',
+            trainName: 'Bitragunta MEMU Express',
+            trainType: 'MEMU',
+            sourceCode: 'MASS',
+            sourceName: 'Chennai Central Suburban',
+            destinationCode: 'BTTR',
+            destinationName: 'Bitragunta',
+            runningDays: [1, 2, 3, 4, 5],
+            totalDistanceKm: 210.6,
+            stops: [
+              { stationCode: 'MASS', stationName: 'Chennai Central Suburban', scheduledDep: '16:30', distanceKm: 0, dayOffset: 0 },
+              { stationCode: 'GPD', stationName: 'Gummidipundi', scheduledArr: '17:28', scheduledDep: '17:30', distanceKm: 47.4, dayOffset: 0 },
+              { stationCode: 'SPE', stationName: 'Sullurupeta', scheduledArr: '18:09', scheduledDep: '18:10', distanceKm: 83.2, dayOffset: 0 },
+              { stationCode: 'GDR', stationName: 'Gudur Junction', scheduledArr: '19:18', scheduledDep: '19:20', distanceKm: 137.4, dayOffset: 0 },
+              { stationCode: 'NLR', stationName: 'Nellore', scheduledArr: '19:59', scheduledDep: '20:00', distanceKm: 175.8, dayOffset: 0 },
+              { stationCode: 'BTTR', stationName: 'Bitragunta', scheduledArr: '20:55', distanceKm: 210.6, dayOffset: 0 },
+            ],
+          },
+        },
+      },
+      '22826': {
+        source: 'LIVE CACHE',
+        provider: 'RAILRADAR',
+        syncedAtIso: '2027-01-01T23:00:00+05:30',
+        cacheExpiresAtMs: Date.now() + 60_000,
+        fromCache: false,
+        trainOverrides: {
+          '22826': {
+            trainNumber: '22826',
+            trainName: 'Shalimar Weekly SF Express',
+            trainType: 'Superfast Express',
+            sourceCode: 'MAS',
+            sourceName: 'MGR Chennai Central',
+            destinationCode: 'SHM',
+            destinationName: 'Shalimar',
+            runningDays: [3],
+            totalDistanceKm: 1660.4,
+            stops: [
+              { stationCode: 'MAS', stationName: 'MGR Chennai Central', scheduledDep: '19:50', distanceKm: 0, dayOffset: 0 },
+              { stationCode: 'GDR', stationName: 'Gudur Junction', scheduledArr: '21:58', scheduledDep: '22:00', distanceKm: 137.4, dayOffset: 0 },
+              { stationCode: 'BZA', stationName: 'Vijayawada Junction', scheduledArr: '02:00', scheduledDep: '02:10', distanceKm: 430.5, dayOffset: 1 },
+              { stationCode: 'VSKP', stationName: 'Visakhapatnam', scheduledArr: '07:50', scheduledDep: '08:10', distanceKm: 780.4, dayOffset: 1 },
+              { stationCode: 'BBS', stationName: 'Bhubaneswar', scheduledArr: '14:40', scheduledDep: '14:45', distanceKm: 1223.2, dayOffset: 1 },
+              { stationCode: 'SHM', stationName: 'Shalimar', scheduledArr: '00:05', distanceKm: 1660.4, dayOffset: 2 },
+            ],
+          },
+        },
+      },
+      '18042': {
+        source: 'LIVE CACHE',
+        provider: 'RAILRADAR',
+        syncedAtIso: '2027-01-01T23:00:00+05:30',
+        cacheExpiresAtMs: Date.now() + 60_000,
+        fromCache: false,
+        trainOverrides: {
+          '18042': {
+            trainNumber: '18042',
+            trainName: 'Shalimar Express',
+            trainType: 'Mail/Express',
+            sourceCode: 'MAS',
+            sourceName: 'MGR Chennai Central',
+            destinationCode: 'SHM',
+            destinationName: 'Shalimar',
+            runningDays: [2],
+            totalDistanceKm: 1645.2,
+            stops: [
+              { stationCode: 'MAS', stationName: 'MGR Chennai Central', scheduledDep: '18:45', distanceKm: 0, dayOffset: 0 },
+              { stationCode: 'GDR', stationName: 'Gudur Junction', scheduledArr: '21:18', scheduledDep: '21:20', distanceKm: 137.4, dayOffset: 0 },
+              { stationCode: 'BZA', stationName: 'Vijayawada Junction', scheduledArr: '02:20', scheduledDep: '02:30', distanceKm: 430.5, dayOffset: 1 },
+              { stationCode: 'BBS', stationName: 'Bhubaneswar', scheduledArr: '17:00', scheduledDep: '17:05', distanceKm: 1210.0, dayOffset: 1 },
+              { stationCode: 'SHM', stationName: 'Shalimar', scheduledArr: '04:00', distanceKm: 1645.2, dayOffset: 2 },
+            ],
+          },
+        },
+      },
+    };
+
+    const syncSpy = vi.fn(async ({ trainNumber }: { trainNumber: string }) => {
+      await Promise.resolve();
+      return (
+        mockFeedsByTrain[trainNumber] ?? {
+          source: 'SIMULATION' as const,
+          provider: null,
+          syncedAtIso: null,
+          cacheExpiresAtMs: null,
+          fromCache: false,
+          reason: 'NO_MATCHING_DATA' as const,
+          trainOverrides: {},
+        }
+      );
+    });
+
+    // Deduplication check: two concurrent lookups for 17238 fire only ONE sync call
+    const [m17238a, m17238b] = await Promise.all([
+      lookupLiveTrainByFiveDigitNumber({
+        trainNumber: '17238',
+        corridorId: 'SBC-MAS',
+        syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+        hasProvidersFn: () => true,
+      }),
+      lookupLiveTrainByFiveDigitNumber({
+        trainNumber: '17238',
+        corridorId: 'SBC-MAS',
+        syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+        hasProvidersFn: () => true,
+      }),
+    ]);
+    expect(syncSpy).toHaveBeenCalledTimes(1);
+    expect(m17238a).toHaveLength(1);
+    expect(m17238b).toHaveLength(1);
+    expect(m17238a[0]).toMatchObject({
+      trainNumber: '17238',
+      name: 'Bitragunta MEMU Express',
+      fromCode: 'MASS',
+      toCode: 'BTTR',
+      runningDays: [1, 2, 3, 4, 5],
+      isLiveTimetable: true,
+    });
+
+    const m22826 = await lookupLiveTrainByFiveDigitNumber({
+      trainNumber: '22826',
+      corridorId: 'SBC-MAS',
+      syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+      hasProvidersFn: () => true,
+    });
+    expect(m22826).toHaveLength(1);
+    expect(m22826[0]).toMatchObject({
+      trainNumber: '22826',
+      name: 'Shalimar Weekly SF Express',
+      fromCode: 'MAS',
+      toCode: 'SHM',
+      runningDays: [3],
+      isLiveTimetable: true,
+    });
+
+    const m18042 = await lookupLiveTrainByFiveDigitNumber({
+      trainNumber: '18042',
+      corridorId: 'SBC-MAS',
+      syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+      hasProvidersFn: () => true,
+    });
+    expect(m18042).toHaveLength(1);
+    expect(m18042[0]).toMatchObject({
+      trainNumber: '18042',
+      name: 'Shalimar Express',
+      fromCode: 'MAS',
+      toCode: 'SHM',
+      runningDays: [2],
+      isLiveTimetable: true,
+    });
+
+    // Live miss or non-5-digit query or unconfigured providers returns [] cleanly
+    expect(
+      await lookupLiveTrainByFiveDigitNumber({
+        trainNumber: '99999',
+        corridorId: 'SBC-MAS',
+        syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+        hasProvidersFn: () => true,
+      })
+    ).toEqual([]);
+    expect(
+      await lookupLiveTrainByFiveDigitNumber({
+        trainNumber: 'Charminar',
+        corridorId: 'SBC-MAS',
+        syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+        hasProvidersFn: () => true,
+      })
+    ).toEqual([]);
+    expect(
+      await lookupLiveTrainByFiveDigitNumber({
+        trainNumber: '17238',
+        corridorId: 'SBC-MAS',
+        syncTrainFn: syncSpy as unknown as Parameters<typeof lookupLiveTrainByFiveDigitNumber>[0]['syncTrainFn'],
+        hasProvidersFn: () => false,
+      })
+    ).toEqual([]);
+  });
+
+  it('aliases suburban/terminal stop codes (MASS -> MAS) for corridor distance anchoring while keeping MASS as the displayed station code', () => {
+    const live17238: RealTrain = {
+      number: '17238',
+      name: 'Bitragunta MEMU Express',
+      type: 'MEMU',
+      runningDays: [1, 2, 3, 4, 5],
+      stops: [
+        ['MASS', null, '16:30', 0, 0],
+        ['WCN', '16:49', '16:50', 11.6, 0],
+        ['PON', '17:13', '17:15', 34.9, 0],
+        ['GPD', '17:33', '17:35', 47.5, 0],
+        ['SPE', '18:13', '18:15', 82.7, 0],
+        ['NYP', '18:38', '18:40', 109.9, 0],
+        ['GDR', '19:08', '19:10', 137.8, 0],
+        ['VKT', '19:29', '19:30', 159.8, 0],
+        ['NLR', '19:44', '19:45', 176.2, 0],
+        ['BTTR', '20:55', null, 210.6, 0],
+      ],
+    };
+
+    // 1) planCorridorChainForStops anchors MASS -> MAS so the stitched corridor starts at MAS (0 km), not PON
+    const plan17238 = planCorridorChainForStops(live17238.stops, {
+      trainNumber: '17238',
+      baseCorridorId: 'MAS-GDR',
+    });
+    expect(plan17238).not.toBeNull();
+    expect(plan17238!.segmentSpecs[0]).toEqual({
+      corridorId: 'MAS-GDR',
+      fromCode: 'MAS',
+      toCode: 'GDR',
+    });
+
+    const masGdr = masGdrRaw as CorridorDataset;
+    const gdrOgl = gdrOglRawDataset as CorridorDataset;
+    const match17238 = searchRealTrainsByQuery([live17238], '17238', {
+      activeCorridorId: 'MAS-GDR',
+    })[0]!;
+    expect(match17238.fromCode).toBe('MASS');
+
+    // 2) Single-corridor alignment on MAS-GDR: MASS anchors to MAS (0 km), WCN interpolates strictly > 0 and < PON, PON at 41 km
+    const singleAligned = buildRealTrainCorridorModel(
+      match17238,
+      masGdr.corridor.totalDistanceKm,
+      null,
+      masGdr.stations
+    );
+    expect(singleAligned.stops[0]!.stationCode).toBe('MASS');
+    expect(singleAligned.stops[0]!.distanceKm).toBe(0);
+    const wcnSingle = singleAligned.stops.find((s) => s.stationCode === 'WCN')!;
+    const ponSingle = singleAligned.stops.find((s) => s.stationCode === 'PON')!;
+    expect(wcnSingle.distanceKm).toBeGreaterThan(0);
+    expect(wcnSingle.distanceKm).toBeLessThan(ponSingle.distanceKm);
+    expect(ponSingle.distanceKm).toBe(41);
+
+    // 3) Stitched MAS-GDR + GDR-OGL alignment preserves MASS code and strictly increasing distances across WCN, PON .. BTTR
+    const stitched17238 = buildStitchedDatasetFromPlan({
+      plan: plan17238!,
+      datasetsById: { 'MAS-GDR': masGdr, 'GDR-OGL': gdrOgl },
+      baseDataset: masGdr,
+      overlayMatch: match17238,
+    })!;
+    expect(stitched17238).not.toBeNull();
+    const alignedStitched = alignTrainModelToStitchedCorridor(
+      buildRealTrainCorridorModel(match17238, stitched17238.corridor.totalDistanceKm),
+      stitched17238.stations,
+      live17238.stops
+    );
+    expect(alignedStitched.stops[0]!.stationCode).toBe('MASS');
+    expect(alignedStitched.stops[0]!.distanceKm).toBe(0);
+    const wcnStitched = alignedStitched.stops.find((s) => s.stationCode === 'WCN')!;
+    const ponStitched = alignedStitched.stops.find((s) => s.stationCode === 'PON')!;
+    expect(wcnStitched.distanceKm).toBeGreaterThan(0);
+    expect(ponStitched.distanceKm).toBeGreaterThan(wcnStitched.distanceKm);
+    for (let i = 1; i < alignedStitched.stops.length; i++) {
+      expect(alignedStitched.stops[i]!.distanceKm).toBeGreaterThan(
+        alignedStitched.stops[i - 1]!.distanceKm
+      );
+    }
+
+    // Clicking MASS resolves directly to MAS on the 3D corridor while preserving requestedCode 'MASS'
+    expect(resolveCorridorStationFocus('MASS', masGdr.stations, singleAligned.stops)).toEqual({
+      focusStationCode: 'MAS',
+      outsideCorridorMap: false,
+      requestedCode: 'MASS',
+    });
+  });
+
+  it('guards against reassigned train numbers (16325/20976) without blocking legitimate terminal shifts (12603/14708)', () => {
+    // 1) Legitimate terminal shift & extension remain consistent
+    expect(
+      isLiveTrainEndpointConsistentWithLocal(
+        ['MAS', 'SPE', 'GDR', 'NLR', 'OGL', 'GNT', 'NLDA', 'HYB'],
+        {
+          trainNumber: '12603',
+          sourceCode: 'MAS',
+          destinationCode: 'CHZ',
+          stops: [
+            { stationCode: 'MAS' },
+            { stationCode: 'GDR' },
+            { stationCode: 'NLR' },
+            { stationCode: 'GNT' },
+            { stationCode: 'CHZ' },
+          ],
+        }
+      ).consistent
+    ).toBe(true);
+    expect(
+      isLiveTrainEndpointConsistentWithLocal(
+        ['BDTS', 'ST', 'BRC', 'ADI', 'ABR', 'JU', 'BKN'],
+        {
+          trainNumber: '14708',
+          sourceCode: 'DDR',
+          destinationCode: 'HMH',
+          stops: [
+            { stationCode: 'DDR' },
+            { stationCode: 'ST' },
+            { stationCode: 'BRC' },
+            { stationCode: 'ADI' },
+            { stationCode: 'ABR' },
+            { stationCode: 'JU' },
+            { stationCode: 'BKN' },
+            { stationCode: 'HMH' },
+          ],
+        }
+      ).consistent
+    ).toBe(true);
+
+    // 2) Reassigned number 16325 (static INDB->TVC Ahilyanagari vs live NIL->KTYM Kottayam Express)
+    const static16325: RealTrain = {
+      number: '16325',
+      name: 'Ahilyanagari Express',
+      type: 'Exp',
+      runningDays: [0],
+      stops: [
+        ['INDB', null, '16:40', 0, 0],
+        ['BPL', '21:30', '21:40', 260, 0],
+        ['NGP', '04:05', '04:15', 650, 1],
+        ['BZA', '15:10', '15:20', 1310, 1],
+        ['MAS', '22:30', '22:50', 1740, 1],
+        ['CBE', '06:30', '06:35', 2235, 2],
+        ['TCR', '09:10', '09:13', 2380, 2],
+        ['ERS', '10:55', '11:00', 2454, 2],
+        ['TVC', '15:00', null, 2675, 2],
+      ],
+    };
+    const static16325Match = searchRealTrainsByQuery([static16325], '16325', {
+      activeCorridorId: 'TCR-AWY-ERS',
+    })[0]!;
+
+    const reassignedLive16325 = {
+      trainNumber: '16325',
+      trainName: 'Kottayam Express',
+      trainType: 'Mail/Express',
+      sourceCode: 'NIL',
+      sourceName: 'Nilambur Road',
+      destinationCode: 'KTYM',
+      destinationName: 'Kottayam',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      totalDistanceKm: 235,
+      journeyDate: '2027-01-02',
+      delayMinutes: 0,
+      delayMins: 0,
+      fetchedAtIso: '2027-01-02T00:20:00+05:30',
+      status: 'live' as const,
+      source: 'live' as const,
+      stops: [
+        { stationCode: 'NIL', stationName: 'Nilambur Road', scheduledDep: '15:10', distanceKm: 0, dayOffset: 0 },
+        { stationCode: 'SRR', stationName: 'Shoranur Jn', scheduledArr: '16:50', scheduledDep: '16:55', distanceKm: 66, dayOffset: 0 },
+        { stationCode: 'TCR', stationName: 'Thrissur', scheduledArr: '17:35', scheduledDep: '17:38', distanceKm: 99, dayOffset: 0 },
+        { stationCode: 'AWY', stationName: 'Aluva', scheduledArr: '18:25', scheduledDep: '18:27', distanceKm: 154, dayOffset: 0 },
+        { stationCode: 'ERN', stationName: 'Ernakulam Town', scheduledArr: '18:55', scheduledDep: '19:00', distanceKm: 173, dayOffset: 0 },
+        { stationCode: 'KTYM', stationName: 'Kottayam', scheduledArr: '20:20', distanceKm: 235, dayOffset: 0 },
+      ],
+    };
+
+    expect(
+      isLiveTrainEndpointConsistentWithLocal(
+        static16325.stops.map((s) => s[0]),
+        reassignedLive16325
+      ).consistent
+    ).toBe(false);
+
+    // Full live stop list takes over reassigned 16325 cleanly (discarding stale INDB -> TVC stops)
+    const merged16325Full = mergeLiveMetadataIntoRealMatch(static16325Match, reassignedLive16325);
+    expect(merged16325Full.name).toBe('Kottayam Express');
+    expect(merged16325Full.liveEndpointMismatch).toBe(false);
+    expect(merged16325Full.fromCode).toBe('NIL');
+    expect(merged16325Full.toCode).toBe('KTYM');
+
+    const model16325Full = buildRealTrainCorridorModel(merged16325Full, 235, reassignedLive16325);
+    expect(model16325Full.name).toBe('Kottayam Express');
+    expect(model16325Full.stops[0]!.stationCode).toBe('NIL');
+    expect(model16325Full.stops[model16325Full.stops.length - 1]!.stationCode).toBe('KTYM');
+
+    // Partial live payload (missing full stop list) does NOT overwrite local name or INDB -> TVC stops
+    const partialLive16325 = {
+      ...reassignedLive16325,
+      stops: [],
+      totalDistanceKm: undefined,
+    };
+    const merged16325Partial = mergeLiveMetadataIntoRealMatch(static16325Match, partialLive16325);
+    expect(merged16325Partial.name).toBe('Ahilyanagari Express');
+    expect(merged16325Partial.liveEndpointMismatch).toBe(true);
+    expect(merged16325Partial.liveReassignedRoute).toBe('NIL → KTYM');
+    expect(merged16325Partial.liveMismatchWarning).toContain('16325');
+    expect(merged16325Partial.fromCode).toBe('INDB');
+    expect(merged16325Partial.toCode).toBe('TVC');
+
+    const model16325Partial = buildRealTrainCorridorModel(
+      merged16325Partial,
+      923,
+      partialLive16325
+    );
+    expect(model16325Partial.name).toBe('Ahilyanagari Express');
+    expect(model16325Partial.stops[0]!.stationCode).toBe('INDB');
+    expect(model16325Partial.stops[model16325Partial.stops.length - 1]!.stationCode).toBe('TVC');
+  });
+
+  it('replaces #341 local 2-station 20630 shuttle with full live Sabari SF Express (TVC -> SC incl. RU) when stops exist, and blocks partial live overlay when stops are missing', () => {
+    const tvcnQln = tvcnQlnRawDataset as CorridorDataset;
+    const local20630 = tvcnQln.trains.find((t) => t.trainNumber === '20630')!;
+    expect(local20630).toBeDefined();
+    expect(local20630.stops).toHaveLength(2);
+
+    const live20630Full = {
+      trainNumber: '20630',
+      trainName: 'Sabari Superfast Express',
+      trainType: 'Superfast Express',
+      sourceCode: 'TVC',
+      sourceName: 'Thiruvananthapuram Central',
+      destinationCode: 'SC',
+      destinationName: 'Secunderabad Jn',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      totalDistanceKm: 1560,
+      journeyDate: '2027-01-01',
+      delayMinutes: 35,
+      delayMins: 35,
+      currentStationCode: 'RU',
+      currentStationName: 'Renigunta Jn',
+      statusText: 'At RU · Delayed by 35 min',
+      fetchedAtIso: '2027-01-02T00:45:00+05:30',
+      status: 'live' as const,
+      source: 'live' as const,
+      stops: [
+        { stationCode: 'TVC', stationName: 'Thiruvananthapuram Central', scheduledDep: '06:45', distanceKm: 0, dayOffset: 0 },
+        { stationCode: 'QLN', stationName: 'Kollam Jn', scheduledArr: '07:45', scheduledDep: '07:48', distanceKm: 64, dayOffset: 0 },
+        { stationCode: 'KYJ', stationName: 'Kayamkulam Jn', scheduledArr: '08:23', scheduledDep: '08:25', distanceKm: 105, dayOffset: 0 },
+        { stationCode: 'ERS', stationName: 'Ernakulam Jn', scheduledArr: '10:40', scheduledDep: '10:45', distanceKm: 206, dayOffset: 0 },
+        { stationCode: 'TCR', stationName: 'Thrissur', scheduledArr: '12:07', scheduledDep: '12:10', distanceKm: 280, dayOffset: 0 },
+        { stationCode: 'PGT', stationName: 'Palakkad Jn', scheduledArr: '13:37', scheduledDep: '13:40', distanceKm: 357, dayOffset: 0 },
+        { stationCode: 'CBE', stationName: 'Coimbatore Jn', scheduledArr: '15:02', scheduledDep: '15:05', distanceKm: 412, dayOffset: 0 },
+        { stationCode: 'SA', stationName: 'Salem Jn', scheduledArr: '17:27', scheduledDep: '17:30', distanceKm: 576, dayOffset: 0 },
+        { stationCode: 'KPD', stationName: 'Katpadi Jn', scheduledArr: '20:45', scheduledDep: '20:50', distanceKm: 790, dayOffset: 0 },
+        { stationCode: 'TPTY', stationName: 'Tirupati', scheduledArr: '22:55', scheduledDep: '23:00', distanceKm: 894, dayOffset: 0 },
+        { stationCode: 'RU', stationName: 'Renigunta Jn', scheduledArr: '23:20', scheduledDep: '23:25', distanceKm: 904, dayOffset: 0 },
+        { stationCode: 'GDR', stationName: 'Gudur Jn', scheduledArr: '00:58', scheduledDep: '01:00', distanceKm: 988, dayOffset: 1 },
+        { stationCode: 'NLR', stationName: 'Nellore', scheduledArr: '01:29', scheduledDep: '01:30', distanceKm: 1026, dayOffset: 1 },
+        { stationCode: 'OGL', stationName: 'Ongole', scheduledArr: '03:09', scheduledDep: '03:10', distanceKm: 1143, dayOffset: 1 },
+        { stationCode: 'GNT', stationName: 'Guntur Jn', scheduledArr: '05:35', scheduledDep: '05:45', distanceKm: 1270, dayOffset: 1 },
+        { stationCode: 'NDKD', stationName: 'Nadikude Jn', scheduledArr: '07:15', scheduledDep: '07:16', distanceKm: 1365, dayOffset: 1 },
+        { stationCode: 'SC', stationName: 'Secunderabad Jn', scheduledArr: '11:30', distanceKm: 1560, dayOffset: 1 },
+      ],
+    };
+
+    // 1) With full live stop list: discards #341 2-station shuttle & Vande Bharat type, builds full TVC -> SC route including RU
+    const fullRes = resolveFleetTrainWithLiveOverlay(
+      local20630,
+      live20630Full,
+      tvcnQln.corridor.totalDistanceKm
+    );
+    expect(fullRes.replacedLocalStopsWithLive).toBe(true);
+    expect(fullRes.liveMismatchBlocked).toBe(false);
+    expect(fullRes.train.name).toBe('Sabari Superfast Express');
+    expect(fullRes.train.category).toBe('Mail/Express');
+    expect(fullRes.train.stops.length).toBe(live20630Full.stops.length);
+    expect(fullRes.train.stops[0]!.stationCode).toBe('TVC');
+    expect(fullRes.train.stops[fullRes.train.stops.length - 1]!.stationCode).toBe('SC');
+    expect(fullRes.train.stops.some((s) => s.stationCode === 'RU')).toBe(true);
+
+    // Corridor stitch resolves directly from full live stops (covering RU via RU-TPTY-KPD / GDR-RU)
+    const stitch20630 = resolveStitchPlanForTrain({
+      trainNumber: '20630',
+      baseCorridorId: fullRes.mappedLiveCorridor?.corridorId ?? 'TVC-MAS',
+      stops: fullRes.stitchStops,
+      fromSearchOverlay: true,
+    });
+    expect(stitch20630).not.toBeNull();
+    expect(
+      stitch20630!.segmentSpecs.some((s) => s.fromCode === 'RU' || s.toCode === 'RU')
+    ).toBe(true);
+
+    // 2) With partial live payload missing stops: does NOT overlay Sabari name/delay onto #341's 2-station list
+    const live20630Partial = {
+      ...live20630Full,
+      stops: [],
+      totalDistanceKm: undefined,
+    };
+    const partialRes = resolveFleetTrainWithLiveOverlay(
+      local20630,
+      live20630Partial,
+      tvcnQln.corridor.totalDistanceKm
+    );
+    expect(partialRes.replacedLocalStopsWithLive).toBe(false);
+    expect(partialRes.liveMismatchBlocked).toBe(true);
+    expect(partialRes.mismatchWarning).toContain('20630');
+    expect(partialRes.train.name).toBe(local20630.name);
+    expect(partialRes.train.category).toBe(local20630.category);
+    expect(partialRes.train.stops).toEqual(local20630.stops);
   });
 });

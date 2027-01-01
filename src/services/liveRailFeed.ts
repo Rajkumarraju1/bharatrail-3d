@@ -39,6 +39,10 @@ export interface LiveCorridorFeedResult {
   fromCache: boolean;
   reason?: LiveFeedFallbackReason;
   httpStatus?: number;
+  /** True when a train-scope live lookup returned 404 / NO_MATCHING_DATA across both /live and /trains/{num} */
+  notFoundInLiveFeed?: boolean;
+  /** Normalized train numbers confirmed missing in the live feed */
+  notFoundTrainNumbers?: readonly string[];
   attempts?: ProviderAttempt[];
   trainOverrides: Record<string, LiveTrainOverride>;
 }
@@ -219,8 +223,10 @@ export function clearLiveFeedCache(
 export function createSimulationFallbackResult(
   reason: LiveFeedFallbackReason,
   httpStatus?: number,
-  attempts?: ProviderAttempt[]
+  attempts?: ProviderAttempt[],
+  notFoundTrainNumber?: string
 ): LiveCorridorFeedResult {
+  const cleanMiss = notFoundTrainNumber?.trim();
   return {
     source: 'SIMULATION',
     provider: null,
@@ -229,6 +235,12 @@ export function createSimulationFallbackResult(
     fromCache: false,
     reason,
     ...(httpStatus !== undefined ? { httpStatus } : {}),
+    ...(cleanMiss
+      ? {
+          notFoundInLiveFeed: true,
+          notFoundTrainNumbers: [cleanMiss],
+        }
+      : {}),
     ...(attempts ? { attempts } : {}),
     trainOverrides: {},
   };
@@ -351,7 +363,8 @@ async function syncFeedQuery(
       return createSimulationFallbackResult(
         resolution.reason ?? 'NETWORK_ERROR',
         resolution.httpStatus,
-        resolution.attempts
+        resolution.attempts,
+        resolution.notFoundInLiveFeed && query.scope === 'train' ? query.trainNumber : undefined
       );
     }
 
@@ -396,6 +409,7 @@ async function syncFeedQuery(
       provider?: RailProviderId | null;
       reason?: LiveFeedFallbackReason;
       httpStatus?: number;
+      notFoundInLiveFeed?: boolean;
       attempts?: ProviderAttempt[];
       trainOverrides?: Record<string, LiveTrainOverride>;
       trains?: unknown;
@@ -406,7 +420,8 @@ async function syncFeedQuery(
       return createSimulationFallbackResult(
         body.reason ?? 'NETWORK_ERROR',
         body.httpStatus,
-        body.attempts
+        body.attempts,
+        body.notFoundInLiveFeed && query.scope === 'train' ? query.trainNumber : undefined
       );
     }
 
@@ -416,7 +431,12 @@ async function syncFeedQuery(
         : parseLiveFeedOverrides(body);
 
     if (!overrides || Object.keys(overrides).length === 0) {
-      return createSimulationFallbackResult('NO_MATCHING_DATA', response.status, body?.attempts);
+      return createSimulationFallbackResult(
+        'NO_MATCHING_DATA',
+        response.status,
+        body?.attempts,
+        query.scope === 'train' ? query.trainNumber : undefined
+      );
     }
 
     const activeProvider = body?.provider ?? null;

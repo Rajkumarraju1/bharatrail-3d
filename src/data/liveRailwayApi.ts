@@ -26,10 +26,20 @@ export interface LiveNormalizedStop {
   platform?: string;
   distanceKm?: number;
   dayOffset?: number;
+  lat?: number;
+  lng?: number;
 }
 
 export interface LiveTrainEnrichment {
   trainNumber: string;
+  trainName?: string;
+  trainType?: string;
+  sourceCode?: string;
+  sourceName?: string;
+  destinationCode?: string;
+  destinationName?: string;
+  runningDays?: readonly number[];
+  totalDistanceKm?: number;
   originCode?: string;
   stops: readonly LiveNormalizedStop[];
   journeyDate: string;
@@ -39,6 +49,9 @@ export interface LiveTrainEnrichment {
   currentStationCode?: string;
   currentStationName?: string;
   nextStationCode?: string;
+  distanceFromOriginKm?: number;
+  runStartDateIso?: string;
+  notStarted?: boolean;
   platform?: string;
   statusText?: string;
   /** Backwards-compatible alias of `statusText` */
@@ -49,6 +62,8 @@ export interface LiveTrainEnrichment {
   message?: string;
   source: 'live' | 'static';
   fromCache?: boolean;
+  /** True when live lookup returned 404 / NO_MATCHING_DATA across live and schedule endpoints */
+  notFoundInLiveFeed?: boolean;
 }
 
 export interface LiveTrainsBetweenResult {
@@ -62,6 +77,8 @@ export interface LiveTrainsBetweenResult {
   message?: string;
   source: 'live' | 'static';
   fromCache?: boolean;
+  /** True when live lookup returned 404 / NO_MATCHING_DATA across live and schedule endpoints */
+  notFoundInLiveFeed?: boolean;
 }
 
 export interface LiveRailwayStorageLike {
@@ -398,6 +415,50 @@ function toFiniteNumber(val: unknown): number | null {
   return null;
 }
 
+const LIVE_MONTH_INDEX: Readonly<Record<string, number>> = {
+  JAN: 1,
+  FEB: 2,
+  MAR: 3,
+  APR: 4,
+  MAY: 5,
+  JUN: 6,
+  JUL: 7,
+  AUG: 8,
+  SEP: 9,
+  OCT: 10,
+  NOV: 11,
+  DEC: 12,
+};
+
+function normalizeUpstreamDateIso(val: unknown): string | undefined {
+  if (typeof val !== 'string') return undefined;
+  const s = val.trim();
+  if (!s) return undefined;
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/.exec(s);
+  if (isoMatch) {
+    return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+  }
+  const dmyMatch = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(s);
+  if (dmyMatch) {
+    const dd = Number.parseInt(dmyMatch[1]!, 10);
+    const mm = Number.parseInt(dmyMatch[2]!, 10);
+    const yyyy = Number.parseInt(dmyMatch[3]!, 10);
+    if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+      return `${String(yyyy).padStart(4, '0')}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+    }
+  }
+  const namedMatch = /^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})$/.exec(s);
+  if (namedMatch) {
+    const dd = Number.parseInt(namedMatch[1]!, 10);
+    const mm = LIVE_MONTH_INDEX[namedMatch[2]!.slice(0, 3).toUpperCase()];
+    const yyyy = Number.parseInt(namedMatch[3]!, 10);
+    if (mm && dd >= 1 && dd <= 31) {
+      return `${String(yyyy).padStart(4, '0')}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+    }
+  }
+  return undefined;
+}
+
 function normalizeNullableClock(val: unknown): string | null | undefined {
   if (val === undefined) return undefined;
   if (val === null) return null;
@@ -420,8 +481,13 @@ function parseNormalizedStops(rawStops: unknown): LiveNormalizedStop[] {
   for (const raw of rawStops) {
     if (!raw || typeof raw !== 'object') continue;
     const row = raw as Record<string, unknown>;
+    if (row.isHalt === false) continue;
+    const stObj =
+      row.station && typeof row.station === 'object'
+        ? (row.station as Record<string, unknown>)
+        : null;
     const code = String(
-      row.stationCode ?? row.station_code ?? row.code ?? row.stnCode ?? ''
+      row.stationCode ?? row.station_code ?? row.code ?? row.stnCode ?? stObj?.code ?? ''
     )
       .trim()
       .toUpperCase();
@@ -433,25 +499,86 @@ function parseNormalizedStops(rawStops: unknown): LiveNormalizedStop[] {
         ? String(platformRaw).trim()
         : undefined;
 
+    const latVal = toFiniteNumber(row.lat ?? stObj?.lat);
+    const lngVal = toFiniteNumber(row.lng ?? stObj?.lng);
+    const rawDay = toFiniteNumber(row.dayOffset ?? row.arrivalDay ?? row.departureDay ?? row.day);
+    const dayOffset =
+      rawDay !== null
+        ? Math.max(0, Math.round(rawDay) - (row.dayOffset !== undefined ? 0 : 1))
+        : undefined;
+
     stops.push({
       stationCode: code,
       stationName:
-        typeof (row.stationName ?? row.station_name) === 'string'
-          ? String(row.stationName ?? row.station_name).trim()
+        typeof (row.stationName ?? row.station_name ?? stObj?.name) === 'string'
+          ? String(row.stationName ?? row.station_name ?? stObj?.name).trim()
           : undefined,
-      scheduledArr: normalizeNullableClock(row.scheduledArr ?? row.sta ?? row.arr),
-      scheduledDep: normalizeNullableClock(row.scheduledDep ?? row.std ?? row.dep),
-      actualArr: normalizeNullableClock(row.actualArr ?? row.eta ?? row.actual_arrival),
-      actualDep: normalizeNullableClock(row.actualDep ?? row.etd ?? row.actual_departure),
+      scheduledArr: normalizeNullableClock(
+        row.scheduledArr ?? row.scheduledArrival ?? row.sta ?? row.arrival ?? row.arr
+      ),
+      scheduledDep: normalizeNullableClock(
+        row.scheduledDep ?? row.scheduledDeparture ?? row.std ?? row.departure ?? row.dep
+      ),
+      actualArr: normalizeNullableClock(
+        row.actualArr ?? row.actualArrival ?? row.eta ?? row.actual_arrival
+      ),
+      actualDep: normalizeNullableClock(
+        row.actualDep ?? row.actualDeparture ?? row.etd ?? row.actual_departure
+      ),
       delayMinutes:
-        toFiniteNumber(row.delayMinutes ?? row.delay ?? row.delay_mins) ?? undefined,
+        toFiniteNumber(
+          row.delayMinutes ?? row.delayDeparture ?? row.delayArrival ?? row.delay ?? row.delay_mins
+        ) ?? undefined,
       platform,
       distanceKm:
         toFiniteNumber(row.distanceKm ?? row.distance ?? row.distance_from_source) ?? undefined,
-      dayOffset: toFiniteNumber(row.dayOffset ?? row.day) ?? undefined,
+      dayOffset,
+      ...(latVal !== null && lngVal !== null ? { lat: latVal, lng: lngVal } : {}),
     });
   }
   return stops;
+}
+
+const LIVE_WEEKDAY_NAME_MAP: Readonly<Record<string, number>> = {
+  SUN: 0,
+  SUNDAY: 0,
+  MON: 1,
+  MONDAY: 1,
+  TUE: 2,
+  TUES: 2,
+  TUESDAY: 2,
+  WED: 3,
+  WEDNESDAY: 3,
+  THU: 4,
+  THUR: 4,
+  THURS: 4,
+  THURSDAY: 4,
+  FRI: 5,
+  FRIDAY: 5,
+  SAT: 6,
+  SATURDAY: 6,
+};
+
+function parseLiveRunningDays(raw: unknown): number[] | undefined {
+  if (!raw) return undefined;
+  const days = new Set<number>();
+  if (Array.isArray(raw)) {
+    for (const item of raw) {
+      if (typeof item === 'number' && Number.isInteger(item) && item >= 0 && item <= 6) {
+        days.add(item);
+      } else if (typeof item === 'string') {
+        const mapped = LIVE_WEEKDAY_NAME_MAP[item.trim().toUpperCase()];
+        if (mapped !== undefined) days.add(mapped);
+      }
+    }
+  } else if (typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (!v) continue;
+      const mapped = LIVE_WEEKDAY_NAME_MAP[k.trim().toUpperCase()];
+      if (mapped !== undefined) days.add(mapped);
+    }
+  }
+  return days.size > 0 ? Array.from(days).sort((a, b) => a - b) : undefined;
 }
 
 function normalizeLiveTrainRecord(
@@ -463,8 +590,13 @@ function normalizeLiveTrainRecord(
 ): LiveTrainEnrichment | null {
   if (!rawBody || typeof rawBody !== 'object') return null;
   const body = rawBody as Record<string, unknown>;
+  const nestedTrain =
+    body.train && typeof body.train === 'object'
+      ? (body.train as Record<string, unknown>)
+      : null;
 
-  const explicitTrainRaw = body.trainNumber ?? body.train_number ?? body.trainNo;
+  const explicitTrainRaw =
+    body.trainNumber ?? body.train_number ?? body.trainNo ?? nestedTrain?.number;
   const hasExplicitTrainNumber =
     explicitTrainRaw !== undefined &&
     explicitTrainRaw !== null &&
@@ -478,6 +610,79 @@ function normalizeLiveTrainRecord(
     body.stops ?? body.route ?? body.stations ?? body.upcoming_stations ?? body.previous_stations
   );
 
+  const trainNameRaw = body.trainName ?? body.train_name ?? nestedTrain?.name ?? body.name;
+  const trainName =
+    typeof trainNameRaw === 'string' && trainNameRaw.trim() ? trainNameRaw.trim() : undefined;
+
+  const trainTypeRaw = nestedTrain?.type ?? body.trainType ?? body.train_type ?? body.type;
+  const trainType =
+    typeof trainTypeRaw === 'string' && trainTypeRaw.trim() ? trainTypeRaw.trim() : undefined;
+
+  const srcObj =
+    nestedTrain?.source && typeof nestedTrain.source === 'object'
+      ? (nestedTrain.source as Record<string, unknown>)
+      : body.source && typeof body.source === 'object'
+        ? (body.source as Record<string, unknown>)
+        : null;
+  const dstObj =
+    nestedTrain?.destination && typeof nestedTrain.destination === 'object'
+      ? (nestedTrain.destination as Record<string, unknown>)
+      : body.destination && typeof body.destination === 'object'
+        ? (body.destination as Record<string, unknown>)
+        : null;
+
+  const sourceCodeRaw =
+    srcObj?.code ??
+    body.sourceCode ??
+    body.source_code ??
+    body.originCode ??
+    body.origin_code ??
+    body.source_stn_code ??
+    (typeof body.source === 'string' ? body.source : undefined) ??
+    stops[0]?.stationCode;
+  const sourceCode =
+    typeof sourceCodeRaw === 'string' && sourceCodeRaw.trim()
+      ? sourceCodeRaw.trim().toUpperCase()
+      : undefined;
+  const sourceNameRaw = srcObj?.name ?? body.sourceName ?? body.source_name ?? stops[0]?.stationName;
+  const sourceName =
+    typeof sourceNameRaw === 'string' && sourceNameRaw.trim() ? sourceNameRaw.trim() : undefined;
+
+  const destinationCodeRaw =
+    dstObj?.code ??
+    body.destinationCode ??
+    body.destination_code ??
+    body.dest_stn_code ??
+    (typeof body.destination === 'string' ? body.destination : undefined) ??
+    stops[stops.length - 1]?.stationCode;
+  const destinationCode =
+    typeof destinationCodeRaw === 'string' && destinationCodeRaw.trim()
+      ? destinationCodeRaw.trim().toUpperCase()
+      : undefined;
+  const destinationNameRaw =
+    dstObj?.name ??
+    body.destinationName ??
+    body.destination_name ??
+    stops[stops.length - 1]?.stationName;
+  const destinationName =
+    typeof destinationNameRaw === 'string' && destinationNameRaw.trim()
+      ? destinationNameRaw.trim()
+      : undefined;
+
+  const runningDays = parseLiveRunningDays(
+    nestedTrain?.runDays ??
+      nestedTrain?.runningDays ??
+      body.runDays ??
+      body.runningDays ??
+      body.running_days ??
+      body.days
+  );
+  const totalDistanceRaw = toFiniteNumber(
+    nestedTrain?.distance ?? body.totalDistanceKm ?? body.total_distance ?? body.distance
+  );
+  const totalDistanceKm =
+    totalDistanceRaw !== null && totalDistanceRaw > 0 ? totalDistanceRaw : undefined;
+
   const rawDelayField =
     toFiniteNumber(body.delayMinutes) ??
     toFiniteNumber(body.delay) ??
@@ -487,12 +692,7 @@ function normalizeLiveTrainRecord(
     toFiniteNumber(body.delayInMinutes);
   const delayMinutes = Math.max(0, Math.round(rawDelayField ?? 0));
 
-  const originCodeRaw =
-    body.originCode ?? body.origin_code ?? body.source_stn_code ?? body.source ?? stops[0]?.stationCode;
-  const originCode =
-    typeof originCodeRaw === 'string' && originCodeRaw.trim()
-      ? originCodeRaw.trim().toUpperCase()
-      : undefined;
+  const originCode = sourceCode;
 
   const currentStationCodeRaw =
     body.currentStationCode ?? body.current_station_code ?? body.curStnCode;
@@ -515,13 +715,51 @@ function normalizeLiveTrainRecord(
       ? nextStationCodeRaw.trim().toUpperCase()
       : undefined;
 
+  const statusTextRaw = body.statusText ?? body.status_message ?? body.title ?? body.message;
+  const statusText =
+    typeof statusTextRaw === 'string' && statusTextRaw.trim()
+      ? statusTextRaw.trim()
+      : undefined;
+
+  const runStartDateIso = normalizeUpstreamDateIso(
+    body.startDate ??
+      body.start_date ??
+      body.runDate ??
+      body.run_date ??
+      body.departureDate ??
+      body.departure_date ??
+      body.journeyDate ??
+      body.journey_date
+  );
+  const rawStatusField =
+    typeof body.train_status === 'string'
+      ? body.train_status.toLowerCase().trim()
+      : typeof body.run_status === 'string'
+        ? body.run_status.toLowerCase().trim()
+        : typeof body.running_status === 'string'
+          ? body.running_status.toLowerCase().trim()
+          : '';
+  const notStarted = Boolean(
+    body.notStarted === true ||
+      body.hasStarted === false ||
+      rawStatusField === 'not-started' ||
+      rawStatusField === 'not_started' ||
+      rawStatusField === 'not started' ||
+      rawStatusField === 'yet-to-start' ||
+      rawStatusField === 'yet_to_start' ||
+      rawStatusField === 'yet to start' ||
+      (statusText && /\b(?:not\s+started|yet\s+to\s+start|has\s+not\s+started)\b/i.test(statusText))
+  );
+
   // Reject empty HTTP 200 payloads (e.g. {}, missing trainNumber, and empty stops with no live telemetry)
   // instead of synthesizing a phantom "On Time Live" result.
   const hasLiveSignal =
     stops.length > 0 ||
     rawDelayField !== null ||
     Boolean(currentStationCode) ||
-    Boolean(nextStationCode);
+    Boolean(nextStationCode) ||
+    Boolean(runStartDateIso) ||
+    notStarted;
   if (!hasLiveSignal) {
     return null;
   }
@@ -532,22 +770,26 @@ function normalizeLiveTrainRecord(
       ? String(platformRaw).trim()
       : undefined;
 
-  const statusTextRaw = body.statusText ?? body.status_message ?? body.title ?? body.message;
-  const statusText =
-    typeof statusTextRaw === 'string' && statusTextRaw.trim()
-      ? statusTextRaw.trim()
-      : undefined;
-
   return {
     trainNumber,
+    ...(trainName ? { trainName } : {}),
+    ...(trainType ? { trainType } : {}),
+    ...(sourceCode ? { sourceCode } : {}),
+    ...(sourceName ? { sourceName } : {}),
+    ...(destinationCode ? { destinationCode } : {}),
+    ...(destinationName ? { destinationName } : {}),
+    ...(runningDays ? { runningDays } : {}),
+    ...(totalDistanceKm !== undefined ? { totalDistanceKm } : {}),
     originCode,
     stops,
-    journeyDate,
+    journeyDate: runStartDateIso ?? journeyDate,
     delayMinutes,
     delayMins: delayMinutes,
     currentStationCode,
     currentStationName,
     ...(nextStationCode ? { nextStationCode } : {}),
+    ...(runStartDateIso ? { runStartDateIso } : {}),
+    ...(notStarted ? { notStarted: true } : {}),
     platform,
     statusText,
     statusMessage: statusText,

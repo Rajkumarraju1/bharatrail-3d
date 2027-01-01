@@ -175,7 +175,27 @@ function parseCsvLine(line) {
   return cells;
 }
 
-function normalizeAndSortStops(rawStops, stationNamesMap, overallDistanceKm = 0, filterPassThrough = false) {
+function normalizeAndSortStops(
+  rawStops,
+  stationNamesMap,
+  overallDistanceKm = 0,
+  filterPassThrough = false,
+  sourceCode = null,
+  destinationCode = null
+) {
+  const normSourceCode = sourceCode
+    ? String(sourceCode)
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '')
+    : '';
+  const normDestCode = destinationCode
+    ? String(destinationCode)
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '')
+    : '';
+
   const cleaned = [];
   for (let i = 0; i < rawStops.length; i++) {
     const row = rawStops[i];
@@ -218,15 +238,128 @@ function normalizeAndSortStops(rawStops, stationNamesMap, overallDistanceKm = 0,
   });
 
   // For full-route datasets containing pass-through track points (arrival === departure),
-  // retain origin, terminus, and scheduled halts where arrival !== departure.
+  // retain origin, terminus, explicit source/destination codes, and scheduled halts where arrival !== departure.
   // Short commuter services where all stops show 0-min halt (<= 20 total stops) fall back cleanly.
   let selectedStops = cleaned;
   if (filterPassThrough && cleaned.length > 2) {
     const haltsOnly = cleaned.filter(
-      (s, idx) => idx === 0 || idx === cleaned.length - 1 || (s.arr !== null && s.dep !== null && s.arr !== s.dep)
+      (s, idx) =>
+        idx === 0 ||
+        idx === cleaned.length - 1 ||
+        (normSourceCode && s.code === normSourceCode) ||
+        (normDestCode && s.code === normDestCode) ||
+        (s.arr !== null && s.dep !== null && s.arr !== s.dep)
     );
     if (haltsOnly.length > 2 || cleaned.length > 20) {
       selectedStops = haltsOnly;
+    }
+  }
+
+  // Relocate stops that upstream datasets mis-sorted by (journeyDay, departureTime)
+  // instead of (journeyDay, arrivalTime) — e.g., midnight-straddling halts like
+  // GNT 23:50/00:10 on Day 1 placed before MAS 16:45, or a destination stop with
+  // dep === null & journeyDay = 1 placed before source.code.
+  if (selectedStops.length >= 2) {
+    const findSrcIndex = (arr) =>
+      normSourceCode ? arr.findIndex((s) => s.code === normSourceCode) : -1;
+
+    // 1. Move any misplaced destination stop (dep === null) appearing ahead of sourceCode to the end.
+    let srcIdx = findSrcIndex(selectedStops);
+    if (normDestCode && srcIdx > 0) {
+      const displacedDest = [];
+      const kept = [];
+      for (let i = 0; i < selectedStops.length; i++) {
+        const s = selectedStops[i];
+        if (i < srcIdx && s.code === normDestCode && s.dep === null && s.arr !== null) {
+          displacedDest.push({ ...s, explicitDay: null });
+        } else {
+          kept.push(s);
+        }
+      }
+      if (displacedDest.length > 0 && kept.length >= 1) {
+        selectedStops = [...kept, ...displacedDest];
+      }
+    }
+
+    // 2. Relocate midnight-straddling stops (arr >= 19:00 && dep <= 06:00) and
+    //    pre-origin dep < arr anomalies to their true chronological (explicitDay, arrMins) slot.
+    srcIdx = findSrcIndex(selectedStops);
+    const toRelocate = [];
+    const baseStops = [];
+    for (let i = 0; i < selectedStops.length; i++) {
+      const s = selectedStops[i];
+      const arrMins = clockToMinutes(s.arr);
+      const depMins = clockToMinutes(s.dep);
+      const isMidnightWrap =
+        s.explicitDay !== null &&
+        arrMins !== null &&
+        depMins !== null &&
+        arrMins >= 19 * 60 &&
+        depMins <= 6 * 60;
+      const isPreOriginBackwards =
+        srcIdx > 0 &&
+        i < srcIdx &&
+        s.explicitDay !== null &&
+        arrMins !== null &&
+        depMins !== null &&
+        arrMins > depMins;
+
+      if (isMidnightWrap) {
+        // Check if this midnight-straddling stop was sorted too early on its explicitDay
+        const earlierThanSource = srcIdx > 0 && i < srcIdx;
+        const hasLaterSameDayStop = selectedStops.slice(i + 1).some((other) => {
+          if (other.explicitDay !== s.explicitDay) return false;
+          const om = clockToMinutes(other.arr) ?? clockToMinutes(other.dep);
+          return om !== null && om < arrMins;
+        });
+        if (earlierThanSource || hasLaterSameDayStop) {
+          toRelocate.push({
+            stop: s,
+            targetKey: s.explicitDay * 1440 + arrMins,
+          });
+          continue;
+        }
+      } else if (isPreOriginBackwards) {
+        // Repair non-midnight backwards dep < arr typo ahead of source so dayOffset won't falsely roll over
+        toRelocate.push({
+          stop: { ...s, dep: s.arr },
+          targetKey: s.explicitDay * 1440 + arrMins,
+        });
+        continue;
+      }
+
+      baseStops.push(s);
+    }
+
+    if (toRelocate.length > 0 && baseStops.length >= 1) {
+      toRelocate.sort((a, b) => a.targetKey - b.targetKey);
+      const stopChronoKey = (s) => {
+        if (s.explicitDay === null) return null;
+        const mins =
+          normSourceCode && s.code === normSourceCode
+            ? (clockToMinutes(s.dep) ?? clockToMinutes(s.arr))
+            : (clockToMinutes(s.arr) ?? clockToMinutes(s.dep));
+        if (mins === null) return null;
+        return s.explicitDay * 1440 + mins;
+      };
+
+      for (const item of toRelocate) {
+        let insertAt = baseStops.length;
+        for (let j = 0; j < baseStops.length; j++) {
+          const k = stopChronoKey(baseStops[j]);
+          if (k !== null && k > item.targetKey) {
+            insertAt = j;
+            break;
+          }
+        }
+        // Never insert before the true source station
+        const baseSrcIdx = findSrcIndex(baseStops);
+        if (baseSrcIdx >= 0 && insertAt <= baseSrcIdx) {
+          insertAt = baseSrcIdx + 1;
+        }
+        baseStops.splice(insertAt, 0, item.stop);
+      }
+      selectedStops = baseStops;
     }
   }
 
@@ -343,11 +476,15 @@ function parseCompleteRouteTrainsJson(trainsJson, stationNamesMap) {
       day: s.journeyDay ?? s.day,
     }));
 
+    const sourceCode = item.source?.code ?? item.sourceCode ?? item.from ?? null;
+    const destinationCode = item.destination?.code ?? item.destinationCode ?? item.to ?? null;
     const stops = normalizeAndSortStops(
       rawStops,
       stationNamesMap,
       item.overallDistanceKm ?? 0,
-      true
+      true,
+      sourceCode,
+      destinationCode
     );
     if (stops.length < 2) continue;
 

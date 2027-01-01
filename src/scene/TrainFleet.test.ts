@@ -4,7 +4,9 @@ import rawDataset from '../../public/data/corridors/sbc-mas.json';
 import csmtSbcRaw from '../../public/data/corridors/csmt-sbc.json';
 import masCbeRaw from '../../public/data/corridors/mas-cbe.json';
 import mrjPuneRaw from '../../public/data/corridors/mrj-pune.json';
+import pnvlCsmtRaw from '../../public/data/corridors/pnvl-csmt.json';
 import sbcTkAskRaw from '../../public/data/corridors/sbc-tk-ask.json';
+import tvcnQlnRaw from '../../public/data/corridors/tvcn-qln.json';
 import ublBgmRaw from '../../public/data/corridors/ubl-bgm.json';
 import {
   COACH_LONGITUDINAL_SCALE,
@@ -16,10 +18,14 @@ import {
   buildSeatsForCoach,
 } from '../engine/coachLayout';
 import {
+  DEFAULT_TRACK_HALF_SPACING,
   buildCorridorCurve,
+  computeStationTrackLayout,
+  computeTerminusReversingConnectors,
   computeTrainTrackOffset,
   getPlatformTrackOffset,
   kmToProgress,
+  projectLatLngToWorld,
 } from '../engine/routeMath';
 import {
   DEFAULT_BERTH_FOULING_MARGIN_KM,
@@ -27,7 +33,7 @@ import {
   resolveStationViewThroatExclusions,
 } from '../engine/platformConflict';
 import { computeFleetTelemetry, createSimulationState } from '../engine/telemetrySim';
-import type { CorridorDataset, TrainTelemetry } from '../types/railway';
+import type { CorridorDataset, Station, Train, TrainTelemetry } from '../types/railway';
 import { OHE_WIRE_HEIGHT, OHE_WIRE_RADIUS } from './CorridorTrack';
 import {
   computeDistanceToIndiaCoastlineWu,
@@ -52,6 +58,7 @@ import {
   advanceCoupledUnitKm,
   advanceSmoothRenderKm,
   buildConsistRenderLayout,
+  buildMidTerminusStopBounds,
   clampFrameDelta,
   computeCoupledWorldSpacing,
   computeDeclutteredTrainBadges,
@@ -75,7 +82,9 @@ const dataset = rawDataset as CorridorDataset;
 const csmtSbcDataset = csmtSbcRaw as CorridorDataset;
 const masCbeDataset = masCbeRaw as CorridorDataset;
 const mrjPuneDataset = mrjPuneRaw as CorridorDataset;
+const pnvlCsmtDataset = pnvlCsmtRaw as CorridorDataset;
 const sbcTkAskDataset = sbcTkAskRaw as CorridorDataset;
+const tvcnQlnDataset = tvcnQlnRaw as CorridorDataset;
 const ublBgmDataset = ublBgmRaw as CorridorDataset;
 
 describe('TrainFleet 3D geometries and mergeAndDispose', () => {
@@ -978,5 +987,578 @@ describe('TrainFleet 3D geometries and mergeAndDispose', () => {
     assets.disposeAtlases();
     Object.values(assets.geometries).forEach((g) => g.dispose());
     Object.values(assets.materials).forEach((m) => m.dispose());
+  });
+
+  it('clamps consists strictly clear of mid-corridor stub termini (START & END), eliminates 12623 platform kink, and enforces short-corridor endpoint buffer clearance', () => {
+    // 1) Stitched 12512-style mid-corridor START terminus at MAS (901.7 km) with realistic ~3.7 wu/km scale
+    const totalKm12512 = 1200;
+    const wp12512 = [
+      { lat: 8.5241, lng: 76.9244, elevationMeters: 12 }, // TVCN (0)
+      { lat: 9.9816, lng: 76.2999, elevationMeters: 5 }, // ERS (~220)
+      { lat: 11.0018, lng: 76.9628, elevationMeters: 411 }, // CBE (~420)
+      { lat: 12.9718, lng: 79.1382, elevationMeters: 216 }, // KPD (771.7)
+      { lat: 13.0827, lng: 80.275, elevationMeters: 7 }, // MAS (901.7)
+      { lat: 14.1489, lng: 79.8505, elevationMeters: 18 }, // GDR (1037.7)
+      { lat: 15.5057, lng: 80.0499, elevationMeters: 10 }, // OGL (1200)
+    ].map((p) => ({ ...p, ...projectLatLngToWorld(p.lat, p.lng, p.elevationMeters) }));
+    const curve12512 = buildCorridorCurve(wp12512);
+    const wuPerKm12512 = curve12512.getLength() / totalKm12512;
+    const stations12512: Station[] = [
+      {
+        code: 'TVCN',
+        name: 'Thiruvananthapuram North',
+        distanceKm: 0,
+        platforms: 6,
+        isJunction: false,
+        isTerminus: true,
+        terminusEnd: 'START',
+        lat: 8.52,
+        lng: 76.92,
+      },
+      {
+        code: 'KPD',
+        name: 'Katpadi Jn',
+        distanceKm: 771.7,
+        platforms: 5,
+        isJunction: true,
+        lat: 12.97,
+        lng: 79.13,
+      },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 901.7,
+        platforms: 12,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'START',
+        lat: 13.0827,
+        lng: 80.275,
+      },
+      {
+        code: 'GDR',
+        name: 'Gudur Jn',
+        distanceKm: 1037.7,
+        platforms: 5,
+        isJunction: true,
+        lat: 14.1489,
+        lng: 79.8505,
+      },
+      {
+        code: 'GKP',
+        name: 'Gorakhpur Jn',
+        distanceKm: totalKm12512,
+        platforms: 10,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'END',
+        lat: 14.4426,
+        lng: 79.9865,
+      },
+    ];
+    const layouts12512 = stations12512.map((s) =>
+      computeStationTrackLayout(s, totalKm12512, stations12512)
+    );
+    const connectors12512 = computeTerminusReversingConnectors(
+      curve12512,
+      layouts12512,
+      totalKm12512,
+      isLatLngInsideIndiaMainland
+    );
+    const bounds12512 = buildMidTerminusStopBounds(layouts12512, connectors12512, totalKm12512);
+    expect(bounds12512).toHaveLength(1);
+    expect(bounds12512[0]?.stationCode).toBe('MAS');
+    expect(bounds12512[0]?.terminusEnd).toBe('START');
+    expect(bounds12512[0]?.deadEndKm).toBeCloseTo(901.7, 3);
+
+    // computeStationBerthLimits must recognize mid-corridor START terminus
+    const masStartStation = stations12512.find((s) => s.code === 'MAS')!;
+    const masStartBerth = computeStationBerthLimits(masStartStation, totalKm12512, stations12512);
+    expect(masStartBerth.isStartTerminus).toBe(true);
+    expect(masStartBerth.isEndTerminus).toBe(false);
+    expect(masStartBerth.berthStartKm).toBeCloseTo(901.7, 3);
+    expect(masStartBerth.berthEndKm).toBeLessThan(bounds12512[0]!.bayEndKm);
+
+    const train20633: Train = {
+      trainNumber: '20633',
+      name: 'Thiruvananthapuram-Chennai Vande Bharat',
+      category: 'Vande Bharat',
+      direction: 'DOWN',
+      stops: [
+        { stationCode: 'TVCN', distanceKm: 0, arr: null, dep: '06:20', haltMins: 0, platform: 1 },
+        { stationCode: 'KPD', distanceKm: 771.7, arr: '15:40', dep: '15:42', haltMins: 2, platform: 2 },
+        { stationCode: 'MAS', distanceKm: 901.7, arr: '17:45', dep: null, haltMins: 0, platform: 3 },
+      ],
+    };
+    const train12623: Train = {
+      trainNumber: '12623',
+      name: 'Chennai-Thiruvananthapuram Mail',
+      category: 'Mail/Express',
+      direction: 'UP',
+      stops: [
+        { stationCode: 'MAS', distanceKm: 901.7, arr: null, dep: '19:45', haltMins: 0, platform: 4 },
+        { stationCode: 'KPD', distanceKm: 771.7, arr: '21:30', dep: '21:35', haltMins: 5, platform: 2 },
+        { stationCode: 'TVCN', distanceKm: 0, arr: '09:00', dep: null, haltMins: 0, platform: 2 },
+      ],
+    };
+
+    const bodyClearKm =
+      (Math.max(COACH_SCENE_HALF_LEN, LOCOMOTIVE_SCENE_HALF_LEN) + 0.08) / wuPerKm12512;
+    const masPf4Offset = getPlatformTrackOffset(4);
+    for (const tr of [train20633, train12623]) {
+      const spec = getTrainConsistSpec(tr.category);
+      const activeUnits = computeStationBerthUnitLimit(
+        stations12512,
+        totalKm12512,
+        wuPerKm12512,
+        spec
+      );
+      const leadSpacingKm =
+        computeCoupledWorldSpacing(spec.carSpacingKm, wuPerKm12512, false) / wuPerKm12512;
+      let curKm = mapConsistLeadKm(
+        901.7,
+        activeUnits,
+        leadSpacingKm,
+        tr.direction,
+        totalKm12512,
+        wuPerKm12512,
+        bounds12512
+      );
+      const prevPos = new THREE.Vector3();
+      const prevTan = new THREE.Vector3();
+      const prevLat = new THREE.Vector3();
+      const minClamp = 901.7 + bodyClearKm;
+
+      for (let u = 0; u < activeUnits; u++) {
+        if (u > 0) {
+          const isLocoGap = u === 1 && !spec.isEmu;
+          const baseSpacingKm = isLocoGap ? LOCO_COACH_SPACING_KM : spec.carSpacingKm;
+          const worldSpacing = computeCoupledWorldSpacing(baseSpacingKm, wuPerKm12512, isLocoGap);
+          curKm = advanceCoupledUnitKm(
+            curve12512,
+            tr,
+            stations12512,
+            curKm,
+            prevPos,
+            worldSpacing / wuPerKm12512,
+            worldSpacing,
+            totalKm12512,
+            undefined,
+            connectors12512,
+            minClamp,
+            totalKm12512 - bodyClearKm
+          );
+        }
+        const halfLenKm =
+          (u === 0 && !spec.isEmu ? LOCOMOTIVE_SCENE_HALF_LEN : COACH_SCENE_HALF_LEN) /
+          wuPerKm12512;
+        // Zero coach/loco end-wall may ever cross MAS concourse buffer stops (901.7)
+        expect(curKm - halfLenKm).toBeGreaterThan(901.7);
+        // Every unit sits inside MAS flat platform bay (no mainline lateral snap kink on 12623)
+        expect(curKm).toBeLessThanOrEqual(bounds12512[0]!.bayEndKm + 0.02);
+        if (tr.trainNumber === '12623') {
+          expect(computeTrainTrackOffset(tr, stations12512, curKm, totalKm12512)).toBeCloseTo(
+            masPf4Offset,
+            4
+          );
+        }
+        computeTrackPoseInto(
+          curve12512,
+          tr,
+          stations12512,
+          curKm,
+          totalKm12512,
+          prevPos,
+          prevTan,
+          prevLat,
+          u === 0 && !spec.isEmu ? LOCO_BOGIE_HALF_SPAN_KM : undefined,
+          undefined,
+          connectors12512
+        );
+      }
+    }
+
+    // 2) Stitched 12511-style mid-corridor END terminus at MAS (2357.0 km)
+    const totalKm12511 = 3258.7;
+    const stations12511: Station[] = [
+      {
+        code: 'GKP',
+        name: 'Gorakhpur Jn',
+        distanceKm: 0,
+        platforms: 10,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'START',
+        lat: 14.4426,
+        lng: 79.9865,
+      },
+      {
+        code: 'GDR',
+        name: 'Gudur Jn',
+        distanceKm: 2221.0,
+        platforms: 5,
+        isJunction: true,
+        lat: 14.1489,
+        lng: 79.8505,
+      },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 2357.0,
+        platforms: 12,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'END',
+        lat: 13.0827,
+        lng: 80.275,
+      },
+      {
+        code: 'KPD',
+        name: 'Katpadi Jn',
+        distanceKm: 2487.0,
+        platforms: 5,
+        isJunction: true,
+        lat: 12.97,
+        lng: 79.13,
+      },
+      {
+        code: 'TVCN',
+        name: 'Thiruvananthapuram North',
+        distanceKm: totalKm12511,
+        platforms: 6,
+        isJunction: false,
+        isTerminus: true,
+        terminusEnd: 'END',
+        lat: 8.52,
+        lng: 76.92,
+      },
+    ];
+    const masEndStation = stations12511.find((s) => s.code === 'MAS')!;
+    const masEndBerth = computeStationBerthLimits(masEndStation, totalKm12511, stations12511);
+    expect(masEndBerth.isStartTerminus).toBe(false);
+    expect(masEndBerth.isEndTerminus).toBe(true);
+    expect(masEndBerth.berthEndKm).toBeCloseTo(2357.0, 3);
+    expect(masEndBerth.berthStartKm).toBeGreaterThan(2352.5);
+
+    const layouts12511 = stations12511.map((s) =>
+      computeStationTrackLayout(s, totalKm12511, stations12511)
+    );
+    const wp12511 = [...wp12512].reverse();
+    const curve12511 = buildCorridorCurve(wp12511);
+    const wuPerKm12511 = Math.max(3.5, curve12511.getLength() / totalKm12511);
+    const connectors12511 = computeTerminusReversingConnectors(
+      curve12511,
+      layouts12511,
+      totalKm12511,
+      isLatLngInsideIndiaMainland
+    );
+    const bounds12511 = buildMidTerminusStopBounds(layouts12511, connectors12511, totalKm12511);
+    expect(bounds12511).toHaveLength(1);
+    expect(bounds12511[0]?.terminusEnd).toBe('END');
+
+    const mailSpec = getTrainConsistSpec('Mail/Express');
+    const leadSpacing12511 =
+      computeCoupledWorldSpacing(mailSpec.carSpacingKm, wuPerKm12511, false) / wuPerKm12511;
+    const leadKm12511 = mapConsistLeadKm(
+      2357.0,
+      mailSpec.totalUnits,
+      leadSpacing12511,
+      'DOWN',
+      totalKm12511,
+      wuPerKm12511,
+      bounds12511
+    );
+    const tailKm12511 = leadKm12511 - (mailSpec.totalUnits - 1) * leadSpacing12511;
+    expect(leadKm12511 + LOCOMOTIVE_SCENE_HALF_LEN / wuPerKm12511).toBeLessThan(2357.0);
+    expect(tailKm12511).toBeGreaterThanOrEqual(bounds12511[0]!.bayStartKm);
+
+    // 3) Short-corridor endpoint world-space buffer clearance (PNVL-CSMT 49 km & TVCN-QLN 57.7 km)
+    for (const shortDs of [pnvlCsmtDataset, tvcnQlnDataset]) {
+      const sCurve = buildCorridorCurve(shortDs.corridor.waypoints);
+      const sTotal = shortDs.corridor.totalDistanceKm;
+      const sWuPerKm = sCurve.getLength() / sTotal;
+      for (const tr of shortDs.trains.slice(0, 2)) {
+        const spec = getTrainConsistSpec(tr.category);
+        const activeUnits = computeStationBerthUnitLimit(shortDs.stations, sTotal, sWuPerKm, spec);
+        const leadSpacingKm =
+          computeCoupledWorldSpacing(spec.carSpacingKm, sWuPerKm, false) / sWuPerKm;
+        const startLeadKm = mapConsistLeadKm(
+          0,
+          activeUnits,
+          leadSpacingKm,
+          'DOWN',
+          sTotal,
+          sWuPerKm
+        );
+        const startTailKm = startLeadKm - (activeUnits - 1) * leadSpacingKm;
+        expect(startTailKm * sWuPerKm - COACH_SCENE_HALF_LEN).toBeGreaterThan(0.05);
+
+        const endLeadKm = mapConsistLeadKm(
+          sTotal,
+          activeUnits,
+          leadSpacingKm,
+          'UP',
+          sTotal,
+          sWuPerKm
+        );
+        const endTailKm = endLeadKm + (activeUnits - 1) * leadSpacingKm;
+        expect((sTotal - endTailKm) * sWuPerKm - COACH_SCENE_HALF_LEN).toBeGreaterThan(0.05);
+      }
+    }
+  });
+
+  it('routes RUNNING trains inside a clipped stub-terminus gap along the C1 reversing-throat connector curve without dead-end straddling', () => {
+    const totalKm = 300;
+    const waypoints = [
+      { lat: 12.97, lng: 79.13, elevationMeters: 216 }, // KPD (0)
+      { lat: 13.0827, lng: 80.275, elevationMeters: 7 }, // MAS (150, START stub terminus)
+      { lat: 14.1489, lng: 79.8505, elevationMeters: 18 }, // GDR (300)
+    ].map((p) => ({ ...p, ...projectLatLngToWorld(p.lat, p.lng, p.elevationMeters) }));
+    const curve = buildCorridorCurve(waypoints);
+    const wuPerKm = curve.getLength() / totalKm;
+    const stations: Station[] = [
+      {
+        code: 'KPD',
+        name: 'Katpadi Jn',
+        distanceKm: 0,
+        platforms: 5,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'START',
+        lat: 12.97,
+        lng: 79.13,
+      },
+      {
+        code: 'MAS',
+        name: 'MGR Chennai Central',
+        distanceKm: 150,
+        platforms: 12,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'START',
+        lat: 13.0827,
+        lng: 80.275,
+      },
+      {
+        code: 'GDR',
+        name: 'Gudur Jn',
+        distanceKm: totalKm,
+        platforms: 5,
+        isJunction: true,
+        isTerminus: true,
+        terminusEnd: 'END',
+        lat: 14.1489,
+        lng: 79.8505,
+      },
+    ];
+    const layouts = stations.map((s) => computeStationTrackLayout(s, totalKm, stations));
+    const connectors = computeTerminusReversingConnectors(
+      curve,
+      layouts,
+      totalKm,
+      isLatLngInsideIndiaMainland
+    );
+    expect(connectors).toHaveLength(1);
+    const conn = connectors[0]!;
+    const bounds = buildMidTerminusStopBounds(layouts, connectors, totalKm);
+
+    const train12512: Train = {
+      trainNumber: '12512',
+      name: 'Gorakhpur Rapti Sagar SF Express',
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      stops: [
+        { stationCode: 'KPD', distanceKm: 0, arr: null, dep: '20:50', haltMins: 0, platform: 2 },
+        { stationCode: 'MAS', distanceKm: 150, arr: '23:05', dep: '23:35', haltMins: 30, platform: 5 },
+        { stationCode: 'GDR', distanceKm: totalKm, arr: '01:40', dep: null, haltMins: 0, platform: 2 },
+      ],
+    };
+    const spec = getTrainConsistSpec(train12512.category);
+    const leadSpacingKm = computeCoupledWorldSpacing(spec.carSpacingKm, wuPerKm, false) / wuPerKm;
+
+    // Sample both midpoint of the clipped gap AND near the deadEndKm boundary
+    const midGapKm = (conn.gap.minKm + conn.gap.maxKm) * 0.5;
+    for (const rawKm of [midGapKm, conn.gap.maxKm - 0.5]) {
+      let curKm = mapConsistLeadKm(
+        rawKm,
+        spec.totalUnits,
+        leadSpacingKm,
+        train12512.direction,
+        totalKm,
+        wuPerKm,
+        bounds
+      );
+      expect(curKm).toBeLessThan(conn.gap.maxKm);
+
+      const prevPos = new THREE.Vector3();
+      const prevTan = new THREE.Vector3();
+      const prevLat = new THREE.Vector3();
+      const curPos = new THREE.Vector3();
+      const curTan = new THREE.Vector3();
+      const curLat = new THREE.Vector3();
+      const gRear = new THREE.Vector3();
+      const gFront = new THREE.Vector3();
+
+      computeTrackPoseInto(
+        curve,
+        train12512,
+        stations,
+        curKm,
+        totalKm,
+        prevPos,
+        prevTan,
+        prevLat,
+        LOCO_BOGIE_HALF_SPAN_KM,
+        undefined,
+        connectors
+      );
+
+      // Lead unit sits right on connector.curve (offset by DEFAULT_TRACK_HALF_SPACING), NOT on the clipped baseCurve
+      const expectedU = (conn.gap.maxKm - curKm) / (conn.gap.maxKm - conn.gap.minKm);
+      const connCenter = conn.curve.getPointAt(Math.min(1, Math.max(0, expectedU)));
+      const baseCenter = curve.getPointAt(kmToProgress(curKm, totalKm));
+      const horizDistToConn = Math.hypot(prevPos.x - connCenter.x, prevPos.z - connCenter.z);
+      const horizDistToBase = Math.hypot(prevPos.x - baseCenter.x, prevPos.z - baseCenter.z);
+      expect(horizDistToConn).toBeCloseTo(DEFAULT_TRACK_HALF_SPACING, 1);
+      expect(horizDistToBase).toBeGreaterThan(2.0);
+
+      for (let u = 1; u < spec.totalUnits; u++) {
+        const isLocoGap = u === 1;
+        const baseSpacingKm = isLocoGap ? LOCO_COACH_SPACING_KM : spec.carSpacingKm;
+        const worldSpacing = computeCoupledWorldSpacing(baseSpacingKm, wuPerKm, isLocoGap);
+        curKm = advanceCoupledUnitKm(
+          curve,
+          train12512,
+          stations,
+          curKm,
+          prevPos,
+          worldSpacing / wuPerKm,
+          worldSpacing,
+          totalKm,
+          undefined,
+          connectors
+        );
+        expect(curKm).toBeLessThan(conn.gap.maxKm);
+        computeTrackPoseInto(
+          curve,
+          train12512,
+          stations,
+          curKm,
+          totalKm,
+          curPos,
+          curTan,
+          curLat,
+          undefined,
+          undefined,
+          connectors
+        );
+
+        const prevHalfLen = isLocoGap ? LOCOMOTIVE_SCENE_HALF_LEN : COACH_SCENE_HALF_LEN;
+        gRear.copy(prevPos).addScaledVector(prevTan, -prevHalfLen);
+        gFront.copy(curPos).addScaledVector(curTan, COACH_SCENE_HALF_LEN);
+        const signedGap = gRear.clone().sub(gFront).dot(prevTan);
+        expect(signedGap).toBeGreaterThanOrEqual(0.06);
+
+        prevPos.copy(curPos);
+        prevTan.copy(curTan);
+      }
+    }
+  });
+
+  it('hides completed idle HALTED rakes at mid-corridor stub termini unless explicitly selected, while keeping pre-departure and mid-journey rakes visible', () => {
+    const totalKm = 3258.7;
+    const stations: Station[] = [
+      { code: 'TVCN', name: 'Thiruvananthapuram North', distanceKm: 0, platforms: 6, isJunction: false, isTerminus: true, terminusEnd: 'START' },
+      { code: 'MAS', name: 'MGR Chennai Central', distanceKm: 901.7, platforms: 12, isJunction: true, isTerminus: true, terminusEnd: 'START' },
+      { code: 'GKP', name: 'Gorakhpur Jn', distanceKm: totalKm, platforms: 10, isJunction: true, isTerminus: true, terminusEnd: 'END' },
+    ];
+    const t20633: Train = {
+      trainNumber: '20633',
+      name: 'Thiruvananthapuram-Chennai Vande Bharat',
+      category: 'Vande Bharat',
+      direction: 'DOWN',
+      stops: [
+        { stationCode: 'TVCN', distanceKm: 0, arr: null, dep: '06:20', haltMins: 0, platform: 1 },
+        { stationCode: 'MAS', distanceKm: 901.7, arr: '17:45', dep: null, haltMins: 0, platform: 3 },
+      ],
+    };
+    const t12623: Train = {
+      trainNumber: '12623',
+      name: 'Chennai-Thiruvananthapuram Mail',
+      category: 'Mail/Express',
+      direction: 'UP',
+      stops: [
+        { stationCode: 'MAS', distanceKm: 901.7, arr: null, dep: '19:45', haltMins: 0, platform: 4 },
+        { stationCode: 'TVCN', distanceKm: 0, arr: '09:00', dep: null, haltMins: 0, platform: 2 },
+      ],
+    };
+    const t12512: Train = {
+      trainNumber: '12512',
+      name: 'Gorakhpur Rapti Sagar SF Express',
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      stops: [
+        { stationCode: 'TVCN', distanceKm: 0, arr: null, dep: '06:35', haltMins: 0, platform: 1 },
+        { stationCode: 'MAS', distanceKm: 901.7, arr: '23:05', dep: '23:35', haltMins: 30, platform: 5 },
+        { stationCode: 'GKP', distanceKm: totalKm, arr: '15:15', dep: null, haltMins: 0, platform: 8 },
+      ],
+    };
+    const trains = [t20633, t12623, t12512];
+    const nowIso = '2027-01-01T12:58:00.000Z';
+    const telemetry: Record<string, TrainTelemetry> = {
+      '20633': {
+        trainNumber: '20633',
+        currentKm: 901.7,
+        speedKmph: 0,
+        delayMins: 0,
+        status: 'HALTED',
+        signalSource: 'SCHEDULE_INTERPOLATED',
+        lastUpdated: nowIso,
+      },
+      '12623': {
+        trainNumber: '12623',
+        currentKm: 901.7,
+        speedKmph: 0,
+        delayMins: 0,
+        status: 'HALTED',
+        signalSource: 'SCHEDULE_INTERPOLATED',
+        lastUpdated: nowIso,
+      },
+      '12512': {
+        trainNumber: '12512',
+        currentKm: 901.7,
+        speedKmph: 0,
+        delayMins: 0,
+        status: 'HALTED',
+        signalSource: 'SCHEDULE_INTERPOLATED',
+        lastUpdated: nowIso,
+      },
+    };
+
+    // Unselected completed 20633 at MAS hides; pre-departure 12623 and mid-journey 12512 stay visible
+    const maskWith12512 = computeTerminalTrainVisibilityMask(
+      trains,
+      telemetry,
+      stations,
+      undefined,
+      totalKm,
+      '12512'
+    );
+    expect((maskWith12512 & (1 << 0)) !== 0).toBe(false);
+    expect((maskWith12512 & (1 << 1)) !== 0).toBe(true);
+    expect((maskWith12512 & (1 << 2)) !== 0).toBe(true);
+
+    // Explicitly selecting 20633 restores its visibility
+    const maskWith20633 = computeTerminalTrainVisibilityMask(
+      trains,
+      telemetry,
+      stations,
+      undefined,
+      totalKm,
+      '20633'
+    );
+    expect((maskWith20633 & (1 << 0)) !== 0).toBe(true);
+    expect((maskWith20633 & (1 << 1)) !== 0).toBe(true);
+    expect((maskWith20633 & (1 << 2)) !== 0).toBe(true);
   });
 });

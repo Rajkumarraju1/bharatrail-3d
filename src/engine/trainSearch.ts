@@ -10,7 +10,11 @@ import type {
   RealTrain,
   RealTrainStopTuple,
 } from '../data/realTimetable';
-import type { LiveTrainEnrichment } from '../data/liveRailwayApi';
+import type {
+  LiveNormalizedStop,
+  LiveTrainEnrichment,
+} from '../data/liveRailwayApi';
+import type { LiveTrainOverride } from '../services/railProviderChain';
 import {
   applyTimetableOverride,
   applyTrainModelTimetableOverride,
@@ -1186,6 +1190,14 @@ export interface RealTimetableRouteMatch extends PanIndiaLegMatch {
   matchedCorridorStopCount: number;
   realStops: readonly RealTrainStopTuple[];
   realTrain: RealTrain;
+  /** True when timetable/metadata came from a live railway API response rather than static realTrains.json */
+  isLiveTimetable?: boolean;
+  /** True when a live API response returned mismatched endpoints WITHOUT a full stop list */
+  liveEndpointMismatch?: boolean;
+  /** Summary of the mismatched live train (e.g., "Sabari Superfast Express (TVC → SC)") when `liveEndpointMismatch` is true */
+  liveReassignedRoute?: string;
+  /** Human-readable mismatch/unverified warning when a partial live payload was blocked from overlaying local stops */
+  liveMismatchWarning?: string;
 }
 
 export interface RealTimetableRouteSearchResult {
@@ -1235,6 +1247,42 @@ export function inferRealTrainCategory(
   return 'Mail/Express';
 }
 
+/**
+ * Explicit same-complex suburban/terminal station code aliases used ONLY for corridor anchor
+ * and distanceKm lookups — preserving the passenger-facing `stationCode` in UI and stops
+ * (e.g., `MASS` stays displayed as `MASS` "Chennai Central Suburban" while anchoring onto `MAS`).
+ */
+export const CORRIDOR_TERMINAL_STATION_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  MASS: ['MAS'],
+  CSTM: ['CSMT'],
+  CSMT: ['CSTM'],
+  KSR: ['SBC'],
+  SBC: ['KSR'],
+  MMCT: ['BCT'],
+  BCT: ['MMCT'],
+  KCVL: ['TVCN'],
+};
+
+/**
+ * Resolves a stop's station code to a matching corridor station code via direct lookup first,
+ * then explicit same-complex terminal aliases (`CORRIDOR_TERMINAL_STATION_ALIASES`).
+ */
+export function resolveCorridorAnchorCode(
+  stationCode: string,
+  hasCode: (candidate: string) => boolean
+): string | null {
+  const upper = stationCode.trim().toUpperCase();
+  if (!upper) return null;
+  if (hasCode(upper)) return upper;
+  const aliases = CORRIDOR_TERMINAL_STATION_ALIASES[upper];
+  if (aliases) {
+    for (const alias of aliases) {
+      if (hasCode(alias)) return alias;
+    }
+  }
+  return null;
+}
+
 function longestOrderedOverlapCount(
   stops: readonly RealTrainStopTuple[],
   corridorIndexByCode: ReadonlyMap<string, number>,
@@ -1242,7 +1290,8 @@ function longestOrderedOverlapCount(
 ): number {
   const indices: number[] = [];
   for (const s of stops) {
-    const idx = corridorIndexByCode.get(s[0]);
+    const resolvedCode = resolveCorridorAnchorCode(s[0], (c) => corridorIndexByCode.has(c));
+    const idx = resolvedCode ? corridorIndexByCode.get(resolvedCode) : undefined;
     if (idx !== undefined) {
       indices.push(ascending ? idx : -idx);
     }
@@ -1289,8 +1338,10 @@ export function mapRealTrainToBestCorridor(
     const indexMap = new Map<string, number>();
     stationCodes.forEach((code, idx) => indexMap.set(code, idx));
 
-    const fromCIdx = indexMap.get(fromCode);
-    const toCIdx = indexMap.get(toCode);
+    const fromAnchor = resolveCorridorAnchorCode(fromCode, (c) => indexMap.has(c));
+    const toAnchor = resolveCorridorAnchorCode(toCode, (c) => indexMap.has(c));
+    const fromCIdx = fromAnchor ? indexMap.get(fromAnchor) : undefined;
+    const toCIdx = toAnchor ? indexMap.get(toAnchor) : undefined;
     const legDown = longestOrderedOverlapCount(legStops, indexMap, true);
     const legUp = longestOrderedOverlapCount(legStops, indexMap, false);
     const fullDown = longestOrderedOverlapCount(stops, indexMap, true);
@@ -1660,6 +1711,629 @@ export function searchRealTrainsByQuery(
   });
 }
 
+export type LiveTimetableMetadataSource = Pick<
+  LiveTrainOverride,
+  | 'trainNumber'
+  | 'trainName'
+  | 'trainType'
+  | 'sourceCode'
+  | 'sourceName'
+  | 'destinationCode'
+  | 'destinationName'
+  | 'runningDays'
+  | 'totalDistanceKm'
+  | 'stops'
+> & {
+  source?: 'live' | 'static';
+};
+
+/**
+ * Extracts a lightweight station metadata map (`name`, optional `lat`/`lng`) from a live
+ * provider's stop list and source/destination descriptors so newly added stations (such as
+ * `CHZ` Charlapalli or `MASS` Chennai Central Suburban) display proper names & coordinates.
+ */
+export function extractStationMetaFromLiveOverride(
+  override: LiveTimetableMetadataSource | null | undefined
+): Record<string, RealStationIndexEntry> {
+  const out: Record<string, RealStationIndexEntry> = {};
+  if (!override) return out;
+  if (override.source === 'static') return out;
+
+  const upsert = (codeRaw?: string, nameRaw?: string, lat?: number, lng?: number) => {
+    const code = codeRaw?.trim().toUpperCase();
+    if (!code) return;
+    const cleanName = nameRaw?.trim();
+    const existing = out[code];
+    out[code] = {
+      code,
+      name: cleanName && cleanName.toUpperCase() !== code ? cleanName : (existing?.name ?? code),
+      ...(typeof lat === 'number' && Number.isFinite(lat)
+        ? { lat }
+        : existing?.lat !== undefined
+          ? { lat: existing.lat }
+          : {}),
+      ...(typeof lng === 'number' && Number.isFinite(lng)
+        ? { lng }
+        : existing?.lng !== undefined
+          ? { lng: existing.lng }
+          : {}),
+      trainIndices: existing?.trainIndices ?? [],
+    };
+  };
+
+  for (const s of override.stops ?? []) {
+    upsert(s.stationCode, s.stationName, s.lat, s.lng);
+  }
+  upsert(override.sourceCode, override.sourceName);
+  upsert(override.destinationCode, override.destinationName);
+  return out;
+}
+
+/**
+ * Converts a full live provider stop list (`LiveTrainOverride` or `LiveTrainEnrichment`) into
+ * a validated `RealTrain` record with strictly monotonic `distanceKm` and `dayOffset`.
+ * Returns `null` for partial/incomplete status payloads (< 2 valid timed halts or no positive
+ * distance span) so callers fall back cleanly to `realTrains.json`.
+ */
+export function buildRealTrainFromLiveOverride(
+  override: LiveTimetableMetadataSource | null | undefined
+): RealTrain | null {
+  if (!override) return null;
+  if (override.source === 'static') return null;
+  const trainNumber = override.trainNumber?.trim();
+  if (!trainNumber) return null;
+
+  const rawStops = override.stops ?? [];
+  if (rawStops.length < 2) return null;
+
+  // Deduplicate station codes while preserving first-seen travel order
+  const dedupedRaw: LiveNormalizedStop[] = [];
+  const seenCodes = new Set<string>();
+  for (const stop of rawStops) {
+    const code = stop.stationCode?.trim().toUpperCase();
+    if (!code || seenCodes.has(code)) continue;
+    const hasClock = Boolean(
+      stop.scheduledArr || stop.scheduledDep || stop.actualArr || stop.actualDep
+    );
+    if (!hasClock) continue;
+    seenCodes.add(code);
+    dedupedRaw.push({ ...stop, stationCode: code });
+  }
+  if (dedupedRaw.length < 2) return null;
+
+  // Require full-route start/end timing cues so 2-stop partial delay stubs do not replace full timetables
+  const firstRaw = dedupedRaw[0]!;
+  const lastRaw = dedupedRaw[dedupedRaw.length - 1]!;
+  const hasOriginDep = Boolean(firstRaw.scheduledDep ?? firstRaw.actualDep ?? firstRaw.scheduledArr);
+  const hasDestArr = Boolean(lastRaw.scheduledArr ?? lastRaw.actualArr ?? lastRaw.scheduledDep);
+  if (!hasOriginDep || !hasDestArr) return null;
+
+  // Validate monotonic dayOffset across midnight transitions
+  let dayOffset = 0;
+  let prevClockMins = -1;
+  const timedRows: {
+    code: string;
+    arr: string | null;
+    dep: string | null;
+    rawKm: number | null;
+    stopDayOffset: number;
+    absAnchorMins: number;
+  }[] = [];
+
+  for (let i = 0; i < dedupedRaw.length; i++) {
+    const row = dedupedRaw[i]!;
+    const arr =
+      i === 0
+        ? null
+        : (row.scheduledArr ?? row.actualArr ?? row.scheduledDep ?? row.actualDep ?? null);
+    const dep =
+      i === dedupedRaw.length - 1
+        ? null
+        : (row.scheduledDep ?? row.actualDep ?? row.scheduledArr ?? row.actualArr ?? null);
+
+    const arrMins = arr ? parseTimeToMinutes(arr) : null;
+    const depMins = dep ? parseTimeToMinutes(dep) : null;
+    if (arrMins === null && depMins === null) continue;
+
+    if (typeof row.dayOffset === 'number' && Number.isFinite(row.dayOffset)) {
+      const candidateDay = Math.max(0, Math.round(row.dayOffset));
+      if (candidateDay > dayOffset) {
+        dayOffset = candidateDay;
+      }
+    }
+
+    const firstMins = arrMins ?? depMins!;
+    const candidateAbs = dayOffset * MINUTES_PER_DAY + firstMins;
+    if (prevClockMins >= 0 && candidateAbs < prevClockMins) {
+      dayOffset += Math.ceil((prevClockMins - candidateAbs) / MINUTES_PER_DAY);
+    }
+    const stopDayOffset = dayOffset;
+    const absAnchorMins = stopDayOffset * MINUTES_PER_DAY + firstMins;
+    prevClockMins = absAnchorMins;
+
+    if (depMins !== null) {
+      const depAbs = dayOffset * MINUTES_PER_DAY + depMins;
+      if (depAbs < prevClockMins) {
+        dayOffset += Math.ceil((prevClockMins - depAbs) / MINUTES_PER_DAY);
+      }
+      prevClockMins = Math.max(prevClockMins, dayOffset * MINUTES_PER_DAY + depMins);
+    }
+
+    const rawKm =
+      typeof row.distanceKm === 'number' && Number.isFinite(row.distanceKm) && row.distanceKm >= 0
+        ? row.distanceKm
+        : null;
+    timedRows.push({ code: row.stationCode, arr, dep, rawKm, stopDayOffset, absAnchorMins });
+  }
+
+  if (timedRows.length < 2) return null;
+
+  // Validate monotonic distanceKm (either per-stop distances with positive span or totalDistanceKm projection)
+  const validKmRows = timedRows.filter((r) => r.rawKm !== null);
+  const maxRawKm = validKmRows.reduce((mx, r) => Math.max(mx, r.rawKm!), 0);
+  const safeTotalKm =
+    typeof override.totalDistanceKm === 'number' &&
+    Number.isFinite(override.totalDistanceKm) &&
+    override.totalDistanceKm > 0
+      ? override.totalDistanceKm
+      : maxRawKm;
+
+  if (safeTotalKm <= 0) {
+    return null;
+  }
+
+  const hasPerStopKm = validKmRows.length >= 2 && maxRawKm > 0;
+  const firstAbs = timedRows[0]!.absAnchorMins;
+  const lastAbs = timedRows[timedRows.length - 1]!.absAnchorMins;
+  const totalSpanMins = Math.max(1, lastAbs - firstAbs);
+
+  let prevKm = 0;
+  const stops: RealTrainStopTuple[] = timedRows.map((row, idx) => {
+    let km: number;
+    if (idx === 0) {
+      km = 0;
+    } else if (hasPerStopKm && row.rawKm !== null) {
+      km = Math.round(Math.max(prevKm, row.rawKm) * 10) / 10;
+    } else if (idx === timedRows.length - 1) {
+      km = Math.round(Math.max(prevKm, safeTotalKm) * 10) / 10;
+    } else {
+      const frac = Math.max(0, Math.min(1, (row.absAnchorMins - firstAbs) / totalSpanMins));
+      km = Math.round(Math.max(prevKm, frac * safeTotalKm) * 10) / 10;
+    }
+    prevKm = km;
+    return [row.code, row.arr, row.dep, km, row.stopDayOffset];
+  });
+
+  if (stops[stops.length - 1]![3] <= 0) return null;
+
+  const cleanName = override.trainName?.trim() || `Train ${trainNumber}`;
+  const cleanType = override.trainType?.trim();
+  const runningDays =
+    override.runningDays && override.runningDays.length > 0
+      ? Array.from(new Set(override.runningDays.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))).sort(
+          (a, b) => a - b
+        )
+      : undefined;
+
+  return {
+    number: trainNumber,
+    name: cleanName,
+    ...(cleanType ? { type: cleanType } : {}),
+    ...(runningDays && runningDays.length > 0 ? { runningDays } : {}),
+    stops,
+  };
+}
+
+export interface LiveEndpointConsistencyResult {
+  consistent: boolean;
+  liveOrigin?: string;
+  liveDest?: string;
+  sharedStopCount: number;
+}
+
+function areStationCodesEquivalent(a?: string, b?: string): boolean {
+  const ca = a?.trim().toUpperCase();
+  const cb = b?.trim().toUpperCase();
+  if (!ca || !cb) return false;
+  if (ca === cb) return true;
+  if (CORRIDOR_TERMINAL_STATION_ALIASES[ca]?.includes(cb)) return true;
+  if (CORRIDOR_TERMINAL_STATION_ALIASES[cb]?.includes(ca)) return true;
+  return false;
+}
+
+function expandStationCodeSetWithAliases(codes: readonly string[]): Set<string> {
+  const set = new Set<string>();
+  for (const raw of codes) {
+    const code = raw?.trim().toUpperCase();
+    if (!code) continue;
+    set.add(code);
+    const aliases = CORRIDOR_TERMINAL_STATION_ALIASES[code];
+    if (aliases) {
+      for (const alias of aliases) set.add(alias);
+    }
+  }
+  return set;
+}
+
+/**
+ * Verifies whether a live provider response's origin/destination/stops are consistent with
+ * the local train/corridor before overriding 3D corridor anchors or triggering a re-stitch.
+ * Allows legitimate terminal shifts/extensions (e.g., `12603` MAS->HYB => MAS->CHZ, `12759`
+ * MAS->HYB => TBM->HYB, `14708` BDTS->BKN => DDR->HMH) while blocking reassigned train numbers
+ * whose live route serves a completely different region (e.g., `16325` INDB->TVC => NIL->KTYM,
+ * `20976` UDZ->AII => AGC->HWH, `22688` CDG->MAS => BSB->MYS).
+ */
+export function isLiveTrainEndpointConsistentWithLocal(
+  localStopCodes: readonly string[],
+  liveOverlay: LiveTimetableMetadataSource | null | undefined
+): LiveEndpointConsistencyResult {
+  if (!liveOverlay || liveOverlay.source === 'static') {
+    return { consistent: true, sharedStopCount: 0 };
+  }
+  const cleanLocal = localStopCodes
+    .map((c) => c.trim().toUpperCase())
+    .filter(Boolean);
+  if (cleanLocal.length < 2) {
+    return { consistent: true, sharedStopCount: 0 };
+  }
+
+  const liveStopCodes = (liveOverlay.stops ?? [])
+    .map((s) => s.stationCode?.trim().toUpperCase())
+    .filter((c): c is string => Boolean(c));
+  const liveOrigin = liveOverlay.sourceCode?.trim().toUpperCase() || liveStopCodes[0];
+  const liveDest =
+    liveOverlay.destinationCode?.trim().toUpperCase() || liveStopCodes[liveStopCodes.length - 1];
+  if (!liveOrigin && !liveDest && liveStopCodes.length < 2) {
+    return { consistent: true, sharedStopCount: 0 };
+  }
+
+  const localOrigin = cleanLocal[0]!;
+  const localDest = cleanLocal[cleanLocal.length - 1]!;
+  const localExpanded = expandStationCodeSetWithAliases(cleanLocal);
+  const liveList =
+    liveStopCodes.length >= 2
+      ? liveStopCodes
+      : [liveOrigin, liveDest].filter((c): c is string => Boolean(c));
+  const liveUnique = Array.from(new Set(liveList));
+
+  let sharedStopCount = 0;
+  for (const code of liveUnique) {
+    if (localExpanded.has(code)) {
+      sharedStopCount++;
+    }
+  }
+
+  const originMatches = areStationCodesEquivalent(localOrigin, liveOrigin);
+  const destMatches = areStationCodesEquivalent(localDest, liveDest);
+
+  // If both endpoints match, always consistent.
+  if (originMatches && destMatches) {
+    return { consistent: true, liveOrigin, liveDest, sharedStopCount };
+  }
+
+  // If one endpoint matches (common for terminal shifts & extensions like 12603 MAS->CHZ or 12759 TBM->HYB):
+  // consistent unless both routes have >= 3 stops and share literally only that 1 endpoint in opposite directions.
+  if (originMatches || destMatches) {
+    const bothDetailed = cleanLocal.length >= 3 && liveUnique.length >= 3;
+    const consistent = !bothDetailed || sharedStopCount >= 2;
+    return { consistent, liveOrigin, liveDest, sharedStopCount };
+  }
+
+  // Neither endpoint matches: allow only when there is strong shared-route overlap (e.g., 14708 BDTS->BKN => DDR->HMH).
+  const minCount = Math.max(1, Math.min(new Set(cleanLocal).size, liveUnique.length));
+  const overlapRatio = sharedStopCount / minCount;
+  const consistent = sharedStopCount >= 2 && overlapRatio >= 0.35;
+  return { consistent, liveOrigin, liveDest, sharedStopCount };
+}
+
+/**
+ * Formats a concise warning when a live response has mismatched endpoints relative to the local
+ * corridor/train AND lacks a full stop list to replace the local route safely.
+ */
+function buildPartialLiveMismatchWarning(
+  trainNumber: string,
+  liveOverlay: LiveTimetableMetadataSource,
+  liveOrigin?: string,
+  liveDest?: string
+): string {
+  const liveName = liveOverlay.trainName?.trim();
+  const routePart = liveOrigin && liveDest ? `${liveOrigin} → ${liveDest}` : '';
+  const identity = [liveName, routePart ? `(${routePart})` : ''].filter(Boolean).join(' ');
+  return `Live #${trainNumber}${identity ? ` reports ${identity}` : ''} without a full stop list — local timetable kept unverified (live delay/status not overlaid).`;
+}
+
+/**
+ * Merges live metadata (`trainName`, `runningDays`, and full current `stops` when present)
+ * onto an existing `RealTimetableRouteMatch`:
+ * - When `liveOverlay` provides a valid full stop list (`>= 2` timed halts with positive distance),
+ *   the live timetable takes over completely (even when endpoints differ from a stale/reassigned local entry).
+ * - When endpoints mismatch and `liveOverlay` lacks a full stop list, local name/stops are kept
+ *   intact without overlaying mismatched live name/delay, and `liveEndpointMismatch` + warning are set.
+ */
+export function mergeLiveMetadataIntoRealMatch(
+  match: RealTimetableRouteMatch,
+  liveOverlay: LiveTimetableMetadataSource | null | undefined,
+  stationIndex?: Readonly<Record<string, RealStationIndexEntry>> | null
+): RealTimetableRouteMatch {
+  if (!liveOverlay || liveOverlay.source === 'static') return match;
+  if (normalizeTrainNumber(liveOverlay.trainNumber) !== normalizeTrainNumber(match.trainNumber)) {
+    return match;
+  }
+
+  const nextName = liveOverlay.trainName?.trim() || match.name;
+  const nextType = liveOverlay.trainType?.trim() || match.trainType;
+  const nextCategory =
+    liveOverlay.trainName || liveOverlay.trainType
+      ? inferRealTrainCategory(nextType, nextName, match.trainNumber)
+      : match.category;
+  const nextRunningDays =
+    liveOverlay.runningDays && liveOverlay.runningDays.length > 0
+      ? [...liveOverlay.runningDays]
+      : match.runningDays;
+
+  const endpointCheck = isLiveTrainEndpointConsistentWithLocal(
+    match.realStops.map((s) => s[0]),
+    liveOverlay
+  );
+  const liveRealTrain = buildRealTrainFromLiveOverride(liveOverlay);
+
+  if (!liveRealTrain) {
+    // Without a full live stop list, NEVER merge mismatched live name/delay onto local stops.
+    if (!endpointCheck.consistent) {
+      const reassignedRoute =
+        endpointCheck.liveOrigin && endpointCheck.liveDest
+          ? `${endpointCheck.liveOrigin} → ${endpointCheck.liveDest}`
+          : undefined;
+      return {
+        ...match,
+        liveEndpointMismatch: true,
+        ...(reassignedRoute ? { liveReassignedRoute: reassignedRoute } : {}),
+        liveMismatchWarning: buildPartialLiveMismatchWarning(
+          match.trainNumber,
+          liveOverlay,
+          endpointCheck.liveOrigin,
+          endpointCheck.liveDest
+        ),
+      };
+    }
+
+    if (
+      nextName === match.name &&
+      nextType === match.trainType &&
+      nextRunningDays === match.runningDays
+    ) {
+      return match;
+    }
+    return {
+      ...match,
+      name: nextName,
+      trainType: nextType,
+      category: nextCategory,
+      runningDays: nextRunningDays,
+      realTrain: {
+        ...match.realTrain,
+        name: nextName,
+        ...(nextType ? { type: nextType } : {}),
+        ...(nextRunningDays ? { runningDays: [...nextRunningDays] } : {}),
+      },
+    };
+  }
+
+  const mergedStationIndex: Record<string, RealStationIndexEntry> = {
+    ...(stationIndex ?? {}),
+    ...extractStationMetaFromLiveOverride(liveOverlay),
+  };
+
+  // On endpoint mismatch (e.g., reassigned number with full live route) or full-route local match,
+  // discard stale local endpoints and adopt full live origin -> live destination.
+  const staticWasFullRoute =
+    !endpointCheck.consistent ||
+    (match.realStops.length >= 2 &&
+      match.fromCode === match.realStops[0]![0] &&
+      match.toCode === match.realStops[match.realStops.length - 1]![0]);
+  let fromIdx = 0;
+  let toIdx = liveRealTrain.stops.length - 1;
+  if (!staticWasFullRoute) {
+    const fIdx = liveRealTrain.stops.findIndex((s) => s[0] === match.fromCode);
+    const tIdx = liveRealTrain.stops.findIndex((s) => s[0] === match.toCode);
+    if (fIdx >= 0 && tIdx > fIdx) {
+      fromIdx = fIdx;
+      toIdx = tIdx;
+    }
+  }
+
+  const fromStop = liveRealTrain.stops[fromIdx]!;
+  const toStop = liveRealTrain.stops[toIdx]!;
+  const depTime = fromStop[2] ?? fromStop[1] ?? match.departureTime;
+  const arrTime = toStop[1] ?? toStop[2] ?? match.arrivalTime;
+  const rawDepMins = parseTimeToMinutes(depTime) ?? match.departureMinutes;
+  const rawArrBase = parseTimeToMinutes(arrTime) ?? rawDepMins;
+  let arrMins = rawArrBase + Math.max(0, toStop[4] - fromStop[4]) * MINUTES_PER_DAY;
+  if (arrMins < rawDepMins) arrMins += MINUTES_PER_DAY;
+  const durationMinutes = Math.max(1, arrMins - rawDepMins);
+  const mapped = mapRealTrainToBestCorridor(
+    liveRealTrain.stops,
+    fromIdx,
+    toIdx,
+    endpointCheck.consistent ? match.corridorId : undefined
+  );
+
+  const resolveName = (code: string) =>
+    EXTRA_STATION_DISPLAY_NAMES[code] ??
+    mergedStationIndex[code]?.name ??
+    STATION_BY_CODE.get(code)?.name ??
+    code;
+
+  return {
+    ...match,
+    ...(!endpointCheck.consistent
+      ? {
+          corridorId: mapped.corridorId,
+          corridorNumber: mapped.corridorNumber,
+          corridorName: mapped.corridorName,
+          corridorShortLabel: mapped.corridorShortLabel,
+          corridorDistanceKm: mapped.corridorDistanceKm,
+          matchedCorridorStopCount: mapped.matchedCorridorStopCount,
+        }
+      : {}),
+    name: nextName,
+    trainType: nextType,
+    category: nextCategory,
+    runningDays: nextRunningDays,
+    direction: mapped.direction,
+    fromCode: fromStop[0],
+    fromName: resolveName(fromStop[0]),
+    toCode: toStop[0],
+    toName: resolveName(toStop[0]),
+    departureTime: depTime,
+    arrivalTime: arrTime,
+    departureMinutes: rawDepMins,
+    arrivalMinutes: arrMins,
+    durationMinutes,
+    durationFormatted: formatDurationMinutes(durationMinutes),
+    dayShift: Math.floor(arrMins / MINUTES_PER_DAY),
+    haltsInBetween: Math.max(0, toIdx - fromIdx - 1),
+    distanceKm: Math.max(1, Math.round(toStop[3] - fromStop[3])),
+    realStops: liveRealTrain.stops,
+    realTrain: liveRealTrain,
+    isLiveTimetable: true,
+    liveEndpointMismatch: false,
+    liveReassignedRoute: undefined,
+    liveMismatchWarning: undefined,
+  };
+}
+
+export interface FleetLiveResolution {
+  train: Train;
+  /** Validated full live `RealTrain` when live payload replaces a mismatched or fuller corridor fleet train */
+  liveRealTrain: RealTrain | null;
+  /** Stop list used for corridor stitching (`liveRealTrain.stops` on full live takeover, else local stops) */
+  stitchStops: readonly (RealTrainStopTuple | TrainStop)[];
+  /** Best mapped corridor summary for `liveRealTrain` when full live takeover replaces a mismatched local corridor */
+  mappedLiveCorridor: MappedCorridorSummary | null;
+  /** True when mismatched local corridor stops/name/type were discarded in favor of the full live timetable */
+  replacedLocalStopsWithLive: boolean;
+  /** True when endpoints mismatched AND live payload lacked a full stop list (blocks overlaying live name/delay) */
+  liveMismatchBlocked: boolean;
+  mismatchWarning: string | null;
+}
+
+/**
+ * Resolves a local corridor-fleet `Train` (e.g., `20630` on `#341 TVCN-QLN`) against an incoming
+ * live feed payload:
+ * - On endpoint mismatch WITH a valid full live stop list (`>= 2` timed halts): discards the local
+ *   corridor's mismatched 2-station stops and shuttle name/category completely, building the active
+ *   `Train`, stitch stops, and category directly from `buildRealTrainFromLiveOverride(liveOverlay)`.
+ * - On endpoint mismatch WITHOUT a full live stop list: blocks overlaying the live train name or
+ *   delay (`At RU · Delayed by 35 min`) onto local stops and surfaces an explicit warning.
+ */
+export function resolveFleetTrainWithLiveOverlay(
+  fleetTrain: Train,
+  liveOverlay: LiveTrainEnrichment | null | undefined,
+  totalCorridorDistanceKm: number,
+  corridorStations?: readonly Station[]
+): FleetLiveResolution {
+  const normNum = normalizeTrainNumber(fleetTrain.trainNumber);
+  const liveMatches = Boolean(
+    liveOverlay &&
+      liveOverlay.source === 'live' &&
+      normalizeTrainNumber(liveOverlay.trainNumber) === normNum
+  );
+  if (!liveMatches || !liveOverlay) {
+    return {
+      train: fleetTrain,
+      liveRealTrain: null,
+      stitchStops: fleetTrain.stops,
+      mappedLiveCorridor: null,
+      replacedLocalStopsWithLive: false,
+      liveMismatchBlocked: false,
+      mismatchWarning: null,
+    };
+  }
+
+  const endpointCheck = isLiveTrainEndpointConsistentWithLocal(
+    fleetTrain.stops.map((s) => s.stationCode),
+    liveOverlay
+  );
+  const liveRealTrain = buildRealTrainFromLiveOverride(liveOverlay);
+
+  if (!endpointCheck.consistent) {
+    if (liveRealTrain) {
+      const mapped = mapRealTrainToBestCorridor(
+        liveRealTrain.stops,
+        0,
+        liveRealTrain.stops.length - 1
+      );
+      const liveCategory = inferRealTrainCategory(
+        liveRealTrain.type,
+        liveRealTrain.name,
+        liveRealTrain.number
+      );
+      const liveTotalKm = Math.max(
+        totalCorridorDistanceKm,
+        mapped.corridorDistanceKm,
+        liveRealTrain.stops[liveRealTrain.stops.length - 1]?.[3] ?? 1
+      );
+      const fullLiveTrain = buildRealTrainCorridorModel(
+        {
+          trainNumber: liveRealTrain.number,
+          name: liveRealTrain.name,
+          category: liveCategory,
+          direction: mapped.direction,
+          runningDays: liveRealTrain.runningDays,
+          realStops: liveRealTrain.stops,
+        },
+        liveTotalKm,
+        liveOverlay,
+        corridorStations
+      );
+      return {
+        train: fullLiveTrain,
+        liveRealTrain,
+        stitchStops: liveRealTrain.stops,
+        mappedLiveCorridor: mapped,
+        replacedLocalStopsWithLive: true,
+        liveMismatchBlocked: false,
+        mismatchWarning: null,
+      };
+    }
+
+    // Mismatched live payload without a full stop list: keep local stops/name/category intact and block live delay overlay
+    return {
+      train: fleetTrain,
+      liveRealTrain: null,
+      stitchStops: fleetTrain.stops,
+      mappedLiveCorridor: null,
+      replacedLocalStopsWithLive: false,
+      liveMismatchBlocked: true,
+      mismatchWarning: buildPartialLiveMismatchWarning(
+        fleetTrain.trainNumber,
+        liveOverlay,
+        endpointCheck.liveOrigin,
+        endpointCheck.liveDest
+      ),
+    };
+  }
+
+  // Endpoints consistent with local corridor: merge live name/runningDays cleanly
+  return {
+    train: {
+      ...fleetTrain,
+      name: liveOverlay.trainName?.trim() || fleetTrain.name,
+      runningDays:
+        liveOverlay.runningDays && liveOverlay.runningDays.length > 0
+          ? [...liveOverlay.runningDays]
+          : fleetTrain.runningDays,
+    },
+    liveRealTrain,
+    stitchStops: liveRealTrain ? liveRealTrain.stops : fleetTrain.stops,
+    mappedLiveCorridor: null,
+    replacedLocalStopsWithLive: false,
+    liveMismatchBlocked: false,
+    mismatchWarning: null,
+  };
+}
+
 /**
  * Converts a matched `RealTimetableRouteMatch` into a `Train` model whose stops and
  * monotonic `distanceKm` align with the mapped 3D corridor's `UP`/`DOWN` orientation,
@@ -1672,9 +2346,28 @@ export function buildRealTrainCorridorModel(
     'trainNumber' | 'name' | 'category' | 'direction' | 'runningDays' | 'realStops'
   >,
   totalCorridorDistanceKm: number,
-  liveOverlay?: LiveTrainEnrichment | null
+  liveOverlay?: LiveTrainEnrichment | null,
+  corridorStations?: readonly Station[]
 ): Train {
-  const realStops = resolveOverriddenStops(match.trainNumber, match.realStops);
+  const normMatchNum = normalizeTrainNumber(match.trainNumber);
+  const liveMatches = Boolean(
+    liveOverlay &&
+      liveOverlay.source === 'live' &&
+      normalizeTrainNumber(liveOverlay.trainNumber) === normMatchNum
+  );
+  const endpointConsistent = liveMatches
+    ? isLiveTrainEndpointConsistentWithLocal(
+        match.realStops.map((s) => s[0]),
+        liveOverlay
+      ).consistent
+    : true;
+  const liveRealTrain = liveMatches ? buildRealTrainFromLiveOverride(liveOverlay) : null;
+  // Block partial live payloads from overwriting local name/category/platforms when endpoints mismatch,
+  // while allowing a complete live stop list (`liveRealTrain`) to take over the route cleanly.
+  const blockPartialMismatch = liveMatches && !endpointConsistent && !liveRealTrain;
+  const realStops = liveRealTrain
+    ? liveRealTrain.stops
+    : resolveOverriddenStops(match.trainNumber, match.realStops);
   const safeTotalKm = Math.max(1, totalCorridorDistanceKm);
   const firstKm = realStops[0]?.[3] ?? 0;
   const lastKm = realStops[realStops.length - 1]?.[3] ?? firstKm;
@@ -1682,12 +2375,7 @@ export function buildRealTrainCorridorModel(
   const isDescending = match.direction === 'UP';
 
   const liveStopByCode = new Map<string, { platform?: string }>();
-  const normMatchNum = normalizeTrainNumber(match.trainNumber);
-  if (
-    liveOverlay &&
-    liveOverlay.source === 'live' &&
-    normalizeTrainNumber(liveOverlay.trainNumber) === normMatchNum
-  ) {
+  if (liveMatches && !blockPartialMismatch && liveOverlay) {
     for (const ls of liveOverlay.stops) {
       liveStopByCode.set(ls.stationCode.trim().toUpperCase(), { platform: ls.platform });
     }
@@ -1709,10 +2397,11 @@ export function buildRealTrainCorridorModel(
       }
     }
 
-    const liveStopPlatform = liveStopByCode.get(code)?.platform;
+    const livePlatformCode = resolveCorridorAnchorCode(code, (c) => liveStopByCode.has(c));
+    const liveStopPlatform = livePlatformCode ? liveStopByCode.get(livePlatformCode)?.platform : undefined;
     const rawPlatform =
       liveStopPlatform ??
-      (idx === 0 && liveOverlay?.source === 'live' ? liveOverlay.platform : undefined);
+      (idx === 0 && liveMatches && !blockPartialMismatch ? liveOverlay?.platform : undefined);
     const parsedPlatform = rawPlatform ? Number.parseInt(rawPlatform, 10) : Number.NaN;
 
     return {
@@ -1727,14 +2416,30 @@ export function buildRealTrainCorridorModel(
     };
   });
 
-  return {
+  const allowLiveMeta = liveMatches && !blockPartialMismatch;
+  const effectiveName = (allowLiveMeta ? liveOverlay?.trainName?.trim() : undefined) || match.name;
+  const effectiveRunningDays =
+    allowLiveMeta && liveOverlay?.runningDays && liveOverlay.runningDays.length > 0
+      ? [...liveOverlay.runningDays]
+      : match.runningDays;
+  const effectiveCategory =
+    allowLiveMeta && (liveOverlay?.trainName || liveOverlay?.trainType)
+      ? inferRealTrainCategory(liveOverlay.trainType, effectiveName, match.trainNumber)
+      : match.category;
+
+  const builtModel: Train = {
     trainNumber: match.trainNumber,
-    name: match.name,
-    category: match.category,
+    name: effectiveName,
+    category: effectiveCategory,
     direction: match.direction,
-    runningDays: match.runningDays,
+    runningDays: effectiveRunningDays,
     stops,
   };
+
+  if (corridorStations && corridorStations.length > 0) {
+    return alignTrainModelToStitchedCorridor(builtModel, corridorStations, realStops);
+  }
+  return builtModel;
 }
 
 export interface StationFocusResolution {
@@ -1760,8 +2465,9 @@ export function resolveCorridorStationFocus(
   }
 
   const corridorSet = new Set(corridorStations.map((s) => s.code));
-  if (cleanReq && corridorSet.has(cleanReq)) {
-    return { focusStationCode: cleanReq, outsideCorridorMap: false, requestedCode: cleanReq };
+  const directAnchor = resolveCorridorAnchorCode(cleanReq, (c) => corridorSet.has(c));
+  if (directAnchor) {
+    return { focusStationCode: directAnchor, outsideCorridorMap: false, requestedCode: cleanReq };
   }
 
   if (trainStops && trainStops.length > 0) {
@@ -1772,11 +2478,12 @@ export function resolveCorridorStationFocus(
     let bestStopDist = Number.POSITIVE_INFINITY;
     for (let i = 0; i < trainStops.length; i++) {
       const code = trainStops[i]!.stationCode.toUpperCase();
-      if (!corridorSet.has(code)) continue;
+      const matchedCorridorCode = resolveCorridorAnchorCode(code, (c) => corridorSet.has(c));
+      if (!matchedCorridorCode) continue;
       const dist = Math.abs(i - anchorIdx);
       if (dist < bestStopDist) {
         bestStopDist = dist;
-        bestCode = code;
+        bestCode = matchedCorridorCode;
       }
     }
     if (bestCode) {
@@ -2635,9 +3342,17 @@ export function stitchOrderedCorridorChain(params: {
       .filter((s) => s.distanceKm >= minKm && s.distanceKm <= maxKm)
       .sort((a, b) => (forward ? a.distanceKm - b.distanceKm : b.distanceKm - a.distanceKm));
 
-    for (const st of sliceStations) {
+    for (let slicePos = 0; slicePos < sliceStations.length; slicePos++) {
+      const st = sliceStations[slicePos]!;
       const code = st.code.trim().toUpperCase();
-      if (seenStationCodes.has(code)) continue;
+      if (seenStationCodes.has(code)) {
+        // Only the leading handoff junction (`fromCode`) may already exist from the prior segment.
+        // Revisiting any other station indicates a folded U-turn/loop over an already-traversed track.
+        if (slicePos === 0 && code === fromCode) {
+          continue;
+        }
+        return null;
+      }
       seenStationCodes.add(code);
       const localKm = Math.abs(st.distanceKm - stFrom.distanceKm);
       const stitchedKm = Math.round((cumulativeKm + localKm) * 10) / 10;
@@ -2754,10 +3469,26 @@ function collectOrderedStationCodesForSpecs(
   return out;
 }
 
+/** Stub-end termini that must never be used as un-halted pass-through hubs in 2-corridor bridges */
+const STUB_TERMINUS_BRIDGE_EXCLUSIONS = new Set<string>([
+  ...Object.keys(TERMINUS_THROAT_HINTS),
+  'HWH',
+  'KOAA',
+  'BCT',
+  'MMCT',
+  'LTT',
+  'BDTS',
+  'TVC',
+  'TVCN',
+  'RMM',
+  'VSG',
+  'NZM',
+]);
+
 /**
  * Automatically plans an ordered multi-corridor `CorridorStitchPlan` over `PAN_INDIA_CORRIDORS`
  * from a train's stop list (`RealTrainStopTuple[]`, `TrainStop[]`, or station codes), returning `null`
- * if a single corridor already covers the route or no monotonic multi-segment path exists.
+ * if a single corridor already covers the route or no monotonic, revisit-free multi-segment path exists.
  */
 export function planCorridorChainForStops(
   stops: readonly (RealTrainStopTuple | TrainStop | string)[],
@@ -2770,9 +3501,10 @@ export function planCorridorChainForStops(
   const catalog = options?.corridorsOverride ?? PAN_INDIA_CORRIDORS;
   const indexedCorridors = catalog.map(([id, cor]) => {
     const upperCodes = cor[5].map((c) => c.trim().toUpperCase());
+    const distances = cor[6];
     const idxMap = new Map<string, number>();
     upperCodes.forEach((c, idx) => idxMap.set(c, idx));
-    return { id, cor, upperCodes, idxMap, totalKm: cor[4], zones: [...cor[3]] };
+    return { id, cor, upperCodes, distances, idxMap, totalKm: cor[4], zones: [...cor[3]] };
   });
 
   const byStation = new Map<string, typeof indexedCorridors>();
@@ -2784,7 +3516,34 @@ export function planCorridorChainForStops(
     }
   }
 
+  const collectSlice = (
+    cor: (typeof indexedCorridors)[number],
+    fromCode: string,
+    toCode: string
+  ): { codes: string[]; distKm: number } | null => {
+    const si = cor.idxMap.get(fromCode);
+    const sj = cor.idxMap.get(toCode);
+    if (si === undefined || sj === undefined || si === sj) return null;
+    const step = sj > si ? 1 : -1;
+    const codes: string[] = [];
+    for (let k = si; ; k += step) {
+      codes.push(cor.upperCodes[k]!);
+      if (k === sj) break;
+    }
+    const distKm = Math.abs((cor.distances[sj] ?? 0) - (cor.distances[si] ?? 0));
+    return { codes, distKm };
+  };
+
+  const hasStationRevisit = (visited: ReadonlySet<string>, codes: readonly string[]): boolean => {
+    // codes[0] is the handoff junction (`fromCode`); every subsequent station must be unvisited.
+    for (let m = 1; m < codes.length; m++) {
+      if (visited.has(codes[m]!)) return true;
+    }
+    return false;
+  };
+
   const anchors: string[] = [];
+  const anchorSourceKm: (number | null)[] = [];
   for (const rawStop of stops) {
     const code = (
       typeof rawStop === 'string'
@@ -2795,14 +3554,26 @@ export function planCorridorChainForStops(
     )
       .trim()
       .toUpperCase();
-    if (!code || anchors[anchors.length - 1] === code) continue;
-    if (byStation.has(code)) {
-      anchors.push(code);
-    }
+    const rawKm =
+      typeof rawStop === 'string'
+        ? null
+        : Array.isArray(rawStop)
+          ? Number.isFinite(rawStop[3])
+            ? rawStop[3]
+            : null
+          : Number.isFinite((rawStop as TrainStop).distanceKm)
+            ? (rawStop as TrainStop).distanceKm
+            : null;
+    if (!code) continue;
+    const anchorCode = resolveCorridorAnchorCode(code, (c) => byStation.has(c));
+    if (!anchorCode || anchors[anchors.length - 1] === anchorCode) continue;
+    anchors.push(anchorCode);
+    anchorSourceKm.push(rawKm);
   }
 
   if (anchors.length < 2) return null;
 
+  const anchorSet = new Set(anchors);
   const firstCode = anchors[0]!;
   const lastCode = anchors[anchors.length - 1]!;
   for (const item of byStation.get(firstCode) ?? []) {
@@ -2828,10 +3599,11 @@ export function planCorridorChainForStops(
   interface DpNode {
     cost: number;
     segs: CorridorChainSegmentSpec[];
+    visited: ReadonlySet<string>;
   }
   const n = anchors.length;
   const dp: (DpNode | null)[] = new Array(n).fill(null);
-  dp[0] = { cost: 0, segs: [] };
+  dp[0] = { cost: 0, segs: [], visited: new Set([anchors[0]!]) };
 
   for (let i = 0; i < n - 1; i++) {
     const cur = dp[i];
@@ -2861,31 +3633,67 @@ export function planCorridorChainForStops(
           covered++;
         }
         if (!ordered) continue;
+        const slice = collectSlice(item, fromCode, toCode);
+        if (!slice || hasStationRevisit(cur.visited, slice.codes)) continue;
         const missed = j - i + 1 - covered;
         const segCost = 1000 + missed * 2500 - covered * 120 + item.totalKm * 0.05;
         const nextCost = cur.cost + segCost;
         if (!dp[j] || nextCost < dp[j]!.cost) {
+          const nextVisited = new Set(cur.visited);
+          for (let m = 1; m < slice.codes.length; m++) {
+            nextVisited.add(slice.codes[m]!);
+          }
           dp[j] = {
             cost: nextCost,
             segs: [...cur.segs, { corridorId: item.id, fromCode, toCode }],
+            visited: nextVisited,
           };
         }
       }
     }
 
-    // Bridge adjacent un-halted junction pairs across 2 corridors when no direct edge advances i
+    // Bridge adjacent un-halted junction pairs across 2 corridors when no direct edge advances i.
+    // Enforce no station revisits, disallow un-halted stub-end termini as pass-through hubs,
+    // and reject extreme distance detours relative to the stop-level span.
     if (!dp[i + 1]) {
       const nextCode = anchors[i + 1]!;
       const nextCandidates = byStation.get(nextCode) ?? [];
+      const kmA = anchorSourceKm[i];
+      const kmB = anchorSourceKm[i + 1];
+      const expectedSpanKm =
+        kmA !== null && kmA !== undefined && kmB !== null && kmB !== undefined && kmB > kmA
+          ? kmB - kmA
+          : null;
+      const maxBridgeKm =
+        expectedSpanKm !== null ? Math.max(expectedSpanKm * 2.5, expectedSpanKm + 60) : null;
+
       for (const corA of candidates) {
         const si = corA.idxMap.get(fromCode);
         if (si === undefined) continue;
         for (const hub of corA.upperCodes) {
           if (hub === fromCode || hub === nextCode) continue;
+          if (cur.visited.has(hub)) continue;
+          if (STUB_TERMINUS_BRIDGE_EXCLUSIONS.has(hub) && !anchorSet.has(hub)) continue;
+          const sliceA = collectSlice(corA, fromCode, hub);
+          if (!sliceA || hasStationRevisit(cur.visited, sliceA.codes)) continue;
+          if (maxBridgeKm !== null && sliceA.distKm > maxBridgeKm) continue;
+          const visitedAfterA = new Set(cur.visited);
+          for (let m = 1; m < sliceA.codes.length; m++) {
+            visitedAfterA.add(sliceA.codes[m]!);
+          }
           for (const corB of nextCandidates) {
             if (!corB.idxMap.has(hub)) continue;
-            const bridgeCost = cur.cost + 2050 + (corA.totalKm + corB.totalKm) * 0.05;
+            const sliceB = collectSlice(corB, hub, nextCode);
+            if (!sliceB || hasStationRevisit(visitedAfterA, sliceB.codes)) continue;
+            const bridgeDistKm = sliceA.distKm + sliceB.distKm;
+            if (maxBridgeKm !== null && bridgeDistKm > maxBridgeKm) continue;
+            const bridgeCost =
+              cur.cost + 2050 + bridgeDistKm * 1.5 + (corA.totalKm + corB.totalKm) * 0.05;
             if (!dp[i + 1] || bridgeCost < dp[i + 1]!.cost) {
+              const nextVisited = new Set(visitedAfterA);
+              for (let m = 1; m < sliceB.codes.length; m++) {
+                nextVisited.add(sliceB.codes[m]!);
+              }
               dp[i + 1] = {
                 cost: bridgeCost,
                 segs: [
@@ -2893,6 +3701,7 @@ export function planCorridorChainForStops(
                   { corridorId: corA.id, fromCode, toCode: hub },
                   { corridorId: corB.id, fromCode: hub, toCode: nextCode },
                 ],
+                visited: nextVisited,
               };
             }
           }
@@ -3043,8 +3852,9 @@ export function buildStitchedDatasetFromPlan(params: {
   readonly datasetsById: Readonly<Record<string, CorridorDataset>>;
   readonly baseDataset?: CorridorDataset;
   readonly overlayMatch?: RealTimetableRouteMatch | null;
+  readonly liveOverlay?: LiveTrainEnrichment | null;
 }): CorridorDataset | null {
-  const { plan, datasetsById, baseDataset, overlayMatch } = params;
+  const { plan, datasetsById, baseDataset, overlayMatch, liveOverlay } = params;
   for (const id of plan.requiredCorridorIds) {
     if (!datasetsById[id]) return null;
   }
@@ -3081,28 +3891,76 @@ export function buildStitchedDatasetFromPlan(params: {
     overlayMatch &&
     (!targetNum || normalizeTrainNumber(overlayMatch.trainNumber) === targetNum)
   ) {
-    const rawOverlay = buildRealTrainCorridorModel(overlayMatch, overlayMatch.corridorDistanceKm);
-    injectTrain = applyTrainModelTimetableOverride(rawOverlay);
-  } else if (targetNum) {
-    const overrideRule = getTimetableOverrideRule(targetNum);
-    const firstCode = plan.segmentSpecs[0]!.fromCode;
-    const lastCode = plan.segmentSpecs[plan.segmentSpecs.length - 1]!.toCode;
-    const baseTrainMatch = baseDataset?.trains.find(
-      (t) => normalizeTrainNumber(t.trainNumber) === targetNum
+    const liveFullOverride =
+      liveOverlay?.source === 'live' ? buildRealTrainFromLiveOverride(liveOverlay) : null;
+    const endpointConsistent = liveOverlay
+      ? isLiveTrainEndpointConsistentWithLocal(
+          overlayMatch.realStops.map((s) => s[0]),
+          liveOverlay
+        ).consistent
+      : true;
+    const effectiveLiveForModel = liveFullOverride || endpointConsistent ? liveOverlay : null;
+    const rawOverlay = buildRealTrainCorridorModel(
+      overlayMatch,
+      overlayMatch.corridorDistanceKm,
+      effectiveLiveForModel
     );
-    const fallbackTrain: Train = baseTrainMatch ?? {
-      trainNumber: targetNum,
-      name: overrideRule?.name ?? `${targetNum} ${plan.corridorName.replace(' Corridor', '')}`,
-      category: 'Mail/Express',
-      direction: 'DOWN',
-      runningDays: overrideRule?.runningDays,
-      maxSpeedKmph: plan.maxSpeedKmph ?? 110,
-      stops: [
-        { stationCode: firstCode, arr: null, dep: '06:00', haltMins: 0, distanceKm: 0, platform: 1 },
-        { stationCode: lastCode, arr: '18:00', dep: null, haltMins: 0, distanceKm: 1000, platform: 2 },
-      ],
-    };
-    injectTrain = applyTrainModelTimetableOverride(fallbackTrain);
+    injectTrain =
+      liveFullOverride
+        ? rawOverlay
+        : applyTrainModelTimetableOverride(rawOverlay, undefined, effectiveLiveForModel);
+  } else if (targetNum) {
+    const liveFullOverride =
+      liveOverlay?.source === 'live' &&
+      normalizeTrainNumber(liveOverlay.trainNumber) === targetNum
+        ? buildRealTrainFromLiveOverride(liveOverlay)
+        : null;
+    if (liveFullOverride) {
+      const mapped = mapRealTrainToBestCorridor(
+        liveFullOverride.stops,
+        0,
+        liveFullOverride.stops.length - 1
+      );
+      injectTrain = buildRealTrainCorridorModel(
+        {
+          trainNumber: liveFullOverride.number,
+          name: liveFullOverride.name,
+          category: inferRealTrainCategory(
+            liveFullOverride.type,
+            liveFullOverride.name,
+            liveFullOverride.number
+          ),
+          direction: mapped.direction,
+          runningDays: liveFullOverride.runningDays,
+          realStops: liveFullOverride.stops,
+        },
+        Math.max(
+          mapped.corridorDistanceKm,
+          liveFullOverride.stops[liveFullOverride.stops.length - 1]?.[3] ?? 1
+        ),
+        liveOverlay
+      );
+    } else {
+      const overrideRule = getTimetableOverrideRule(targetNum);
+      const firstCode = plan.segmentSpecs[0]!.fromCode;
+      const lastCode = plan.segmentSpecs[plan.segmentSpecs.length - 1]!.toCode;
+      const baseTrainMatch = baseDataset?.trains.find(
+        (t) => normalizeTrainNumber(t.trainNumber) === targetNum
+      );
+      const fallbackTrain: Train = baseTrainMatch ?? {
+        trainNumber: targetNum,
+        name: overrideRule?.name ?? `${targetNum} ${plan.corridorName.replace(' Corridor', '')}`,
+        category: 'Mail/Express',
+        direction: 'DOWN',
+        runningDays: overrideRule?.runningDays,
+        maxSpeedKmph: plan.maxSpeedKmph ?? 110,
+        stops: [
+          { stationCode: firstCode, arr: null, dep: '06:00', haltMins: 0, distanceKm: 0, platform: 1 },
+          { stationCode: lastCode, arr: '18:00', dep: null, haltMins: 0, distanceKm: 1000, platform: 2 },
+        ],
+      };
+      injectTrain = applyTrainModelTimetableOverride(fallbackTrain);
+    }
   }
 
   return stitchOrderedCorridorChain({
@@ -3160,41 +4018,100 @@ export function alignTrainModelToStitchedCorridor(
     realKmByCode.set(rs[0].trim().toUpperCase(), rs[3]);
   }
 
-  // Locate stops that sit directly on stitched corridor stations
-  const anchorIndices: number[] = [];
+  const lookupStitchedStation = (stationCode: string): Station | undefined => {
+    const resolved = resolveCorridorAnchorCode(stationCode, (c) => stitchedByCode.has(c));
+    return resolved ? stitchedByCode.get(resolved) : undefined;
+  };
+
+  // Locate stops that sit directly on stitched corridor stations (including explicit terminal aliases like MASS -> MAS)
+  const rawAnchorIndices: number[] = [];
   for (let i = 0; i < train.stops.length; i++) {
     const code = train.stops[i]!.stationCode.trim().toUpperCase();
-    if (stitchedByCode.has(code)) {
-      anchorIndices.push(i);
+    if (lookupStitchedStation(code)) {
+      rawAnchorIndices.push(i);
     }
   }
-  if (anchorIndices.length === 0) return train;
+  if (rawAnchorIndices.length === 0) return train;
+
+  const getAnchorDist = (stopIdx: number): number =>
+    lookupStitchedStation(train.stops[stopIdx]!.stationCode.trim().toUpperCase())!.distanceKm;
+
+  // Determine dominant travel direction along the stitched corridor from consecutive anchor steps
+  let incSteps = 0;
+  let decSteps = 0;
+  for (let i = 1; i < rawAnchorIndices.length; i++) {
+    const prevD = getAnchorDist(rawAnchorIndices[i - 1]!);
+    const curD = getAnchorDist(rawAnchorIndices[i]!);
+    if (curD > prevD + 1e-4) incSteps++;
+    else if (curD < prevD - 1e-4) decSteps++;
+  }
+  const firstRawDist = getAnchorDist(rawAnchorIndices[0]!);
+  const lastRawDist = getAnchorDist(rawAnchorIndices[rawAnchorIndices.length - 1]!);
+  const stitchedDirSign =
+    incSteps !== decSteps
+      ? incSteps > decSteps
+        ? 1
+        : -1
+      : rawAnchorIndices.length >= 2 && Math.abs(lastRawDist - firstRawDist) > 1e-4
+        ? lastRawDist >= firstRawDist
+          ? 1
+          : -1
+        : train.direction === 'UP'
+          ? -1
+          : 1;
+
+  // Keep only the longest strictly monotonic subsequence of corridor anchors along `stitchedDirSign`
+  // so any out-of-order/backtracking outlier stop cannot jump backward and interleave timeline rows.
+  let anchorIndices: number[] = rawAnchorIndices;
+  if (rawAnchorIndices.length >= 2) {
+    const m = rawAnchorIndices.length;
+    const lisLen = new Array<number>(m).fill(1);
+    const lisPrev = new Array<number>(m).fill(-1);
+    let bestEnd = 0;
+    for (let i = 0; i < m; i++) {
+      const distI = getAnchorDist(rawAnchorIndices[i]!);
+      for (let j = 0; j < i; j++) {
+        const distJ = getAnchorDist(rawAnchorIndices[j]!);
+        const strictlyMonotonic =
+          stitchedDirSign > 0 ? distI > distJ + 1e-4 : distI < distJ - 1e-4;
+        if (strictlyMonotonic && lisLen[j]! + 1 > lisLen[i]!) {
+          lisLen[i] = lisLen[j]! + 1;
+          lisPrev[i] = j;
+        }
+      }
+      if (lisLen[i]! > lisLen[bestEnd]!) {
+        bestEnd = i;
+      }
+    }
+    const monotonic: number[] = [];
+    for (let k = bestEnd; k >= 0; k = lisPrev[k]!) {
+      monotonic.push(rawAnchorIndices[k]!);
+    }
+    monotonic.reverse();
+    if (monotonic.length > 0) {
+      anchorIndices = monotonic;
+    }
+  }
+  const monotonicAnchorSet = new Set<number>(anchorIndices);
 
   const getSourceKm = (idx: number): number => {
     const stop = train.stops[idx]!;
     return realKmByCode.get(stop.stationCode.trim().toUpperCase()) ?? stop.distanceKm;
   };
 
-  const firstAnchorDist = stitchedByCode.get(
-    train.stops[anchorIndices[0]!]!.stationCode.trim().toUpperCase()
-  )!.distanceKm;
-  const lastAnchorDist = stitchedByCode.get(
-    train.stops[anchorIndices[anchorIndices.length - 1]!]!.stationCode.trim().toUpperCase()
-  )!.distanceKm;
-  const stitchedDirSign =
-    anchorIndices.length >= 2
-      ? lastAnchorDist >= firstAnchorDist
-        ? 1
-        : -1
-      : train.direction === 'UP'
-        ? -1
-        : 1;
+  const clampMonotonicKm = (candidateKm: number, prevEmittedKm: number | undefined): number => {
+    if (prevEmittedKm === undefined) return candidateKm;
+    return stitchedDirSign > 0
+      ? Math.max(prevEmittedKm, candidateKm)
+      : Math.min(prevEmittedKm, candidateKm);
+  };
 
   const alignedStops: TrainStop[] = [];
   for (let idx = 0; idx < train.stops.length; idx++) {
     const stop = train.stops[idx]!;
     const code = stop.stationCode.trim().toUpperCase();
-    const direct = stitchedByCode.get(code);
+    const prevEmittedKm = alignedStops[idx - 1]?.distanceKm;
+    const direct = monotonicAnchorSet.has(idx) ? lookupStitchedStation(code) : undefined;
     if (direct) {
       alignedStops.push({ ...stop, distanceKm: direct.distanceKm });
       continue;
@@ -3208,49 +4125,46 @@ export function alignTrainModelToStitchedCorridor(
     }
 
     if (prevAnchorIdx >= 0 && nextAnchorIdx >= 0) {
-      const prevDist = stitchedByCode.get(
-        train.stops[prevAnchorIdx]!.stationCode.trim().toUpperCase()
-      )!.distanceKm;
-      const nextDist = stitchedByCode.get(
-        train.stops[nextAnchorIdx]!.stationCode.trim().toUpperCase()
-      )!.distanceKm;
+      const prevDist = getAnchorDist(prevAnchorIdx);
+      const nextDist = getAnchorDist(nextAnchorIdx);
       const srcPrev = getSourceKm(prevAnchorIdx);
       const srcNext = getSourceKm(nextAnchorIdx);
       const srcCur = getSourceKm(idx);
       const span = srcNext - srcPrev;
       const frac = Math.abs(span) > 1e-4 ? Math.max(0, Math.min(1, (srcCur - srcPrev) / span)) : 0.5;
-      const interpKm = Math.round((prevDist + frac * (nextDist - prevDist)) * 10) / 10;
-      alignedStops.push({ ...stop, distanceKm: interpKm });
+      const rawInterpKm = Math.round((prevDist + frac * (nextDist - prevDist)) * 10) / 10;
+      const boundedKm =
+        stitchedDirSign > 0
+          ? Math.min(nextDist, clampMonotonicKm(rawInterpKm, prevEmittedKm))
+          : Math.max(nextDist, clampMonotonicKm(rawInterpKm, prevEmittedKm));
+      alignedStops.push({ ...stop, distanceKm: boundedKm });
       continue;
     }
 
     if (prevAnchorIdx >= 0) {
-      const prevAnchorDist = stitchedByCode.get(
-        train.stops[prevAnchorIdx]!.stationCode.trim().toUpperCase()
-      )!.distanceKm;
+      const prevAnchorDist = getAnchorDist(prevAnchorIdx);
       const srcPrev = getSourceKm(prevAnchorIdx);
       const srcCur = getSourceKm(idx);
       const delta = Math.abs(srcCur - srcPrev);
       const offsetKm = Math.round((prevAnchorDist + stitchedDirSign * delta) * 10) / 10;
       const directRealKm = realKmByCode.get(code);
-      const prevEmittedKm = alignedStops[idx - 1]?.distanceKm ?? prevAnchorDist;
+      const prevKmRef = prevEmittedKm ?? prevAnchorDist;
       const useRealKm =
         stitchedDirSign > 0 &&
         directRealKm !== undefined &&
         directRealKm > prevAnchorDist + 0.05 &&
-        directRealKm > prevEmittedKm + 0.05;
+        directRealKm > prevKmRef + 0.05;
+      const chosenKm = useRealKm ? Math.round(directRealKm * 10) / 10 : offsetKm;
       alignedStops.push({
         ...stop,
-        distanceKm: useRealKm ? Math.round(directRealKm * 10) / 10 : offsetKm,
+        distanceKm: clampMonotonicKm(chosenKm, prevEmittedKm),
       });
       continue;
     }
 
     alignedStops.push({
       ...stop,
-      distanceKm: stitchedByCode.get(
-        train.stops[nextAnchorIdx]!.stationCode.trim().toUpperCase()
-      )!.distanceKm,
+      distanceKm: getAnchorDist(nextAnchorIdx),
     });
   }
 

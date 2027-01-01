@@ -29,12 +29,15 @@ export function computeStationBerthLimits(
     totalDistanceKm,
     allStations ? [...allStations] : undefined
   );
-  const isStartTerminus = layout.entryStartKm === layout.entryEndKm && station.distanceKm <= 0.5;
+  const isStartTerminus =
+    layout.entryStartKm === layout.entryEndKm &&
+    (layout.terminusEnd === 'START' || station.distanceKm <= 0.5);
   const isEndTerminus =
-    layout.exitStartKm === layout.exitEndKm && station.distanceKm >= totalDistanceKm - 0.5;
+    layout.exitStartKm === layout.exitEndKm &&
+    (layout.terminusEnd === 'END' || station.distanceKm >= totalDistanceKm - 0.5);
 
-  const rawStart = isStartTerminus ? 0 : layout.entryEndKm + foulingMarginKm;
-  const rawEnd = isEndTerminus ? totalDistanceKm : layout.exitStartKm - foulingMarginKm;
+  const rawStart = isStartTerminus ? layout.entryEndKm : layout.entryEndKm + foulingMarginKm;
+  const rawEnd = isEndTerminus ? layout.exitStartKm : layout.exitStartKm - foulingMarginKm;
   const berthStartKm = Math.min(rawStart, station.distanceKm);
   const berthEndKm = Math.max(rawEnd, berthStartKm + 0.1);
 

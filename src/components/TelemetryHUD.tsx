@@ -6,6 +6,7 @@ import type { SignalAspect } from '../engine/signaling';
 import type { FleetActivitySummary, NextStationInfo } from '../engine/telemetrySim';
 import { formatClockTime, type TimeFormat } from '../engine/trainSearch';
 import {
+  type TrainRunLifecycleState,
   computeRemainingStopKm,
   computeTripKmProgress,
   resolveActiveTelemetryLastUpdated,
@@ -58,6 +59,8 @@ export interface TelemetryHUDProps {
   dragMode?: DragInteractionMode;
   activeTrain: Train | null;
   activeTelemetry: TrainTelemetry | undefined;
+  activeLifecycleState?: TrainRunLifecycleState;
+  activeNextRunLabel?: string | null;
   activeSignalAspect?: SignalAspect | null;
   nextStation: NextStationInfo | undefined;
   selectedStationCode?: string | null;
@@ -200,6 +203,8 @@ export function TelemetryHUD({
   dragMode = 'PAN',
   activeTrain,
   activeTelemetry,
+  activeLifecycleState,
+  activeNextRunLabel = null,
   activeSignalAspect = null,
   nextStation,
   selectedStationCode = null,
@@ -574,6 +579,18 @@ export function TelemetryHUD({
             </div>
           )}
 
+          {liveTrainStatus?.notFoundInLiveFeed && (
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-rose-400/45 bg-rose-950/40 px-3 py-1.5 text-[11px] text-rose-200">
+              <span>
+                {liveTrainStatus.message ??
+                  'Not found in live Indian Railways feed — this train may be renumbered or retired (e.g., 17230 → 20630).'}
+              </span>
+              <span className="shrink-0 font-mono text-[10px] font-semibold text-rose-300">
+                OFFLINE TIMETABLE
+              </span>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Train Identity */}
             <div className="flex items-center gap-3">
@@ -614,8 +631,37 @@ export function TelemetryHUD({
                 </div>
               )}
 
-              {/* Delay Badge */}
+              {/* Delay / Calendar Status Badge */}
               {(() => {
+                if (liveTrainStatus?.notFoundInLiveFeed) {
+                  return (
+                    <span
+                      title={
+                        liveTrainStatus.message ??
+                        'Not found in live Indian Railways feed — this train may be renumbered or retired (e.g., 17230 → 20630).'
+                      }
+                      className="rounded-lg border border-rose-400/50 bg-rose-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-rose-200"
+                    >
+                      Legacy / Not in Live Feed
+                    </span>
+                  );
+                }
+                if (activeLifecycleState === 'NOT_RUNNING_TODAY') {
+                  return (
+                    <span
+                      title={
+                        activeNextRunLabel
+                          ? `This train does not operate today. Next scheduled departure: ${activeNextRunLabel}.`
+                          : 'This train does not operate today.'
+                      }
+                      className="rounded-lg border border-indigo-400/45 bg-indigo-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-indigo-200"
+                    >
+                      {activeNextRunLabel
+                        ? `Not running today · Next ${activeNextRunLabel}`
+                        : 'Not running today'}
+                    </span>
+                  );
+                }
                 const isScheduleFallback =
                   delayMins === 0 &&
                   liveTrainStatus?.source !== 'live' &&
@@ -637,7 +683,7 @@ export function TelemetryHUD({
                     }`}
                   >
                     {delayMins > 0
-                      ? `+${delayMins} min`
+                      ? `Delayed by ${delayMins} min`
                       : isScheduleFallback
                         ? 'Schedule Est (no live delay)'
                         : 'On Time'}
@@ -668,7 +714,7 @@ export function TelemetryHUD({
                     ? 'Refreshing…'
                     : liveTrainStatus?.source === 'live'
                       ? liveTrainStatus.delayMinutes > 0
-                        ? `Live +${liveTrainStatus.delayMinutes}m · Refresh`
+                        ? `Live · Delayed by ${liveTrainStatus.delayMinutes} min · Refresh`
                         : 'Live On Time · Refresh'
                       : 'Refresh Live'}
                 </button>
@@ -685,10 +731,27 @@ export function TelemetryHUD({
 
               {/* Signal Source Indicator */}
               <div
-                className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${signalMeta.badgeClass}`}
+                className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                  liveTrainStatus?.notFoundInLiveFeed &&
+                  activeTelemetry.signalSource === 'SCHEDULE_INTERPOLATED'
+                    ? 'border-rose-400/40 bg-rose-950/40 text-rose-200'
+                    : signalMeta.badgeClass
+                }`}
               >
-                <span className={`h-2 w-2 rounded-full ${signalMeta.dotClass}`} />
-                <span>{signalMeta.label}</span>
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    liveTrainStatus?.notFoundInLiveFeed &&
+                    activeTelemetry.signalSource === 'SCHEDULE_INTERPOLATED'
+                      ? 'bg-rose-400'
+                      : signalMeta.dotClass
+                  }`}
+                />
+                <span>
+                  {liveTrainStatus?.notFoundInLiveFeed &&
+                  activeTelemetry.signalSource === 'SCHEDULE_INTERPOLATED'
+                    ? 'Offline Timetable'
+                    : signalMeta.label}
+                </span>
               </div>
 
               {/* Governing ABS 4-Aspect Signal Indicator */}
@@ -718,10 +781,21 @@ export function TelemetryHUD({
                 }
               >
                 <div className="text-[10px] uppercase tracking-wider text-slate-500">
-                  {nextStation?.currentStationCode ? 'At Platform' : 'Next Station'}
+                  {activeLifecycleState === 'NOT_RUNNING_TODAY'
+                    ? 'Next Run'
+                    : nextStation?.currentStationCode
+                      ? 'At Platform'
+                      : 'Next Station'}
                 </div>
                 <div className="flex items-center justify-end gap-1.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-100">
-                  {nextStation?.currentStationCode ? (
+                  {activeLifecycleState === 'NOT_RUNNING_TODAY' ? (
+                    <>
+                      <span>{nextStation?.currentStationCode ?? activeTrain.stops[0]?.stationCode ?? '---'}</span>
+                      <span className="text-indigo-300">
+                        · {activeNextRunLabel ?? 'Not running today'}
+                      </span>
+                    </>
+                  ) : nextStation?.currentStationCode ? (
                     <>
                       <span>{nextStation.currentStationCode}</span>
                       {nextStation.currentPlatform !== null && (

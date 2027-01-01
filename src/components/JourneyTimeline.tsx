@@ -10,6 +10,7 @@ import {
 import { computeCorridorJourneyTimeline } from '../engine/routeMath';
 import { formatClockTime, type TimeFormat } from '../engine/trainSearch';
 import {
+  type TrainRunLifecycleState,
   computeStopTripKm,
   getTrainOriginChainageKm,
   reconcileTimelineStopsWithDelay,
@@ -34,6 +35,8 @@ export interface JourneyTimelineProps {
   nearbyTrackCorridorLabel?: string | null;
   outsideCorridorNotice?: string | null;
   liveStatus?: LiveTrainEnrichment | null;
+  lifecycleState?: TrainRunLifecycleState;
+  nextRunLabel?: string | null;
   onRetryLiveStatus?: () => void;
   onSelectStation: (stationCode: string) => void;
 }
@@ -157,6 +160,8 @@ export function JourneyTimeline({
   nearbyTrackCorridorLabel = null,
   outsideCorridorNotice = null,
   liveStatus = null,
+  lifecycleState,
+  nextRunLabel = null,
   onRetryLiveStatus,
   onSelectStation,
 }: JourneyTimelineProps) {
@@ -218,11 +223,14 @@ export function JourneyTimeline({
       quantizedCurrentKm,
       effectiveDelayMins,
       quantizedSimMins,
-      liveStatus
+      liveStatus,
+      telemetry?.status,
+      lifecycleState
     );
   }, [
     effectiveDelayMins,
     effectiveTrain,
+    lifecycleState,
     liveStatus,
     quantizedCurrentKm,
     quantizedSimMins,
@@ -265,6 +273,8 @@ export function JourneyTimeline({
     liveStatus,
     delayMins,
     signalSource: telemetry.signalSource,
+    lifecycleState,
+    nextRunLabel,
   });
 
   const activeLiveCurCode =
@@ -275,12 +285,16 @@ export function JourneyTimeline({
   const hasAtStationStop = timelineStops.some(
     (s) => s.status === 'AT_STATION'
   );
-  const enRouteInsertBeforeIdx = !hasAtStationStop
-    ? timelineStops.findIndex(
-        (s, idx) =>
-          s.status === 'UPCOMING' && idx > 0 && timelineStops[idx - 1]?.status === 'PASSED'
-      )
-    : -1;
+  const enRouteInsertBeforeIdx =
+    !hasAtStationStop &&
+    telemetry.status !== 'HALTED' &&
+    lifecycleState !== 'NOT_RUNNING_TODAY' &&
+    lifecycleState !== 'PRE_DEPARTURE'
+      ? timelineStops.findIndex(
+          (s, idx) =>
+            s.status === 'UPCOMING' && idx > 0 && timelineStops[idx - 1]?.status === 'PASSED'
+        )
+      : -1;
 
   return (
     <aside className="pointer-events-auto flex max-h-full w-80 shrink-0 flex-col overflow-hidden rounded-xl border border-rail-border bg-rail-panel/90 shadow-2xl backdrop-blur-md xl:w-[344px]">
@@ -321,15 +335,19 @@ export function JourneyTimeline({
             )}
             {(() => {
               const badgeClass =
-                headerStatusBadge.kind === 'live'
-                  ? delayMins > 0
-                    ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                    : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                  : headerStatusBadge.kind === 'sim_delayed' || headerStatusBadge.kind === 'schedule_delayed'
-                    ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                    : headerStatusBadge.kind === 'sim_ontime'
-                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                      : 'border-slate-700 bg-slate-900/80 text-slate-400';
+                headerStatusBadge.kind === 'legacy_not_in_live'
+                  ? 'border-rose-400/50 bg-rose-500/15 text-rose-200'
+                  : headerStatusBadge.kind === 'not_running'
+                    ? 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200'
+                    : headerStatusBadge.kind === 'live'
+                      ? delayMins > 0
+                        ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                        : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                      : headerStatusBadge.kind === 'sim_delayed' || headerStatusBadge.kind === 'schedule_delayed'
+                        ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                        : headerStatusBadge.kind === 'sim_ontime'
+                          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                          : 'border-slate-700 bg-slate-900/80 text-slate-400';
               return (
                 <span
                   className={`rounded border px-1 py-0.5 font-mono text-[9px] font-semibold ${badgeClass}`}
@@ -343,6 +361,12 @@ export function JourneyTimeline({
           {outsideCorridorNotice && (
             <div className="mt-1.5 rounded-md border border-sky-500/35 bg-sky-950/40 px-2 py-1 text-[10px] text-sky-200">
               {outsideCorridorNotice}
+            </div>
+          )}
+          {liveMatchesTrain && liveStatus?.notFoundInLiveFeed && (
+            <div className="mt-1.5 rounded-md border border-rose-400/40 bg-rose-950/35 px-2 py-1 text-[10px] text-rose-200">
+              Not found in live Indian Railways feed — this train may be renumbered or retired
+              (e.g., 17230 → 20630). Showing offline timetable.
             </div>
           )}
           {liveMatchesTrain && liveStatus?.status === 'exhausted' && (
@@ -615,8 +639,16 @@ export function JourneyTimeline({
                           </span>
                           <div className="flex items-center gap-1.5">
                             {eta.status === 'AT_STATION' && (
-                              <span className="rounded bg-sky-500/20 px-1.5 py-0.5 font-semibold text-sky-300">
-                                HALTED
+                              <span
+                                className={`rounded px-1.5 py-0.5 font-semibold ${
+                                  lifecycleState === 'NOT_RUNNING_TODAY' && idx === 0
+                                    ? 'bg-indigo-500/20 text-indigo-200'
+                                    : 'bg-sky-500/20 text-sky-300'
+                                }`}
+                              >
+                                {lifecycleState === 'NOT_RUNNING_TODAY' && idx === 0
+                                  ? 'Not started'
+                                  : 'HALTED'}
                               </span>
                             )}
                             {eta.status === 'UPCOMING' && eta.etaMinsFromNow !== null && (

@@ -388,4 +388,205 @@ describe('liveRailFeed multi-key proxy & quota-safe adapter', () => {
       delayMinutes: -11,
     });
   });
+
+  it('parses nested RailRadar train metadata (12603 Charlapalli SF Express MAS->CHZ, runDays, lat/lng) and falls back to /trains/{num} only on /live 404', async () => {
+    const payload12603Live = {
+      success: true,
+      data: {
+        trainNumber: '12603',
+        trainName: 'Charlapalli SF Express',
+        startDate: '2027-01-01',
+        lastUpdatedAt: '2027-01-01T23:00:00+05:30',
+        status: 'running',
+        delayMinutes: 29,
+        train: {
+          number: '12603',
+          name: 'Charlapalli SF Express',
+          type: 'Superfast Express',
+          source: { code: 'MAS', name: 'MGR Chennai Central', lat: 13.083847, lng: 80.275512 },
+          destination: { code: 'CHZ', name: 'Charlapalli', lat: 17.4577, lng: 78.6062 },
+          runDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+          distance: 694.7,
+        },
+        currentLocation: {
+          stationCode: 'MDKU',
+          stationName: 'Modukuru',
+          status: 'at-station',
+          distanceFromOriginKm: 384.9,
+          delayMinutes: 29,
+        },
+        route: [
+          {
+            stationCode: 'MAS',
+            stationName: 'MGR Chennai Central',
+            isHalt: true,
+            scheduledDeparture: '2027-01-01T16:45:00+05:30',
+            departureDay: 1,
+            platform: '3',
+            distance: 0,
+          },
+          {
+            stationCode: 'GNT',
+            stationName: 'Guntur Junction',
+            isHalt: true,
+            scheduledArrival: '2027-01-01T23:50:00+05:30',
+            scheduledDeparture: '2027-01-02T00:10:00+05:30',
+            arrivalDay: 1,
+            departureDay: 2,
+            platform: '1',
+            distance: 421.8,
+          },
+          {
+            stationCode: 'CHZ',
+            stationName: 'Charlapalli',
+            isHalt: true,
+            scheduledArrival: '2027-01-02T05:05:00+05:30',
+            arrivalDay: 2,
+            platform: '1',
+            distance: 694.7,
+          },
+        ],
+      },
+    };
+
+    const parsed = parseLiveFeedOverrides(payload12603Live);
+    expect(parsed?.['12603']).toMatchObject({
+      trainNumber: '12603',
+      trainName: 'Charlapalli SF Express',
+      trainType: 'Superfast Express',
+      sourceCode: 'MAS',
+      sourceName: 'MGR Chennai Central',
+      destinationCode: 'CHZ',
+      destinationName: 'Charlapalli',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      totalDistanceKm: 694.7,
+      delayMins: 29,
+    });
+    expect(parsed?.['12603']?.stops?.[0]).toMatchObject({
+      stationCode: 'MAS',
+      lat: 13.083847,
+      lng: 80.275512,
+      dayOffset: 0,
+    });
+    expect(parsed?.['12603']?.stops?.[1]).toMatchObject({
+      stationCode: 'GNT',
+      scheduledArr: '23:50',
+      scheduledDep: '00:10',
+      dayOffset: 0,
+    });
+    expect(parsed?.['12603']?.stops?.[2]).toMatchObject({
+      stationCode: 'CHZ',
+      stationName: 'Charlapalli',
+      lat: 17.4577,
+      lng: 78.6062,
+      distanceKm: 694.7,
+      dayOffset: 1,
+    });
+
+    // When /trains/{num}/live returns 404, queryProvidersInOrder falls back to /trains/{num}
+    const schedulePayload = {
+      success: true,
+      data: {
+        train: {
+          number: '17238',
+          name: 'Bitragunta MEMU Express',
+          type: 'MEMU',
+          source: { code: 'MASS', name: 'Chennai Central Suburban', lat: 13.083601, lng: 80.274238 },
+          destination: { code: 'BTTR', name: 'Bitragunta', lat: 14.7686, lng: 79.9835 },
+          runDays: ['mon', 'tue', 'wed', 'thu', 'fri'],
+          distance: 210.6,
+        },
+        route: [
+          {
+            station: { code: 'MASS', name: 'Chennai Central Suburban', lat: 13.083601, lng: 80.274238 },
+            isHalt: true,
+            departure: '16:30',
+            departureDay: 1,
+            distance: 0,
+            platform: '9',
+          },
+          {
+            station: { code: 'BTTR', name: 'Bitragunta', lat: 14.7686, lng: 79.9835 },
+            isHalt: true,
+            arrival: '20:55',
+            arrivalDay: 1,
+            distance: 210.6,
+            platform: '1',
+          },
+        ],
+      },
+    };
+
+    const storage = createMemoryStorage();
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => schedulePayload,
+      });
+
+    const fallbackRes = await syncLiveSingleTrain({
+      corridorId: 'MAS-GDR',
+      trainNumber: '17238',
+      envOverride: { VITE_RAILRADAR_API_KEY: 'radar-1' },
+      fetchImpl: fetchSpy as unknown as typeof fetch,
+      storage,
+      isOnline: true,
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(String(fetchSpy.mock.calls[0]?.[0])).toContain('/trains/17238/live');
+    expect(String(fetchSpy.mock.calls[1]?.[0])).toMatch(/\/trains\/17238$/);
+    expect(fallbackRes.source).toBe('LIVE CACHE');
+    expect(fallbackRes.trainOverrides['17238']).toMatchObject({
+      trainNumber: '17238',
+      trainName: 'Bitragunta MEMU Express',
+      sourceCode: 'MASS',
+      destinationCode: 'BTTR',
+      runningDays: [1, 2, 3, 4, 5],
+      totalDistanceKm: 210.6,
+    });
+    expect(fallbackRes.trainOverrides['17238']?.stops?.[0]).toMatchObject({
+      stationCode: 'MASS',
+      scheduledDep: '16:30',
+      lat: 13.083601,
+      lng: 80.274238,
+    });
+  });
+
+  it('sets notFoundInLiveFeed=true when both /trains/{num}/live and /trains/{num} return 404 (e.g. 17230), but not on 429 rate limits', async () => {
+    const storage = createMemoryStorage();
+    const missFetch = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      .mockResolvedValueOnce({ ok: false, status: 404 });
+
+    const missRes = await syncLiveSingleTrain({
+      corridorId: 'RU-TPTY-KPD',
+      trainNumber: '17230',
+      envOverride: { VITE_RAILRADAR_API_KEY: 'radar-1' },
+      fetchImpl: missFetch as unknown as typeof fetch,
+      storage,
+      isOnline: true,
+    });
+    expect(missFetch).toHaveBeenCalledTimes(2);
+    expect(missRes.source).toBe('SIMULATION');
+    expect(missRes.notFoundInLiveFeed).toBe(true);
+    expect(missRes.notFoundTrainNumbers).toEqual(['17230']);
+
+    const rateLimitFetch = vi.fn().mockResolvedValueOnce({ ok: false, status: 429 });
+    const rlRes = await syncLiveSingleTrain({
+      corridorId: 'RU-TPTY-KPD',
+      trainNumber: '17230',
+      envOverride: { VITE_RAILRADAR_API_KEY: 'radar-1' },
+      fetchImpl: rateLimitFetch as unknown as typeof fetch,
+      storage,
+      isOnline: true,
+      forceRefresh: true,
+    });
+    expect(rlRes.source).toBe('SIMULATION');
+    expect(rlRes.reason).toBe('RATE_LIMITED');
+    expect(rlRes.notFoundInLiveFeed).toBeUndefined();
+  });
 });

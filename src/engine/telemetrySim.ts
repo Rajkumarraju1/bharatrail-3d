@@ -27,6 +27,10 @@ import {
   evaluateTrainSignalControl,
 } from './signaling';
 import { type RunDayOffset, resolveTrainRunMetadata } from './trainSearch';
+import {
+  type TrainRunLifecycleState,
+  evaluateTrainOperatingCalendar,
+} from './tripMetrics';
 
 export type SimSpeed = 1;
 export const REAL_TIME_SIM_SPEED: SimSpeed = 1;
@@ -666,11 +670,17 @@ export interface NextStationInfo {
   currentPlatform: number | null;
 }
 
+export interface FleetTrainLifecycleInfo {
+  state: TrainRunLifecycleState;
+  nextRunLabel: string | null;
+}
+
 export interface FleetTelemetrySnapshot {
   telemetryByTrain: Record<string, TrainTelemetry>;
   nextStationByTrain: Record<string, NextStationInfo>;
   clockMinsByTrain: Record<string, number>;
   assignedPlatformsByTrain?: Record<string, Record<string, number>>;
+  lifecycleByTrain?: Record<string, FleetTrainLifecycleInfo>;
 }
 
 /**
@@ -679,17 +689,20 @@ export interface FleetTelemetrySnapshot {
 export function computeFleetTelemetry(
   dataset: CorridorDataset,
   state: SimulationState,
-  nowIso: string = new Date().toISOString()
+  nowIso: string = new Date().toISOString(),
+  runningDaysByTrain?: Readonly<Record<string, readonly number[]>>
 ): FleetTelemetrySnapshot {
   const telemetryByTrain: Record<string, TrainTelemetry> = {};
   const nextStationByTrain: Record<string, NextStationInfo> = {};
   const clockMinsByTrain: Record<string, number> = {};
+  const lifecycleByTrain: Record<string, FleetTrainLifecycleInfo> = {};
+  const anchorDate = parseAnchorDate(nowIso);
 
   dataset.trains.forEach((train) => {
     const profile = state.profilesByTrain[train.trainNumber];
     const baseDelayMins = profile?.delayMins ?? 0;
     const holdDelayMins = Math.round(state.holdShiftMinsByTrain?.[train.trainNumber] ?? 0);
-    const delayMins = baseDelayMins + holdDelayMins;
+    let delayMins = baseDelayMins + holdDelayMins;
 
     // A train running `baseDelayMins` late sits at the track position scheduled earlier,
     // while `holdShiftMins` is already applied inside `getTrainEffectiveClockMinutes`.
@@ -703,13 +716,50 @@ export function computeFleetTelemetry(
         ? resolveTrainRunMetadata(train, dayOffset, corridorClockMins)
         : null;
 
+    const effectiveRunningDays =
+      train.runningDays ??
+      runningDaysByTrain?.[train.trainNumber] ??
+      runningDaysByTrain?.[train.trainNumber.trim().replace(/^0+/, '')];
+    const calendarCheck =
+      dayOffset === 0 &&
+      effectiveRunningDays &&
+      effectiveRunningDays.length > 0 &&
+      effectiveRunningDays.length < 7
+        ? evaluateTrainOperatingCalendar(
+            { ...train, runningDays: effectiveRunningDays },
+            anchorDate,
+            actualClockMins,
+            null,
+            baseDelayMins
+          )
+        : null;
+
     let scheduledState = interpolateScheduledState(
       train,
       scheduleEvalMins,
       dataset.corridor.totalDistanceKm
     );
 
-    if (runMeta && runMeta.runStatus === 'COMPLETED') {
+    if (calendarCheck?.lifecycleState === 'NOT_RUNNING_TODAY') {
+      const firstStop = train.stops[0];
+      const secondStop = train.stops[1];
+      delayMins = 0;
+      scheduledState = {
+        currentKm: firstStop?.distanceKm ?? 0,
+        speedKmph: 0,
+        status: 'HALTED',
+        currentStationCode: firstStop?.stationCode ?? null,
+        currentPlatform: firstStop?.platform ?? null,
+        nextStationCode: secondStop?.stationCode ?? null,
+        nextStationPlatform: secondStop?.platform ?? null,
+        nextStationEtaMins: null,
+        progressRatio: 0,
+      };
+      lifecycleByTrain[train.trainNumber] = {
+        state: 'NOT_RUNNING_TODAY',
+        nextRunLabel: calendarCheck.nextRunLabel,
+      };
+    } else if (runMeta && runMeta.runStatus === 'COMPLETED') {
       const lastStop = train.stops[train.stops.length - 1];
       scheduledState = {
         currentKm: lastStop?.distanceKm ?? dataset.corridor.totalDistanceKm,
@@ -738,8 +788,9 @@ export function computeFleetTelemetry(
       };
     }
 
+    const isNotRunningToday = calendarCheck?.lifecycleState === 'NOT_RUNNING_TODAY';
     const rawSpeed =
-      runMeta && runMeta.runStatus !== 'LIVE'
+      isNotRunningToday || (runMeta && runMeta.runStatus !== 'LIVE')
         ? 0
         : (state.speedKmphByTrain[train.trainNumber] ?? scheduledState.speedKmph);
     const speedKmph =
@@ -835,6 +886,7 @@ export function computeFleetTelemetry(
     nextStationByTrain,
     clockMinsByTrain,
     assignedPlatformsByTrain,
+    lifecycleByTrain,
   };
 }
 

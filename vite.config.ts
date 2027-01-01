@@ -76,6 +76,7 @@ function createRailFeedMiddleware(providerChain: ProviderChainEntry[]) {
           provider: null,
           reason: resolution.reason ?? 'NETWORK_ERROR',
           ...(resolution.httpStatus !== undefined ? { httpStatus: resolution.httpStatus } : {}),
+          ...(resolution.notFoundInLiveFeed ? { notFoundInLiveFeed: true } : {}),
           trainOverrides: {},
           attempts: resolution.attempts,
         };
