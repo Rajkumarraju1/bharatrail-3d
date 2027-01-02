@@ -36,6 +36,7 @@ import type {
 import {
   GEO_ORIGIN_LAT,
   GEO_ORIGIN_LNG,
+  KM_PER_WORLD_UNIT,
   MINUTES_PER_DAY,
   type TerminusEnd,
   WORLD_UNITS_PER_DEG_LAT,
@@ -1265,6 +1266,14 @@ export const CORRIDOR_TERMINAL_STATION_ALIASES: Readonly<Record<string, readonly
   MMCT: ['BCT'],
   BCT: ['MMCT'],
   KCVL: ['TVCN'],
+  ALD: ['PRYJ'],
+  PRYJ: ['ALD'],
+  MGS: ['DDU'],
+  DDU: ['MGS'],
+  JHS: ['VGLJ'],
+  VGLJ: ['JHS'],
+  BSBS: ['BNRS'],
+  BNRS: ['BSBS'],
 };
 
 /**
@@ -3172,8 +3181,71 @@ const FALLBACK_BRIDGE_STATION_COORDS: Readonly<
   CHZ: { lat: 17.4547, lng: 78.5985, platforms: 9, isJunction: false },
   SBC: { lat: 12.9781, lng: 77.5713, platforms: 10, isJunction: true },
   NDLS: { lat: 28.6429, lng: 77.2191, platforms: 16, isJunction: true },
+  NZM: { lat: 28.5879, lng: 77.2508, platforms: 7, isJunction: true },
+  JHS: { lat: 25.4484, lng: 78.5685, platforms: 8, isJunction: true },
   HWH: { lat: 22.5839, lng: 88.3426, platforms: 23, isJunction: false },
+  LTT: { lat: 19.0703, lng: 72.8917, platforms: 5, isJunction: false },
+  BAU: { lat: 21.3344, lng: 76.1987, platforms: 2, isJunction: false },
+  MKP: { lat: 25.0635, lng: 81.0937, platforms: 2, isJunction: true },
+  PCOI: { lat: 25.3886, lng: 81.8691, platforms: 4, isJunction: true },
+  PBH: { lat: 25.9195, lng: 81.9958, platforms: 2, isJunction: true },
+  SLN: { lat: 26.265, lng: 82.065, platforms: 4, isJunction: true },
+  BNRS: { lat: 25.3082, lng: 82.9719, platforms: 8, isJunction: false },
+  BSB: { lat: 25.3273, lng: 82.9865, platforms: 9, isJunction: true },
+  PRYJ: { lat: 25.445, lng: 81.8286, platforms: 10, isJunction: true },
+  ALD: { lat: 25.445, lng: 81.8286, platforms: 10, isJunction: true },
+  FD: { lat: 26.7689, lng: 82.1325, platforms: 4, isJunction: true },
+  AY: { lat: 26.7878, lng: 82.1995, platforms: 4, isJunction: false },
+  AHH: { lat: 30.6836, lng: 75.8295, platforms: 2, isJunction: false },
+  LDH: { lat: 30.9124, lng: 75.8479, platforms: 7, isJunction: true },
+  JAT: { lat: 32.707, lng: 74.8801, platforms: 3, isJunction: false },
+  SVDK: { lat: 32.9912, lng: 74.9317, platforms: 3, isJunction: false },
 };
+
+/**
+ * Computes minimum station-to-station chainage (km) required on a synthesized DIRECT bridge leg
+ * so both endpoints retain full unclamped platform aprons and gentle turnout fan angles
+ * (preventing narrow/short platform collapse and berth-limit rake truncation at terminal fans
+ * like BSB 9 PF -> BNRS 8 PF or PER 4 PF -> MS 11 PF).
+ */
+function computeStationYardHalfWidthWu(platforms: number): number {
+  const safePf = Math.max(1, Math.round(platforms));
+  const maxTier = Math.floor((safePf - 1) / 2);
+  return 0.28 + maxTier * 0.68;
+}
+
+function computeStationApronAndThroatKm(
+  platforms: number,
+  isEndpointTerminus: boolean
+): { apronKm: number; throatKm: number } {
+  const safePf = Math.max(1, Math.round(platforms));
+  const platWorld = safePf > 2 ? Math.min(20.0, 17.5 + (safePf - 3) * 0.22) : 17.0;
+  const halfKm = platWorld * 0.5 * KM_PER_WORLD_UNIT;
+  const apronKm = isEndpointTerminus
+    ? Math.max(halfKm, platWorld * 0.78 * KM_PER_WORLD_UNIT)
+    : halfKm;
+  const throatKm = safePf > 2 ? Math.max(5.8, 3.2 + Math.floor((safePf - 1) / 2) * 1.55) : 0;
+  return { apronKm, throatKm };
+}
+
+function computeRequiredBridgeSpacingKm(
+  pfFrom: number,
+  pfTo: number,
+  isFromStartTerminus: boolean,
+  isToEndTerminus: boolean
+): number {
+  const fromSpec = computeStationApronAndThroatKm(pfFrom, isFromStartTerminus);
+  const toSpec = computeStationApronAndThroatKm(pfTo, isToEndTerminus);
+  const throatSum = fromSpec.throatKm + toSpec.throatKm;
+  return Math.ceil((fromSpec.apronKm + toSpec.apronKm + throatSum * 0.85 + 0.8) * 10) / 10;
+}
+
+function unprojectWorldToLatLng(worldX: number, worldZ: number): { lat: number; lng: number } {
+  return {
+    lat: Number((GEO_ORIGIN_LAT - worldZ / WORLD_UNITS_PER_DEG_LAT).toFixed(5)),
+    lng: Number((GEO_ORIGIN_LNG + worldX / WORLD_UNITS_PER_DEG_LNG).toFixed(5)),
+  };
+}
 
 function haversineDistanceKm(
   a: { lat: number; lng: number },
@@ -3606,7 +3678,19 @@ export function stitchOrderedCorridorChain(params: {
   const seenStationCodes = new Set<string>();
   let cumulativeKm = 0;
 
-  for (const spec of segmentSpecs) {
+  const stopMatchesCode = (stopCode: string, targetCode: string): boolean => {
+    const sc = stopCode.trim().toUpperCase();
+    const tc = targetCode.trim().toUpperCase();
+    if (!sc || !tc) return false;
+    if (sc === tc) return true;
+    return (
+      CORRIDOR_TERMINAL_STATION_ALIASES[sc]?.includes(tc) === true ||
+      CORRIDOR_TERMINAL_STATION_ALIASES[tc]?.includes(sc) === true
+    );
+  };
+
+  for (let specIdx = 0; specIdx < segmentSpecs.length; specIdx++) {
+    const spec = segmentSpecs[specIdx]!;
     const fromCode = spec.fromCode.trim().toUpperCase();
     const toCode = spec.toCode.trim().toUpperCase();
 
@@ -3620,7 +3704,59 @@ export function stitchOrderedCorridorChain(params: {
         return null;
       }
 
-      let startWp = combinedWaypoints[combinedWaypoints.length - 1];
+      // Discover intermediate stops of injectTrain that sit cleanly along this DIRECT bridge leg
+      // (e.g., MKP between STA and PRYJ, or MKP/ALD/PBH between STA and SLN) so the bridge
+      // follows real railway geography and registers clickable 3D stations instead of skipping them.
+      const bridgeNodeCodes: string[] = [fromCode];
+      const bridgeHopDistances: (number | null)[] = [];
+      if (injectTrain && injectTrain.stops.length >= 3) {
+        const fromStopIdx = injectTrain.stops.findIndex((s) =>
+          stopMatchesCode(s.stationCode, fromCode)
+        );
+        const toStopIdx = injectTrain.stops.findIndex(
+          (s, idx) => idx > fromStopIdx && stopMatchesCode(s.stationCode, toCode)
+        );
+        if (fromStopIdx >= 0 && toStopIdx > fromStopIdx + 1) {
+          const toStopKm = injectTrain.stops[toStopIdx]!.distanceKm;
+          let prevAcceptedKm = injectTrain.stops[fromStopIdx]!.distanceKm;
+          const acceptedMids: Array<{ code: string; km: number }> = [];
+          for (let k = fromStopIdx + 1; k < toStopIdx; k++) {
+            const st = injectTrain.stops[k]!;
+            const midCode = st.stationCode.trim().toUpperCase();
+            if (!midCode || seenStationCodes.has(midCode) || bridgeNodeCodes.includes(midCode)) {
+              continue;
+            }
+            if (stopMatchesCode(midCode, fromCode) || stopMatchesCode(midCode, toCode)) {
+              continue;
+            }
+            const midMeta = resolveBridgeStationMeta(midCode);
+            if (!midMeta) continue;
+            const gapLeft = st.distanceKm - prevAcceptedKm;
+            const gapRight = toStopKm - st.distanceKm;
+            if (gapLeft >= 18 && gapRight >= 18) {
+              acceptedMids.push({ code: midCode, km: st.distanceKm });
+              prevAcceptedKm = st.distanceKm;
+            }
+          }
+          let prevKm = injectTrain.stops[fromStopIdx]!.distanceKm;
+          for (const mid of acceptedMids) {
+            bridgeNodeCodes.push(mid.code);
+            bridgeHopDistances.push(Math.max(18, Math.round((mid.km - prevKm) * 10) / 10));
+            prevKm = mid.km;
+          }
+          bridgeNodeCodes.push(toCode);
+          bridgeHopDistances.push(
+            toStopKm > prevKm ? Math.round((toStopKm - prevKm) * 10) / 10 : null
+          );
+        } else {
+          bridgeNodeCodes.push(toCode);
+          bridgeHopDistances.push(spec.bridgeDistanceKm ?? null);
+        }
+      } else {
+        bridgeNodeCodes.push(toCode);
+        bridgeHopDistances.push(spec.bridgeDistanceKm ?? null);
+      }
+
       if (!seenStationCodes.has(fromCode)) {
         const projectedFrom = projectLatLngToWorld(fromMeta.lat, fromMeta.lng, 0);
         const fromWp: Waypoint = {
@@ -3630,9 +3766,8 @@ export function stitchOrderedCorridorChain(params: {
           worldY: Math.max(0.08, projectedFrom.worldY),
           worldZ: projectedFrom.worldZ,
         };
-        if (!startWp) {
+        if (combinedWaypoints.length === 0) {
           combinedWaypoints.push(fromWp);
-          startWp = fromWp;
         }
         seenStationCodes.add(fromCode);
         rawStations.push({
@@ -3649,75 +3784,349 @@ export function stitchOrderedCorridorChain(params: {
           lng: fromMeta.lng,
         });
       }
-      if (!startWp) {
-        const projectedFrom = projectLatLngToWorld(fromMeta.lat, fromMeta.lng, 0);
-        startWp = {
-          lat: fromMeta.lat,
-          lng: fromMeta.lng,
-          worldX: projectedFrom.worldX,
-          worldY: Math.max(0.08, projectedFrom.worldY),
-          worldZ: projectedFrom.worldZ,
-        };
-        combinedWaypoints.push(startWp);
+
+      // Peek outgoing tangent of the next real corridor segment (if any) for smooth leading-bridge entry
+      let nextRealTangent: { x: number; z: number } | null = null;
+      const nextSpec = segmentSpecs[specIdx + 1];
+      if (nextSpec && !nextSpec.isDirectBridge && datasetsById[nextSpec.corridorId]) {
+        const nextDs = datasetsById[nextSpec.corridorId]!;
+        const nFrom = nextDs.stations.find(
+          (s) => s.code.trim().toUpperCase() === nextSpec.fromCode.trim().toUpperCase()
+        );
+        const nTo = nextDs.stations.find(
+          (s) => s.code.trim().toUpperCase() === nextSpec.toCode.trim().toUpperCase()
+        );
+        if (nFrom && nTo && nextDs.corridor.waypoints.length >= 2) {
+          const fIdx = findNearestWaypointIndexForStation(nextDs.corridor.waypoints, nFrom);
+          const tIdx = findNearestWaypointIndexForStation(nextDs.corridor.waypoints, nTo);
+          const stepSign = tIdx >= fIdx ? 1 : -1;
+          const aWp = nextDs.corridor.waypoints[fIdx];
+          const bWp = nextDs.corridor.waypoints[fIdx + stepSign];
+          if (aWp && bWp) {
+            const dx = bWp.worldX - aWp.worldX;
+            const dz = bWp.worldZ - aWp.worldZ;
+            const len = Math.hypot(dx, dz);
+            if (len > 1e-4) {
+              nextRealTangent = { x: dx / len, z: dz / len };
+            }
+          }
+        }
       }
 
-      const geoKm = haversineDistanceKm(
-        { lat: startWp.lat, lng: startWp.lng },
-        { lat: toMeta.lat, lng: toMeta.lng }
-      );
-      const segLengthKm = Math.max(
-        2,
-        spec.bridgeDistanceKm !== undefined &&
-          Number.isFinite(spec.bridgeDistanceKm) &&
-          spec.bridgeDistanceKm >= 1
-          ? Math.round(spec.bridgeDistanceKm * 10) / 10
-          : Math.round(Math.max(2, geoKm * 1.15) * 10) / 10
-      );
+      const totalHops = bridgeNodeCodes.length - 1;
+      for (let hopIdx = 0; hopIdx < totalHops; hopIdx++) {
+        const hopFromCode = bridgeNodeCodes[hopIdx]!;
+        const hopToCode = bridgeNodeCodes[hopIdx + 1]!;
+        const hopFromMeta = resolveBridgeStationMeta(hopFromCode);
+        const hopToMeta = resolveBridgeStationMeta(hopToCode);
+        if (!hopFromMeta || !hopToMeta) return null;
 
-      const projectedTo = projectLatLngToWorld(toMeta.lat, toMeta.lng, 0);
-      let endX = projectedTo.worldX;
-      const endY = Math.max(0.08, projectedTo.worldY);
-      let endZ = projectedTo.worldZ;
-      const worldSep = Math.hypot(endX - startWp.worldX, endZ - startWp.worldZ);
-      if (worldSep < 0.12) {
+        let startWp = combinedWaypoints[combinedWaypoints.length - 1];
+        if (!startWp) {
+          const projectedFrom = projectLatLngToWorld(hopFromMeta.lat, hopFromMeta.lng, 0);
+          startWp = {
+            lat: hopFromMeta.lat,
+            lng: hopFromMeta.lng,
+            worldX: projectedFrom.worldX,
+            worldY: Math.max(0.08, projectedFrom.worldY),
+            worldZ: projectedFrom.worldZ,
+          };
+          combinedWaypoints.push(startWp);
+        }
+
+        const isLeadingFreeOrigin =
+          specIdx === 0 && hopIdx === 0 && rawStations.length === 1 && Boolean(nextSpec);
+        const isTrailingFreeTerminus =
+          specIdx === segmentSpecs.length - 1 && hopIdx === totalHops - 1;
+        const isMidBridgeStop = hopIdx < totalHops - 1;
+
+        const fromStationEntry = rawStations[rawStations.length - 1];
+        const fromPlatforms = fromStationEntry?.platforms ?? hopFromMeta.platforms ?? 4;
+        const toPlatforms = isMidBridgeStop
+          ? Math.min(2, hopToMeta.platforms ?? 2)
+          : (hopToMeta.platforms ?? 4);
+
+        const geoKm = haversineDistanceKm(
+          { lat: startWp.lat, lng: startWp.lng },
+          { lat: hopToMeta.lat, lng: hopToMeta.lng }
+        );
+        const rawHopKm = bridgeHopDistances[hopIdx];
+        const baseHopKm = Math.max(
+          2,
+          rawHopKm !== null && rawHopKm !== undefined && Number.isFinite(rawHopKm) && rawHopKm >= 1
+            ? Math.round(rawHopKm * 10) / 10
+            : Math.round(Math.max(2, geoKm * 1.15) * 10) / 10
+        );
+        const minSafeKm = computeRequiredBridgeSpacingKm(
+          fromPlatforms,
+          toPlatforms,
+          rawStations.length === 1,
+          isTrailingFreeTerminus
+        );
+        let segLengthKm = Math.max(baseHopKm, minSafeKm);
+
+        const projectedTo = projectLatLngToWorld(hopToMeta.lat, hopToMeta.lng, 0);
+        let endX = projectedTo.worldX;
+        const endY = Math.max(0.08, projectedTo.worldY);
+        let endZ = projectedTo.worldZ;
+
         const prevWp =
           combinedWaypoints.length >= 2
             ? combinedWaypoints[combinedWaypoints.length - 2]!
             : null;
-        const dx = prevWp ? startWp.worldX - prevWp.worldX : 1;
-        const dz = prevWp ? startWp.worldZ - prevWp.worldZ : 0;
-        const norm = Math.hypot(dx, dz) || 1;
-        endX = startWp.worldX + (dx / norm) * 0.45;
-        endZ = startWp.worldZ + (dz / norm) * 0.45;
-      }
+        let inDirX = 1;
+        let inDirZ = 0;
+        let hasInDir = false;
+        if (prevWp) {
+          const idx = startWp.worldX - prevWp.worldX;
+          const idz = startWp.worldZ - prevWp.worldZ;
+          const ilen = Math.hypot(idx, idz);
+          if (ilen > 1e-4) {
+            inDirX = idx / ilen;
+            inDirZ = idz / ilen;
+            hasInDir = true;
+          }
+        }
 
-      const steps = Math.max(3, Math.min(20, Math.ceil(segLengthKm / 12)));
-      for (let step = 1; step <= steps; step++) {
-        const t = step / steps;
-        combinedWaypoints.push({
-          lat: startWp.lat + (toMeta.lat - startWp.lat) * t,
-          lng: startWp.lng + (toMeta.lng - startWp.lng) * t,
-          worldX: startWp.worldX + (endX - startWp.worldX) * t,
-          worldY: Math.max(0.04, startWp.worldY + (endY - startWp.worldY) * t),
-          worldZ: startWp.worldZ + (endZ - startWp.worldZ) * t,
+        let rawWorldSep = Math.hypot(endX - startWp.worldX, endZ - startWp.worldZ);
+        let geoDirX = rawWorldSep > 1e-4 ? (endX - startWp.worldX) / rawWorldSep : inDirX;
+        let geoDirZ = rawWorldSep > 1e-4 ? (endZ - startWp.worldZ) / rawWorldSep : inDirZ;
+
+        const turnDot = hasInDir
+          ? Math.max(-1, Math.min(1, inDirX * geoDirX + inDirZ * geoDirZ))
+          : 1;
+        const rawTurnRad = Math.acos(turnDot);
+
+        // When a trailing free terminal bridge (e.g. PCOI -> BSB -> BNRS or DDU -> BSB -> BNRS)
+        // turns sharply (> 8°), route a 3-zone straight -> wide circular arc -> straight alignment:
+        // - Zone 1 keeps `fromCode`'s entire platform yard & exit throat dead straight along `inDir`
+        // - Zone 2 sweeps ONLY the open 2-track mainline around a wide constant-radius curve (R >= 28 wu)
+        // - Zone 3 keeps `toCode`'s entire entry throat & terminal concourse dead straight along `endDir`
+        // eliminating pinched V-bends and overlapping inner-track sleepers completely.
+        if (isTrailingFreeTerminus && hasInDir && rawTurnRad > 0.14) {
+          const fromGeom = computeStationApronAndThroatKm(fromPlatforms, rawStations.length === 1);
+          const toGeom = computeStationApronAndThroatKm(toPlatforms, true);
+          const maxYardHalfW = Math.max(
+            computeStationYardHalfWidthWu(fromPlatforms),
+            computeStationYardHalfWidthWu(toPlatforms)
+          );
+
+          const cross = inDirX * geoDirZ - inDirZ * geoDirX;
+          const turnSign = cross >= 0 ? 1 : -1;
+          const turnRad = Math.min(rawTurnRad, (135 * Math.PI) / 180);
+
+          const straightStartWu = Math.max(
+            18,
+            (fromGeom.apronKm + fromGeom.throatKm * 1.15) / KM_PER_WORLD_UNIT
+          );
+          const straightEndWu = Math.max(
+            20,
+            (toGeom.apronKm + toGeom.throatKm * 1.15) / KM_PER_WORLD_UNIT
+          );
+          const curveRadiusWu = Math.max(28, maxYardHalfW * 9 + turnRad * 8);
+          const arcLenWu = curveRadiusWu * turnRad;
+          const totalCurveWu = straightStartWu + arcLenWu + straightEndWu;
+
+          segLengthKm = Math.max(
+            segLengthKm,
+            Math.ceil(totalCurveWu * KM_PER_WORLD_UNIT * 10) / 10
+          );
+
+          const phi0 = Math.atan2(inDirZ, inDirX);
+          const arcStartX = startWp.worldX + inDirX * straightStartWu;
+          const arcStartZ = startWp.worldZ + inDirZ * straightStartWu;
+          const centerX = arcStartX + curveRadiusWu * (-turnSign * inDirZ);
+          const centerZ = arcStartZ + curveRadiusWu * (turnSign * inDirX);
+
+          const n1 = Math.max(3, Math.ceil(straightStartWu / 10));
+          for (let k = 1; k <= n1; k++) {
+            const distS = (k / n1) * straightStartWu;
+            const wx = Number((startWp.worldX + inDirX * distS).toFixed(2));
+            const wz = Number((startWp.worldZ + inDirZ * distS).toFixed(2));
+            const frac = distS / totalCurveWu;
+            const wy = Math.max(0.04, startWp.worldY + (endY - startWp.worldY) * frac);
+            const geoPos = unprojectWorldToLatLng(wx, wz);
+            combinedWaypoints.push({
+              lat: geoPos.lat,
+              lng: geoPos.lng,
+              worldX: wx,
+              worldY: wy,
+              worldZ: wz,
+            });
+          }
+
+          const n2 = Math.max(10, Math.ceil(((turnRad * 180) / Math.PI) / 5.5));
+          for (let k = 1; k <= n2; k++) {
+            const alpha = (k / n2) * turnRad;
+            const phi = phi0 + turnSign * alpha;
+            const wx = Number((centerX + curveRadiusWu * (turnSign * Math.sin(phi))).toFixed(2));
+            const wz = Number((centerZ + curveRadiusWu * (-turnSign * Math.cos(phi))).toFixed(2));
+            const frac = (straightStartWu + curveRadiusWu * alpha) / totalCurveWu;
+            const wy = Math.max(0.04, startWp.worldY + (endY - startWp.worldY) * frac);
+            const geoPos = unprojectWorldToLatLng(wx, wz);
+            combinedWaypoints.push({
+              lat: geoPos.lat,
+              lng: geoPos.lng,
+              worldX: wx,
+              worldY: wy,
+              worldZ: wz,
+            });
+          }
+
+          const phiEnd = phi0 + turnSign * turnRad;
+          const endDirX = Math.cos(phiEnd);
+          const endDirZ = Math.sin(phiEnd);
+          const arcEndX = centerX + curveRadiusWu * (turnSign * Math.sin(phiEnd));
+          const arcEndZ = centerZ + curveRadiusWu * (-turnSign * Math.cos(phiEnd));
+
+          const n3 = Math.max(3, Math.ceil(straightEndWu / 10));
+          for (let k = 1; k <= n3; k++) {
+            const distE = (k / n3) * straightEndWu;
+            const wx = Number((arcEndX + endDirX * distE).toFixed(2));
+            const wz = Number((arcEndZ + endDirZ * distE).toFixed(2));
+            const frac = (straightStartWu + arcLenWu + distE) / totalCurveWu;
+            const wy = Math.max(0.04, startWp.worldY + (endY - startWp.worldY) * frac);
+            const geoPos = unprojectWorldToLatLng(wx, wz);
+            combinedWaypoints.push({
+              lat: geoPos.lat,
+              lng: geoPos.lng,
+              worldX: wx,
+              worldY: wy,
+              worldZ: wz,
+            });
+          }
+
+          endX = Number((arcEndX + endDirX * straightEndWu).toFixed(2));
+          endZ = Number((arcEndZ + endDirZ * straightEndWu).toFixed(2));
+          const endGeoFinal = unprojectWorldToLatLng(endX, endZ);
+
+          cumulativeKm = Math.round((cumulativeKm + segLengthKm) * 10) / 10;
+          seenStationCodes.add(hopToCode);
+          rawStations.push({
+            code: hopToCode,
+            name: resolveStationDisplayName(
+              hopToCode,
+              hopToMeta.name ?? STATION_BY_CODE.get(hopToCode)?.name,
+              stationIndex
+            ),
+            distanceKm: cumulativeKm,
+            isJunction: hopToMeta.isJunction ?? STATION_BY_CODE.get(hopToCode)?.isJunction ?? false,
+            platforms: toPlatforms,
+            lat: endGeoFinal.lat,
+            lng: endGeoFinal.lng,
+          });
+          continue;
+        }
+
+        // Preserve realistic world-space length (~3.45 wu/km) on short terminal bridges
+        // so wide multi-platform terminal fans never wrap around corners or collapse into short strips.
+        const minWorldSep = segLengthKm * 3.45;
+        if (isTrailingFreeTerminus && rawWorldSep < minWorldSep) {
+          endX = Number((startWp.worldX + geoDirX * minWorldSep).toFixed(2));
+          endZ = Number((startWp.worldZ + geoDirZ * minWorldSep).toFixed(2));
+          rawWorldSep = minWorldSep;
+        } else if (isLeadingFreeOrigin && rawWorldSep < minWorldSep && combinedWaypoints.length === 1) {
+          const shiftedStartX = Number((endX - geoDirX * minWorldSep).toFixed(2));
+          const shiftedStartZ = Number((endZ - geoDirZ * minWorldSep).toFixed(2));
+          const shiftedGeo = unprojectWorldToLatLng(shiftedStartX, shiftedStartZ);
+          startWp = {
+            ...startWp,
+            lat: shiftedGeo.lat,
+            lng: shiftedGeo.lng,
+            worldX: shiftedStartX,
+            worldZ: shiftedStartZ,
+          };
+          combinedWaypoints[0] = startWp;
+          if (rawStations[0]) {
+            rawStations[0] = {
+              ...rawStations[0],
+              lat: shiftedGeo.lat,
+              lng: shiftedGeo.lng,
+            };
+          }
+          rawWorldSep = minWorldSep;
+        } else if (rawWorldSep < 0.12) {
+          endX = Number((startWp.worldX + geoDirX * 0.45).toFixed(2));
+          endZ = Number((startWp.worldZ + geoDirZ * 0.45).toFixed(2));
+          rawWorldSep = 0.45;
+        }
+
+        // Compute C1-continuous cubic Hermite tangents so multi-PF junctions (BSB, TNA, PER)
+        // exit/enter straight along their corridor tangent before gently curving into the terminal.
+        const useHermiteStart = hasInDir && rawWorldSep >= 8;
+        const t0X = useHermiteStart ? inDirX : geoDirX;
+        const t0Z = useHermiteStart ? inDirZ : geoDirZ;
+        const useHermiteEnd =
+          !isTrailingFreeTerminus &&
+          hopIdx === totalHops - 1 &&
+          nextRealTangent !== null &&
+          nextRealTangent.x * geoDirX + nextRealTangent.z * geoDirZ > -0.35;
+        const t1X = useHermiteEnd && nextRealTangent ? nextRealTangent.x : geoDirX;
+        const t1Z = useHermiteEnd && nextRealTangent ? nextRealTangent.z : geoDirZ;
+
+        const handleScale =
+          turnDot < 0.2
+            ? Math.min(rawWorldSep * 0.6, Math.max(rawWorldSep * 0.45, 24))
+            : rawWorldSep * 0.42;
+        const m0X = t0X * handleScale;
+        const m0Z = t0Z * handleScale;
+        const m1X = t1X * handleScale;
+        const m1Z = t1Z * handleScale;
+
+        const steps = Math.max(
+          8,
+          Math.min(32, Math.ceil(Math.max(segLengthKm / 9, rawWorldSep / 4.5)))
+        );
+        for (let step = 1; step <= steps; step++) {
+          const t = step / steps;
+          const t2 = t * t;
+          const t3 = t2 * t;
+          const h00 = 2 * t3 - 3 * t2 + 1;
+          const h10 = t3 - 2 * t2 + t;
+          const h01 = -2 * t3 + 3 * t2;
+          const h11 = t3 - t2;
+
+          const wx = Number(
+            (h00 * startWp.worldX + h10 * m0X + h01 * endX + h11 * m1X).toFixed(2)
+          );
+          const wz = Number(
+            (h00 * startWp.worldZ + h10 * m0Z + h01 * endZ + h11 * m1Z).toFixed(2)
+          );
+          const wy = Math.max(0.04, startWp.worldY + (endY - startWp.worldY) * t);
+          const geoPos =
+            step === steps && !isTrailingFreeTerminus
+              ? { lat: hopToMeta.lat, lng: hopToMeta.lng }
+              : unprojectWorldToLatLng(wx, wz);
+
+          combinedWaypoints.push({
+            lat: geoPos.lat,
+            lng: geoPos.lng,
+            worldX: wx,
+            worldY: wy,
+            worldZ: wz,
+          });
+        }
+
+        const endGeoFinal = isTrailingFreeTerminus
+          ? unprojectWorldToLatLng(endX, endZ)
+          : { lat: hopToMeta.lat, lng: hopToMeta.lng };
+
+        cumulativeKm = Math.round((cumulativeKm + segLengthKm) * 10) / 10;
+        seenStationCodes.add(hopToCode);
+        rawStations.push({
+          code: hopToCode,
+          name: resolveStationDisplayName(
+            hopToCode,
+            hopToMeta.name ?? STATION_BY_CODE.get(hopToCode)?.name,
+            stationIndex
+          ),
+          distanceKm: cumulativeKm,
+          isJunction: hopToMeta.isJunction ?? STATION_BY_CODE.get(hopToCode)?.isJunction ?? false,
+          platforms: toPlatforms,
+          lat: endGeoFinal.lat,
+          lng: endGeoFinal.lng,
         });
       }
-
-      cumulativeKm = Math.round((cumulativeKm + segLengthKm) * 10) / 10;
-      seenStationCodes.add(toCode);
-      rawStations.push({
-        code: toCode,
-        name: resolveStationDisplayName(
-          toCode,
-          toMeta.name ?? STATION_BY_CODE.get(toCode)?.name,
-          stationIndex
-        ),
-        distanceKm: cumulativeKm,
-        isJunction: toMeta.isJunction ?? STATION_BY_CODE.get(toCode)?.isJunction ?? false,
-        platforms: toMeta.platforms ?? 4,
-        lat: toMeta.lat,
-        lng: toMeta.lng,
-      });
       continue;
     }
 
@@ -3778,6 +4187,8 @@ export function stitchOrderedCorridorChain(params: {
     cumulativeKm = Math.round((cumulativeKm + segLengthKm) * 10) / 10;
   }
 
+  // Infer mid-corridor stub termini from the corridor backbone before splicing wayside stops
+  // so throat-neighbor checks (e.g. MAS -> GDR/ENR) remain deterministic.
   const inferredTermini = inferMidCorridorTerminusEnds(
     rawStations.map((s) => s.code.trim().toUpperCase())
   );
@@ -3786,6 +4197,186 @@ export function stitchOrderedCorridorChain(params: {
     ...inferredTermini,
     ...(terminusEndByCode ?? {}),
   };
+
+  // Register well-spaced intermediate stops of injectTrain that sit along real stitched
+  // corridor legs (e.g. BAU Burhanpur between BSL and KNW on pune-ndls) as lightweight
+  // 2-PF wayside stations so clicking them focuses directly on the 3D track without false
+  // "outside the 3D yard map" banners or crowding neighboring multi-PF throats.
+  if (injectTrain && injectTrain.stops.length >= 3 && rawStations.length >= 2) {
+    const backboneByCode = new Map<string, Station>();
+    for (const st of rawStations) {
+      backboneByCode.set(st.code.trim().toUpperCase(), st);
+    }
+    const lookupBackbone = (code: string): Station | undefined => {
+      const resolved = resolveCorridorAnchorCode(code, (c) => backboneByCode.has(c));
+      return resolved ? backboneByCode.get(resolved) : undefined;
+    };
+
+    const midTerminusZones: Array<{ km: number; end: TerminusEnd }> = [];
+    for (const st of rawStations) {
+      const tEnd = effectiveTerminusByCode[st.code.trim().toUpperCase()];
+      if (tEnd) {
+        midTerminusZones.push({ km: st.distanceKm, end: tEnd });
+      }
+    }
+
+    const stopAnchors: Array<{ stopIdx: number; station: Station }> = [];
+    for (let i = 0; i < injectTrain.stops.length; i++) {
+      const hit = lookupBackbone(injectTrain.stops[i]!.stationCode);
+      if (hit) {
+        stopAnchors.push({ stopIdx: i, station: hit });
+      }
+    }
+
+    if (stopAnchors.length >= 2) {
+      const spliced: Station[] = [];
+      const minWaysideClearanceKm = 16;
+      const minMajorStopClearanceKm = 6;
+      const minDeadEndGapClearanceKm = 28;
+      const isClearOfAll = (candidateKm: number, clearanceKm: number): boolean => {
+        for (const tz of midTerminusZones) {
+          // Guard the clipped dead-end side of mid-corridor stub termini (e.g. MAS on 12512)
+          // while allowing normal throat-side / corridor-endpoint stops (e.g. DR 9.1 km from CSMT).
+          const inDeadEndZone =
+            tz.end === 'START'
+              ? candidateKm < tz.km && tz.km - candidateKm < minDeadEndGapClearanceKm
+              : candidateKm > tz.km && candidateKm - tz.km < minDeadEndGapClearanceKm;
+          if (inDeadEndZone || Math.abs(candidateKm - tz.km) < clearanceKm) return false;
+        }
+        for (const existing of rawStations) {
+          if (Math.abs(candidateKm - existing.distanceKm) < clearanceKm) return false;
+        }
+        for (const added of spliced) {
+          if (Math.abs(candidateKm - added.distanceKm) < clearanceKm) return false;
+        }
+        return true;
+      };
+
+      for (let a = 0; a < stopAnchors.length - 1; a++) {
+        const left = stopAnchors[a]!;
+        const right = stopAnchors[a + 1]!;
+        if (right.stopIdx <= left.stopIdx + 1) continue;
+        const leftKm = left.station.distanceKm;
+        const rightKm = right.station.distanceKm;
+        if (Math.abs(rightKm - leftKm) < minMajorStopClearanceKm * 2) continue;
+
+        const leftSrcKm = injectTrain.stops[left.stopIdx]!.distanceKm;
+        const rightSrcKm = injectTrain.stops[right.stopIdx]!.distanceKm;
+        const srcSpan = rightSrcKm - leftSrcKm;
+
+        for (let sIdx = left.stopIdx + 1; sIdx < right.stopIdx; sIdx++) {
+          const midStop = injectTrain.stops[sIdx]!;
+          const midCode = midStop.stationCode.trim().toUpperCase();
+          if (!midCode || seenStationCodes.has(midCode) || lookupBackbone(midCode)) continue;
+
+          const meta = resolveBridgeStationMeta(midCode);
+          const catalogEntry = STATION_BY_CODE.get(midCode);
+          const isMajorStop = Boolean(
+            meta?.isJunction || catalogEntry?.isJunction || (meta?.platforms ?? 0) >= 4
+          );
+          const requiredClearanceKm = isMajorStop
+            ? minMajorStopClearanceKm
+            : minWaysideClearanceKm;
+
+          const rawFrac =
+            Math.abs(srcSpan) > 1e-4
+              ? (midStop.distanceKm - leftSrcKm) / srcSpan
+              : (sIdx - left.stopIdx) / (right.stopIdx - left.stopIdx);
+          const clampedFrac = Math.max(0.04, Math.min(0.96, rawFrac));
+          let stitchedKm = Math.round((leftKm + clampedFrac * (rightKm - leftKm)) * 10) / 10;
+
+          // Keep spliced wayside stops (e.g. DR Dadar between CSMT 12 PF and TNA 10 PF)
+          // outside neighboring multi-platform exit/entry turnout throats so wide terminal fans
+          // converge cleanly into the 2-track mainline without pinching or crowding outer sleepers.
+          let prevBackbone: Station | null = null;
+          let nextBackbone: Station | null = null;
+          for (const existing of rawStations) {
+            if (existing.distanceKm <= stitchedKm) {
+              if (!prevBackbone || existing.distanceKm > prevBackbone.distanceKm) {
+                prevBackbone = existing;
+              }
+            }
+            if (existing.distanceKm >= stitchedKm) {
+              if (!nextBackbone || existing.distanceKm < nextBackbone.distanceKm) {
+                nextBackbone = existing;
+              }
+            }
+          }
+          if (
+            prevBackbone &&
+            nextBackbone &&
+            prevBackbone !== nextBackbone &&
+            (prevBackbone.platforms > 2 || nextBackbone.platforms > 2)
+          ) {
+            const waysideHalfKm = 17.0 * 0.5 * KM_PER_WORLD_UNIT;
+            const prevIsStart =
+              prevBackbone.distanceKm <= 0.5 ||
+              effectiveTerminusByCode[prevBackbone.code.trim().toUpperCase()] === 'START';
+            const nextIsEnd =
+              nextBackbone.distanceKm >= cumulativeKm - 0.5 ||
+              effectiveTerminusByCode[nextBackbone.code.trim().toUpperCase()] === 'END';
+            const prevGeom = computeStationApronAndThroatKm(prevBackbone.platforms, prevIsStart);
+            const nextGeom = computeStationApronAndThroatKm(nextBackbone.platforms, nextIsEnd);
+
+            const throatSafeMinKm =
+              prevBackbone.distanceKm + prevGeom.apronKm + prevGeom.throatKm + 0.35 + waysideHalfKm;
+            const throatSafeMaxKm =
+              nextBackbone.distanceKm - nextGeom.apronKm - nextGeom.throatKm - 0.35 - waysideHalfKm;
+
+            if (throatSafeMinKm <= throatSafeMaxKm) {
+              stitchedKm =
+                Math.round(
+                  Math.max(throatSafeMinKm, Math.min(throatSafeMaxKm, stitchedKm)) * 10
+                ) / 10;
+            } else {
+              const apronMinKm = prevBackbone.distanceKm + prevGeom.apronKm + 0.5 + waysideHalfKm;
+              const apronMaxKm = nextBackbone.distanceKm - nextGeom.apronKm - 0.5 - waysideHalfKm;
+              if (apronMinKm < apronMaxKm) {
+                const totalThroat = prevGeom.throatKm + nextGeom.throatKm;
+                const share = totalThroat > 0 ? prevGeom.throatKm / totalThroat : 0.5;
+                const balancedKm = apronMinKm + (apronMaxKm - apronMinKm) * share;
+                if (stitchedKm < throatSafeMinKm || stitchedKm > throatSafeMaxKm) {
+                  stitchedKm = Math.round(balancedKm * 10) / 10;
+                }
+              }
+            }
+          }
+
+          if (!isClearOfAll(stitchedKm, requiredClearanceKm)) continue;
+
+          const fallbackLat =
+            left.station.lat !== undefined && right.station.lat !== undefined
+              ? Number((left.station.lat + clampedFrac * (right.station.lat - left.station.lat)).toFixed(5))
+              : undefined;
+          const fallbackLng =
+            left.station.lng !== undefined && right.station.lng !== undefined
+              ? Number((left.station.lng + clampedFrac * (right.station.lng - left.station.lng)).toFixed(5))
+              : undefined;
+
+          seenStationCodes.add(midCode);
+          spliced.push({
+            code: midCode,
+            name: resolveStationDisplayName(
+              midCode,
+              meta?.name ?? catalogEntry?.name,
+              stationIndex
+            ),
+            distanceKm: stitchedKm,
+            isJunction: meta?.isJunction ?? catalogEntry?.isJunction ?? false,
+            platforms: 2,
+            lat: meta?.lat ?? fallbackLat,
+            lng: meta?.lng ?? fallbackLng,
+          });
+        }
+      }
+
+      if (spliced.length > 0) {
+        rawStations.push(...spliced);
+        rawStations.sort((a, b) => a.distanceKm - b.distanceKm);
+      }
+    }
+  }
+
   const stations: Station[] = rawStations.map((st) => {
     const code = st.code.trim().toUpperCase();
     const terminusEnd = effectiveTerminusByCode[code];
@@ -3794,6 +4385,66 @@ export function stitchOrderedCorridorChain(params: {
 
   const totalDistanceKm = stations[stations.length - 1]?.distanceKm ?? cumulativeKm;
   const stationByCode = new Map(stations.map((s) => [s.code.trim().toUpperCase(), s]));
+
+  // Insert collinear straight-departure / straight-arrival control waypoints on sparse terminal
+  // chords (e.g. CSMT -> TNA's 124 wu single chord before a 43° bend) so wide multi-platform
+  // terminal fans merge smoothly onto the 2-track mainline along the terminal heading before
+  // entering the downstream curve.
+  const paddedWaypoints: Waypoint[] = [...combinedWaypoints];
+  const firstSt = stations[0];
+  if (firstSt && firstSt.platforms >= 5 && paddedWaypoints.length >= 2) {
+    const wp0 = paddedWaypoints[0]!;
+    const wp1 = paddedWaypoints[1]!;
+    const segLen = Math.hypot(wp1.worldX - wp0.worldX, wp1.worldZ - wp0.worldZ);
+    if (segLen > 24) {
+      const startGeom = computeStationApronAndThroatKm(firstSt.platforms, true);
+      const straightClearWu = (startGeom.apronKm + startGeom.throatKm * 1.15) / KM_PER_WORLD_UNIT;
+      const padEndWu = Math.min(segLen * 0.72, Math.max(straightClearWu, segLen * 0.5));
+      const padSteps = Math.max(3, Math.min(8, Math.ceil(padEndWu / 14)));
+      const inserted: Waypoint[] = [];
+      for (let k = 1; k <= padSteps; k++) {
+        const frac = (k / padSteps) * (padEndWu / segLen);
+        if (frac >= 0.95) break;
+        inserted.push({
+          lat: Number((wp0.lat + (wp1.lat - wp0.lat) * frac).toFixed(5)),
+          lng: Number((wp0.lng + (wp1.lng - wp0.lng) * frac).toFixed(5)),
+          worldX: Number((wp0.worldX + (wp1.worldX - wp0.worldX) * frac).toFixed(2)),
+          worldY: Math.max(0.04, wp0.worldY + (wp1.worldY - wp0.worldY) * frac),
+          worldZ: Number((wp0.worldZ + (wp1.worldZ - wp0.worldZ) * frac).toFixed(2)),
+        });
+      }
+      if (inserted.length > 0) {
+        paddedWaypoints.splice(1, 0, ...inserted);
+      }
+    }
+  }
+  const lastSt = stations[stations.length - 1];
+  if (lastSt && lastSt !== firstSt && lastSt.platforms >= 5 && paddedWaypoints.length >= 2) {
+    const wpPrev = paddedWaypoints[paddedWaypoints.length - 2]!;
+    const wpLast = paddedWaypoints[paddedWaypoints.length - 1]!;
+    const segLen = Math.hypot(wpLast.worldX - wpPrev.worldX, wpLast.worldZ - wpPrev.worldZ);
+    if (segLen > 24) {
+      const endGeom = computeStationApronAndThroatKm(lastSt.platforms, true);
+      const straightClearWu = (endGeom.apronKm + endGeom.throatKm * 1.15) / KM_PER_WORLD_UNIT;
+      const padSpanWu = Math.min(segLen * 0.72, Math.max(straightClearWu, segLen * 0.5));
+      const padSteps = Math.max(3, Math.min(8, Math.ceil(padSpanWu / 14)));
+      const inserted: Waypoint[] = [];
+      for (let k = padSteps; k >= 1; k--) {
+        const frac = 1 - (k / padSteps) * (padSpanWu / segLen);
+        if (frac <= 0.05) continue;
+        inserted.push({
+          lat: Number((wpPrev.lat + (wpLast.lat - wpPrev.lat) * frac).toFixed(5)),
+          lng: Number((wpPrev.lng + (wpLast.lng - wpPrev.lng) * frac).toFixed(5)),
+          worldX: Number((wpPrev.worldX + (wpLast.worldX - wpPrev.worldX) * frac).toFixed(2)),
+          worldY: Math.max(0.04, wpPrev.worldY + (wpLast.worldY - wpPrev.worldY) * frac),
+          worldZ: Number((wpPrev.worldZ + (wpLast.worldZ - wpPrev.worldZ) * frac).toFixed(2)),
+        });
+      }
+      if (inserted.length > 0) {
+        paddedWaypoints.splice(paddedWaypoints.length - 1, 0, ...inserted);
+      }
+    }
+  }
 
   const trains: Train[] = [];
   if (injectTrain) {
@@ -3833,7 +4484,7 @@ export function stitchOrderedCorridorChain(params: {
       name: corridorName,
       zones,
       totalDistanceKm,
-      waypoints: combinedWaypoints,
+      waypoints: paddedWaypoints,
     },
     stations,
     trains,
@@ -4191,7 +4842,7 @@ export function planCorridorChainForStops(
           kmA !== null && kmA !== undefined && kmB !== null && kmB !== undefined && kmB > kmA
             ? kmB - kmA
             : null;
-        const directBridgeCost = cur.cost + 50_000 + (expectedSpanKm ?? 50) * 5;
+        const directBridgeCost = cur.cost + 3_000 + (expectedSpanKm ?? 50) * 2;
         const nextVisited = new Set(cur.visited);
         nextVisited.add(nextCode);
         dp[targetIdx] = {
@@ -4381,7 +5032,9 @@ export function resolveStitchPlanForTrain(params: {
         : (params.baseCorridorId ?? undefined),
       trainNumber: normTrain || null,
       corridorsOverride: catalog,
-      allowDirectBridge: Boolean(params.allowDirectBridge || params.isLiveFullRouteTakeover),
+      allowDirectBridge: Boolean(
+        params.allowDirectBridge ?? (params.fromSearchOverlay || params.isLiveFullRouteTakeover)
+      ),
       allowSingleCorridorPlan: Boolean(
         params.allowSingleCorridorPlan || params.isLiveFullRouteTakeover
       ),

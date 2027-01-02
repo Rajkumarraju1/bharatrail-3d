@@ -770,10 +770,67 @@ export function computeDoubleClickFocusState(
   }
 
   if (!preserveDistance && dist > 28) {
-    const pulledDist = Math.min(24, Math.max(8, dist * 0.35));
+    const pulledDist = Math.min(11, Math.max(8, dist * 0.22));
     outCameraGoal.multiplyScalar(pulledDist / dist);
   }
   outCameraGoal.add(clickedPoint);
+}
+
+export const FOLLOW_CAMERA_FRAMING = {
+  behindTangent: -3.5,
+  lateralSide: 2.15,
+  heightOffset: 1.48,
+  targetAlongTangent: -0.45,
+  targetHeightOffset: 0.22,
+} as const;
+
+/**
+ * Computes zero-allocation 3/4 tracking camera position and look target for `FOLLOW` mode,
+ * keeping the locomotive and lead coaches framed at readable close-medium scale across both
+ * standard and long stitched corridors.
+ */
+export function computeFollowCameraPose(
+  pose: Pick<TrainPose, 'position' | 'tangent' | 'lateral'>,
+  outCameraPos: THREE.Vector3,
+  outLookTarget: THREE.Vector3
+): void {
+  outCameraPos
+    .copy(pose.position)
+    .addScaledVector(pose.tangent, FOLLOW_CAMERA_FRAMING.behindTangent)
+    .addScaledVector(pose.lateral, FOLLOW_CAMERA_FRAMING.lateralSide);
+  outCameraPos.y += FOLLOW_CAMERA_FRAMING.heightOffset;
+
+  outLookTarget
+    .copy(pose.position)
+    .addScaledVector(pose.tangent, FOLLOW_CAMERA_FRAMING.targetAlongTangent);
+  outLookTarget.y += FOLLOW_CAMERA_FRAMING.targetHeightOffset;
+}
+
+/**
+ * Computes Station View camera anchor scaled smoothly by station platform count so wayside
+ * halts (2 PF) frame trains and platforms closely while large multi-platform junctions/termini
+ * (8–12+ PF) keep the full yard fan comfortably in view.
+ */
+export function computeStationCameraAnchors(
+  stationPos: THREE.Vector3,
+  tangent: THREE.Vector3,
+  lateral: THREE.Vector3,
+  platforms: number
+): { target: THREE.Vector3; position: THREE.Vector3 } {
+  const safePf = Number.isFinite(platforms) ? Math.max(2, platforms) : 2;
+  const pfScale = Math.min(1, Math.max(0, (safePf - 2) / 10));
+  const backOffset = 3.6 + pfScale * 2.4;
+  const sideOffset = 3.8 + pfScale * 2.8;
+  const heightOffset = 2.45 + pfScale * 1.95;
+
+  const target = stationPos.clone().add(new THREE.Vector3(0, 0.28, 0));
+  const position = stationPos
+    .clone()
+    .addScaledVector(tangent, -backOffset)
+    .addScaledVector(lateral, sideOffset)
+    .add(new THREE.Vector3(0, heightOffset, 0));
+
+  return { target, position };
 }
 
 /**
@@ -860,14 +917,7 @@ export function CameraRig({
     const tan = new THREE.Vector3(sample.tangent.x, sample.tangent.y, sample.tangent.z).normalize();
     const lat = new THREE.Vector3(sample.lateral.x, sample.lateral.y, sample.lateral.z).normalize();
 
-    const target = pos.clone().add(new THREE.Vector3(0, 0.35, 0));
-    const camPos = pos
-      .clone()
-      .addScaledVector(tan, -6.2)
-      .addScaledVector(lat, 6.8)
-      .add(new THREE.Vector3(0, 4.6, 0));
-
-    return { target, position: camPos };
+    return computeStationCameraAnchors(pos, tan, lat, targetStation.platforms);
   }, [corridor.totalDistanceKm, curve, overviewAnchors, selectedStationCode, stations]);
 
   // Trigger smooth framing whenever mode, target station, selected train/coach/seat, or reset sequence changes
@@ -890,6 +940,7 @@ export function CameraRig({
     selectedSeatNumber,
     cameraResetSeq,
     corridor.id,
+    corridor.totalDistanceKm,
   ]);
 
   // Capture-phase listener for double-tap + hold-and-drag temporary Rotate anywhere on canvas
@@ -1000,12 +1051,7 @@ export function CameraRig({
       hasMountedOverviewRef.current = true;
       const pose = selectedTrainNumber ? trainPoseMapRef.current[selectedTrainNumber] : undefined;
       if ((cameraMode === 'FOLLOW' || cameraMode === 'CAB') && pose) {
-        _lookTarget.copy(pose.position);
-        camera.position.set(
-          pose.position.x + 2.8,
-          Math.max(pose.position.y + 1.5, 1.5),
-          pose.position.z + 2.8
-        );
+        computeFollowCameraPose(pose, camera.position, _lookTarget);
       } else {
         _lookTarget.copy(overviewAnchors.target);
         camera.position.copy(overviewAnchors.position);
@@ -1202,16 +1248,7 @@ export function CameraRig({
       hasPrevFollowPosRef.current = true;
 
       if (isTransitioningRef.current) {
-        _desiredPos
-          .copy(activePose.position)
-          .addScaledVector(activePose.tangent, -5.6)
-          .addScaledVector(activePose.lateral, 3.0);
-        _desiredPos.y += 2.35;
-
-        _desiredTarget
-          .copy(activePose.position)
-          .addScaledVector(activePose.tangent, 1.4);
-        _desiredTarget.y += 0.28;
+        computeFollowCameraPose(activePose, _desiredPos, _desiredTarget);
 
         dampVector(camera.position, _desiredPos, 6.0, delta);
         dampVector(targetObj, _desiredTarget, 7.0, delta);

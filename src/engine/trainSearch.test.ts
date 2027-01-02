@@ -42,11 +42,28 @@ import hwhGhyRaw from '../../public/data/corridors/hwh-ghy.json';
 import ruTptyKpdRaw from '../../public/data/corridors/ru-tpty-kpd.json';
 import gdrRuRaw from '../../public/data/corridors/gdr-ru.json';
 import masNdlsRaw from '../../public/data/corridors/mas-ndls.json';
+import kynNkMmrBslRaw from '../../public/data/corridors/kyn-nk-mmr-bsl.json';
+import kkdeJhlRaw from '../../public/data/corridors/kkde-jhl.json';
+import ldhDuiJhlRaw from '../../public/data/corridors/ldh-dui-jhl.json';
+import ndlsJatRaw from '../../public/data/corridors/ndls-jat.json';
+import ptkKthuJatRaw from '../../public/data/corridors/ptk-kthu-jat.json';
+import ptkcKthuJatSvdkRaw from '../../public/data/corridors/ptkc-kthu-jat-svdk.json';
+import rokJindNrwRaw from '../../public/data/corridors/rok-jind-nrw.json';
+import puneNdlsRaw from '../../public/data/corridors/pune-ndls.json';
+import etPpiJbpRaw from '../../public/data/corridors/et-ppi-jbp.json';
+import jbpKteSgrlRaw from '../../public/data/corridors/jbp-kte-sgrl.json';
+import kteStaRewaRaw from '../../public/data/corridors/kte-sta-rewa.json';
+import dduMzpPryjRaw from '../../public/data/corridors/ddu-mzp-pryj.json';
+import dduBsbLkoRaw from '../../public/data/corridors/ddu-bsb-lko.json';
 import { buildJourneyTimelineStations } from '../components/JourneyTimeline';
 import {
+  buildCorridorCurve,
   computeCorridorJourneyTimeline,
+  computeStationTrackLayout,
   auditCorridorStationClearances,
+  sampleRouteAtKm,
 } from './routeMath';
+import { computeStationBerthUnitLimit, getTrainConsistSpec } from '../scene/TrainFleet';
 import {
   searchAllCorridorTrains,
   searchCorridors,
@@ -2789,5 +2806,461 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     // Explicit slip query still finds the slip variant if intentionally searched
     const explicitSlipHits = searchRealTrainsByQuery([base11063, slip11063], '11063-Slip');
     expect(explicitSlipHits.some((m) => m.trainNumber === '11063-Slip')).toBe(true);
+  });
+
+  it('auto-stitches and bridges regular selected trains beyond their base corridor (11067 LTT->KYN->...->BNRS on #171 and 16317 CAPE->...->AHH->LDH->...->SVDK on #20)', () => {
+    // 1) 11067 LTT -> KYN -> ... -> BNRS (NOT a reassigned liveFullRouteTakeover train)
+    const train11067Stops: [string, string | null, string | null, number, number][] = [
+      ['LTT', null, '05:23', 0, 0],
+      ['KYN', '06:00', '06:03', 40, 0],
+      ['IGP', '07:50', '07:55', 137, 0],
+      ['NK', '08:40', '08:45', 181, 0],
+      ['MMR', '09:30', '09:35', 232, 0],
+      ['BSL', '12:00', '12:05', 375, 0],
+      ['ET', '16:15', '16:25', 625, 0],
+      ['JBP', '20:00', '20:10', 844, 0],
+      ['BSB', '04:30', '04:40', 1430, 1],
+      ['BNRS', '05:10', null, 1438, 1],
+    ];
+    const plan11067 = resolveStitchPlanForTrain({
+      trainNumber: '11067',
+      baseCorridorId: 'KYN-NK-MMR-BSL',
+      stops: train11067Stops,
+      overlayFromCode: 'LTT',
+      fromSearchOverlay: true,
+    });
+    expect(plan11067).not.toBeNull();
+    expect(plan11067!.segmentSpecs[0]?.fromCode).toBe('LTT');
+    expect(plan11067!.segmentSpecs[plan11067!.segmentSpecs.length - 1]?.toCode).toBe('BNRS');
+    // LTT -> KYN bridged automatically with a direct coordinate polyline segment
+    expect(plan11067!.segmentSpecs.some((s) => s.isDirectBridge && s.fromCode === 'LTT')).toBe(true);
+    // KYN-NK-MMR-BSL included in the chain
+    expect(plan11067!.requiredCorridorIds).toContain('KYN-NK-MMR-BSL');
+
+    // Verify LTT -> KYN -> BSL builds cleanly and focuses directly on LTT without outside-#171 warning
+    const kynSegment = plan11067!.segmentSpecs.find((s) => s.corridorId === 'KYN-NK-MMR-BSL');
+    expect(kynSegment).toBeDefined();
+    const stitchedLttHead = stitchOrderedCorridorChain({
+      corridorId: 'KYN-NK-MMR-BSL',
+      corridorName: 'LTT – BSL Test Stitch',
+      zones: ['CR'],
+      segmentSpecs: plan11067!.segmentSpecs.slice(0, 2),
+      datasetsById: { 'KYN-NK-MMR-BSL': kynNkMmrBslRaw as CorridorDataset },
+    });
+    expect(stitchedLttHead).not.toBeNull();
+    expect(stitchedLttHead!.stations[0]?.code).toBe('LTT');
+    const lttFocus = resolveCorridorStationFocus('LTT', stitchedLttHead!.stations);
+    expect(lttFocus.outsideCorridorMap).toBe(false);
+    expect(lttFocus.focusStationCode).toBe('LTT');
+
+    // 2) 16317 Himsagar Express (CAPE -> ... -> AHH -> LDH -> ... -> SVDK) on #20 MAS-NDLS
+    const train16317Stops: [string, string | null, string | null, number, number][] = [
+      ['CAPE', null, '14:15', 0, 0],
+      ['TVC', '16:00', '16:05', 100, 0],
+      ['GDR', '09:00', '09:05', 1116, 1],
+      ['BZA', '13:30', '13:40', 1357, 1],
+      ['WL', '16:30', '16:35', 1549, 1],
+      ['BPQ', '20:30', '20:35', 1749, 1],
+      ['NGP', '23:45', '23:55', 1918, 1],
+      ['BPL', '06:00', '06:10', 2266, 2],
+      ['GWL', '11:30', '11:35', 2584, 2],
+      ['AGC', '13:20', '13:25', 2684, 2],
+      ['NDLS', '17:00', '17:30', 2906, 2],
+      ['ROK', '19:15', '19:17', 3110, 2],
+      ['JIND', '20:05', '20:07', 3163, 2],
+      ['JHL', '21:10', '21:12', 3241, 2],
+      ['DUI', '22:15', '22:18', 3302, 2],
+      ['AHH', '22:55', '22:57', 3350, 2],
+      ['LDH', '23:50', '00:00', 3389, 2],
+      ['JRC', '01:05', '01:10', 3450, 3],
+      ['JAT', '06:00', '06:10', 3715, 3],
+      ['SVDK', '07:55', null, 3793, 3],
+    ];
+    const plan16317 = resolveStitchPlanForTrain({
+      trainNumber: '16317',
+      baseCorridorId: 'MAS-NDLS',
+      stops: train16317Stops,
+      overlayFromCode: 'CAPE',
+      fromSearchOverlay: true,
+    });
+    expect(plan16317).not.toBeNull();
+    expect(plan16317!.segmentSpecs[0]?.fromCode).toBe('CAPE');
+    expect(plan16317!.segmentSpecs[plan16317!.segmentSpecs.length - 1]?.toCode).toBe('SVDK');
+    // AHH is connected via the real #LDH-DUI-JHL corridor instead of being left outside #20 MAS-NDLS
+    expect(plan16317!.requiredCorridorIds).toContain('LDH-DUI-JHL');
+
+    const northSpecs = plan16317!.segmentSpecs.filter((s) =>
+      ['ROK-JIND-NRW', 'KKDE-JHL', 'LDH-DUI-JHL', 'NDLS-JAT', 'PTK-KTHU-JAT', 'PTKC-KTHU-JAT-SVDK'].includes(s.corridorId) ||
+      s.fromCode === 'AHH' ||
+      s.toCode === 'AHH' ||
+      s.fromCode === 'SVDK' ||
+      s.toCode === 'SVDK'
+    );
+    const stitchedNorth16317 = stitchOrderedCorridorChain({
+      corridorId: 'MAS-NDLS',
+      corridorName: '16317 Northern Span Test',
+      zones: ['NR'],
+      segmentSpecs: northSpecs,
+      datasetsById: {
+        'ROK-JIND-NRW': rokJindNrwRaw as CorridorDataset,
+        'KKDE-JHL': kkdeJhlRaw as CorridorDataset,
+        'LDH-DUI-JHL': ldhDuiJhlRaw as CorridorDataset,
+        'NDLS-JAT': ndlsJatRaw as CorridorDataset,
+        'PTK-KTHU-JAT': ptkKthuJatRaw as CorridorDataset,
+        'PTKC-KTHU-JAT-SVDK': ptkcKthuJatSvdkRaw as CorridorDataset,
+      },
+    });
+    expect(stitchedNorth16317).not.toBeNull();
+    expect(stitchedNorth16317!.stations.some((s) => s.code === 'AHH')).toBe(true);
+    const ahhFocus = resolveCorridorStationFocus('AHH', stitchedNorth16317!.stations);
+    expect(ahhFocus.outsideCorridorMap).toBe(false);
+    expect(ahhFocus.focusStationCode).toBe('AHH');
+  });
+
+  it('registers stitched intermediate stops (BAU, MKP), preserves BSB/BNRS terminal fan proportions, and prevents rake truncation on stitched 11067', () => {
+    const train11067Stops: [string, string | null, string | null, number, number][] = [
+      ['LTT', null, '05:23', 0, 0],
+      ['TNA', '05:38', '05:40', 16, 0],
+      ['KYN', '06:00', '06:03', 40, 0],
+      ['IGP', '07:50', '07:55', 137, 0],
+      ['NK', '08:40', '08:45', 181, 0],
+      ['MMR', '09:30', '09:35', 232, 0],
+      ['BSL', '12:00', '12:05', 375, 0],
+      ['BAU', '13:18', '13:20', 427, 0],
+      ['KNW', '14:30', '14:35', 491, 0],
+      ['ET', '16:15', '16:25', 625, 0],
+      ['PPI', '18:05', '18:07', 683, 0],
+      ['NU', '19:20', '19:22', 750, 0],
+      ['JBP', '20:00', '20:10', 844, 0],
+      ['KTE', '22:25', '22:30', 916, 0],
+      ['STA', '00:01', '00:10', 1001, 1],
+      ['MKP', '01:50', '01:55', 1099, 1],
+      ['PRYJ', '03:50', '04:15', 1206, 1],
+      ['BSB', '08:15', '08:25', 1430, 1],
+      ['BNRS', '08:55', null, 1438, 1],
+    ];
+
+    const plan11067 = resolveStitchPlanForTrain({
+      trainNumber: '11067',
+      baseCorridorId: 'KYN-NK-MMR-BSL',
+      stops: train11067Stops,
+      overlayFromCode: 'LTT',
+      fromSearchOverlay: true,
+      allowDirectBridge: true,
+    });
+    expect(plan11067).not.toBeNull();
+
+    const datasetsById: Record<string, CorridorDataset> = {
+      'CSMT-KYN-PUNE': csmtKynPuneRaw as CorridorDataset,
+      'CSMT-PUNE': csmtPuneRaw as CorridorDataset,
+      'KYN-NK-MMR-BSL': kynNkMmrBslRaw as CorridorDataset,
+      'PUNE-NDLS': puneNdlsRaw as CorridorDataset,
+      'ET-PPI-JBP': etPpiJbpRaw as CorridorDataset,
+      'JBP-KTE-SGRL': jbpKteSgrlRaw as CorridorDataset,
+      'KTE-STA-REWA': kteStaRewaRaw as CorridorDataset,
+      'DDU-MZP-PRYJ': dduMzpPryjRaw as CorridorDataset,
+      'DDU-BSB-LKO': dduBsbLkoRaw as CorridorDataset,
+    };
+    expect(plan11067!.requiredCorridorIds.filter((id) => !datasetsById[id])).toEqual([]);
+
+    const realTrain11067: RealTrain = {
+      number: '11067',
+      name: 'LTT - BANARAS Express',
+      type: 'Exp',
+      runningDays: [3, 6],
+      stops: train11067Stops,
+    };
+    const match11067 = searchRealTrainsByQuery([realTrain11067], '11067')[0]!;
+    expect(match11067).toBeDefined();
+
+    const stitched = buildStitchedDatasetFromPlan({
+      plan: plan11067!,
+      datasetsById,
+      baseDataset: kynNkMmrBslRaw as CorridorDataset,
+      overlayMatch: match11067,
+    });
+    expect(stitched).not.toBeNull();
+
+    // 1. Intermediate stops BAU (between BSL & KNW) and MKP (between STA & PRYJ) are registered
+    //    on the stitched 3D map and focus directly with outsideCorridorMap: false (no anchoring to BSL/STA).
+    const stationOrder = stitched!.stations.map((s) => s.code);
+    expect(stationOrder).toContain('BAU');
+    expect(stationOrder).toContain('MKP');
+    expect(stationOrder.indexOf('BSL')).toBeLessThan(stationOrder.indexOf('BAU'));
+    expect(stationOrder.indexOf('BAU')).toBeLessThan(stationOrder.indexOf('KNW'));
+    expect(stationOrder.indexOf('STA')).toBeLessThan(stationOrder.indexOf('MKP'));
+    expect(stationOrder.indexOf('MKP')).toBeLessThan(stationOrder.indexOf('PRYJ'));
+
+    for (const code of ['LTT', 'BSL', 'BAU', 'KNW', 'STA', 'MKP', 'PRYJ', 'ALD', 'BSB', 'BNRS']) {
+      const focus = resolveCorridorStationFocus(
+        code,
+        stitched!.stations,
+        stitched!.trains[0]?.stops
+      );
+      expect(focus.outsideCorridorMap, `${code} must focus directly on stitched 11067`).toBe(false);
+    }
+
+    // Strictly monotonic distances across the entire LTT -> BNRS stitched corridor
+    for (let i = 1; i < stitched!.stations.length; i++) {
+      expect(stitched!.stations[i]!.distanceKm).toBeGreaterThan(
+        stitched!.stations[i - 1]!.distanceKm
+      );
+    }
+
+    // 2. BSB (9 PF) and BNRS (8 PF) terminal fan proportions: unclamped aprons, gentle turnout throats,
+    //    and healthy 3D world-space platform length along the curve (no collapsed narrow/short strips).
+    const bsb = stitched!.stations.find((s) => s.code === 'BSB')!;
+    const bnrs = stitched!.stations.find((s) => s.code === 'BNRS')!;
+    expect(bsb).toBeDefined();
+    expect(bnrs).toBeDefined();
+
+    const totalKm = stitched!.corridor.totalDistanceKm;
+    const bsbLayout = computeStationTrackLayout(bsb, totalKm, stitched!.stations);
+    const bnrsLayout = computeStationTrackLayout(bnrs, totalKm, stitched!.stations);
+
+    expect(bsbLayout.exitStartKm - bsbLayout.entryEndKm).toBeGreaterThanOrEqual(4.8);
+    expect(bsbLayout.exitEndKm - bsbLayout.exitStartKm).toBeGreaterThanOrEqual(7.0);
+    expect(bnrsLayout.exitStartKm - bnrsLayout.entryEndKm).toBeGreaterThanOrEqual(3.8);
+    expect(bnrsLayout.entryEndKm - bnrsLayout.entryStartKm).toBeGreaterThanOrEqual(6.0);
+
+    const curve = buildCorridorCurve(stitched!.corridor.waypoints);
+    const bnrsStartPt = sampleRouteAtKm(curve, bnrsLayout.entryEndKm, totalKm).position;
+    const bnrsEndPt = sampleRouteAtKm(curve, bnrsLayout.exitStartKm, totalKm).position;
+    const bnrsApronWorldLen = Math.hypot(
+      bnrsEndPt.x - bnrsStartPt.x,
+      bnrsEndPt.z - bnrsStartPt.z
+    );
+    expect(bnrsApronWorldLen).toBeGreaterThanOrEqual(12.0);
+
+    // 3. Preserves full 16-coach rake size across the stitched corridor (no tiny-rake shrinkage for 11067 or 12109)
+    const wuPerKm = curve.getLength() / Math.max(1, totalKm);
+    const mailSpec = getTrainConsistSpec('Mail/Express');
+    const unitLimit = computeStationBerthUnitLimit(
+      stitched!.stations,
+      totalKm,
+      wuPerKm,
+      mailSpec
+    );
+    expect(unitLimit).toBe(mailSpec.totalUnits);
+  });
+
+  it('smooths the BSB -> BNRS stitched bridge with zero V-bend or hairpin reversal even on the 123° PCOI -> BSB -> BNRS live alignment', () => {
+    // Live RailRadar 11067 alignment: ... -> STA -> MKP -> PCOI -> BSB -> BNRS
+    // (PCOI -> BSB approaches ESE while raw BSB -> BNRS points SW — a 123.6° geographic turn)
+    const livePcoi11067Stops: [string, string | null, string | null, number, number][] = [
+      ['LTT', null, '05:23', 0, 0],
+      ['TNA', '05:38', '05:40', 16, 0],
+      ['KYN', '06:00', '06:03', 40, 0],
+      ['IGP', '07:50', '07:55', 137, 0],
+      ['NK', '08:40', '08:45', 181, 0],
+      ['MMR', '09:30', '09:35', 232, 0],
+      ['BSL', '12:00', '12:05', 375, 0],
+      ['BAU', '13:18', '13:20', 427, 0],
+      ['KNW', '14:30', '14:35', 491, 0],
+      ['ET', '16:15', '16:25', 625, 0],
+      ['PPI', '18:05', '18:07', 683, 0],
+      ['NU', '19:20', '19:22', 750, 0],
+      ['JBP', '20:00', '20:10', 844, 0],
+      ['KTE', '22:25', '22:30', 916, 0],
+      ['STA', '00:01', '00:10', 1001, 1],
+      ['MKP', '01:50', '01:55', 1099, 1],
+      ['PCOI', '03:50', '04:00', 1196, 1],
+      ['BSB', '07:25', '07:35', 1335, 1],
+      ['BNRS', '07:55', null, 1339, 1],
+    ];
+
+    const plan = resolveStitchPlanForTrain({
+      trainNumber: '11067',
+      baseCorridorId: 'KYN-NK-MMR-BSL',
+      stops: livePcoi11067Stops,
+      overlayFromCode: 'LTT',
+      fromSearchOverlay: true,
+      allowDirectBridge: true,
+    });
+    expect(plan).not.toBeNull();
+
+    const datasetsById: Record<string, CorridorDataset> = {
+      'CSMT-KYN-PUNE': csmtKynPuneRaw as CorridorDataset,
+      'CSMT-PUNE': csmtPuneRaw as CorridorDataset,
+      'KYN-NK-MMR-BSL': kynNkMmrBslRaw as CorridorDataset,
+      'PUNE-NDLS': puneNdlsRaw as CorridorDataset,
+      'ET-PPI-JBP': etPpiJbpRaw as CorridorDataset,
+      'JBP-KTE-SGRL': jbpKteSgrlRaw as CorridorDataset,
+      'KTE-STA-REWA': kteStaRewaRaw as CorridorDataset,
+      'DDU-MZP-PRYJ': dduMzpPryjRaw as CorridorDataset,
+      'DDU-BSB-LKO': dduBsbLkoRaw as CorridorDataset,
+    };
+    const match11067 = searchRealTrainsByQuery(
+      [
+        {
+          number: '11067',
+          name: 'Banaras LTT - BNRS EXP',
+          type: 'Exp',
+          stops: livePcoi11067Stops,
+        },
+      ],
+      '11067'
+    )[0]!;
+
+    const stitched = buildStitchedDatasetFromPlan({
+      plan: plan!,
+      datasetsById,
+      baseDataset: kynNkMmrBslRaw as CorridorDataset,
+      overlayMatch: match11067,
+    });
+    expect(stitched).not.toBeNull();
+
+    const bsb = stitched!.stations.find((s) => s.code === 'BSB')!;
+    const bnrs = stitched!.stations.find((s) => s.code === 'BNRS')!;
+    expect(bsb).toBeDefined();
+    expect(bnrs).toBeDefined();
+    expect(stitched!.stations.some((s) => s.code === 'PCOI')).toBe(true);
+    expect(stitched!.stations.some((s) => s.code === 'MKP')).toBe(true);
+
+    // Measure every consecutive waypoint segment turn angle across the BSB -> BNRS approach & curve
+    const wps = stitched!.corridor.waypoints;
+    let bsbWpIdx = 0;
+    let bestBsbDist = Infinity;
+    for (let i = 0; i < wps.length; i++) {
+      const d = Math.hypot(wps[i]!.lat - bsb.lat!, wps[i]!.lng - bsb.lng!);
+      if (d < bestBsbDist) {
+        bestBsbDist = d;
+        bsbWpIdx = i;
+      }
+    }
+
+    let maxSegmentTurnDeg = 0;
+    for (let i = Math.max(1, bsbWpIdx - 2); i < wps.length - 1; i++) {
+      const prev = wps[i - 1]!;
+      const curr = wps[i]!;
+      const next = wps[i + 1]!;
+      const v1x = curr.worldX - prev.worldX;
+      const v1z = curr.worldZ - prev.worldZ;
+      const v2x = next.worldX - curr.worldX;
+      const v2z = next.worldZ - curr.worldZ;
+      const l1 = Math.hypot(v1x, v1z);
+      const l2 = Math.hypot(v2x, v2z);
+      if (l1 > 1e-4 && l2 > 1e-4) {
+        const cosA = Math.max(-1, Math.min(1, (v1x * v2x + v1z * v2z) / (l1 * l2)));
+        const deg = (Math.acos(cosA) * 180) / Math.PI;
+        if (deg > maxSegmentTurnDeg) maxSegmentTurnDeg = deg;
+      }
+    }
+    // Smooth wide-radius circular arc keeps every step <= 10° (no 123° V-bend or sleeper overlap)
+    expect(maxSegmentTurnDeg).toBeLessThanOrEqual(10);
+
+    // Verify BSB and BNRS yards themselves sit on nearly straight tangents (<= 2° across their aprons)
+    const curve = buildCorridorCurve(wps);
+    const totalKm = stitched!.corridor.totalDistanceKm;
+    for (const st of [bsb, bnrs]) {
+      const lay = computeStationTrackLayout(st, totalKm, stitched!.stations);
+      const tStart = sampleRouteAtKm(curve, lay.entryEndKm, totalKm).tangent;
+      const tEnd = sampleRouteAtKm(curve, lay.exitStartKm, totalKm).tangent;
+      const dot = Math.max(-1, Math.min(1, tStart.x * tEnd.x + tStart.z * tEnd.z));
+      const yardBendDeg = (Math.acos(dot) * 180) / Math.PI;
+      expect(yardBendDeg, `${st.code} platform apron must stay straight without pinching`).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('splices close-in major junction DR (Dadar, 9.1 km from CSMT) on stitched 12109 Panchavati Express so DR focuses directly with outsideCorridorMap: false', () => {
+    const train12109Stops: [string, string | null, string | null, number, number][] = [
+      ['CSMT', null, '18:15', 0, 0],
+      ['DR', '18:27', '18:29', 9.1, 0],
+      ['KYN', '19:12', '19:15', 54, 0],
+      ['KSRA', '20:13', '20:15', 112, 0],
+      ['IGP', '20:48', '20:50', 145, 0],
+      ['DVL', '21:23', '21:25', 178, 0],
+      ['NK', '21:38', '21:40', 193, 0],
+      ['NR', '22:08', '22:10', 221, 0],
+      ['LS', '22:23', '22:25', 235, 0],
+      ['MMR', '22:50', null, 261, 0],
+    ];
+
+    const plan12109 = resolveStitchPlanForTrain({
+      trainNumber: '12109',
+      baseCorridorId: 'KYN-NK-MMR-BSL',
+      stops: train12109Stops,
+      overlayFromCode: 'CSMT',
+      fromSearchOverlay: true,
+      allowDirectBridge: true,
+    });
+    expect(plan12109).not.toBeNull();
+
+    const datasetsById: Record<string, CorridorDataset> = {
+      'CSMT-KYN-PUNE': csmtKynPuneRaw as CorridorDataset,
+      'CSMT-PUNE': csmtPuneRaw as CorridorDataset,
+      'KYN-NK-MMR-BSL': kynNkMmrBslRaw as CorridorDataset,
+    };
+    const match12109 = searchRealTrainsByQuery(
+      [
+        {
+          number: '12109',
+          name: 'Panchavati Express',
+          type: 'SF',
+          stops: train12109Stops,
+        },
+      ],
+      '12109'
+    )[0]!;
+
+    const stitched12109 = buildStitchedDatasetFromPlan({
+      plan: plan12109!,
+      datasetsById,
+      baseDataset: kynNkMmrBslRaw as CorridorDataset,
+      overlayMatch: match12109,
+    });
+    expect(stitched12109).not.toBeNull();
+
+    const codes = stitched12109!.stations.map((s) => s.code);
+    expect(codes[0]).toBe('CSMT');
+    expect(codes).toContain('DR');
+    expect(codes.indexOf('CSMT')).toBeLessThan(codes.indexOf('DR'));
+    expect(codes.indexOf('DR')).toBeLessThan(codes.indexOf('KYN'));
+
+    const drFocus = resolveCorridorStationFocus(
+      'DR',
+      stitched12109!.stations,
+      stitched12109!.trains[0]?.stops
+    );
+    expect(drFocus.outsideCorridorMap).toBe(false);
+    expect(drFocus.focusStationCode).toBe('DR');
+
+    // Clearances remain clean (no overlap between CSMT 12 PF and spliced DR 2 PF)
+    const clearances = auditCorridorStationClearances(
+      stitched12109!.stations,
+      stitched12109!.corridor.totalDistanceKm
+    );
+    expect(clearances.filter((c) => !c.passed || c.overlapsNeighbor)).toHaveLength(0);
+
+    // CSMT 12-PF exit throat keeps full unstaggered/unpinched taper length (>= 10 km) and
+    // straight departure heading (no sharp pinch or outer sleeper crowding right after CSMT apron)
+    const totalKm12109 = stitched12109!.corridor.totalDistanceKm;
+    const csmtStation = stitched12109!.stations[0]!;
+    const drStation = stitched12109!.stations.find((s) => s.code === 'DR')!;
+    const csmtLayout = computeStationTrackLayout(csmtStation, totalKm12109, stitched12109!.stations);
+    expect(csmtLayout.exitEndKm - csmtLayout.exitStartKm).toBeGreaterThanOrEqual(10.0);
+
+    const curve12109 = buildCorridorCurve(stitched12109!.corridor.waypoints);
+    const sampleStepKm = 1.0;
+    const checkEndKm = Math.min(totalKm12109, Math.max(csmtLayout.exitEndKm, drStation.distanceKm));
+    let maxExitStepTurnDeg = 0;
+    let prevTan = sampleRouteAtKm(curve12109, 0, totalKm12109).tangent;
+    for (let km = sampleStepKm; km <= checkEndKm + 1e-4; km += sampleStepKm) {
+      const curTan = sampleRouteAtKm(curve12109, Math.min(km, checkEndKm), totalKm12109).tangent;
+      const dot = Math.max(-1, Math.min(1, prevTan.x * curTan.x + prevTan.z * curTan.z));
+      const deg = (Math.acos(dot) * 180) / Math.PI;
+      if (deg > maxExitStepTurnDeg) maxExitStepTurnDeg = deg;
+      prevTan = curTan;
+    }
+    expect(maxExitStepTurnDeg).toBeLessThanOrEqual(3.0);
+
+    // Total cumulative bend across CSMT's entire 12-PF apron + exit fan stays straight (<= 3°)
+    const tanAtApron = sampleRouteAtKm(curve12109, csmtLayout.entryEndKm, totalKm12109).tangent;
+    const tanAtThroatEnd = sampleRouteAtKm(curve12109, csmtLayout.exitEndKm, totalKm12109).tangent;
+    const throatDot = Math.max(
+      -1,
+      Math.min(1, tanAtApron.x * tanAtThroatEnd.x + tanAtApron.z * tanAtThroatEnd.z)
+    );
+    expect((Math.acos(throatDot) * 180) / Math.PI).toBeLessThanOrEqual(3.0);
   });
 });

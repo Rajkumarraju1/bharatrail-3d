@@ -536,6 +536,7 @@ export function App() {
         overlayFromCode: overlay.match.fromCode,
         fromSearchOverlay: true,
         isLiveFullRouteTakeover: isOverlayLiveTakeover,
+        allowDirectBridge: true,
       });
     }
     if (!selectedTrainNumber) return null;
@@ -543,11 +544,19 @@ export function App() {
       dataset.trains.find(
         (t) => normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(selectedTrainNumber)
       ) ?? baseFleetActiveTrain;
-    // When a reassigned corridor-fleet train (e.g., 20630 on #341 TVCN-QLN or 11063 on #116 MS-VM)
-    // receives a full live stop list, clear the stale local corridor and stitch directly from live stops.
-    const stitchStops = isFleetLiveTakeover
-      ? fleetLivePlanResolution?.stitchStops
+    // Use full live stops for corridor-fleet trains when live endpoints are consistent or
+    // triggered a full-route live takeover (e.g. 12109 CSMT -> DR -> KYN -> MMR on #171),
+    // while keeping local stops when a partial live mismatch is blocked.
+    const stitchStops = !fleetLivePlanResolution?.liveMismatchBlocked
+      ? (fleetLivePlanResolution?.stitchStops ?? fleetMatch?.stops)
       : fleetMatch?.stops;
+    const corridorCodeSet = new Set(dataset.stations.map((s) => s.code.trim().toUpperCase()));
+    const fleetExtendsBeyondCorridor = Boolean(
+      stitchStops?.some((s) => {
+        const code = ('stationCode' in s ? s.stationCode : s[0]).trim().toUpperCase();
+        return code && !corridorCodeSet.has(code);
+      })
+    );
     return resolveStitchPlanForTrain({
       trainNumber: selectedTrainNumber,
       baseCorridorId: isFleetLiveTakeover
@@ -556,6 +565,7 @@ export function App() {
       stops: stitchStops,
       fromSearchOverlay: isFleetLiveTakeover,
       isLiveFullRouteTakeover: isFleetLiveTakeover,
+      allowDirectBridge: isFleetLiveTakeover || fleetExtendsBeyondCorridor,
     });
   }, [
     baseFleetActiveTrain,
@@ -769,13 +779,15 @@ export function App() {
       ? liveFullTakeover || liveEndpointConsistent
         ? overlayLiveStatus
         : null
-      : fleetLivePlanResolution?.replacedLocalStopsWithLive
+      : !fleetLivePlanResolution?.liveMismatchBlocked &&
+          (fleetLivePlanResolution?.replacedLocalStopsWithLive ||
+            Boolean(fleetLivePlanResolution?.liveRealTrain))
         ? fleetBaseLiveStatus
         : null;
     const liveStopSig = safeLiveForStitch?.stops.length
       ? `${safeLiveForStitch.trainName ?? ''}:${safeLiveForStitch.stops[0]?.stationCode ?? ''}:${safeLiveForStitch.stops[safeLiveForStitch.stops.length - 1]?.stationCode ?? ''}:${safeLiveForStitch.stops.length}`
       : '';
-    const cacheKey = `${activeStitchPlan.planKey}|${dataset.corridor.id}:${dataset.stations.length}|opt:${optionalKey}|ov:${overlay?.trainNumber ?? ''}:${overlay?.fromCode ?? ''}:${overlay?.toCode ?? ''}|lv:${liveStopSig}`;
+    const cacheKey = `${activeStitchPlan.planKey}|${dataset.corridor.id}:${dataset.stations.length}|opt:${optionalKey}|si:${effectiveStationIndex ? '1' : '0'}|ov:${overlay?.trainNumber ?? ''}:${overlay?.fromCode ?? ''}:${overlay?.toCode ?? ''}|lv:${liveStopSig}`;
     if (stitchedDatasetCacheRef.current?.cacheKey === cacheKey) {
       return stitchedDatasetCacheRef.current.dataset;
     }
@@ -799,6 +811,8 @@ export function App() {
     effectiveRealTrainOverlay,
     effectiveStationIndex,
     fleetBaseLiveStatus,
+    fleetLivePlanResolution?.liveMismatchBlocked,
+    fleetLivePlanResolution?.liveRealTrain,
     fleetLivePlanResolution?.replacedLocalStopsWithLive,
     overlayLiveStatus,
     stitchedSegmentsById,
@@ -862,9 +876,11 @@ export function App() {
     if (!isStitchedCorridor || !sceneDataset) return;
     if (timelineSelectedStationCode) {
       const code = timelineSelectedStationCode.trim().toUpperCase();
-      if (sceneDataset.stations.some((s) => s.code.toUpperCase() === code)) {
-        if (selectedStationCode !== code) {
-          setSelectedStationCode(code);
+      const stationCodeSet = new Set(sceneDataset.stations.map((s) => s.code.toUpperCase()));
+      const resolvedAnchor = resolveCorridorAnchorCode(code, (c) => stationCodeSet.has(c));
+      if (resolvedAnchor) {
+        if (selectedStationCode !== resolvedAnchor) {
+          setSelectedStationCode(resolvedAnchor);
         }
         setOutsideCorridorNotice(null);
         return;
@@ -1740,6 +1756,7 @@ export function App() {
             datasetsById: mergedSegments,
             baseDataset: dataset,
             overlayMatch: resolvedMatch,
+            stationIndex: effectiveStationIndex,
           })
         : null;
     const activeTargetDataset = syncStitchedTarget ?? sceneDataset;

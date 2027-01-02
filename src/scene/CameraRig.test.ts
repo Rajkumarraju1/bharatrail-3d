@@ -32,10 +32,12 @@ import {
   clampHorizontalSeatPovInsideCabin,
   computeAdaptiveCameraNear,
   computeDoubleClickFocusState,
+  computeFollowCameraPose,
   computeHorizontalRakeCameraPose,
   computeHorizontalSeatPovPose,
   computeOverviewCameraAnchors,
   computeSeatPovTargets,
+  computeStationCameraAnchors,
   createDoubleTapRotateState,
   getHorizontalCabinClearanceBounds,
   getOrbitControlsInteractionConfig,
@@ -499,5 +501,46 @@ describe('CameraRig zoom bounds, non-fighting follow delta, and double-click foc
     );
     expect(dualCorridor.position.y).toBeGreaterThan(singleCorridor.position.y);
     expect(dualCorridor.target.x).toBeLessThan(singleCorridor.target.x);
+  });
+
+  it('frames FOLLOW mode at close-medium tracking scale and scales STATION framing cleanly by platform count', () => {
+    const camPos = new THREE.Vector3();
+    const lookTarget = new THREE.Vector3();
+    computeFollowCameraPose(
+      {
+        position: new THREE.Vector3(100, 1.0, -50),
+        tangent: new THREE.Vector3(1, 0, 0),
+        lateral: new THREE.Vector3(0, 0, 1),
+      },
+      camPos,
+      lookTarget
+    );
+    const followDist = camPos.distanceTo(lookTarget);
+    // Close-medium railfan framing (~3.9 wu) so consists on long stitched corridors stay readable
+    expect(followDist).toBeGreaterThanOrEqual(3.2);
+    expect(followDist).toBeLessThanOrEqual(4.8);
+    expect(camPos.y).toBeGreaterThan(lookTarget.y);
+    // Aim centered slightly behind locomotive nose onto lead coaches
+    expect(lookTarget.x).toBeLessThan(100);
+
+    // Wayside 2-PF station (e.g. BAU / MKP) frames closer than a large 12-PF terminus (MAS)
+    const wayside = computeStationCameraAnchors(
+      new THREE.Vector3(20, 0.5, -10),
+      new THREE.Vector3(1, 0, 0),
+      new THREE.Vector3(0, 0, 1),
+      2
+    );
+    const terminus = computeStationCameraAnchors(
+      new THREE.Vector3(20, 0.5, -10),
+      new THREE.Vector3(1, 0, 0),
+      new THREE.Vector3(0, 0, 1),
+      12
+    );
+    const waysideDist = wayside.position.distanceTo(wayside.target);
+    const terminusDist = terminus.position.distanceTo(terminus.target);
+    expect(waysideDist).toBeGreaterThanOrEqual(5.0);
+    expect(waysideDist).toBeLessThan(6.5);
+    expect(terminusDist).toBeGreaterThan(waysideDist + 3.0);
+    expect(terminusDist).toBeLessThanOrEqual(10.5);
   });
 });
