@@ -1641,4 +1641,139 @@ describe('tripMetrics UI trip-odometer conversion', () => {
       label: 'Day 3 · Jan 03, Sun',
     });
   });
+
+  it('advances 11063 (CSMT 22:52 -> MS 21:45+1) into active Day-2 run on Yesterday (-1) at Jan 02 afternoon IST instead of showing Yet to start', () => {
+    // Saturday, Jan 02, 2027 at 15:53 IST = 2027-01-02T10:23:00.000Z
+    const satJan2At1553Ist = new Date('2027-01-02T10:23:00.000Z');
+    const sim1553 = 15 * 60 + 53; // 953 mins
+
+    const train11063: Train = {
+      trainNumber: '11063',
+      name: 'Mumbai CSMT - Chennai Egmore Express',
+      category: 'Mail/Express',
+      direction: 'DOWN',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      stops: [
+        { stationCode: 'CSMT', arr: null, dep: '22:52', haltMins: 0, distanceKm: 0, platform: 1 },
+        { stationCode: 'PUNE', arr: '02:35', dep: '02:40', haltMins: 5, distanceKm: 192, platform: 3 },
+        { stationCode: 'SUR', arr: '06:35', dep: '06:40', haltMins: 5, distanceKm: 455, platform: 2 },
+        { stationCode: 'GTL', arr: '12:40', dep: '12:45', haltMins: 5, distanceKm: 835, platform: 4 },
+        { stationCode: 'HX', arr: '15:10', dep: '15:12', haltMins: 2, distanceKm: 980, platform: 2 },
+        { stationCode: 'RU', arr: '17:55', dep: '18:00', haltMins: 5, distanceKm: 1143, platform: 3 },
+        { stationCode: 'MS', arr: '21:45', dep: null, haltMins: 0, distanceKm: 1284, platform: 6 },
+      ],
+    };
+
+    // Case A: Live feed reports Today's (2027-01-02) unstarted 22:52 run -> gated out for Yesterday (-1),
+    // so Yesterday falls back cleanly to Day-2 elapsed schedule (~17h into run, past HX toward RU)
+    const todayNotStartedLive: LiveTrainEnrichment = {
+      trainNumber: '11063',
+      trainName: 'Mumbai CSMT - Chennai Egmore Express',
+      journeyDate: '2027-01-02',
+      runStartDateIso: '2027-01-02',
+      notStarted: true,
+      delayMinutes: 0,
+      delayMins: 0,
+      currentStationCode: 'CSMT',
+      statusText: 'Not started from CSMT',
+      fetchedAtIso: satJan2At1553Ist.toISOString(),
+      status: 'live',
+      source: 'live',
+      stops: [],
+    };
+    const progYesterdayFallback = resolveDelayAdjustedTrainProgress(
+      train11063,
+      sim1553,
+      0,
+      1284,
+      todayNotStartedLive,
+      { nowDate: satJan2At1553Ist, selectedRunDay: -1 }
+    );
+    expect(progYesterdayFallback.lifecycleState).not.toBe('PRE_DEPARTURE');
+    expect(progYesterdayFallback.lifecycleState).toBe('RUNNING');
+    expect(progYesterdayFallback.status).toBe('RUNNING');
+    expect(progYesterdayFallback.currentKm).toBeGreaterThan(980);
+    expect(progYesterdayFallback.currentKm).toBeLessThan(1143);
+    const badgeYesterdayFallback = resolveTimelineStatusBadge({
+      liveMatchesTrain: false,
+      liveStatus: null,
+      delayMins: 0,
+      signalSource: 'SCHEDULE_INTERPOLATED',
+      lifecycleState: progYesterdayFallback.lifecycleState,
+      originCode: 'CSMT',
+      scheduledDep: '22:52',
+      timeFormat: '12h',
+    });
+    expect(badgeYesterdayFallback.kind).not.toBe('pre_departure');
+    expect(badgeYesterdayFallback.label).not.toContain('Yet to start');
+
+    // Case B: Live feed matches Yesterday (2027-01-01) with active Day-2 position near HX
+    const yesterdayActiveLive: LiveTrainEnrichment = {
+      ...todayNotStartedLive,
+      journeyDate: '2027-01-01',
+      runStartDateIso: '2027-01-01',
+      notStarted: false,
+      currentStationCode: 'HX',
+      nextStationCode: 'RU',
+      distanceFromOriginKm: 980,
+      delayMinutes: 10,
+      delayMins: 10,
+      statusText: 'Crossed HX',
+    };
+    const progYesterdayLive = resolveDelayAdjustedTrainProgress(
+      train11063,
+      sim1553,
+      0,
+      1284,
+      yesterdayActiveLive,
+      { nowDate: satJan2At1553Ist, selectedRunDay: -1 }
+    );
+    expect(progYesterdayLive.lifecycleState).toBe('RUNNING');
+    expect(progYesterdayLive.hasLiveDelay).toBe(true);
+    expect(progYesterdayLive.currentKm).toBeGreaterThan(900);
+
+    // Case C: Stale Yesterday (2027-01-01) payload erroneously carrying notStarted=true 17h past 22:52
+    // must NOT freeze Yesterday's Day-2 run at PRE_DEPARTURE / "Yet to start"
+    const yesterdayStaleNotStarted: LiveTrainEnrichment = {
+      ...todayNotStartedLive,
+      journeyDate: '2027-01-01',
+      runStartDateIso: '2027-01-01',
+      notStarted: true,
+      statusText: 'Not started from CSMT',
+    };
+    const progYesterdayStaleGuard = resolveDelayAdjustedTrainProgress(
+      train11063,
+      sim1553,
+      0,
+      1284,
+      yesterdayStaleNotStarted,
+      { nowDate: satJan2At1553Ist, selectedRunDay: -1 }
+    );
+    expect(progYesterdayStaleGuard.lifecycleState).toBe('RUNNING');
+    expect(progYesterdayStaleGuard.currentKm).toBeGreaterThan(980);
+
+    // Case D: Selecting Today (0) at 15:53 IST (before 22:52 CSMT dep) stays PRE_DEPARTURE / "Yet to start"
+    const progToday = resolveDelayAdjustedTrainProgress(
+      train11063,
+      sim1553,
+      0,
+      1284,
+      todayNotStartedLive,
+      { nowDate: satJan2At1553Ist, selectedRunDay: 0 }
+    );
+    expect(progToday.lifecycleState).toBe('PRE_DEPARTURE');
+    expect(progToday.currentStationCode).toBe('CSMT');
+    expect(progToday.currentKm).toBe(0);
+    expect(
+      resolveTimelineStatusBadge({
+        liveMatchesTrain: true,
+        liveStatus: todayNotStartedLive,
+        delayMins: 0,
+        lifecycleState: progToday.lifecycleState,
+        originCode: 'CSMT',
+        scheduledDep: '22:52',
+        timeFormat: '12h',
+      }).label
+    ).toBe('Yet to start · Departs CSMT at 10:52 PM');
+  });
 });

@@ -6,6 +6,7 @@ import { TelemetryHUD } from './components/TelemetryHUD';
 import { TrainSearchBar, type SearchRoutePreview } from './components/TrainSearchBar';
 import { TrainSelector } from './components/TrainSelector';
 import {
+  CORRIDOR_REGISTRY,
   formatCorridorIdWithNumber,
   getCorridorNumber,
   DEFAULT_CORRIDOR_ID,
@@ -83,16 +84,20 @@ import {
 } from './engine/telemetrySim';
 import {
   alignTrainModelToStitchedCorridor,
+  buildRealMatchFromFleetLiveTakeover,
   buildRealTrainCorridorModel,
   buildRealTrainFromLiveOverride,
   buildStitchedDatasetFromPlan,
+  ensureActiveOverlayTrainInDataset,
   extractStationMetaFromLiveOverride,
   formatClockTime,
   getLocalTodayIsoDate,
   isLiveTrainEndpointConsistentWithLocal,
+  isOverlayMatchingCorridor,
   mergeLiveMetadataIntoRealMatch,
   type PanIndiaTransferRoute,
   type RealTimetableRouteMatch,
+  resolveCorridorAnchorCode,
   resolveCorridorStationFocus,
   resolveFleetTrainWithLiveOverlay,
   resolveStitchPlanForTrain,
@@ -145,6 +150,13 @@ export function App() {
   >({});
   const stitchedFetchingRef = useRef<Set<string>>(new Set());
   const stitchedSegmentCacheRef = useRef<Record<string, CorridorDataset>>({});
+  const isMountedRef = useRef<boolean>(true);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
   const stitchedDatasetCacheRef = useRef<{ cacheKey: string; dataset: CorridorDataset } | null>(
     null
   );
@@ -463,7 +475,9 @@ export function App() {
     );
     if (mergedMatch === selectedRealTrainOverlay.match) return selectedRealTrainOverlay;
     return {
-      ...selectedRealTrainOverlay,
+      corridorId: mergedMatch.liveFullRouteTakeover
+        ? mergedMatch.corridorId
+        : selectedRealTrainOverlay.corridorId,
       match: mergedMatch,
     };
   }, [effectiveStationIndex, overlayLiveStatus, selectedRealTrainOverlay]);
@@ -500,19 +514,28 @@ export function App() {
     );
   }, [baseFleetActiveTrain, dataset, fleetBaseLiveStatus, selectedTrainNumber]);
 
+  const isOverlayLiveTakeover = Boolean(effectiveRealTrainOverlay?.match.liveFullRouteTakeover);
+  const isFleetLiveTakeover = Boolean(
+    !selectedRealTrainOverlay && fleetLivePlanResolution?.replacedLocalStopsWithLive
+  );
+
   const activeStitchPlan = useMemo(() => {
     if (!dataset) return null;
     const overlay =
-      effectiveRealTrainOverlay && effectiveRealTrainOverlay.corridorId === dataset.corridor.id
+      effectiveRealTrainOverlay &&
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, dataset.corridor.id)
         ? effectiveRealTrainOverlay
         : null;
     if (overlay) {
       return resolveStitchPlanForTrain({
         trainNumber: overlay.match.trainNumber,
-        baseCorridorId: dataset.corridor.id,
+        baseCorridorId: isOverlayLiveTakeover
+          ? overlay.match.corridorId
+          : dataset.corridor.id,
         stops: overlay.match.realStops,
         overlayFromCode: overlay.match.fromCode,
         fromSearchOverlay: true,
+        isLiveFullRouteTakeover: isOverlayLiveTakeover,
       });
     }
     if (!selectedTrainNumber) return null;
@@ -520,25 +543,127 @@ export function App() {
       dataset.trains.find(
         (t) => normalizeTrainNumber(t.trainNumber) === normalizeTrainNumber(selectedTrainNumber)
       ) ?? baseFleetActiveTrain;
-    // When a reassigned corridor-fleet train (e.g., 20630 on #341 TVCN-QLN) receives a full live
-    // stop list (TVC -> SC), stitch directly from the full live timetable stops.
-    const stitchStops = fleetLivePlanResolution?.replacedLocalStopsWithLive
-      ? fleetLivePlanResolution.stitchStops
+    // When a reassigned corridor-fleet train (e.g., 20630 on #341 TVCN-QLN or 11063 on #116 MS-VM)
+    // receives a full live stop list, clear the stale local corridor and stitch directly from live stops.
+    const stitchStops = isFleetLiveTakeover
+      ? fleetLivePlanResolution?.stitchStops
       : fleetMatch?.stops;
     return resolveStitchPlanForTrain({
       trainNumber: selectedTrainNumber,
-      baseCorridorId: fleetLivePlanResolution?.replacedLocalStopsWithLive
-        ? (fleetLivePlanResolution.mappedLiveCorridor?.corridorId ?? dataset.corridor.id)
+      baseCorridorId: isFleetLiveTakeover
+        ? (fleetLivePlanResolution?.mappedLiveCorridor?.corridorId ?? dataset.corridor.id)
         : dataset.corridor.id,
       stops: stitchStops,
-      fromSearchOverlay: Boolean(fleetLivePlanResolution?.replacedLocalStopsWithLive),
+      fromSearchOverlay: isFleetLiveTakeover,
+      isLiveFullRouteTakeover: isFleetLiveTakeover,
     });
   }, [
     baseFleetActiveTrain,
     dataset,
     effectiveRealTrainOverlay,
     fleetLivePlanResolution,
+    isFleetLiveTakeover,
+    isOverlayLiveTakeover,
     selectedTrainNumber,
+  ]);
+
+  const liveTakeoverTargetCorridorId = useMemo(() => {
+    if (isOverlayLiveTakeover && effectiveRealTrainOverlay) {
+      const candidate =
+        activeStitchPlan?.baseCorridorId ?? effectiveRealTrainOverlay.match.corridorId;
+      return candidate && !candidate.startsWith('DIRECT:') ? candidate : null;
+    }
+    if (isFleetLiveTakeover && fleetLivePlanResolution) {
+      const candidate =
+        activeStitchPlan?.baseCorridorId ??
+        fleetLivePlanResolution.mappedLiveCorridor?.corridorId ??
+        null;
+      return candidate && !candidate.startsWith('DIRECT:') ? candidate : null;
+    }
+    return null;
+  }, [
+    activeStitchPlan?.baseCorridorId,
+    effectiveRealTrainOverlay,
+    fleetLivePlanResolution,
+    isFleetLiveTakeover,
+    isOverlayLiveTakeover,
+  ]);
+
+  useEffect(() => {
+    if (!liveTakeoverTargetCorridorId) return;
+    const isKnownCorridor = CORRIDOR_REGISTRY.some((c) => c.id === liveTakeoverTargetCorridorId);
+
+    if (isOverlayLiveTakeover && effectiveRealTrainOverlay && selectedRealTrainOverlay) {
+      const needsOverlayUpdate =
+        selectedRealTrainOverlay.corridorId !== liveTakeoverTargetCorridorId ||
+        selectedRealTrainOverlay.match.corridorId !== liveTakeoverTargetCorridorId ||
+        !selectedRealTrainOverlay.match.liveFullRouteTakeover;
+      if (needsOverlayUpdate) {
+        setSelectedRealTrainOverlay({
+          corridorId: liveTakeoverTargetCorridorId,
+          match: {
+            ...effectiveRealTrainOverlay.match,
+            corridorId: liveTakeoverTargetCorridorId,
+          },
+        });
+      }
+      if (isKnownCorridor && selectedCorridorId !== liveTakeoverTargetCorridorId) {
+        const effectiveDayOffset = pendingTrainSwitchRef.current?.dayOffset ?? selectedRunDay;
+        pendingTrainSwitchRef.current = {
+          corridorId: liveTakeoverTargetCorridorId,
+          trainNumber: effectiveRealTrainOverlay.match.trainNumber,
+          dayOffset: effectiveDayOffset,
+          nextCameraMode: 'OVERVIEW',
+          highlightFullCorridor: true,
+          targetStationCode: effectiveRealTrainOverlay.match.fromCode,
+          preserveTimelineSelection: effectiveRealTrainOverlay.match.fromCode,
+        };
+        setHighlightedTrainNumber(null);
+        setHighlightedCorridorId(liveTakeoverTargetCorridorId);
+        setOutsideCorridorNotice(null);
+        setSelectedCorridorId(liveTakeoverTargetCorridorId);
+      }
+      return;
+    }
+
+    if (isFleetLiveTakeover && fleetLivePlanResolution) {
+      const promotedMatch = buildRealMatchFromFleetLiveTakeover(
+        fleetLivePlanResolution,
+        liveTakeoverTargetCorridorId,
+        effectiveStationIndex
+      );
+      if (!promotedMatch) return;
+      setSelectedRealTrainOverlay({
+        corridorId: liveTakeoverTargetCorridorId,
+        match: promotedMatch,
+      });
+      setOutsideCorridorNotice(null);
+      if (isKnownCorridor && selectedCorridorId !== liveTakeoverTargetCorridorId) {
+        const effectiveDayOffset = pendingTrainSwitchRef.current?.dayOffset ?? selectedRunDay;
+        pendingTrainSwitchRef.current = {
+          corridorId: liveTakeoverTargetCorridorId,
+          trainNumber: promotedMatch.trainNumber,
+          dayOffset: effectiveDayOffset,
+          nextCameraMode: 'OVERVIEW',
+          highlightFullCorridor: true,
+          targetStationCode: promotedMatch.fromCode,
+          preserveTimelineSelection: promotedMatch.fromCode,
+        };
+        setHighlightedTrainNumber(null);
+        setHighlightedCorridorId(liveTakeoverTargetCorridorId);
+        setSelectedCorridorId(liveTakeoverTargetCorridorId);
+      }
+    }
+  }, [
+    effectiveRealTrainOverlay,
+    effectiveStationIndex,
+    fleetLivePlanResolution,
+    isFleetLiveTakeover,
+    isOverlayLiveTakeover,
+    liveTakeoverTargetCorridorId,
+    selectedCorridorId,
+    selectedRealTrainOverlay,
+    selectedRunDay,
   ]);
 
   useEffect(() => {
@@ -554,6 +679,18 @@ export function App() {
         ...activeStitchPlan.optionalSplices.map((s) => s.corridorId),
       ])
     );
+
+    // Hydrate React state immediately for any required segment already cached in ref
+    const cachedNotInState: Record<string, CorridorDataset> = {};
+    for (const id of fetchIds) {
+      if (cache[id] && !stitchedSegmentsById[id]) {
+        cachedNotInState[id] = cache[id]!;
+      }
+    }
+    if (Object.keys(cachedNotInState).length > 0) {
+      setStitchedSegmentsById((prev) => ({ ...prev, ...cachedNotInState }));
+    }
+
     const missingIds = fetchIds.filter((id) => {
       if (cache[id] || stitchedSegmentsById[id]) return false;
       if (stitchedFetchingRef.current.has(id)) return false;
@@ -561,7 +698,6 @@ export function App() {
     });
     if (missingIds.length === 0) return;
 
-    let cancelled = false;
     for (const id of missingIds) {
       stitchedFetchingRef.current.add(id);
     }
@@ -573,6 +709,7 @@ export function App() {
           const res = await fetch(entry.dataUrl);
           if (!res.ok) return null;
           const data = (await res.json()) as CorridorDataset;
+          cache[id] = data;
           return [id, data] as const;
         } catch {
           return null;
@@ -581,7 +718,9 @@ export function App() {
         }
       })
     ).then((loaded) => {
-      if (cancelled) return;
+      // Only guard on component unmount — never drop completed segment fetches when dataset
+      // swaps mid-flight during a reassigned-number live takeover handoff.
+      if (!isMountedRef.current) return;
       const updates: Record<string, CorridorDataset> = {};
       for (const item of loaded) {
         if (item) {
@@ -593,15 +732,10 @@ export function App() {
         setStitchedSegmentsById((prev) => ({ ...prev, ...updates }));
       }
     });
-
-    return () => {
-      cancelled = true;
-    };
   }, [activeStitchPlan, dataset, stitchedSegmentsById]);
 
-  const sceneDataset = useMemo(() => {
-    if (!dataset) return null;
-    if (!activeStitchPlan) return dataset;
+  const stitchedSceneDataset = useMemo(() => {
+    if (!dataset || !activeStitchPlan) return null;
 
     const mergedSegments: Record<string, CorridorDataset> = {
       ...stitchedSegmentCacheRef.current,
@@ -612,12 +746,15 @@ export function App() {
       .map((s) => (mergedSegments[s.corridorId] ? s.stationCode : ''))
       .join(',');
     const overlay =
-      effectiveRealTrainOverlay && effectiveRealTrainOverlay.corridorId === dataset.corridor.id
+      effectiveRealTrainOverlay &&
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, dataset.corridor.id)
         ? effectiveRealTrainOverlay.match
         : null;
     const liveFullTakeover = Boolean(
       overlay
-        ? overlayLiveStatus?.source === 'live' && buildRealTrainFromLiveOverride(overlayLiveStatus)
+        ? overlay.liveFullRouteTakeover ||
+            (overlayLiveStatus?.source === 'live' &&
+              buildRealTrainFromLiveOverride(overlayLiveStatus))
         : fleetLivePlanResolution?.replacedLocalStopsWithLive
     );
     const liveEndpointConsistent = Boolean(
@@ -646,35 +783,59 @@ export function App() {
     const stitched = buildStitchedDatasetFromPlan({
       plan: activeStitchPlan,
       datasetsById: mergedSegments,
-      baseDataset: dataset,
+      baseDataset: dataset.corridor.id === activeStitchPlan.baseCorridorId ? dataset : undefined,
       overlayMatch: overlay,
       liveOverlay: safeLiveForStitch,
+      stationIndex: effectiveStationIndex,
     });
     if (stitched) {
       stitchedDatasetCacheRef.current = { cacheKey, dataset: stitched };
       return stitched;
     }
-    return dataset;
+    return null;
   }, [
     activeStitchPlan,
     dataset,
     effectiveRealTrainOverlay,
+    effectiveStationIndex,
     fleetBaseLiveStatus,
     fleetLivePlanResolution?.replacedLocalStopsWithLive,
     overlayLiveStatus,
     stitchedSegmentsById,
   ]);
 
+  const isStitchedCorridor = Boolean(stitchedSceneDataset);
+
+  const sceneDataset = useMemo(() => {
+    const base = stitchedSceneDataset ?? dataset;
+    if (!base) return null;
+    const overlay =
+      effectiveRealTrainOverlay &&
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, base.corridor.id)
+        ? effectiveRealTrainOverlay.match
+        : null;
+    if (!overlay) return base;
+    const targetNorm = normalizeTrainNumber(overlay.trainNumber);
+    if (base.trains.some((t) => normalizeTrainNumber(t.trainNumber) === targetNorm)) {
+      return base;
+    }
+    const overlayModel = buildRealTrainCorridorModel(
+      overlay,
+      base.corridor.totalDistanceKm,
+      overlayLiveStatus?.source === 'live' ? overlayLiveStatus : null,
+      base.stations
+    );
+    return ensureActiveOverlayTrainInDataset(base, overlayModel, overlay.realStops);
+  }, [dataset, effectiveRealTrainOverlay, overlayLiveStatus, stitchedSceneDataset]);
+
   simEmitIntervalRef.current = resolveSimulationEmitIntervalMs(
     sceneDataset?.stations.length ?? dataset?.stations.length ?? 0,
     viewMode === 'LANDING'
   );
 
-  const isStitchedCorridor = Boolean(dataset && sceneDataset && sceneDataset !== dataset);
-
   const stitchedSimBase = useMemo(() => {
     if (!sceneDataset || !dataset || sceneDataset === dataset) return null;
-    const cacheKey = `${sceneDataset.corridor.id}:${sceneDataset.stations.length}:${sceneDataset.corridor.totalDistanceKm}`;
+    const cacheKey = `${sceneDataset.corridor.id}:${sceneDataset.stations.length}:${sceneDataset.corridor.totalDistanceKm}:${sceneDataset.trains[0]?.trainNumber ?? ''}`;
     if (stitchedSimBaseCacheRef.current?.key === cacheKey) {
       return stitchedSimBaseCacheRef.current.state;
     }
@@ -698,15 +859,27 @@ export function App() {
   }, [simState, stitchedSimBase]);
 
   useEffect(() => {
-    if (!isStitchedCorridor || !sceneDataset || !timelineSelectedStationCode) return;
-    const code = timelineSelectedStationCode.trim().toUpperCase();
-    if (!sceneDataset.stations.some((s) => s.code.toUpperCase() === code)) return;
-    if (selectedStationCode === code) {
-      setOutsideCorridorNotice(null);
-      return;
+    if (!isStitchedCorridor || !sceneDataset) return;
+    if (timelineSelectedStationCode) {
+      const code = timelineSelectedStationCode.trim().toUpperCase();
+      if (sceneDataset.stations.some((s) => s.code.toUpperCase() === code)) {
+        if (selectedStationCode !== code) {
+          setSelectedStationCode(code);
+        }
+        setOutsideCorridorNotice(null);
+        return;
+      }
     }
-    setSelectedStationCode(code);
-    setOutsideCorridorNotice(null);
+    if (
+      selectedStationCode &&
+      !sceneDataset.stations.some((s) => s.code.toUpperCase() === selectedStationCode.toUpperCase())
+    ) {
+      const fallbackCode = sceneDataset.stations[0]?.code ?? null;
+      if (fallbackCode) {
+        setSelectedStationCode(fallbackCode);
+        setOutsideCorridorNotice(null);
+      }
+    }
   }, [isStitchedCorridor, sceneDataset, selectedStationCode, timelineSelectedStationCode]);
 
   const realRunningDaysByTrain = useMemo<Readonly<Record<string, readonly number[]>>>(() => {
@@ -731,21 +904,21 @@ export function App() {
   const fleetActiveTrain = useMemo(() => {
     if (!sceneDataset) return null;
     const overlayTrainNumber =
-      selectedRealTrainOverlay &&
-      selectedRealTrainOverlay.corridorId === sceneDataset.corridor.id
-        ? selectedRealTrainOverlay.match.trainNumber
+      effectiveRealTrainOverlay &&
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, sceneDataset.corridor.id)
+        ? effectiveRealTrainOverlay.match.trainNumber
         : null;
     return resolvePreferredFleetActiveTrain(
       sceneDataset.trains,
       selectedTrainNumber,
       overlayTrainNumber
     );
-  }, [sceneDataset, selectedRealTrainOverlay, selectedTrainNumber]);
+  }, [effectiveRealTrainOverlay, sceneDataset, selectedTrainNumber]);
 
   useEffect(() => {
-    if (!sceneDataset || !selectedRealTrainOverlay) return;
-    if (selectedRealTrainOverlay.corridorId !== sceneDataset.corridor.id) return;
-    const targetNorm = normalizeTrainNumber(selectedRealTrainOverlay.match.trainNumber);
+    if (!sceneDataset || !effectiveRealTrainOverlay) return;
+    if (!isOverlayMatchingCorridor(effectiveRealTrainOverlay, sceneDataset.corridor.id)) return;
+    const targetNorm = normalizeTrainNumber(effectiveRealTrainOverlay.match.trainNumber);
     const matchedStitchedTrain = sceneDataset.trains.find(
       (t) => normalizeTrainNumber(t.trainNumber) === targetNorm
     );
@@ -761,9 +934,9 @@ export function App() {
       setHighlightedTrainNumber(matchedStitchedTrain.trainNumber);
     }
   }, [
+    effectiveRealTrainOverlay,
     highlightedTrainNumber,
     sceneDataset,
-    selectedRealTrainOverlay,
     selectedTrainNumber,
   ]);
 
@@ -771,7 +944,7 @@ export function App() {
     if (!sceneDataset) return 1;
     if (
       effectiveRealTrainOverlay &&
-      effectiveRealTrainOverlay.corridorId === sceneDataset.corridor.id
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, sceneDataset.corridor.id)
     ) {
       return Math.max(
         sceneDataset.corridor.totalDistanceKm,
@@ -822,7 +995,7 @@ export function App() {
     if (!sceneDataset) return fleetActiveTrain;
     if (
       effectiveRealTrainOverlay &&
-      effectiveRealTrainOverlay.corridorId === sceneDataset.corridor.id
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, sceneDataset.corridor.id)
     ) {
       const overlayForTrain = overlayLiveStatus;
       const hasFullLiveTimetable = Boolean(
@@ -913,13 +1086,13 @@ export function App() {
   const activeEffectiveSimMins = useMemo(() => {
     if (!sceneSimState || !activeTrain) return 0;
     if (
-      selectedRealTrainOverlay &&
-      selectedRealTrainOverlay.corridorId === sceneDataset?.corridor.id
+      effectiveRealTrainOverlay &&
+      isOverlayMatchingCorridor(effectiveRealTrainOverlay, sceneDataset?.corridor.id)
     ) {
       return getCorridorClockMinutes(sceneSimState);
     }
     return getTrainEffectiveClockMinutes(sceneSimState, activeTrain);
-  }, [activeTrain, sceneDataset?.corridor.id, sceneSimState, selectedRealTrainOverlay]);
+  }, [activeTrain, effectiveRealTrainOverlay, sceneDataset?.corridor.id, sceneSimState]);
 
   const corridorSignals = useMemo(() => {
     if (!sceneDataset) return null;
@@ -961,7 +1134,8 @@ export function App() {
   }, [corridorHighlighted, highlightedTrainNumber, sceneDataset]);
 
   const isLiveFullRouteTakeover = Boolean(
-    (fleetLivePlanResolution?.replacedLocalStopsWithLive ||
+    (isOverlayLiveTakeover ||
+      fleetLivePlanResolution?.replacedLocalStopsWithLive ||
       activeFleetLiveResolution?.replacedLocalStopsWithLive) &&
       activeTrain
   );
@@ -969,8 +1143,8 @@ export function App() {
   const isRealTrainActive = Boolean(
     sceneDataset &&
       activeTrain &&
-      ((selectedRealTrainOverlay &&
-        selectedRealTrainOverlay.corridorId === sceneDataset.corridor.id) ||
+      ((effectiveRealTrainOverlay &&
+        isOverlayMatchingCorridor(effectiveRealTrainOverlay, sceneDataset.corridor.id)) ||
         isLiveFullRouteTakeover)
   );
 
@@ -1275,13 +1449,22 @@ export function App() {
     if ((!isRealTrainActive && !hasTrainTimetableOverride) || !sceneDataset || !activeTrain) {
       return null;
     }
-    const trainOrigin = activeTrain.stops[0]?.stationCode;
-    const trainDest = activeTrain.stops[activeTrain.stops.length - 1]?.stationCode;
-    const corrFirst = sceneDataset.stations[0]?.code;
-    const corrLast = sceneDataset.stations[sceneDataset.stations.length - 1]?.code;
+    const trainOrigin = activeTrain.stops[0]?.stationCode?.trim().toUpperCase() ?? '';
+    const trainDest =
+      activeTrain.stops[activeTrain.stops.length - 1]?.stationCode?.trim().toUpperCase() ?? '';
+    const corrFirst = sceneDataset.stations[0]?.code?.trim().toUpperCase() ?? '';
+    const corrLast =
+      sceneDataset.stations[sceneDataset.stations.length - 1]?.code?.trim().toUpperCase() ?? '';
+    const matchesEndpoint = (stopCode: string, corrCode: string) =>
+      Boolean(
+        stopCode &&
+          corrCode &&
+          (stopCode === corrCode ||
+            resolveCorridorAnchorCode(stopCode, (c) => c === corrCode) === corrCode)
+      );
     const sameEndpoints =
-      (trainOrigin === corrFirst && trainDest === corrLast) ||
-      (trainOrigin === corrLast && trainDest === corrFirst);
+      (matchesEndpoint(trainOrigin, corrFirst) && matchesEndpoint(trainDest, corrLast)) ||
+      (matchesEndpoint(trainOrigin, corrLast) && matchesEndpoint(trainDest, corrFirst));
     if (sameEndpoints) return null;
     const num = getCorridorNumber(sceneDataset.corridor.id);
     const shortId = sceneDataset.corridor.id.replace('-', '–');
@@ -1470,6 +1653,7 @@ export function App() {
       dayOffset,
       nextCameraMode: 'OVERVIEW',
     };
+    setSelectedRunDay(dayOffset);
     const nextHighlight = highlightTrainInCorridor(corridorId, trainNumber);
     setHighlightedTrainNumber(nextHighlight.highlightedTrainNumber);
     setHighlightedCorridorId(nextHighlight.highlightedCorridorId);
@@ -1508,6 +1692,7 @@ export function App() {
 
     setActiveTransferSession(null);
     setSecondaryHighlightCorridorId(null);
+    setSelectedRunDay(dayOffset);
     setSelectedRealTrainOverlay({ corridorId: resolvedMatch.corridorId, match: resolvedMatch });
     setOutsideCorridorNotice(null);
     triggerLiveEnrichment(resolvedMatch.trainNumber, false);
@@ -1618,7 +1803,14 @@ export function App() {
   };
 
   const handleSelectTrain = (trainNumber: string) => {
-    setSelectedRealTrainOverlay(null);
+    const isAlreadyActiveOverlay = Boolean(
+      effectiveRealTrainOverlay &&
+        normalizeTrainNumber(effectiveRealTrainOverlay.match.trainNumber) ===
+          normalizeTrainNumber(trainNumber)
+    );
+    if (!isAlreadyActiveOverlay) {
+      setSelectedRealTrainOverlay(null);
+    }
     setOutsideCorridorNotice(null);
     triggerLiveEnrichment(trainNumber, false);
     const inActiveSceneTrains = sceneDataset.trains.some(
@@ -1640,7 +1832,9 @@ export function App() {
     setTimelineSelectedStationCode(null);
     setHighlightedTrainNumber(nextHighlight.highlightedTrainNumber);
     setHighlightedCorridorId(nextHighlight.highlightedCorridorId);
-    setSelectedRunDay(simState.runDayOffsetByTrain?.[trainNumber] ?? 0);
+    if (!isAlreadyActiveOverlay) {
+      setSelectedRunDay(simState.runDayOffsetByTrain?.[trainNumber] ?? 0);
+    }
     syncDefaultCoachForTrain(trainNumber);
     if (cameraMode === 'OVERVIEW' || cameraMode === 'STATION') {
       setCameraMode('FOLLOW');
@@ -1821,9 +2015,22 @@ export function App() {
 
   const handleChangeRunDay = (dayOffset: RunDayOffset) => {
     setSelectedRunDay(dayOffset);
-    const targetNum = fleetActiveTrain?.trainNumber ?? selectedTrainNumber;
-    if (targetNum) {
-      setSimState((prev) => (prev ? setTrainRunDayOffset(prev, targetNum, dayOffset) : prev));
+    const targetNums = Array.from(
+      new Set(
+        [fleetActiveTrain?.trainNumber, activeTrain?.trainNumber, selectedTrainNumber].filter(
+          (n): n is string => Boolean(n)
+        )
+      )
+    );
+    if (targetNums.length > 0) {
+      setSimState((prev) => {
+        if (!prev) return prev;
+        let next = prev;
+        for (const num of targetNums) {
+          next = setTrainRunDayOffset(next, num, dayOffset);
+        }
+        return next;
+      });
     }
   };
 

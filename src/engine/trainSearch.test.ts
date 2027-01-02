@@ -1,4 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
+import msVmRaw from '../../public/data/corridors/ms-vm.json';
+import csmtKynPuneRaw from '../../public/data/corridors/csmt-kyn-pune.json';
+import csmtPuneRaw from '../../public/data/corridors/csmt-pune.json';
+import pnqSurRaw from '../../public/data/corridors/pnq-sur.json';
+import puneDdSurRaw from '../../public/data/corridors/pune-dd-sur.json';
+import surGtlRaw from '../../public/data/corridors/sur-gtl.json';
+import ruHxGtlRaw from '../../public/data/corridors/ru-hx-gtl.json';
+import masCsmtRaw from '../../public/data/corridors/mas-csmt.json';
 import {
   clearInFlightLiveTrainLookups,
   formatTrainNotFoundMessage,
@@ -63,10 +71,12 @@ import {
 } from './telemetrySim';
 import {
   alignTrainModelToStitchedCorridor,
+  buildRealMatchFromFleetLiveTakeover,
   buildRealTrainCorridorModel,
   buildRealTrainFromLiveOverride,
   buildStitchedDatasetFromPlan,
   CITY_STATE_STATION_ALIASES,
+  ensureActiveOverlayTrainInDataset,
   extractStationMetaFromLiveOverride,
   formatClockTime,
   formatDurationMinutes,
@@ -75,6 +85,7 @@ import {
   getLegDepartureStatus,
   inferMidCorridorTerminusEnds,
   isLiveTrainEndpointConsistentWithLocal,
+  isOverlayMatchingCorridor,
   mergeLiveMetadataIntoRealMatch,
   parseIsoDateToWeekday,
   parseOriginDestinationQuery,
@@ -98,7 +109,12 @@ import {
   stitchTvcnQlnWithTvcMasDataset,
   TERMINUS_THROAT_HINTS,
 } from './trainSearch';
-import { resolveLiveFeedStatusForTrain } from './tripMetrics';
+import {
+  mergeCanvasTelemetryOverride,
+  resolveDelayAdjustedTrainProgress,
+  resolveLiveFeedStatusForTrain,
+  resolvePreferredFleetActiveTrain,
+} from './tripMetrics';
 import type { LiveCorridorFeedResult } from '../services/liveRailFeed';
 
 const dataset = rawDataset as CorridorDataset;
@@ -2501,5 +2517,277 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     expect(partialRes.train.name).toBe(local20630.name);
     expect(partialRes.train.category).toBe(local20630.category);
     expect(partialRes.train.stops).toEqual(local20630.stops);
+  });
+
+  it('re-stitches reassigned 11063 (live CSMT -> MS) off stale #116 MS-VM with direct coordinate polyline bridge and zero outside-#116 mismatch', () => {
+    const msVmDataset = msVmRaw as CorridorDataset;
+
+    // 1) Stale offline realTrains.json entry for 11063: Chennai Egmore -> Mettur Dam Slip (MS -> SA), mapped to #116 MS-VM
+    const staleLocal11063: RealTrain = {
+      number: '11063',
+      name: 'CHENNAI EGMORE - METTUR DAM SLIP EXP',
+      type: 'Exp',
+      stops: [
+        ['MS', null, '23:00', 0, 0],
+        ['TBM', '23:24', '23:25', 18, 0],
+        ['CGL', '23:53', '23:55', 40, 0],
+        ['MLMR', '00:24', '00:25', 63, 1],
+        ['TMV', '00:54', '00:55', 86, 1],
+        ['VM', '01:30', '01:35', 113, 1],
+        ['SA', '06:50', null, 353, 1],
+      ],
+    };
+
+    const localMatch = searchRealTrainsByQuery([staleLocal11063], '11063')[0]!;
+    expect(localMatch).toBeDefined();
+    expect(localMatch.corridorId).toBe('MS-VM');
+
+    // 2) Live RailRadar full stop list for 11063: Mumbai CSMT -> Chennai Egmore (CSMT -> DR -> KYN -> ... -> PER -> MS)
+    const live11063Full = {
+      trainNumber: '11063',
+      trainName: 'Mumbai CSMT - Chennai Egmore Express',
+      trainType: 'Mail/Express',
+      sourceCode: 'CSMT',
+      sourceName: 'Mumbai CSMT',
+      destinationCode: 'MS',
+      destinationName: 'Chennai Egmore',
+      runningDays: [0, 1, 2, 3, 4, 5, 6],
+      totalDistanceKm: 1284,
+      journeyDate: '2027-01-01',
+      delayMinutes: 12,
+      delayMins: 12,
+      currentStationCode: 'GTL',
+      currentStationName: 'Guntakal Jn',
+      statusText: 'At GTL · Delayed by 12 min',
+      fetchedAtIso: '2027-01-02T01:45:00+05:30',
+      status: 'live' as const,
+      source: 'live' as const,
+      stops: [
+        { stationCode: 'CSMT', stationName: 'Mumbai CSMT', scheduledDep: '14:00', distanceKm: 0, dayOffset: 0, lat: 18.9398, lng: 72.8355 },
+        { stationCode: 'DR', stationName: 'Dadar', scheduledArr: '14:12', scheduledDep: '14:15', distanceKm: 9, dayOffset: 0, lat: 19.0172, lng: 72.843 },
+        { stationCode: 'KYN', stationName: 'Kalyan Jn', scheduledArr: '14:52', scheduledDep: '14:55', distanceKm: 54, dayOffset: 0, lat: 19.2347, lng: 73.1297 },
+        { stationCode: 'LNL', stationName: 'Lonavala', scheduledArr: '16:28', scheduledDep: '16:30', distanceKm: 128, dayOffset: 0 },
+        { stationCode: 'PUNE', stationName: 'Pune Jn', scheduledArr: '17:45', scheduledDep: '17:50', distanceKm: 192, dayOffset: 0 },
+        { stationCode: 'DD', stationName: 'Daund Jn', scheduledArr: '19:03', scheduledDep: '19:05', distanceKm: 267, dayOffset: 0 },
+        { stationCode: 'SUR', stationName: 'Solapur', scheduledArr: '21:55', scheduledDep: '22:00', distanceKm: 455, dayOffset: 0 },
+        { stationCode: 'KLBG', stationName: 'Kalaburagi', scheduledArr: '23:32', scheduledDep: '23:35', distanceKm: 568, dayOffset: 0 },
+        { stationCode: 'WADI', stationName: 'Wadi', scheduledArr: '00:25', scheduledDep: '00:30', distanceKm: 605, dayOffset: 1 },
+        { stationCode: 'YG', stationName: 'Yadgir', scheduledArr: '01:08', scheduledDep: '01:10', distanceKm: 644, dayOffset: 1 },
+        { stationCode: 'RC', stationName: 'Raichur', scheduledArr: '02:08', scheduledDep: '02:10', distanceKm: 713, dayOffset: 1 },
+        { stationCode: 'AD', stationName: 'Adoni', scheduledArr: '03:18', scheduledDep: '03:20', distanceKm: 783, dayOffset: 1 },
+        { stationCode: 'GTL', stationName: 'Guntakal Jn', scheduledArr: '04:20', scheduledDep: '04:25', distanceKm: 835, dayOffset: 1 },
+        { stationCode: 'GY', stationName: 'Gooty', scheduledArr: '04:54', scheduledDep: '04:55', distanceKm: 864, dayOffset: 1 },
+        { stationCode: 'TU', stationName: 'Tadipatri', scheduledArr: '05:24', scheduledDep: '05:25', distanceKm: 906, dayOffset: 1 },
+        { stationCode: 'HX', stationName: 'Cuddapah', scheduledArr: '06:43', scheduledDep: '06:45', distanceKm: 980, dayOffset: 1 },
+        { stationCode: 'RU', stationName: 'Renigunta Jn', scheduledArr: '09:05', scheduledDep: '09:10', distanceKm: 1143, dayOffset: 1 },
+        { stationCode: 'AJJ', stationName: 'Arakkonam', scheduledArr: '10:18', scheduledDep: '10:20', distanceKm: 1210, dayOffset: 1 },
+        { stationCode: 'PER', stationName: 'Perambur', scheduledArr: '11:08', scheduledDep: '11:10', distanceKm: 1273, dayOffset: 1, lat: 13.107, lng: 80.2445 },
+        { stationCode: 'MS', stationName: 'Chennai Egmore', scheduledArr: '11:55', distanceKm: 1284, dayOffset: 1, lat: 13.0777, lng: 80.2602 },
+      ],
+    };
+
+    // 3) Search-overlay takeover discards #116 MS-VM and flags liveFullRouteTakeover = true
+    const merged11063 = mergeLiveMetadataIntoRealMatch(localMatch, live11063Full);
+    expect(merged11063.liveFullRouteTakeover).toBe(true);
+    expect(merged11063.corridorId).not.toBe('MS-VM');
+    expect(merged11063.fromCode).toBe('CSMT');
+    expect(merged11063.toCode).toBe('MS');
+    expect(
+      isOverlayMatchingCorridor({ corridorId: 'MS-VM', match: merged11063 }, merged11063.corridorId)
+    ).toBe(true);
+
+    // 4) Fleet-train takeover path ALSO discards stale #116 MS-VM (MS -> SA slip) completely
+    const localFleet11063 = buildRealTrainCorridorModel(localMatch, msVmDataset.corridor.totalDistanceKm);
+    const fleetRes = resolveFleetTrainWithLiveOverlay(
+      localFleet11063,
+      live11063Full,
+      msVmDataset.corridor.totalDistanceKm
+    );
+    expect(fleetRes.replacedLocalStopsWithLive).toBe(true);
+    expect(fleetRes.mappedLiveCorridor?.corridorId).not.toBe('MS-VM');
+    const promotedOverlay = buildRealMatchFromFleetLiveTakeover(
+      fleetRes,
+      fleetRes.mappedLiveCorridor?.corridorId
+    );
+    expect(promotedOverlay?.liveFullRouteTakeover).toBe(true);
+    expect(promotedOverlay?.corridorId).not.toBe('MS-VM');
+    expect(promotedOverlay?.fromCode).toBe('CSMT');
+    expect(promotedOverlay?.toCode).toBe('MS');
+
+    // 5) Multi-corridor stitch plan discards stale #116 MS-VM, chains real CSMT -> ... -> PER corridors,
+    //    and bridges the un-modeled PER -> MS leg with a direct coordinate polyline fallback
+    const plan11063 = resolveStitchPlanForTrain({
+      trainNumber: '11063',
+      baseCorridorId: 'MS-VM', // even if stale baseCorridorId is passed, live takeover discards it
+      stops: merged11063.realStops,
+      overlayFromCode: merged11063.fromCode,
+      fromSearchOverlay: true,
+      isLiveFullRouteTakeover: true,
+    });
+    expect(plan11063).not.toBeNull();
+    expect(plan11063!.baseCorridorId).not.toBe('MS-VM');
+    expect(plan11063!.requiredCorridorIds).not.toContain('MS-VM');
+    expect(plan11063!.segmentSpecs[0]?.fromCode).toBe('CSMT');
+    expect(plan11063!.segmentSpecs[plan11063!.segmentSpecs.length - 1]?.toCode).toBe('MS');
+    expect(
+      plan11063!.segmentSpecs.some((s) => s.isDirectBridge && s.toCode === 'MS')
+    ).toBe(true);
+
+    // 6) Provide the real corridor datasets and build the stitched 3D dataset (passing stale msVmDataset as baseDataset to verify it is ignored)
+    const datasetsById: Record<string, CorridorDataset> = {
+      'CSMT-KYN-PUNE': csmtKynPuneRaw as CorridorDataset,
+      'CSMT-PUNE': csmtPuneRaw as CorridorDataset,
+      'PNQ-SUR': pnqSurRaw as CorridorDataset,
+      'PUNE-DD-SUR': puneDdSurRaw as CorridorDataset,
+      'SUR-GTL': surGtlRaw as CorridorDataset,
+      'RU-HX-GTL': ruHxGtlRaw as CorridorDataset,
+      'MAS-CSMT': masCsmtRaw as CorridorDataset,
+      'SBC-MAS': rawDataset as CorridorDataset,
+    };
+
+    expect(plan11063!.requiredCorridorIds.filter((id) => !datasetsById[id])).toEqual([]);
+    const stitched11063 = buildStitchedDatasetFromPlan({
+      plan: plan11063!,
+      datasetsById,
+      baseDataset: msVmDataset,
+      overlayMatch: merged11063,
+      liveOverlay: live11063Full,
+    });
+    expect(stitched11063).not.toBeNull();
+    expect(stitched11063!.corridor.id).not.toBe('MS-VM');
+    expect(stitched11063!.corridor.id).toBe(plan11063!.baseCorridorId);
+    expect(stitched11063!.stations[0]?.code).toBe('CSMT');
+    expect(stitched11063!.stations[stitched11063!.stations.length - 1]?.code).toBe('MS');
+    expect(stitched11063!.trains.some((t) => t.trainNumber === '12605')).toBe(false);
+    expect(stitched11063!.trains[0]?.trainNumber).toBe('11063');
+
+    // Strictly monotonic station distances & finite elevated waypoints all the way from CSMT to MS
+    for (let i = 1; i < stitched11063!.stations.length; i++) {
+      expect(stitched11063!.stations[i]!.distanceKm).toBeGreaterThan(
+        stitched11063!.stations[i - 1]!.distanceKm
+      );
+    }
+    expect(stitched11063!.corridor.waypoints.length).toBeGreaterThan(20);
+    for (const wp of stitched11063!.corridor.waypoints) {
+      expect(Number.isFinite(wp.worldX)).toBe(true);
+      expect(Number.isFinite(wp.worldY)).toBe(true);
+      expect(Number.isFinite(wp.worldZ)).toBe(true);
+      expect(wp.worldY).toBeGreaterThanOrEqual(0.04);
+    }
+
+    // Both CSMT and MS (plus major intermediate hubs like PUNE, SUR, GTL, RU, AJJ) focus directly in 3D with ZERO outside-corridor mismatch
+    for (const code of ['CSMT', 'KYN', 'PUNE', 'SUR', 'WADI', 'GTL', 'RU', 'AJJ', 'PER', 'MS']) {
+      const focus = resolveCorridorStationFocus(
+        code,
+        stitched11063!.stations,
+        stitched11063!.trains[0]!.stops
+      );
+      expect(focus.outsideCorridorMap, `${code} should be on the stitched 11063 3D map`).toBe(false);
+      expect(focus.focusStationCode).toBe(code);
+    }
+
+    // 7) Post-handoff idempotency (Render 2): re-running mergeLiveMetadataIntoRealMatch on the handed-off
+    //    overlay MUST preserve liveFullRouteTakeover=true so activeStitchPlan never collapses back to raw #109 RU-HX-GTL
+    const mergedAfterHandoff = mergeLiveMetadataIntoRealMatch(
+      { ...merged11063, corridorId: plan11063!.baseCorridorId },
+      live11063Full
+    );
+    expect(mergedAfterHandoff.liveFullRouteTakeover).toBe(true);
+    const planAfterHandoff = resolveStitchPlanForTrain({
+      trainNumber: '11063',
+      baseCorridorId: mergedAfterHandoff.corridorId,
+      stops: mergedAfterHandoff.realStops,
+      overlayFromCode: mergedAfterHandoff.fromCode,
+      fromSearchOverlay: true,
+      isLiveFullRouteTakeover: mergedAfterHandoff.liveFullRouteTakeover,
+    });
+    expect(planAfterHandoff).not.toBeNull();
+    expect(planAfterHandoff!.segmentSpecs[0]?.fromCode).toBe('CSMT');
+    expect(planAfterHandoff!.segmentSpecs[planAfterHandoff!.segmentSpecs.length - 1]?.toCode).toBe('MS');
+
+    // 8) Spawn & Follow Train target: 11063 is promoted over local #109 trains (12793/12794) at CSMT (0.0 km) when PRE_DEPARTURE
+    const preferredOnStitched = resolvePreferredFleetActiveTrain(
+      stitched11063!.trains,
+      '12793',
+      '11063'
+    );
+    expect(preferredOnStitched?.trainNumber).toBe('11063');
+
+    const satJan2PreDep = new Date('2027-01-01T19:45:00.000Z'); // 01:15 AM IST (before 14:00 CSMT dep)
+    const preDepProg = resolveDelayAdjustedTrainProgress(
+      stitched11063!.trains[0]!,
+      75,
+      0,
+      stitched11063!.corridor.totalDistanceKm,
+      live11063Full,
+      { nowDate: satJan2PreDep, selectedRunDay: 0 }
+    );
+    expect(preDepProg.lifecycleState).toBe('PRE_DEPARTURE');
+    expect(preDepProg.currentStationCode).toBe('CSMT');
+    expect(preDepProg.currentKm).toBe(0);
+    expect(preDepProg.status).toBe('HALTED');
+
+    const canvasTel = mergeCanvasTelemetryOverride(
+      {},
+      preferredOnStitched?.trainNumber,
+      stitched11063!.trains[0]!,
+      {
+        trainNumber: '11063',
+        currentKm: preDepProg.currentKm,
+        speedKmph: preDepProg.speedKmph,
+        delayMins: preDepProg.delayMins,
+        status: preDepProg.status,
+        signalSource: 'SCHEDULE_INTERPOLATED',
+        lastUpdated: '2026-01-01T00:00:00.000Z',
+      }
+    );
+    expect(canvasTel['11063']?.currentKm).toBe(0);
+    expect(canvasTel['11063']?.status).toBe('HALTED');
+
+    // Even before stitched segments finish loading on raw #109 RU-HX-GTL, ensureActiveOverlayTrainInDataset
+    // spawns 11063 at trains[0] so Follow Train targets 11063 instead of 12793 / 12794
+    const ruHxGtl = ruHxGtlRaw as CorridorDataset;
+    expect(ruHxGtl.trains.some((t) => t.trainNumber === '11063')).toBe(false);
+    const ruWith11063 = ensureActiveOverlayTrainInDataset(
+      ruHxGtl,
+      stitched11063!.trains[0]!,
+      mergedAfterHandoff.realStops
+    );
+    expect(ruWith11063.trains[0]?.trainNumber).toBe('11063');
+    expect(resolvePreferredFleetActiveTrain(ruWith11063.trains, '12793', '11063')?.trainNumber).toBe(
+      '11063'
+    );
+  });
+
+  it('deduplicates -Slip variant rows (11063-Slip) when searching a base 5-digit train number (11063)', () => {
+    const base11063: RealTrain = {
+      number: '11063',
+      name: 'CHENNAI EGMORE - METTUR DAM SLIP EXP',
+      type: 'Exp',
+      stops: [
+        ['MS', null, '23:00', 0, 0],
+        ['VM', '01:30', '01:35', 113, 1],
+        ['SA', '06:50', null, 353, 1],
+      ],
+    };
+    const slip11063: RealTrain = {
+      number: '11063-Slip',
+      name: 'Chennai Salem Express Slip',
+      type: 'Exp',
+      stops: [
+        ['MS', null, '23:00', 0, 0],
+        ['VM', '01:30', '01:35', 113, 1],
+        ['MTDM', '08:05', null, 393, 1],
+      ],
+    };
+
+    const hits = searchRealTrainsByQuery([base11063, slip11063], '11063');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]?.trainNumber).toBe('11063');
+    expect(hits.some((m) => m.trainNumber.toLowerCase().includes('slip'))).toBe(false);
+
+    // Explicit slip query still finds the slip variant if intentionally searched
+    const explicitSlipHits = searchRealTrainsByQuery([base11063, slip11063], '11063-Slip');
+    expect(explicitSlipHits.some((m) => m.trainNumber === '11063-Slip')).toBe(true);
   });
 });

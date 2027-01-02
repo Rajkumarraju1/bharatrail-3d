@@ -19,8 +19,10 @@ import {
   applyTimetableOverride,
   applyTrainModelTimetableOverride,
   EXTRA_STATION_DISPLAY_NAMES,
+  getTimetableOverrideRule,
   normalizeTrainNumber,
   resolveOverriddenStops,
+  resolveStationDisplayName,
 } from '../data/timetableOverrides';
 import type {
   CorridorDataset,
@@ -39,9 +41,9 @@ import {
   WORLD_UNITS_PER_DEG_LAT,
   WORLD_UNITS_PER_DEG_LNG,
   parseTimeToMinutes,
+  projectLatLngToWorld,
   resolveScheduleTimeline,
 } from './routeMath';
-import { getTimetableOverrideRule } from '../data/timetableOverrides';
 
 export type RunDayOffset = -1 | 0 | 1;
 
@@ -1192,6 +1194,8 @@ export interface RealTimetableRouteMatch extends PanIndiaLegMatch {
   realTrain: RealTrain;
   /** True when timetable/metadata came from a live railway API response rather than static realTrains.json */
   isLiveTimetable?: boolean;
+  /** True when a full live route replaced mismatched local endpoints/corridor (reassigned train number takeover) */
+  liveFullRouteTakeover?: boolean;
   /** True when a live API response returned mismatched endpoints WITHOUT a full stop list */
   liveEndpointMismatch?: boolean;
   /** Summary of the mismatched live train (e.g., "Sabari Superfast Express (TVC → SC)") when `liveEndpointMismatch` is true */
@@ -1650,7 +1654,23 @@ export function searchRealTrainsByQuery(
     }
   }
 
-  const ordered = [...exactNum, ...prefixNum, ...otherMatches].slice(0, 24);
+  const rawOrdered = [...exactNum, ...prefixNum, ...otherMatches];
+  const slipVariantRe = /[-_\s]slip\b/i;
+  const userAskedForSlip = /\bslip\b/i.test(q);
+  const baseNumbersPresent = new Set<string>();
+  for (const train of rawOrdered) {
+    if (!slipVariantRe.test(train.number.trim())) {
+      const baseKey = normalizeTrainNumber(train.number).toLowerCase();
+      if (baseKey) baseNumbersPresent.add(baseKey);
+    }
+  }
+  const ordered = rawOrdered
+    .filter((train) => {
+      if (!slipVariantRe.test(train.number.trim()) || userAskedForSlip) return true;
+      const baseKey = normalizeTrainNumber(train.number).toLowerCase();
+      return !baseNumbersPresent.has(baseKey);
+    })
+    .slice(0, 24);
   return ordered.map((train) => {
     const first = train.stops[0]!;
     const last = train.stops[train.stops.length - 1]!;
@@ -2197,9 +2217,146 @@ export function mergeLiveMetadataIntoRealMatch(
     realStops: liveRealTrain.stops,
     realTrain: liveRealTrain,
     isLiveTimetable: true,
+    liveFullRouteTakeover: Boolean(match.liveFullRouteTakeover || !endpointCheck.consistent),
     liveEndpointMismatch: false,
     liveReassignedRoute: undefined,
     liveMismatchWarning: undefined,
+  };
+}
+
+/**
+ * Ensures an active real-train overlay / live-takeover train (e.g., `11063` Mumbai CSMT -> Chennai Egmore)
+ * is always present inside `dataset.trains` so `TrainFleet` renders it and `Follow Train` targets it
+ * instead of falling back to unrelated local corridor trains (`12793` / `12794`).
+ */
+export function ensureActiveOverlayTrainInDataset(
+  dataset: CorridorDataset,
+  activeTrain: Train | null | undefined,
+  realStops?: readonly RealTrainStopTuple[]
+): CorridorDataset {
+  if (!activeTrain) return dataset;
+  const targetNorm = normalizeTrainNumber(activeTrain.trainNumber);
+  if (!targetNorm) return dataset;
+  const alreadyPresent = dataset.trains.some(
+    (t) => normalizeTrainNumber(t.trainNumber) === targetNorm
+  );
+  if (alreadyPresent) return dataset;
+
+  const aligned = alignTrainModelToStitchedCorridor(activeTrain, dataset.stations, realStops);
+  const maxKm = Math.max(1, dataset.corridor.totalDistanceKm);
+  const clampedStops = aligned.stops.map((s) => ({
+    ...s,
+    distanceKm: Math.min(maxKm, Math.max(0, Number.isFinite(s.distanceKm) ? s.distanceKm : 0)),
+  }));
+  const firstKm = clampedStops[0]?.distanceKm ?? 0;
+  const lastKm = clampedStops[clampedStops.length - 1]?.distanceKm ?? maxKm;
+  const spawnedTrain: Train = {
+    ...aligned,
+    direction: lastKm >= firstKm ? 'DOWN' : 'UP',
+    stops: clampedStops,
+  };
+
+  return {
+    ...dataset,
+    trains: [spawnedTrain, ...dataset.trains],
+  };
+}
+
+/**
+ * Checks whether an active real-train overlay belongs to `corridorId`, keeping full-route
+ * live takeovers active across the asynchronous corridor handoff off a stale local corridor.
+ */
+export function isOverlayMatchingCorridor(
+  overlay:
+    | {
+        corridorId: string;
+        match: Pick<RealTimetableRouteMatch, 'corridorId' | 'liveFullRouteTakeover'>;
+      }
+    | null
+    | undefined,
+  corridorId: string | undefined
+): boolean {
+  if (!overlay || !corridorId) return false;
+  return (
+    overlay.corridorId === corridorId ||
+    overlay.match.corridorId === corridorId ||
+    Boolean(overlay.match.liveFullRouteTakeover)
+  );
+}
+
+/**
+ * Promotes a full-route `FleetLiveResolution` (when a reassigned local fleet train like
+ * `20630` on `#341 TVCN-QLN` or `11063` on `#116 MS-VM` is replaced by its live route)
+ * into a `RealTimetableRouteMatch` anchored to the live route's real corridor instead of
+ * the stale local corridor.
+ */
+export function buildRealMatchFromFleetLiveTakeover(
+  resolution: FleetLiveResolution,
+  preferredCorridorId?: string | null,
+  stationIndex?: Readonly<Record<string, RealStationIndexEntry>> | null
+): RealTimetableRouteMatch | null {
+  if (!resolution.replacedLocalStopsWithLive || !resolution.liveRealTrain) {
+    return null;
+  }
+  const rt = resolution.liveRealTrain;
+  if (rt.stops.length < 2) return null;
+
+  const mapped =
+    resolution.mappedLiveCorridor ??
+    mapRealTrainToBestCorridor(rt.stops, 0, rt.stops.length - 1);
+  const corridorId =
+    preferredCorridorId && !preferredCorridorId.startsWith('DIRECT:')
+      ? preferredCorridorId
+      : mapped.corridorId;
+  const corEntry = PAN_INDIA_CORRIDORS.find(([id]) => id === corridorId)?.[1];
+  const fromStop = rt.stops[0]!;
+  const toStop = rt.stops[rt.stops.length - 1]!;
+  const depTime = fromStop[2] ?? fromStop[1] ?? '00:00';
+  const arrTime = toStop[1] ?? toStop[2] ?? depTime;
+  const rawDepMins = parseTimeToMinutes(depTime) ?? 0;
+  const rawArrBase = parseTimeToMinutes(arrTime) ?? rawDepMins;
+  let arrMins = rawArrBase + Math.max(0, toStop[4] - fromStop[4]) * MINUTES_PER_DAY;
+  if (arrMins < rawDepMins) arrMins += MINUTES_PER_DAY;
+  const durationMinutes = Math.max(1, arrMins - rawDepMins);
+
+  const resolveName = (code: string) =>
+    resolveStationDisplayName(code, STATION_BY_CODE.get(code)?.name, stationIndex);
+
+  return {
+    dataSource: 'REAL_TIMETABLE',
+    trainNumber: rt.number,
+    name: rt.name,
+    trainType: rt.type,
+    category: resolution.train.category,
+    corridorId,
+    corridorNumber: corEntry?.[0] ?? mapped.corridorNumber,
+    corridorName: corEntry?.[2] ?? mapped.corridorName,
+    corridorShortLabel: corEntry?.[1] ?? mapped.corridorShortLabel,
+    corridorDistanceKm: Math.max(
+      corEntry?.[4] ?? mapped.corridorDistanceKm,
+      Math.round(toStop[3])
+    ),
+    matchedCorridorStopCount: mapped.matchedCorridorStopCount,
+    direction: mapped.direction,
+    fromCode: fromStop[0],
+    fromName: resolveName(fromStop[0]),
+    toCode: toStop[0],
+    toName: resolveName(toStop[0]),
+    departureTime: depTime,
+    arrivalTime: arrTime,
+    departureMinutes: rawDepMins,
+    arrivalMinutes: arrMins,
+    durationMinutes,
+    durationFormatted: formatDurationMinutes(durationMinutes),
+    dayShift: Math.floor(arrMins / MINUTES_PER_DAY),
+    haltsInBetween: Math.max(0, rt.stops.length - 2),
+    distanceKm: Math.max(1, Math.round(toStop[3] - fromStop[3])),
+    runningDays: rt.runningDays ? [...rt.runningDays] : undefined,
+    realStops: rt.stops,
+    realTrain: rt,
+    isLiveTimetable: true,
+    liveFullRouteTakeover: true,
+    liveEndpointMismatch: false,
   };
 }
 
@@ -2974,6 +3131,63 @@ export interface CorridorChainSegmentSpec {
   corridorId: string;
   fromCode: string;
   toCode: string;
+  /** True when synthesized as a direct coordinate polyline bridge between stops lacking a corridor JSON */
+  isDirectBridge?: boolean;
+  /** Optional timetable distance (km) hint for direct coordinate bridges */
+  bridgeDistanceKm?: number;
+}
+
+/**
+ * Fallback geographic coordinates for major Indian Railways junctions/terminals used ONLY
+ * when synthesizing a direct coordinate polyline bridge and neither loaded corridor JSONs,
+ * `stationIndex.json`, nor live stop metadata supplied `(lat, lng)`.
+ */
+const FALLBACK_BRIDGE_STATION_COORDS: Readonly<
+  Record<string, { lat: number; lng: number; platforms?: number; isJunction?: boolean }>
+> = {
+  CSMT: { lat: 18.9398, lng: 72.8355, platforms: 18, isJunction: false },
+  CSTM: { lat: 18.9398, lng: 72.8355, platforms: 18, isJunction: false },
+  DR: { lat: 19.0172, lng: 72.843, platforms: 8, isJunction: true },
+  KYN: { lat: 19.2347, lng: 73.1297, platforms: 8, isJunction: true },
+  LNL: { lat: 18.7481, lng: 73.4072, platforms: 3, isJunction: false },
+  PUNE: { lat: 18.5294, lng: 73.8731, platforms: 6, isJunction: true },
+  DD: { lat: 18.4648, lng: 74.5789, platforms: 6, isJunction: true },
+  SUR: { lat: 17.6645, lng: 75.8934, platforms: 5, isJunction: true },
+  KLBG: { lat: 17.3193, lng: 76.8266, platforms: 4, isJunction: false },
+  WADI: { lat: 17.0543, lng: 76.9916, platforms: 4, isJunction: true },
+  RC: { lat: 16.1977, lng: 77.3398, platforms: 3, isJunction: false },
+  GTL: { lat: 15.1756, lng: 77.3666, platforms: 7, isJunction: true },
+  RU: { lat: 13.6363, lng: 79.5063, platforms: 5, isJunction: true },
+  AJJ: { lat: 13.0815, lng: 79.668, platforms: 8, isJunction: true },
+  PER: { lat: 13.107, lng: 80.2445, platforms: 4, isJunction: false },
+  MAS: { lat: 13.0827, lng: 80.275, platforms: 12, isJunction: false },
+  MS: { lat: 13.0777, lng: 80.2602, platforms: 11, isJunction: false },
+  MSB: { lat: 13.0928, lng: 80.2927, platforms: 10, isJunction: true },
+  TBM: { lat: 12.9255, lng: 80.118, platforms: 10, isJunction: false },
+  TVC: { lat: 8.4867, lng: 76.9512, platforms: 5, isJunction: false },
+  TVCN: { lat: 8.5241, lng: 76.9061, platforms: 6, isJunction: false },
+  QLN: { lat: 8.8866, lng: 76.5968, platforms: 6, isJunction: true },
+  SC: { lat: 17.4332, lng: 78.5015, platforms: 10, isJunction: true },
+  HYB: { lat: 17.3921, lng: 78.4673, platforms: 6, isJunction: false },
+  CHZ: { lat: 17.4547, lng: 78.5985, platforms: 9, isJunction: false },
+  SBC: { lat: 12.9781, lng: 77.5713, platforms: 10, isJunction: true },
+  NDLS: { lat: 28.6429, lng: 77.2191, platforms: 16, isJunction: true },
+  HWH: { lat: 22.5839, lng: 88.3426, platforms: 23, isJunction: false },
+};
+
+function haversineDistanceKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number }
+): number {
+  const R = 6371;
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const lat1 = (a.lat * Math.PI) / 180;
+  const lat2 = (b.lat * Math.PI) / 180;
+  const h =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
 }
 
 /**
@@ -3283,6 +3497,8 @@ export function stitchOrderedCorridorChain(params: {
   baseDataset?: CorridorDataset;
   injectTrain?: Train;
   terminusEndByCode?: Readonly<Record<string, TerminusEnd>>;
+  stationIndex?: Readonly<Record<string, RealStationIndexEntry>> | null;
+  liveStops?: readonly LiveNormalizedStop[];
 }): CorridorDataset | null {
   const {
     corridorId,
@@ -3293,13 +3509,97 @@ export function stitchOrderedCorridorChain(params: {
     baseDataset,
     injectTrain,
     terminusEndByCode,
+    stationIndex,
+    liveStops,
   } = params;
 
   for (const spec of segmentSpecs) {
+    if (spec.isDirectBridge) continue;
     if (!datasetsById[spec.corridorId]) {
       return null;
     }
   }
+
+  // Build station metadata & coordinate lookup across all loaded datasets, stationIndex, live stops, and major terminal fallbacks
+  const stationMetaByCode = new Map<
+    string,
+    { lat: number; lng: number; name?: string; platforms?: number; isJunction?: boolean }
+  >();
+  for (const [code, fb] of Object.entries(FALLBACK_BRIDGE_STATION_COORDS)) {
+    stationMetaByCode.set(code, { ...fb });
+  }
+  if (stationIndex) {
+    for (const [rawCode, entry] of Object.entries(stationIndex)) {
+      const code = (entry.code || rawCode).trim().toUpperCase();
+      if (
+        code &&
+        typeof entry.lat === 'number' &&
+        Number.isFinite(entry.lat) &&
+        typeof entry.lng === 'number' &&
+        Number.isFinite(entry.lng)
+      ) {
+        const prev = stationMetaByCode.get(code);
+        stationMetaByCode.set(code, {
+          ...prev,
+          lat: entry.lat,
+          lng: entry.lng,
+          ...(entry.name ? { name: entry.name } : {}),
+        });
+      }
+    }
+  }
+  for (const ls of liveStops ?? []) {
+    const code = ls.stationCode.trim().toUpperCase();
+    if (
+      code &&
+      typeof ls.lat === 'number' &&
+      Number.isFinite(ls.lat) &&
+      typeof ls.lng === 'number' &&
+      Number.isFinite(ls.lng)
+    ) {
+      const prev = stationMetaByCode.get(code);
+      stationMetaByCode.set(code, {
+        ...prev,
+        lat: ls.lat,
+        lng: ls.lng,
+        ...(ls.stationName ? { name: ls.stationName } : {}),
+      });
+    }
+  }
+  for (const ds of Object.values(datasetsById)) {
+    for (const st of ds.stations) {
+      const code = st.code.trim().toUpperCase();
+      if (
+        code &&
+        typeof st.lat === 'number' &&
+        Number.isFinite(st.lat) &&
+        typeof st.lng === 'number' &&
+        Number.isFinite(st.lng)
+      ) {
+        stationMetaByCode.set(code, {
+          lat: st.lat,
+          lng: st.lng,
+          name: st.name,
+          platforms: st.platforms,
+          isJunction: st.isJunction,
+        });
+      }
+    }
+  }
+
+  const resolveBridgeStationMeta = (code: string) => {
+    const upper = code.trim().toUpperCase();
+    const direct = stationMetaByCode.get(upper);
+    if (direct) return direct;
+    const aliases = CORRIDOR_TERMINAL_STATION_ALIASES[upper];
+    if (aliases) {
+      for (const alias of aliases) {
+        const hit = stationMetaByCode.get(alias);
+        if (hit) return hit;
+      }
+    }
+    return null;
+  };
 
   const combinedWaypoints: Waypoint[] = [];
   const rawStations: Station[] = [];
@@ -3307,9 +3607,121 @@ export function stitchOrderedCorridorChain(params: {
   let cumulativeKm = 0;
 
   for (const spec of segmentSpecs) {
-    const ds = datasetsById[spec.corridorId]!;
     const fromCode = spec.fromCode.trim().toUpperCase();
     const toCode = spec.toCode.trim().toUpperCase();
+
+    if (spec.isDirectBridge) {
+      if (seenStationCodes.has(toCode)) {
+        return null;
+      }
+      const fromMeta = resolveBridgeStationMeta(fromCode);
+      const toMeta = resolveBridgeStationMeta(toCode);
+      if (!fromMeta || !toMeta) {
+        return null;
+      }
+
+      let startWp = combinedWaypoints[combinedWaypoints.length - 1];
+      if (!seenStationCodes.has(fromCode)) {
+        const projectedFrom = projectLatLngToWorld(fromMeta.lat, fromMeta.lng, 0);
+        const fromWp: Waypoint = {
+          lat: fromMeta.lat,
+          lng: fromMeta.lng,
+          worldX: projectedFrom.worldX,
+          worldY: Math.max(0.08, projectedFrom.worldY),
+          worldZ: projectedFrom.worldZ,
+        };
+        if (!startWp) {
+          combinedWaypoints.push(fromWp);
+          startWp = fromWp;
+        }
+        seenStationCodes.add(fromCode);
+        rawStations.push({
+          code: fromCode,
+          name: resolveStationDisplayName(
+            fromCode,
+            fromMeta.name ?? STATION_BY_CODE.get(fromCode)?.name,
+            stationIndex
+          ),
+          distanceKm: Math.round(cumulativeKm * 10) / 10,
+          isJunction: fromMeta.isJunction ?? STATION_BY_CODE.get(fromCode)?.isJunction ?? false,
+          platforms: fromMeta.platforms ?? 4,
+          lat: fromMeta.lat,
+          lng: fromMeta.lng,
+        });
+      }
+      if (!startWp) {
+        const projectedFrom = projectLatLngToWorld(fromMeta.lat, fromMeta.lng, 0);
+        startWp = {
+          lat: fromMeta.lat,
+          lng: fromMeta.lng,
+          worldX: projectedFrom.worldX,
+          worldY: Math.max(0.08, projectedFrom.worldY),
+          worldZ: projectedFrom.worldZ,
+        };
+        combinedWaypoints.push(startWp);
+      }
+
+      const geoKm = haversineDistanceKm(
+        { lat: startWp.lat, lng: startWp.lng },
+        { lat: toMeta.lat, lng: toMeta.lng }
+      );
+      const segLengthKm = Math.max(
+        2,
+        spec.bridgeDistanceKm !== undefined &&
+          Number.isFinite(spec.bridgeDistanceKm) &&
+          spec.bridgeDistanceKm >= 1
+          ? Math.round(spec.bridgeDistanceKm * 10) / 10
+          : Math.round(Math.max(2, geoKm * 1.15) * 10) / 10
+      );
+
+      const projectedTo = projectLatLngToWorld(toMeta.lat, toMeta.lng, 0);
+      let endX = projectedTo.worldX;
+      const endY = Math.max(0.08, projectedTo.worldY);
+      let endZ = projectedTo.worldZ;
+      const worldSep = Math.hypot(endX - startWp.worldX, endZ - startWp.worldZ);
+      if (worldSep < 0.12) {
+        const prevWp =
+          combinedWaypoints.length >= 2
+            ? combinedWaypoints[combinedWaypoints.length - 2]!
+            : null;
+        const dx = prevWp ? startWp.worldX - prevWp.worldX : 1;
+        const dz = prevWp ? startWp.worldZ - prevWp.worldZ : 0;
+        const norm = Math.hypot(dx, dz) || 1;
+        endX = startWp.worldX + (dx / norm) * 0.45;
+        endZ = startWp.worldZ + (dz / norm) * 0.45;
+      }
+
+      const steps = Math.max(3, Math.min(20, Math.ceil(segLengthKm / 12)));
+      for (let step = 1; step <= steps; step++) {
+        const t = step / steps;
+        combinedWaypoints.push({
+          lat: startWp.lat + (toMeta.lat - startWp.lat) * t,
+          lng: startWp.lng + (toMeta.lng - startWp.lng) * t,
+          worldX: startWp.worldX + (endX - startWp.worldX) * t,
+          worldY: Math.max(0.04, startWp.worldY + (endY - startWp.worldY) * t),
+          worldZ: startWp.worldZ + (endZ - startWp.worldZ) * t,
+        });
+      }
+
+      cumulativeKm = Math.round((cumulativeKm + segLengthKm) * 10) / 10;
+      seenStationCodes.add(toCode);
+      rawStations.push({
+        code: toCode,
+        name: resolveStationDisplayName(
+          toCode,
+          toMeta.name ?? STATION_BY_CODE.get(toCode)?.name,
+          stationIndex
+        ),
+        distanceKm: cumulativeKm,
+        isJunction: toMeta.isJunction ?? STATION_BY_CODE.get(toCode)?.isJunction ?? false,
+        platforms: toMeta.platforms ?? 4,
+        lat: toMeta.lat,
+        lng: toMeta.lng,
+      });
+      continue;
+    }
+
+    const ds = datasetsById[spec.corridorId]!;
     const stFrom = ds.stations.find((s) => s.code.trim().toUpperCase() === fromCode);
     const stTo = ds.stations.find((s) => s.code.trim().toUpperCase() === toCode);
     if (!stFrom || !stTo) {
@@ -3389,7 +3801,9 @@ export function stitchOrderedCorridorChain(params: {
   }
 
   const injectedNorm = injectTrain ? normalizeTrainNumber(injectTrain.trainNumber) : '';
-  for (const baseTrain of baseDataset?.trains ?? []) {
+  const baseTrainsToKeep =
+    baseDataset && baseDataset.corridor.id === corridorId ? baseDataset.trains : [];
+  for (const baseTrain of baseTrainsToKeep) {
     if (injectedNorm && normalizeTrainNumber(baseTrain.trainNumber) === injectedNorm) {
       continue;
     }
@@ -3449,6 +3863,16 @@ function collectOrderedStationCodesForSpecs(
   const seen = new Set<string>();
 
   for (const spec of segmentSpecs) {
+    if (spec.isDirectBridge) {
+      for (const rawCode of [spec.fromCode, spec.toCode]) {
+        const code = rawCode.trim().toUpperCase();
+        if (code && !seen.has(code)) {
+          seen.add(code);
+          out.push(code);
+        }
+      }
+      continue;
+    }
     const cor = byId.get(spec.corridorId);
     if (!cor) continue;
     const codes = cor[5];
@@ -3496,6 +3920,10 @@ export function planCorridorChainForStops(
     readonly baseCorridorId?: string;
     readonly trainNumber?: string | null;
     readonly corridorsOverride?: readonly (readonly [string, CompactPanIndiaCorridor])[];
+    /** When true, bridges un-modeled legs between live stops with a direct coordinate polyline segment */
+    readonly allowDirectBridge?: boolean;
+    /** When true, returns a 1-segment CorridorStitchPlan even when a single corridor covers the stops (used on live takeovers off a stale corridor) */
+    readonly allowSingleCorridorPlan?: boolean;
   }
 ): CorridorStitchPlan | null {
   const catalog = options?.corridorsOverride ?? PAN_INDIA_CORRIDORS;
@@ -3542,8 +3970,7 @@ export function planCorridorChainForStops(
     return false;
   };
 
-  const anchors: string[] = [];
-  const anchorSourceKm: (number | null)[] = [];
+  const rawExtractedStops: Array<{ code: string; km: number | null }> = [];
   for (const rawStop of stops) {
     const code = (
       typeof rawStop === 'string'
@@ -3565,10 +3992,31 @@ export function planCorridorChainForStops(
             ? (rawStop as TrainStop).distanceKm
             : null;
     if (!code) continue;
+    rawExtractedStops.push({ code, km: rawKm });
+  }
+
+  const anchors: string[] = [];
+  const anchorSourceKm: (number | null)[] = [];
+  for (let idx = 0; idx < rawExtractedStops.length; idx++) {
+    const { code, km } = rawExtractedStops[idx]!;
     const anchorCode = resolveCorridorAnchorCode(code, (c) => byStation.has(c));
-    if (!anchorCode || anchors[anchors.length - 1] === anchorCode) continue;
-    anchors.push(anchorCode);
-    anchorSourceKm.push(rawKm);
+    const isEndpointFallback =
+      Boolean(options?.allowDirectBridge) &&
+      (idx === 0 || idx === rawExtractedStops.length - 1);
+    const chosenCode = anchorCode ?? (isEndpointFallback ? code : null);
+    if (!chosenCode || anchors[anchors.length - 1] === chosenCode) continue;
+    anchors.push(chosenCode);
+    anchorSourceKm.push(km);
+  }
+
+  if (anchors.length < 2 && options?.allowDirectBridge && rawExtractedStops.length >= 2) {
+    anchors.length = 0;
+    anchorSourceKm.length = 0;
+    for (const { code, km } of rawExtractedStops) {
+      if (anchors[anchors.length - 1] === code) continue;
+      anchors.push(code);
+      anchorSourceKm.push(km);
+    }
   }
 
   if (anchors.length < 2) return null;
@@ -3592,7 +4040,27 @@ export function planCorridorChainForStops(
       }
     }
     if (covered >= Math.max(anchors.length - 1, Math.ceil(anchors.length * 0.85))) {
-      return null;
+      if (!options?.allowSingleCorridorPlan) {
+        return null;
+      }
+      const singleSpecs: CorridorChainSegmentSpec[] = [
+        { corridorId: item.id, fromCode: firstCode, toCode: lastCode },
+      ];
+      const normNum = normalizeTrainNumber(options?.trainNumber);
+      const fromName = resolveStationDisplayName(firstCode, STATION_BY_CODE.get(firstCode)?.name);
+      const toName = resolveStationDisplayName(lastCode, STATION_BY_CODE.get(lastCode)?.name);
+      return {
+        planKey: buildStitchPlanKey(item.id, singleSpecs, normNum || null, {}),
+        baseCorridorId: item.id,
+        corridorName: `${fromName} – ${toName} Stitched Corridor`,
+        zones: item.zones.length > 0 ? [...item.zones] : ['IR'],
+        segmentSpecs: singleSpecs,
+        requiredCorridorIds: [item.id],
+        terminusEndByCode: {},
+        optionalSplices: [],
+        injectTrainNumber: normNum || null,
+        isCurated: false,
+      };
     }
   }
 
@@ -3708,26 +4176,93 @@ export function planCorridorChainForStops(
         }
       }
     }
+
+    // Direct coordinate polyline fallback when no corridor JSON or 2-corridor hub bridges fromCode -> nextCode
+    if (!dp[i + 1] && options?.allowDirectBridge) {
+      let targetIdx = i + 1;
+      while (targetIdx < n && cur.visited.has(anchors[targetIdx]!)) {
+        targetIdx++;
+      }
+      if (targetIdx < n && !dp[targetIdx]) {
+        const nextCode = anchors[targetIdx]!;
+        const kmA = anchorSourceKm[i];
+        const kmB = anchorSourceKm[targetIdx];
+        const expectedSpanKm =
+          kmA !== null && kmA !== undefined && kmB !== null && kmB !== undefined && kmB > kmA
+            ? kmB - kmA
+            : null;
+        const directBridgeCost = cur.cost + 50_000 + (expectedSpanKm ?? 50) * 5;
+        const nextVisited = new Set(cur.visited);
+        nextVisited.add(nextCode);
+        dp[targetIdx] = {
+          cost: directBridgeCost,
+          segs: [
+            ...cur.segs,
+            {
+              corridorId: `DIRECT:${fromCode}-${nextCode}`,
+              fromCode,
+              toCode: nextCode,
+              isDirectBridge: true,
+              ...(expectedSpanKm !== null ? { bridgeDistanceKm: expectedSpanKm } : {}),
+            },
+          ],
+          visited: nextVisited,
+        };
+      }
+    }
   }
 
   const finalPlan = dp[n - 1];
-  if (!finalPlan || finalPlan.segs.length <= 1) return null;
+  const minSegments =
+    options?.allowSingleCorridorPlan || finalPlan?.segs.some((s) => s.isDirectBridge) ? 1 : 2;
+  if (!finalPlan || finalPlan.segs.length < minSegments) return null;
 
   const segmentSpecs = finalPlan.segs;
-  const requiredCorridorIds = Array.from(new Set(segmentSpecs.map((s) => s.corridorId)));
+  const requiredCorridorIds = Array.from(
+    new Set(segmentSpecs.filter((s) => !s.isDirectBridge).map((s) => s.corridorId))
+  );
   const orderedStations = collectOrderedStationCodesForSpecs(segmentSpecs, catalog);
   const terminusEndByCode = inferMidCorridorTerminusEnds(orderedStations);
-  const baseCorridorId = options?.baseCorridorId ?? segmentSpecs[0]!.corridorId;
-  const normNum = normalizeTrainNumber(options?.trainNumber);
-  const zoneSet = new Set<string>();
   const corMap = new Map(catalog);
+
+  // Pick a real corridor that actually participates in this stitch as baseCorridorId —
+  // never preserve a stale local corridor (e.g. #116 MS-VM) that isn't part of the live route.
+  let longestRealCorridorId: string | null = null;
+  let longestRealSpanKm = -1;
+  for (const spec of segmentSpecs) {
+    if (spec.isDirectBridge) continue;
+    const cor = corMap.get(spec.corridorId);
+    const codes = cor?.[5];
+    const dists = cor?.[6];
+    let span = cor?.[4] ?? 0;
+    if (codes && dists) {
+      const si = codes.findIndex((c) => c.toUpperCase() === spec.fromCode.toUpperCase());
+      const sj = codes.findIndex((c) => c.toUpperCase() === spec.toCode.toUpperCase());
+      if (si >= 0 && sj >= 0) {
+        span = Math.abs((dists[sj] ?? 0) - (dists[si] ?? 0));
+      }
+    }
+    if (span > longestRealSpanKm) {
+      longestRealSpanKm = span;
+      longestRealCorridorId = spec.corridorId;
+    }
+  }
+
+  const normNum = normalizeTrainNumber(options?.trainNumber);
+  const baseCorridorId =
+    options?.baseCorridorId && requiredCorridorIds.includes(options.baseCorridorId)
+      ? options.baseCorridorId
+      : longestRealCorridorId ??
+        requiredCorridorIds[0] ??
+        `DIRECT:${segmentSpecs[0]!.fromCode}-${segmentSpecs[segmentSpecs.length - 1]!.toCode}`;
+  const zoneSet = new Set<string>();
   for (const id of requiredCorridorIds) {
     for (const z of corMap.get(id)?.[3] ?? []) zoneSet.add(z);
   }
-  const fromName = STATION_BY_CODE.get(segmentSpecs[0]!.fromCode)?.name ?? segmentSpecs[0]!.fromCode;
-  const toName =
-    STATION_BY_CODE.get(segmentSpecs[segmentSpecs.length - 1]!.toCode)?.name ??
-    segmentSpecs[segmentSpecs.length - 1]!.toCode;
+  const firstSegFrom = segmentSpecs[0]!.fromCode;
+  const lastSegTo = segmentSpecs[segmentSpecs.length - 1]!.toCode;
+  const fromName = resolveStationDisplayName(firstSegFrom, STATION_BY_CODE.get(firstSegFrom)?.name);
+  const toName = resolveStationDisplayName(lastSegTo, STATION_BY_CODE.get(lastSegTo)?.name);
 
   return {
     planKey: buildStitchPlanKey(
@@ -3758,11 +4293,18 @@ export function resolveStitchPlanForTrain(params: {
   readonly stops?: readonly (RealTrainStopTuple | TrainStop | string)[];
   readonly overlayFromCode?: string | null;
   readonly fromSearchOverlay?: boolean;
+  /** True when a live full route replaced mismatched local corridor endpoints (clears stale corridor & enables direct coordinate bridges) */
+  readonly isLiveFullRouteTakeover?: boolean;
+  readonly allowDirectBridge?: boolean;
+  readonly allowSingleCorridorPlan?: boolean;
   readonly corridorsOverride?: readonly (readonly [string, CompactPanIndiaCorridor])[];
 }): CorridorStitchPlan | null {
   const normTrain = normalizeTrainNumber(params.trainNumber);
   const catalog = params.corridorsOverride ?? PAN_INDIA_CORRIDORS;
-  const profile = normTrain ? STITCH_PROFILE_BY_TRAIN.get(normTrain) : undefined;
+  const profile =
+    !params.isLiveFullRouteTakeover && normTrain
+      ? STITCH_PROFILE_BY_TRAIN.get(normTrain)
+      : undefined;
 
   if (profile) {
     const allowsManualProfile =
@@ -3813,7 +4355,7 @@ export function resolveStitchPlanForTrain(params: {
         return code.trim().toUpperCase() === 'TVCN';
       })
     );
-  if (params.baseCorridorId === 'TVC-MAS' && touchesTvcn) {
+  if (!params.isLiveFullRouteTakeover && params.baseCorridorId === 'TVC-MAS' && touchesTvcn) {
     const segmentSpecs: CorridorChainSegmentSpec[] = [
       { corridorId: 'TVCN-QLN', fromCode: 'TVCN', toCode: 'QLN' },
       { corridorId: 'TVC-MAS', fromCode: 'QLN', toCode: 'MAS' },
@@ -3834,9 +4376,15 @@ export function resolveStitchPlanForTrain(params: {
 
   if (params.stops && params.stops.length >= 2) {
     return planCorridorChainForStops(params.stops, {
-      baseCorridorId: params.baseCorridorId ?? undefined,
+      baseCorridorId: params.isLiveFullRouteTakeover
+        ? undefined
+        : (params.baseCorridorId ?? undefined),
       trainNumber: normTrain || null,
       corridorsOverride: catalog,
+      allowDirectBridge: Boolean(params.allowDirectBridge || params.isLiveFullRouteTakeover),
+      allowSingleCorridorPlan: Boolean(
+        params.allowSingleCorridorPlan || params.isLiveFullRouteTakeover
+      ),
     });
   }
 
@@ -3853,8 +4401,9 @@ export function buildStitchedDatasetFromPlan(params: {
   readonly baseDataset?: CorridorDataset;
   readonly overlayMatch?: RealTimetableRouteMatch | null;
   readonly liveOverlay?: LiveTrainEnrichment | null;
+  readonly stationIndex?: Readonly<Record<string, RealStationIndexEntry>> | null;
 }): CorridorDataset | null {
-  const { plan, datasetsById, baseDataset, overlayMatch, liveOverlay } = params;
+  const { plan, datasetsById, baseDataset, overlayMatch, liveOverlay, stationIndex } = params;
   for (const id of plan.requiredCorridorIds) {
     if (!datasetsById[id]) return null;
   }
@@ -3963,15 +4512,22 @@ export function buildStitchedDatasetFromPlan(params: {
     }
   }
 
+  const matchingBaseDataset =
+    baseDataset && baseDataset.corridor.id === plan.baseCorridorId
+      ? baseDataset
+      : datasetsById[plan.baseCorridorId];
+
   return stitchOrderedCorridorChain({
-    corridorId: baseDataset?.corridor.id ?? plan.baseCorridorId,
+    corridorId: plan.baseCorridorId,
     corridorName: plan.corridorName,
     zones: plan.zones,
     segmentSpecs: plan.segmentSpecs,
     datasetsById,
-    baseDataset,
+    baseDataset: matchingBaseDataset,
     injectTrain,
     terminusEndByCode: plan.terminusEndByCode,
+    stationIndex,
+    liveStops: liveOverlay?.stops,
   });
 }
 

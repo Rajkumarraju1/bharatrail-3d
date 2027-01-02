@@ -811,7 +811,9 @@ export function evaluateTrainOperatingCalendar(
         (effectiveLive?.notStarted ||
           (effectiveLive?.statusText && LIVE_NOT_STARTED_RE.test(effectiveLive.statusText)))
     );
-    if (liveNotStarted) {
+    const isStaleYesterdayNotStarted =
+      selectedRunDay === -1 && selectedRunElapsedMins > firstDep + safeDelay + 120;
+    if (liveNotStarted && !isStaleYesterdayNotStarted) {
       return {
         lifecycleState: 'PRE_DEPARTURE',
         isOperatingToday: true,
@@ -1526,17 +1528,23 @@ export function resolveDelayAdjustedTrainProgress(
     };
   }
 
-  const liveExplicitNotStarted = Boolean(
-    liveMatches &&
-      (effectiveLiveStatus?.notStarted ||
-        (effectiveLiveStatus?.statusText && LIVE_NOT_STARTED_RE.test(effectiveLiveStatus.statusText)))
-  );
   const resolved = resolveScheduleTimeline(train.stops);
+  const firstDepForNotStarted = resolved[0]?.depMinutes ?? resolved[0]?.arrMinutes ?? 0;
   const normClock = ((simMinutes % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
   const normSim =
     selectedRunDay !== undefined
       ? normClock - selectedRunDay * MINUTES_PER_DAY
       : normalizeSimMinutesForTimeline(resolved, simMinutes);
+  const rawLiveNotStarted = Boolean(
+    liveMatches &&
+      (effectiveLiveStatus?.notStarted ||
+        (effectiveLiveStatus?.statusText && LIVE_NOT_STARTED_RE.test(effectiveLiveStatus.statusText)))
+  );
+  const isStaleYesterdayNotStarted =
+    rawLiveNotStarted &&
+    selectedRunDay === -1 &&
+    normSim > firstDepForNotStarted + delayMins + 120;
+  const liveExplicitNotStarted = rawLiveNotStarted && !isStaleYesterdayNotStarted;
 
   if (
     calendar.lifecycleState === 'PRE_DEPARTURE' &&
@@ -1562,7 +1570,7 @@ export function resolveDelayAdjustedTrainProgress(
       nextStationPlatform: secondStop?.platform ?? null,
       nextStationEtaMins: nextEta,
       delayMins,
-      hasLiveDelay: liveMatches,
+      hasLiveDelay: liveMatches && !isStaleYesterdayNotStarted,
       livePositionApplied: liveMatches && liveExplicitNotStarted,
       lifecycleState: 'PRE_DEPARTURE',
       nextRunDateIso: calendar.nextRunDateIso,
@@ -1589,7 +1597,7 @@ export function resolveDelayAdjustedTrainProgress(
   let nextStationEtaMins = baseState.nextStationEtaMins;
   let livePositionApplied = false;
 
-  if (liveMatches && effectiveLiveStatus) {
+  if (liveMatches && effectiveLiveStatus && !isStaleYesterdayNotStarted) {
     const liveStatus = effectiveLiveStatus;
     const stops = train.stops;
     const hint = parseShortOfDistanceHint(liveStatus.statusText, stops);
@@ -1959,7 +1967,7 @@ export function resolveDelayAdjustedTrainProgress(
     nextStationPlatform,
     nextStationEtaMins,
     delayMins,
-    hasLiveDelay: liveMatches,
+    hasLiveDelay: liveMatches && !isStaleYesterdayNotStarted,
     livePositionApplied,
     lifecycleState: finalLifecycleState,
     nextRunDateIso: calendar.nextRunDateIso,
