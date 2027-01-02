@@ -731,14 +731,22 @@ export function TrainSearchBar({
         stationIndex: realTimetable.stationIndex,
       })[0];
       if (realFirst) {
-        onPreviewSearchRoute?.({ primaryCorridorId: realFirst.corridorId, secondaryCorridorId: null });
+        onPreviewSearchRoute?.({
+          primaryCorridorId: realFirst.corridorId,
+          secondaryCorridorId: null,
+          trainNumber: realFirst.trainNumber,
+        });
         return;
       }
     }
 
     const crossFirst = searchAllCorridorTrains(clean, corridorId)[0];
     if (crossFirst) {
-      onPreviewSearchRoute?.({ primaryCorridorId: crossFirst.corridorId, secondaryCorridorId: null });
+      onPreviewSearchRoute?.({
+        primaryCorridorId: crossFirst.corridorId,
+        secondaryCorridorId: null,
+        trainNumber: crossFirst.trainNumber,
+      });
       return;
     }
     const corridorFirst = searchCorridors(clean)[0];

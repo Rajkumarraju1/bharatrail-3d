@@ -2618,6 +2618,53 @@ export interface StationFocusResolution {
   interpolatedOnTrack?: boolean;
 }
 
+export interface LiveTakeoverHandoffGuardInput {
+  readonly datasetCorridorId: string | null | undefined;
+  readonly selectedCorridorId: string | null | undefined;
+  readonly takeoverTrainNumber: string | null | undefined;
+  readonly pendingSwitch?: {
+    readonly corridorId: string;
+    readonly trainNumber: string;
+  } | null;
+  readonly lockedSearchedTrainNumber?: string | null;
+}
+
+/**
+ * Pure guard preventing a stale corridor dataset's live-takeover effect (e.g. cached live
+ * `12109` on `#171 KYN-NK-MMR-BSL`) from hijacking `selectedCorridorId` or overwriting
+ * `pendingTrainSwitchRef` while the user is switching to a different train/corridor
+ * (e.g. `22503` on `#330 NJP-NBQ-GHY`).
+ */
+export function shouldApplyLiveTakeoverHandoff(
+  input: LiveTakeoverHandoffGuardInput
+): boolean {
+  const {
+    datasetCorridorId,
+    selectedCorridorId,
+    takeoverTrainNumber,
+    pendingSwitch,
+    lockedSearchedTrainNumber,
+  } = input;
+
+  if (!datasetCorridorId || !selectedCorridorId) return false;
+  // Never fire takeover handoff from a stale dataset while a corridor switch is already in flight
+  if (datasetCorridorId !== selectedCorridorId) return false;
+
+  const normTakeover = normalizeTrainNumber(takeoverTrainNumber);
+  if (pendingSwitch) {
+    if (pendingSwitch.corridorId !== datasetCorridorId) return false;
+    const normPending = normalizeTrainNumber(pendingSwitch.trainNumber);
+    if (normPending && normTakeover && normPending !== normTakeover) return false;
+  }
+
+  if (lockedSearchedTrainNumber) {
+    const normLocked = normalizeTrainNumber(lockedSearchedTrainNumber);
+    if (normLocked && normTakeover && normLocked !== normTakeover) return false;
+  }
+
+  return true;
+}
+
 export interface CorridorLoadTrainResolutionInput {
   readonly loadedCorridorId: string;
   readonly loadedTrains: readonly Pick<Train, 'trainNumber'>[];

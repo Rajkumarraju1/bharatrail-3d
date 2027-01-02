@@ -55,6 +55,7 @@ import jbpKteSgrlRaw from '../../public/data/corridors/jbp-kte-sgrl.json';
 import kteStaRewaRaw from '../../public/data/corridors/kte-sta-rewa.json';
 import dduMzpPryjRaw from '../../public/data/corridors/ddu-mzp-pryj.json';
 import dduBsbLkoRaw from '../../public/data/corridors/ddu-bsb-lko.json';
+import njpNbqGhyRaw from '../../public/data/corridors/njp-nbq-ghy.json';
 import { buildJourneyTimelineStations } from '../components/JourneyTimeline';
 import {
   buildCorridorCurve,
@@ -120,6 +121,7 @@ import {
   searchRealTrainsByQuery,
   searchTrainsBetweenStations,
   searchTrainsByQuery,
+  shouldApplyLiveTakeoverHandoff,
   STITCH_TRAIN_PROFILES,
   stitchFull12512CorridorDataset,
   stitchOrderedCorridorChain,
@@ -3366,5 +3368,66 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
         lockedSearchedTrainNumber: null,
       })
     ).toBe('20825');
+  });
+
+  it('switches cleanly from an active stitched train (12109 on #171 KYN-NK-MMR-BSL) to a cross-corridor search result (22503 on #330 NJP-NBQ-GHY) without bouncing back to 12109', () => {
+    const njpNbqGhy = njpNbqGhyRaw as CorridorDataset;
+    // Confirm #330 NJP-NBQ-GHY exists, contains 22503, and surfaces in CORRIDOR_TRAIN_INDEX search from #171
+    expect(njpNbqGhy.corridor.id).toBe('NJP-NBQ-GHY');
+    expect(njpNbqGhy.trains.some((t) => t.trainNumber === '22503')).toBe(true);
+    const crossHits = searchAllCorridorTrains('22503', 'KYN-NK-MMR-BSL');
+    expect(crossHits.some((e) => e.trainNumber === '22503' && e.corridorId === 'NJP-NBQ-GHY')).toBe(
+      true
+    );
+
+    // 1) While #330 NJP-NBQ-GHY is loading (dataset is still #171 KYN-NK-MMR-BSL and cached live
+    //    12109 tries to trigger a fleet/overlay live takeover), the takeover handoff is suppressed.
+    expect(
+      shouldApplyLiveTakeoverHandoff({
+        datasetCorridorId: 'KYN-NK-MMR-BSL',
+        selectedCorridorId: 'NJP-NBQ-GHY',
+        takeoverTrainNumber: '12109',
+        pendingSwitch: { corridorId: 'NJP-NBQ-GHY', trainNumber: '22503' },
+        lockedSearchedTrainNumber: '22503',
+      })
+    ).toBe(false);
+
+    // Even if datasetCorridorId momentarily matches, a different pending/locked train blocks 12109 takeover
+    expect(
+      shouldApplyLiveTakeoverHandoff({
+        datasetCorridorId: 'KYN-NK-MMR-BSL',
+        selectedCorridorId: 'KYN-NK-MMR-BSL',
+        takeoverTrainNumber: '12109',
+        pendingSwitch: { corridorId: 'NJP-NBQ-GHY', trainNumber: '22503' },
+        lockedSearchedTrainNumber: '22503',
+      })
+    ).toBe(false);
+
+    // Legitimate live takeover on the active corridor with no conflicting switch still applies
+    expect(
+      shouldApplyLiveTakeoverHandoff({
+        datasetCorridorId: 'MS-VM',
+        selectedCorridorId: 'MS-VM',
+        takeoverTrainNumber: '11063',
+        pendingSwitch: null,
+        lockedSearchedTrainNumber: '11063',
+      })
+    ).toBe(true);
+
+    // 2) Once #330 NJP-NBQ-GHY finishes loading, selected train resolves cleanly to 22503 (never 12109)
+    expect(
+      resolveCorridorLoadSelectedTrain({
+        loadedCorridorId: njpNbqGhy.corridor.id,
+        loadedTrains: njpNbqGhy.trains,
+        fallbackInitialTrainNumber: njpNbqGhy.trains[0]?.trainNumber ?? null,
+        pendingSwitch: {
+          corridorId: 'NJP-NBQ-GHY',
+          trainNumber: '22503',
+          preserveRequestedTrainNumber: true,
+        },
+        lockedSearchedTrainNumber: '22503',
+        activeOverlay: null,
+      })
+    ).toBe('22503');
   });
 });
