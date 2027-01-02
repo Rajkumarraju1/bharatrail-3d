@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   formatCorridorIdWithNumber,
   searchAllCorridorTrains,
@@ -52,6 +52,8 @@ import type { Station, Train, TrainTelemetry } from '../types/railway';
 export interface SearchRoutePreview {
   primaryCorridorId: string;
   secondaryCorridorId?: string | null;
+  /** Optional searched train number so corridor preview loads never overwrite it with a stale default */
+  trainNumber?: string | null;
 }
 
 export interface TrainSearchBarProps {
@@ -98,6 +100,7 @@ export interface TrainSearchBarProps {
   ) => void;
   realTimetableOverride?: RealTimetableData | null;
   onPreviewSearchRoute?: (preview: SearchRoutePreview | null) => void;
+  onLiveSearchPendingChange?: (trainNumber: string | null) => void;
   onSelectCorridor?: (corridorId: string) => void;
   onBackToSearch?: () => void;
   onClearHighlight?: () => void;
@@ -295,6 +298,7 @@ export function TrainSearchBar({
   onSelectTransferJourney,
   realTimetableOverride = null,
   onPreviewSearchRoute,
+  onLiveSearchPendingChange,
   onSelectCorridor,
   onBackToSearch,
   onClearHighlight,
@@ -488,6 +492,15 @@ export function TrainSearchBar({
     status: 'idle' | 'loading' | 'done';
     matches: RealTimetableRouteMatch[];
   }>({ query: '', status: 'idle', matches: [] });
+  const liveLookupTokenRef = useRef(0);
+  const corridorIdRef = useRef(corridorId);
+  corridorIdRef.current = corridorId;
+  const stationIndexRef = useRef(realTimetable?.stationIndex ?? null);
+  stationIndexRef.current = realTimetable?.stationIndex ?? null;
+  const onPreviewSearchRouteRef = useRef(onPreviewSearchRoute);
+  onPreviewSearchRouteRef.current = onPreviewSearchRoute;
+  const onLiveSearchPendingChangeRef = useRef(onLiveSearchPendingChange);
+  onLiveSearchPendingChangeRef.current = onLiveSearchPendingChange;
 
   const hasLocalTrainMatches =
     realDirectTrainMatches.length > 0 ||
@@ -495,6 +508,8 @@ export function TrainSearchBar({
     crossCorridorMatches.length > 0;
 
   useEffect(() => {
+    const reqToken = ++liveLookupTokenRef.current;
+
     if (
       modeTab !== 'TRAIN' ||
       !activeSubmittedTrainTerm ||
@@ -503,6 +518,7 @@ export function TrainSearchBar({
       !isFiveDigitTrainQuery(activeSubmittedTrainTerm) ||
       !hasConfiguredLiveFeedProviders()
     ) {
+      onLiveSearchPendingChangeRef.current?.(null);
       setLiveTrainFallback((prev) =>
         prev.status === 'idle' && prev.matches.length === 0
           ? prev
@@ -512,6 +528,7 @@ export function TrainSearchBar({
     }
 
     let cancelled = false;
+    onLiveSearchPendingChangeRef.current?.(activeSubmittedTrainTerm);
     setLiveTrainFallback({
       query: activeSubmittedTrainTerm,
       status: 'loading',
@@ -520,34 +537,44 @@ export function TrainSearchBar({
 
     void lookupLiveTrainByFiveDigitNumber({
       trainNumber: activeSubmittedTrainTerm,
-      corridorId: corridorId ?? 'SBC-MAS',
-      stationIndex: realTimetable?.stationIndex ?? null,
-    }).then((matches) => {
-      if (cancelled) return;
-      setLiveTrainFallback({
-        query: activeSubmittedTrainTerm,
-        status: 'done',
-        matches,
-      });
-      if (matches[0]) {
-        onPreviewSearchRoute?.({
-          primaryCorridorId: matches[0].corridorId,
-          secondaryCorridorId: null,
+      corridorId: corridorIdRef.current ?? 'SBC-MAS',
+      stationIndex: stationIndexRef.current,
+    })
+      .then((matches) => {
+        if (cancelled || liveLookupTokenRef.current !== reqToken) return;
+        setLiveTrainFallback({
+          query: activeSubmittedTrainTerm,
+          status: 'done',
+          matches,
         });
-      }
-    });
+        if (matches[0]) {
+          onPreviewSearchRouteRef.current?.({
+            primaryCorridorId: matches[0].corridorId,
+            secondaryCorridorId: null,
+            trainNumber: matches[0].trainNumber,
+          });
+        } else {
+          onLiveSearchPendingChangeRef.current?.(null);
+        }
+      })
+      .catch(() => {
+        if (cancelled || liveLookupTokenRef.current !== reqToken) return;
+        onLiveSearchPendingChangeRef.current?.(null);
+        setLiveTrainFallback({
+          query: activeSubmittedTrainTerm,
+          status: 'done',
+          matches: [],
+        });
+      });
 
     return () => {
       cancelled = true;
     };
   }, [
     activeSubmittedTrainTerm,
-    corridorId,
     hasLocalTrainMatches,
     modeTab,
-    onPreviewSearchRoute,
     parsedOdInTrainTab,
-    realTimetable?.stationIndex,
   ]);
 
   const liveFallbackMatches =

@@ -98,6 +98,7 @@ import {
   type PanIndiaTransferRoute,
   type RealTimetableRouteMatch,
   resolveCorridorAnchorCode,
+  resolveCorridorLoadSelectedTrain,
   resolveCorridorStationFocus,
   resolveFleetTrainWithLiveOverlay,
   resolveStitchPlanForTrain,
@@ -178,6 +179,14 @@ export function App() {
     targetStationCode?: string | null;
     preserveTimelineSelection?: string | null;
     highlightFullCorridor?: boolean;
+    preserveRequestedTrainNumber?: boolean;
+  } | null>(null);
+  const corridorRequestTokenRef = useRef(0);
+  const liveEnrichmentTokenRef = useRef(0);
+  const lockedSearchedTrainRef = useRef<string | null>(null);
+  const selectedRealTrainOverlayRef = useRef<{
+    corridorId: string;
+    match: RealTimetableRouteMatch;
   } | null>(null);
   const [selectedRunDay, setSelectedRunDay] = useState<RunDayOffset>(0);
   const [timeFormat, setTimeFormat] = useState<TimeFormat>(() => {
@@ -198,6 +207,7 @@ export function App() {
     }
   };
   const [selectedStationCode, setSelectedStationCode] = useState<string | null>(null);
+  const [selectedStationFocusKm, setSelectedStationFocusKm] = useState<number | null>(null);
   const [timelineSelectedStationCode, setTimelineSelectedStationCode] = useState<string | null>(
     null
   );
@@ -237,6 +247,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
+    const reqToken = ++corridorRequestTokenRef.current;
     const entry = getCorridorRegistryEntry(selectedCorridorId);
     setCorridorLoading(true);
     setLoadError(null);
@@ -247,7 +258,7 @@ export function App() {
         return res.json() as Promise<CorridorDataset>;
       })
       .then((data) => {
-        if (cancelled) return;
+        if (cancelled || corridorRequestTokenRef.current !== reqToken) return;
         setDataset(data);
         let initialSim = createSimulationState(data);
         // Cache-first check only; never triggers automatic bulk live API calls on corridor load/switch
@@ -260,11 +271,20 @@ export function App() {
         const pendingSwitch = pendingTrainSwitchRef.current;
         if (pendingSwitch && pendingSwitch.corridorId === data.corridor.id) {
           pendingTrainSwitchRef.current = null;
+          const activeNum = resolveCorridorLoadSelectedTrain({
+            loadedCorridorId: data.corridor.id,
+            loadedTrains: data.trains,
+            fallbackInitialTrainNumber: data.trains[0]?.trainNumber ?? null,
+            pendingSwitch,
+            lockedSearchedTrainNumber: lockedSearchedTrainRef.current,
+            activeOverlay: selectedRealTrainOverlayRef.current,
+          });
           const matchedTrain =
-            data.trains.find((train) => train.trainNumber === pendingSwitch.trainNumber) ??
+            (activeNum
+              ? data.trains.find((train) => train.trainNumber === activeNum)
+              : null) ??
             data.trains[0] ??
             null;
-          const activeNum = matchedTrain?.trainNumber ?? null;
           if (activeNum && pendingSwitch.dayOffset !== 0) {
             initialSim = setTrainRunDayOffset(initialSim, activeNum, pendingSwitch.dayOffset);
             setSimState(initialSim);
@@ -280,13 +300,14 @@ export function App() {
             setSelectedCoachUnitIdx(getDefaultPassengerCoachIdx(matchedTrain));
             setSelectedSeatNumber(1);
           }
-          const realMatch = selectedRealTrainOverlay;
+          const realMatch = selectedRealTrainOverlayRef.current;
           const resolvedFocus =
             realMatch && realMatch.corridorId === data.corridor.id
               ? resolveCorridorStationFocus(
                   realMatch.match.fromCode,
                   data.stations,
-                  realMatch.match.realStops.map((rs) => ({ stationCode: rs[0] }))
+                  realMatch.match.realStops.map((rs) => ({ stationCode: rs[0], distanceKm: rs[3] })),
+                  { totalDistanceKm: data.corridor.totalDistanceKm }
                 )
               : null;
           const stopStation =
@@ -296,6 +317,11 @@ export function App() {
             data.stations[0]?.code ??
             null;
           setSelectedStationCode(stopStation);
+          setSelectedStationFocusKm(
+            resolvedFocus?.interpolatedOnTrack && typeof resolvedFocus.focusDistanceKm === 'number'
+              ? resolvedFocus.focusDistanceKm
+              : null
+          );
           setTimelineSelectedStationCode(
             pendingSwitch.preserveTimelineSelection ?? realMatch?.match.fromCode ?? stopStation
           );
@@ -313,6 +339,13 @@ export function App() {
           (train) => initialSnapshot.telemetryByTrain[train.trainNumber]?.status === 'RUNNING'
         );
         const initialTrain = firstRunningTrain ?? data.trains[0] ?? null;
+        const resolvedTrainNum = resolveCorridorLoadSelectedTrain({
+          loadedCorridorId: data.corridor.id,
+          loadedTrains: data.trains,
+          fallbackInitialTrainNumber: initialTrain?.trainNumber ?? null,
+          lockedSearchedTrainNumber: lockedSearchedTrainRef.current,
+          activeOverlay: selectedRealTrainOverlayRef.current,
+        });
         if (viewModeRef.current === 'CORRIDOR' || previewIntentRef.current) {
           const routeHighlight = highlightCorridorOnRouteSelect(data.corridor.id);
           setHighlightedTrainNumber(routeHighlight.highlightedTrainNumber);
@@ -322,8 +355,10 @@ export function App() {
           setHighlightedTrainNumber(cleared.highlightedTrainNumber);
           setHighlightedCorridorId(cleared.highlightedCorridorId);
         }
-        setSelectedTrainNumber(initialTrain?.trainNumber ?? null);
-        setSelectedRunDay(0);
+        setSelectedTrainNumber(resolvedTrainNum);
+        if (!lockedSearchedTrainRef.current) {
+          setSelectedRunDay(0);
+        }
         if (initialTrain) {
           setSelectedCoachUnitIdx(getDefaultPassengerCoachIdx(initialTrain));
           setSelectedSeatNumber(1);
@@ -331,6 +366,7 @@ export function App() {
         const hubStation =
           data.stations.find((s) => s.isJunction) ?? data.stations[3] ?? data.stations[0] ?? null;
         setSelectedStationCode(hubStation?.code ?? null);
+        setSelectedStationFocusKm(null);
         setTimelineSelectedStationCode(null);
         setStationBoardOpen(false);
         setCoachExplorerOpen(false);
@@ -340,12 +376,12 @@ export function App() {
         setCameraResetSeq((n) => n + 1);
       })
       .catch((err: unknown) => {
-        if (!cancelled) {
+        if (!cancelled && corridorRequestTokenRef.current === reqToken) {
           setLoadError(err instanceof Error ? err.message : 'Failed to load corridor dataset.');
         }
       })
       .finally(() => {
-        if (!cancelled) {
+        if (!cancelled && corridorRequestTokenRef.current === reqToken) {
           setCorridorLoading(false);
         }
       });
@@ -430,6 +466,8 @@ export function App() {
       null
     );
   }, [dataset, selectedTrainNumber]);
+
+  selectedRealTrainOverlayRef.current = selectedRealTrainOverlay;
 
   const overlayLiveStatus = useMemo<LiveTrainEnrichment | null>(() => {
     if (!selectedRealTrainOverlay) return null;
@@ -619,9 +657,11 @@ export function App() {
       }
       if (isKnownCorridor && selectedCorridorId !== liveTakeoverTargetCorridorId) {
         const effectiveDayOffset = pendingTrainSwitchRef.current?.dayOffset ?? selectedRunDay;
+        lockedSearchedTrainRef.current = effectiveRealTrainOverlay.match.trainNumber;
         pendingTrainSwitchRef.current = {
           corridorId: liveTakeoverTargetCorridorId,
           trainNumber: effectiveRealTrainOverlay.match.trainNumber,
+          preserveRequestedTrainNumber: true,
           dayOffset: effectiveDayOffset,
           nextCameraMode: 'OVERVIEW',
           highlightFullCorridor: true,
@@ -643,6 +683,7 @@ export function App() {
         effectiveStationIndex
       );
       if (!promotedMatch) return;
+      lockedSearchedTrainRef.current = promotedMatch.trainNumber;
       setSelectedRealTrainOverlay({
         corridorId: liveTakeoverTargetCorridorId,
         match: promotedMatch,
@@ -653,6 +694,7 @@ export function App() {
         pendingTrainSwitchRef.current = {
           corridorId: liveTakeoverTargetCorridorId,
           trainNumber: promotedMatch.trainNumber,
+          preserveRequestedTrainNumber: true,
           dayOffset: effectiveDayOffset,
           nextCameraMode: 'OVERVIEW',
           highlightFullCorridor: true,
@@ -876,12 +918,27 @@ export function App() {
     if (!isStitchedCorridor || !sceneDataset) return;
     if (timelineSelectedStationCode) {
       const code = timelineSelectedStationCode.trim().toUpperCase();
-      const stationCodeSet = new Set(sceneDataset.stations.map((s) => s.code.toUpperCase()));
-      const resolvedAnchor = resolveCorridorAnchorCode(code, (c) => stationCodeSet.has(c));
-      if (resolvedAnchor) {
-        if (selectedStationCode !== resolvedAnchor) {
-          setSelectedStationCode(resolvedAnchor);
+      const focusRes = resolveCorridorStationFocus(
+        code,
+        sceneDataset.stations,
+        effectiveRealTrainOverlay?.match.realStops.map((rs) => ({
+          stationCode: rs[0],
+          distanceKm: rs[3],
+        })) ?? sceneDataset.trains[0]?.stops,
+        {
+          totalDistanceKm: sceneDataset.corridor.totalDistanceKm,
+          stationIndex: effectiveStationIndex,
         }
+      );
+      if (!focusRes.outsideCorridorMap) {
+        if (focusRes.focusStationCode && selectedStationCode !== focusRes.focusStationCode) {
+          setSelectedStationCode(focusRes.focusStationCode);
+        }
+        const nextFocusKm =
+          focusRes.interpolatedOnTrack && typeof focusRes.focusDistanceKm === 'number'
+            ? focusRes.focusDistanceKm
+            : null;
+        setSelectedStationFocusKm((prev) => (prev === nextFocusKm ? prev : nextFocusKm));
         setOutsideCorridorNotice(null);
         return;
       }
@@ -893,10 +950,18 @@ export function App() {
       const fallbackCode = sceneDataset.stations[0]?.code ?? null;
       if (fallbackCode) {
         setSelectedStationCode(fallbackCode);
+        setSelectedStationFocusKm(null);
         setOutsideCorridorNotice(null);
       }
     }
-  }, [isStitchedCorridor, sceneDataset, selectedStationCode, timelineSelectedStationCode]);
+  }, [
+    effectiveRealTrainOverlay,
+    effectiveStationIndex,
+    isStitchedCorridor,
+    sceneDataset,
+    selectedStationCode,
+    timelineSelectedStationCode,
+  ]);
 
   const realRunningDaysByTrain = useMemo<Readonly<Record<string, readonly number[]>>>(() => {
     const map: Record<string, readonly number[]> = {};
@@ -1426,22 +1491,30 @@ export function App() {
 
   const triggerLiveEnrichment = (targetNumber: string, forceRefresh = false) => {
     if (!targetNumber || !liveApiConfigured) return;
+    const reqToken = ++liveEnrichmentTokenRef.current;
     const journeyDate = getLocalTodayIsoDate();
     setLiveStatusChecking(true);
     void fetchLiveTrainStatus(targetNumber, journeyDate, { forceRefresh })
       .then((res) => {
         if (res.source === 'live') {
-          setLiveTrainStatus(res);
           setLiveStatusByTrain((prev) => ({
             ...prev,
             [res.trainNumber]: res,
           }));
-        } else if (res.status === 'exhausted' || res.status === 'error') {
+          if (liveEnrichmentTokenRef.current === reqToken) {
+            setLiveTrainStatus(res);
+          }
+        } else if (
+          liveEnrichmentTokenRef.current === reqToken &&
+          (res.status === 'exhausted' || res.status === 'error')
+        ) {
           setLiveTrainStatus(res);
         }
       })
       .finally(() => {
-        setLiveStatusChecking(false);
+        if (liveEnrichmentTokenRef.current === reqToken) {
+          setLiveStatusChecking(false);
+        }
       });
   };
 
@@ -1577,6 +1650,7 @@ export function App() {
 
   const handleBackToSearch = () => {
     previewIntentRef.current = false;
+    lockedSearchedTrainRef.current = null;
     setViewMode('LANDING');
     setCameraMode('OVERVIEW');
     const cleared = clearCorridorHighlight();
@@ -1586,6 +1660,7 @@ export function App() {
     setActiveTransferSession(null);
     setSelectedRealTrainOverlay(null);
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     setTimelineSelectedStationCode(null);
     setStationBoardOpen(false);
     setCoachExplorerOpen(false);
@@ -1594,12 +1669,24 @@ export function App() {
     setCameraResetSeq((n) => n + 1);
   };
 
+  const handleLiveSearchPendingChange = (trainNumber: string | null) => {
+    lockedSearchedTrainRef.current = trainNumber;
+    if (trainNumber) {
+      setSelectedTrainNumber(trainNumber);
+    }
+  };
+
   const handlePreviewSearchRoute = (preview: SearchRoutePreview | null) => {
     if (!preview) {
+      lockedSearchedTrainRef.current = null;
       handleClearTrainHighlight();
       return;
     }
     previewIntentRef.current = true;
+    if (preview.trainNumber) {
+      lockedSearchedTrainRef.current = preview.trainNumber;
+      setSelectedTrainNumber(preview.trainNumber);
+    }
     setHighlightedTrainNumber(null);
     setHighlightedCorridorId(preview.primaryCorridorId);
     setSecondaryHighlightCorridorId(preview.secondaryCorridorId ?? null);
@@ -1611,9 +1698,11 @@ export function App() {
   const handleSelectManualCorridor = (nextCorridorId: string) => {
     pendingTrainSwitchRef.current = null;
     previewIntentRef.current = false;
+    lockedSearchedTrainRef.current = null;
     setActiveTransferSession(null);
     setSelectedRealTrainOverlay(null);
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     setTimelineSelectedStationCode(null);
     setSecondaryHighlightCorridorId(null);
     setViewMode('CORRIDOR');
@@ -1681,9 +1770,11 @@ export function App() {
     corridorId: string,
     dayOffset: RunDayOffset = 0
   ) => {
+    lockedSearchedTrainRef.current = null;
     setActiveTransferSession(null);
     setSelectedRealTrainOverlay(null);
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     setTimelineSelectedStationCode(null);
     setSecondaryHighlightCorridorId(null);
     focusCorridorAndTrain(corridorId, trainNumber, dayOffset);
@@ -1708,9 +1799,11 @@ export function App() {
 
     setActiveTransferSession(null);
     setSecondaryHighlightCorridorId(null);
+    lockedSearchedTrainRef.current = resolvedMatch.trainNumber;
     setSelectedRunDay(dayOffset);
     setSelectedRealTrainOverlay({ corridorId: resolvedMatch.corridorId, match: resolvedMatch });
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     triggerLiveEnrichment(resolvedMatch.trainNumber, false);
     if (hasLiveApiKey) {
       const cachedTrainFeed = getCachedFeedForQuery({
@@ -1770,23 +1863,33 @@ export function App() {
           activeTargetDataset.trains[0])
         : undefined;
     const proxyNum = proxyTrain?.trainNumber ?? '';
+    const targetTrainNum = resolvedMatch.trainNumber || proxyNum;
 
     if (resolvedMatch.corridorId === dataset.corridor.id) {
-      setSelectedTrainNumber(proxyNum || null);
+      setSelectedTrainNumber(targetTrainNum || null);
       const routeHighlight = highlightCorridorOnRouteSelect(resolvedMatch.corridorId);
       setHighlightedTrainNumber(null);
       setHighlightedCorridorId(routeHighlight.highlightedCorridorId);
       setSelectedRunDay(dayOffset);
-      if (proxyNum) {
-        syncDefaultCoachForTrain(proxyNum);
-        setSimState((prev) => (prev ? setTrainRunDayOffset(prev, proxyNum, dayOffset) : prev));
+      if (targetTrainNum) {
+        syncDefaultCoachForTrain(targetTrainNum);
+        setSimState((prev) => (prev ? setTrainRunDayOffset(prev, targetTrainNum, dayOffset) : prev));
       }
       const focusRes = resolveCorridorStationFocus(
         resolvedMatch.fromCode,
         activeTargetDataset.stations,
-        resolvedMatch.realStops.map((rs) => ({ stationCode: rs[0] }))
+        resolvedMatch.realStops.map((rs) => ({ stationCode: rs[0], distanceKm: rs[3] })),
+        {
+          totalDistanceKm: activeTargetDataset.corridor.totalDistanceKm,
+          stationIndex: effectiveStationIndex,
+        }
       );
       setSelectedStationCode(focusRes.focusStationCode);
+      setSelectedStationFocusKm(
+        focusRes.interpolatedOnTrack && typeof focusRes.focusDistanceKm === 'number'
+          ? focusRes.focusDistanceKm
+          : null
+      );
       setTimelineSelectedStationCode(resolvedMatch.fromCode);
       setCameraMode('OVERVIEW');
       setStationBoardOpen((prev) => resolveStationBoardOnCameraChange('OVERVIEW', prev));
@@ -1794,9 +1897,11 @@ export function App() {
       return;
     }
 
+    setSelectedTrainNumber(targetTrainNum || null);
     pendingTrainSwitchRef.current = {
       corridorId: resolvedMatch.corridorId,
-      trainNumber: proxyNum,
+      trainNumber: targetTrainNum,
+      preserveRequestedTrainNumber: true,
       dayOffset,
       nextCameraMode: 'OVERVIEW',
     };
@@ -1811,7 +1916,9 @@ export function App() {
     legToFocus: 1 | 2,
     dayOffset: RunDayOffset = 0
   ) => {
+    lockedSearchedTrainRef.current = null;
     setSelectedRealTrainOverlay(null);
+    setSelectedStationFocusKm(null);
     setActiveTransferSession({ route, activeLeg: legToFocus, dayOffset });
     const targetLeg = legToFocus === 1 ? route.leg1 : route.leg2;
     const otherLeg = legToFocus === 1 ? route.leg2 : route.leg1;
@@ -1826,9 +1933,11 @@ export function App() {
           normalizeTrainNumber(trainNumber)
     );
     if (!isAlreadyActiveOverlay) {
+      lockedSearchedTrainRef.current = null;
       setSelectedRealTrainOverlay(null);
     }
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     triggerLiveEnrichment(trainNumber, false);
     const inActiveSceneTrains = sceneDataset.trains.some(
       (t) =>
@@ -1877,8 +1986,10 @@ export function App() {
   };
 
   const handleSelectTrainRun = (trainNumber: string, dayOffset: RunDayOffset) => {
+    lockedSearchedTrainRef.current = null;
     setSelectedRealTrainOverlay(null);
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     triggerLiveEnrichment(trainNumber, false);
     const inActiveSceneTrains = sceneDataset.trains.some(
       (t) =>
@@ -1928,7 +2039,11 @@ export function App() {
     const focusRes = resolveCorridorStationFocus(
       stationCode,
       sceneDataset.stations,
-      activeTrain?.stops
+      activeTrain?.stops,
+      {
+        totalDistanceKm: sceneDataset.corridor.totalDistanceKm,
+        stationIndex: effectiveStationIndex,
+      }
     );
     if (focusRes.outsideCorridorMap) {
       const shortTrack = nearbyTrackCorridorLabel
@@ -1945,8 +2060,14 @@ export function App() {
           focusRes.focusStationCode ? ` · 3D camera anchored at ${focusRes.focusStationCode}` : ''
         }`
       );
+      setSelectedStationFocusKm(null);
     } else {
       setOutsideCorridorNotice(null);
+      setSelectedStationFocusKm(
+        focusRes.interpolatedOnTrack && typeof focusRes.focusDistanceKm === 'number'
+          ? focusRes.focusDistanceKm
+          : null
+      );
     }
 
     const focusCode = focusRes.focusStationCode ?? stationCode;
@@ -1960,13 +2081,16 @@ export function App() {
   const handleSwitchStationFromBoard = (stationCode: string) => {
     setTimelineSelectedStationCode(stationCode);
     setOutsideCorridorNotice(null);
+    setSelectedStationFocusKm(null);
     setSelectedStationCode(stationCode);
     setCameraMode('STATION');
     setCameraResetSeq((n) => n + 1);
   };
 
   const handleFocusTrainFromBoard = (trainNumber: string) => {
+    lockedSearchedTrainRef.current = null;
     setSelectedRealTrainOverlay(null);
+    setSelectedStationFocusKm(null);
     const nextHighlight = highlightTrainInCorridor(sceneDataset.corridor.id, trainNumber);
     setSelectedTrainNumber(trainNumber);
     setTimelineSelectedStationCode(null);
@@ -2078,6 +2202,7 @@ export function App() {
         cameraResetSeq={cameraResetSeq}
         selectedTrainNumber={fleetActiveTrain?.trainNumber ?? null}
         selectedStationCode={selectedStationCode}
+        selectedStationFocusKm={selectedStationFocusKm}
         corridorHighlighted={corridorHighlighted}
         highlightedStopCodes={highlightedStopCodes}
         panIndiaOverview={viewMode === 'LANDING'}
@@ -2255,6 +2380,7 @@ export function App() {
               onSelectRealTrain={handleSelectRealTrain}
               onSelectTransferJourney={handleSelectTransferJourney}
               onPreviewSearchRoute={handlePreviewSearchRoute}
+              onLiveSearchPendingChange={handleLiveSearchPendingChange}
               onSelectCorridor={handleSelectManualCorridor}
               onBackToSearch={handleBackToSearch}
               onClearHighlight={handleClearTrainHighlight}

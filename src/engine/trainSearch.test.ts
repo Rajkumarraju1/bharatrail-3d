@@ -80,7 +80,7 @@ import {
   resolveOverriddenStops,
   resolveStationDisplayName,
 } from '../data/timetableOverrides';
-import type { CorridorDataset } from '../types/railway';
+import type { CorridorDataset, Station } from '../types/railway';
 import {
   computeFleetTelemetry,
   createSimulationState,
@@ -109,6 +109,7 @@ import {
   planCorridorChainForStops,
   RAPTI_SAGAR_12512_REQUIRED_CORRIDOR_IDS,
   resolveCorridorJunctionHandoff,
+  resolveCorridorLoadSelectedTrain,
   resolveCorridorStationFocus,
   resolveFleetTrainWithLiveOverlay,
   resolveStationQueryCodes,
@@ -817,10 +818,15 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     expect(kvzStations.find((s) => s.code === 'KVZ')?.name).toBe('Kavali');
     expect(kvzStations.find((s) => s.code === 'NYP')?.name).toBe('Nayudupeta');
 
+    // Intermediate on-route stop KVZ (bracketed between NLR and HYB in modelWithKvz) interpolates
+    // directly onto the 3D track polyline with outsideCorridorMap: false (never snaps to HYB 0 km).
     const kvzFocus = resolveCorridorStationFocus('KVZ', hybMasCorridor.stations, modelWithKvz.stops);
-    expect(kvzFocus.outsideCorridorMap).toBe(true);
-    expect(kvzFocus.focusStationCode).toBe('NLR');
-    expect(kvzFocus.focusStationCode).not.toBe('HYB');
+    expect(kvzFocus.outsideCorridorMap).toBe(false);
+    expect(kvzFocus.interpolatedOnTrack).toBe(true);
+    expect(kvzFocus.focusDistanceKm).toBeGreaterThan(0);
+    expect(kvzFocus.focusDistanceKm).toBeLessThan(
+      hybMasCorridor.stations.find((s) => s.code === 'NLR')!.distanceKm
+    );
 
     // Junction handoff swap at SPE between #4 HYB-MAS and #340 TBM-SPE:
     for (const connectorStop of ['TBM', 'MS', 'MSB']) {
@@ -863,7 +869,7 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       });
     }
 
-    // Un-modeled intermediate stop (KVZ / NYP) retains fallback outsideCorridorMap anchor notice
+    // Un-modeled intermediate stop (KVZ) swaps back to HYB-MAS and interpolates on-track (outsideCorridorMap: false)
     const kvzFromConnector = resolveCorridorJunctionHandoff(
       'KVZ',
       'TBM-SPE',
@@ -879,7 +885,7 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       targetCorridorId: 'HYB-MAS',
       shouldSwapCorridor: true,
       focusStationCode: 'NLR',
-      outsideCorridorMap: true,
+      outsideCorridorMap: false,
       junctionCode: 'SPE',
       requestedCode: 'KVZ',
     });
@@ -1036,13 +1042,21 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       expect(focus.focusStationCode).toBe(directStop);
     }
 
-    // Un-modeled intermediate stops still anchor to nearest stitched stop with outsideCorridorMap: true
+    // Un-modeled intermediate stops along the stitched route span interpolate directly onto the 3D track
     const nypFocus = resolveCorridorStationFocus('NYP', stitched.stations, aligned.stops);
-    expect(nypFocus.outsideCorridorMap).toBe(true);
-    expect(nypFocus.focusStationCode).toBe('SPE');
+    expect(nypFocus.outsideCorridorMap).toBe(false);
+    expect(nypFocus.interpolatedOnTrack).toBe(true);
+    expect(nypFocus.focusDistanceKm).toBeGreaterThan(85.2);
+    expect(nypFocus.focusDistanceKm).toBeLessThan(139.2);
     const kvzFocus = resolveCorridorStationFocus('KVZ', stitched.stations, aligned.stops);
-    expect(kvzFocus.outsideCorridorMap).toBe(true);
-    expect(kvzFocus.focusStationCode).toBe('NLR');
+    expect(kvzFocus.outsideCorridorMap).toBe(false);
+    expect(kvzFocus.interpolatedOnTrack).toBe(true);
+    expect(kvzFocus.focusDistanceKm).toBeGreaterThan(
+      stitched.stations.find((s) => s.code === 'NLR')!.distanceKm
+    );
+    expect(kvzFocus.focusDistanceKm).toBeLessThan(
+      stitched.stations.find((s) => s.code === 'OGL')!.distanceKm
+    );
   });
 
   it('splices KVZ (4 PF, 14.9132, 79.9929) from #103 GDR-OGL between NLR and OGL without minor halts or corridor swap', () => {
@@ -1102,7 +1116,7 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
     const aligned = alignTrainModelToStitchedCorridor(model12759, stitched.stations);
     expect(aligned.stops.find((s) => s.stationCode === 'KVZ')?.distanceKm).toBe(kvz.distanceKm);
 
-    // Clicking KVZ focuses KVZ directly (outsideCorridorMap: false); NYP still anchors at SPE
+    // Clicking KVZ focuses KVZ directly; NYP interpolates smoothly on-track between SPE (85.2) and GDR (139.2)
     const kvzFocus = resolveCorridorStationFocus('KVZ', stitched.stations, aligned.stops);
     expect(kvzFocus).toEqual({
       focusStationCode: 'KVZ',
@@ -1110,11 +1124,10 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       requestedCode: 'KVZ',
     });
     const nypFocus = resolveCorridorStationFocus('NYP', stitched.stations, aligned.stops);
-    expect(nypFocus).toEqual({
-      focusStationCode: 'SPE',
-      outsideCorridorMap: true,
-      requestedCode: 'NYP',
-    });
+    expect(nypFocus.outsideCorridorMap).toBe(false);
+    expect(nypFocus.interpolatedOnTrack).toBe(true);
+    expect(nypFocus.focusDistanceKm).toBeGreaterThan(85.2);
+    expect(nypFocus.focusDistanceKm).toBeLessThan(139.2);
   });
 
   it('applies full Indian Railways schedule override for 12512 Rapti Sagar Express (TVCN 06:35, QLN 07:32/07:35, KYJ 08:18/08:20, MAS 23:05/23:35)', () => {
@@ -1384,9 +1397,16 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
         requestedCode: directCode,
       });
     }
-    // Wayside HAD anchors safely to KYJ/AMPA rather than terminal jump
+    // Wayside HAD interpolates directly onto the 3D track between KYJ and AMPA (outsideCorridorMap: false)
     const hadFocus = resolveCorridorStationFocus('HAD', stitched.stations, full12512.stops);
-    expect(hadFocus.outsideCorridorMap).toBe(true);
+    expect(hadFocus.outsideCorridorMap).toBe(false);
+    expect(hadFocus.interpolatedOnTrack).toBe(true);
+    expect(hadFocus.focusDistanceKm).toBeGreaterThan(
+      stitched.stations.find((s) => s.code === 'KYJ')!.distanceKm
+    );
+    expect(hadFocus.focusDistanceKm).toBeLessThan(
+      stitched.stations.find((s) => s.code === 'AMPA')!.distanceKm
+    );
     expect(['KYJ', 'AMPA']).toContain(hadFocus.focusStationCode);
   });
 
@@ -3262,5 +3282,89 @@ describe('trainSearch Station-to-Station & Direct Run-Day resolution', () => {
       Math.min(1, tanAtApron.x * tanAtThroatEnd.x + tanAtApron.z * tanAtThroatEnd.z)
     );
     expect((Math.acos(throatDot) * 180) / Math.PI).toBeLessThanOrEqual(3.0);
+  });
+
+  it('interpolates track focus globally with outsideCorridorMap: false for close-in stops (BNC 3.7 km on 12627) and un-modeled chords (DDCC 75.3 km on 11437) while reserving outsideCorridorMap: true for off-span stops', () => {
+    // 1) Close-in stop BNC (3.7 km from SBC) on 12627 Karnataka Express without BNC in corridorStations
+    const sbcGtlCorridorStations: Station[] = [
+      { code: 'SBC', name: 'KSR Bengaluru', distanceKm: 0, isJunction: true, platforms: 10, lat: 12.9781, lng: 77.5713 },
+      { code: 'YNK', name: 'Yelahanka Jn', distanceKm: 20, isJunction: true, platforms: 4, lat: 13.1007, lng: 77.5963 },
+      { code: 'DMM', name: 'Dharmavaram Jn', distanceKm: 180, isJunction: true, platforms: 4, lat: 14.4139, lng: 77.7212 },
+      { code: 'GTL', name: 'Guntakal Jn', distanceKm: 280, isJunction: true, platforms: 7, lat: 15.1756, lng: 77.3666 },
+    ];
+    const stops12627 = [
+      { stationCode: 'SBC', distanceKm: 0 },
+      { stationCode: 'BNC', distanceKm: 3.7 },
+      { stationCode: 'YNK', distanceKm: 20 },
+      { stationCode: 'DMM', distanceKm: 180 },
+      { stationCode: 'GTL', distanceKm: 280 },
+    ];
+    const bncFocus = resolveCorridorStationFocus('BNC', sbcGtlCorridorStations, stops12627, {
+      totalDistanceKm: 280,
+    });
+    expect(bncFocus.outsideCorridorMap).toBe(false);
+    expect(bncFocus.interpolatedOnTrack).toBe(true);
+    expect(bncFocus.focusDistanceKm).toBeCloseTo(3.7, 1);
+
+    // 2) Un-modeled intermediate chord DDCC (75.3 km from PUNE) on 11437 without DDCC in corridorStations
+    const puneNdls = puneNdlsRaw as CorridorDataset;
+    const stops11437 = [
+      { stationCode: 'PUNE', distanceKm: 0 },
+      { stationCode: 'DDCC', distanceKm: 75.3 },
+      { stationCode: 'ANG', distanceKm: 160 },
+      { stationCode: 'MMR', distanceKm: 314 },
+    ];
+    const ddccFocus = resolveCorridorStationFocus('DDCC', puneNdls.stations, stops11437, {
+      totalDistanceKm: puneNdls.corridor.totalDistanceKm,
+    });
+    expect(ddccFocus.outsideCorridorMap).toBe(false);
+    expect(ddccFocus.interpolatedOnTrack).toBe(true);
+    expect(ddccFocus.focusDistanceKm).toBeCloseTo(75.3, 1);
+
+    // 3) Truly off-corridor stop with no matching route span or km coordinate still returns outsideCorridorMap: true
+    const offSpanFocus = resolveCorridorStationFocus('ZZZZ', puneNdls.stations, stops11437, {
+      totalDistanceKm: puneNdls.corridor.totalDistanceKm,
+    });
+    expect(offSpanFocus.outsideCorridorMap).toBe(true);
+    expect(offSpanFocus.interpolatedOnTrack).toBeUndefined();
+  });
+
+  it('keeps searched train number locked (11437) against stale corridor defaults (20825 on #27 HWH-PUNE) during async live-search loads', () => {
+    const hwhPuneTrains = [{ trainNumber: '20825' }, { trainNumber: '12129' }];
+
+    // Case A: Corridor JSON finishes loading while user is searching / previewing 11437
+    expect(
+      resolveCorridorLoadSelectedTrain({
+        loadedCorridorId: 'HWH-PUNE',
+        loadedTrains: hwhPuneTrains,
+        fallbackInitialTrainNumber: '20825',
+        lockedSearchedTrainNumber: '11437',
+      })
+    ).toBe('11437');
+
+    // Case B: User clicks live-resolved 11437 and switches to HWH-PUNE (not baked into hwh-pune.json)
+    expect(
+      resolveCorridorLoadSelectedTrain({
+        loadedCorridorId: 'HWH-PUNE',
+        loadedTrains: hwhPuneTrains,
+        fallbackInitialTrainNumber: '20825',
+        pendingSwitch: {
+          corridorId: 'HWH-PUNE',
+          trainNumber: '11437',
+          preserveRequestedTrainNumber: true,
+        },
+        lockedSearchedTrainNumber: '11437',
+      })
+    ).toBe('11437');
+
+    // Case C: Once unlocked (manual corridor switch or failed search), default corridor train applies normally
+    expect(
+      resolveCorridorLoadSelectedTrain({
+        loadedCorridorId: 'HWH-PUNE',
+        loadedTrains: hwhPuneTrains,
+        fallbackInitialTrainNumber: '20825',
+        lockedSearchedTrainNumber: null,
+      })
+    ).toBe('20825');
   });
 });

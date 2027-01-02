@@ -49,6 +49,7 @@ export interface RailwayCanvasProps {
   cameraResetSeq?: number;
   selectedTrainNumber: string | null;
   selectedStationCode: string | null;
+  selectedStationFocusKm?: number | null;
   corridorHighlighted?: boolean;
   highlightedStopCodes?: readonly string[];
   panIndiaOverview?: boolean;
@@ -484,6 +485,7 @@ export function RailwayCanvas({
   cameraResetSeq = 0,
   selectedTrainNumber,
   selectedStationCode,
+  selectedStationFocusKm = null,
   corridorHighlighted = false,
   highlightedStopCodes = [],
   panIndiaOverview = false,
@@ -668,6 +670,7 @@ export function RailwayCanvas({
               focusRequest={focusRequest}
               selectedTrainNumber={selectedTrainNumber}
               selectedStationCode={selectedStationCode}
+              selectedStationFocusKm={selectedStationFocusKm}
               selectedCoachUnitIdx={selectedCoachUnitIdx}
               selectedSeatNumber={selectedSeatNumber}
               trainPoseMapRef={trainPoseMapRef}

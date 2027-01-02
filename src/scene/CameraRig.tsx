@@ -215,6 +215,8 @@ export interface CameraRigProps {
   secondaryHighlightWaypoints?: readonly Waypoint[];
   selectedTrainNumber: string | null;
   selectedStationCode: string | null;
+  /** Optional interpolated corridor km for focusing an un-modeled / wayside stop directly along the 3D track */
+  selectedStationFocusKm?: number | null;
   selectedCoachUnitIdx?: number | null;
   selectedSeatNumber?: number | null;
   cameraResetSeq?: number;
@@ -860,6 +862,7 @@ export function CameraRig({
   secondaryHighlightWaypoints,
   selectedTrainNumber,
   selectedStationCode,
+  selectedStationFocusKm = null,
   selectedCoachUnitIdx = null,
   selectedSeatNumber = null,
   cameraResetSeq = 0,
@@ -897,18 +900,24 @@ export function CameraRig({
   );
 
   const stationAnchors = useMemo(() => {
+    const hasInterpolatedKm =
+      typeof selectedStationFocusKm === 'number' && Number.isFinite(selectedStationFocusKm);
     const targetStation =
       stations.find((s) => s.code === selectedStationCode) ?? stations[0];
-    if (!targetStation) {
+    if (!hasInterpolatedKm && !targetStation) {
       return {
         target: overviewAnchors.target.clone(),
         position: overviewAnchors.position.clone(),
       };
     }
 
+    const focusKm = hasInterpolatedKm
+      ? Math.max(0, Math.min(corridor.totalDistanceKm, selectedStationFocusKm))
+      : targetStation!.distanceKm;
+    const focusPlatforms = hasInterpolatedKm ? 2 : targetStation!.platforms;
     const sample = sampleRouteAtKm(
       curve,
-      targetStation.distanceKm,
+      focusKm,
       corridor.totalDistanceKm,
       'DOWN',
       0
@@ -917,8 +926,15 @@ export function CameraRig({
     const tan = new THREE.Vector3(sample.tangent.x, sample.tangent.y, sample.tangent.z).normalize();
     const lat = new THREE.Vector3(sample.lateral.x, sample.lateral.y, sample.lateral.z).normalize();
 
-    return computeStationCameraAnchors(pos, tan, lat, targetStation.platforms);
-  }, [corridor.totalDistanceKm, curve, overviewAnchors, selectedStationCode, stations]);
+    return computeStationCameraAnchors(pos, tan, lat, focusPlatforms);
+  }, [
+    corridor.totalDistanceKm,
+    curve,
+    overviewAnchors,
+    selectedStationCode,
+    selectedStationFocusKm,
+    stations,
+  ]);
 
   // Trigger smooth framing whenever mode, target station, selected train/coach/seat, or reset sequence changes
   useEffect(() => {
@@ -935,6 +951,7 @@ export function CameraRig({
   }, [
     cameraMode,
     selectedStationCode,
+    selectedStationFocusKm,
     selectedTrainNumber,
     selectedCoachUnitIdx,
     selectedSeatNumber,

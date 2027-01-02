@@ -2612,49 +2612,351 @@ export interface StationFocusResolution {
   focusStationCode: string | null;
   outsideCorridorMap: boolean;
   requestedCode: string;
+  /** Exact interpolated corridor distance (km) along the active 3D route polyline when a stop sits on-track without its own 3D yard entry */
+  focusDistanceKm?: number | null;
+  /** True when camera focus is interpolated directly along the 3D track polyline rather than snapping to a modeled yard station */
+  interpolatedOnTrack?: boolean;
+}
+
+export interface CorridorLoadTrainResolutionInput {
+  readonly loadedCorridorId: string;
+  readonly loadedTrains: readonly Pick<Train, 'trainNumber'>[];
+  readonly fallbackInitialTrainNumber: string | null;
+  readonly pendingSwitch?: {
+    readonly corridorId: string;
+    readonly trainNumber: string;
+    readonly preserveRequestedTrainNumber?: boolean;
+  } | null;
+  readonly lockedSearchedTrainNumber?: string | null;
+  readonly activeOverlay?: {
+    readonly corridorId: string;
+    readonly match: Pick<RealTimetableRouteMatch, 'trainNumber' | 'corridorId' | 'liveFullRouteTakeover'>;
+  } | null;
 }
 
 /**
- * Safely resolves which 3D corridor station `CameraRig` should focus when the user clicks
- * a stop in `JourneyTimeline` or switches to Station View. Non-corridor stops (e.g., overridden
- * origin `TBM`/`MS`/`MSB` on `#4 HYB-MAS`) resolve to the nearest shared corridor anchor along
- * `trainStops` (e.g., `SPE`) rather than falling back to `corridorStations[0]` (`HYB`).
+ * Pure guard resolving which train number should remain active when a corridor JSON finishes
+ * loading asynchronously — preventing stale corridor defaults (e.g. `20825` on `#27 HWH-PUNE`)
+ * from overwriting an actively searched or live-resolving train number (e.g. `11437`).
+ */
+export function resolveCorridorLoadSelectedTrain(
+  input: CorridorLoadTrainResolutionInput
+): string | null {
+  const {
+    loadedCorridorId,
+    loadedTrains,
+    fallbackInitialTrainNumber,
+    pendingSwitch,
+    lockedSearchedTrainNumber,
+    activeOverlay,
+  } = input;
+
+  if (pendingSwitch && pendingSwitch.corridorId === loadedCorridorId) {
+    const reqNum = pendingSwitch.trainNumber.trim();
+    if (reqNum) {
+      const normReq = normalizeTrainNumber(reqNum);
+      const exactLoaded = loadedTrains.find(
+        (t) => t.trainNumber === reqNum || normalizeTrainNumber(t.trainNumber) === normReq
+      );
+      if (exactLoaded) return exactLoaded.trainNumber;
+      if (pendingSwitch.preserveRequestedTrainNumber) {
+        return reqNum;
+      }
+    }
+    if (lockedSearchedTrainNumber && lockedSearchedTrainNumber.trim()) {
+      return lockedSearchedTrainNumber.trim();
+    }
+    return loadedTrains[0]?.trainNumber ?? null;
+  }
+
+  if (lockedSearchedTrainNumber && lockedSearchedTrainNumber.trim()) {
+    return lockedSearchedTrainNumber.trim();
+  }
+
+  if (
+    activeOverlay &&
+    isOverlayMatchingCorridor(activeOverlay, loadedCorridorId) &&
+    activeOverlay.match.trainNumber.trim()
+  ) {
+    return activeOverlay.match.trainNumber.trim();
+  }
+
+  return fallbackInitialTrainNumber ?? loadedTrains[0]?.trainNumber ?? null;
+}
+
+function projectPointFractionAlongSegment(
+  lat: number,
+  lng: number,
+  aLat: number,
+  aLng: number,
+  bLat: number,
+  bLng: number
+): { t: number; perpKm: number } {
+  const cosLat = Math.cos((((aLat + bLat) * 0.5) * Math.PI) / 180);
+  const kmPerDegLat = 111.132;
+  const kmPerDegLng = 111.32 * Math.max(0.1, cosLat);
+  const ax = 0;
+  const ay = 0;
+  const bx = (bLng - aLng) * kmPerDegLng;
+  const by = (bLat - aLat) * kmPerDegLat;
+  const px = (lng - aLng) * kmPerDegLng;
+  const py = (lat - aLat) * kmPerDegLat;
+  const lenSq = bx * bx + by * by;
+  if (lenSq < 1e-6) {
+    return { t: 0, perpKm: Math.hypot(px - ax, py - ay) };
+  }
+  const rawT = (px * bx + py * by) / lenSq;
+  const t = Math.max(0, Math.min(1, rawT));
+  const projX = ax + t * bx;
+  const projY = ay + t * by;
+  return { t, perpKm: Math.hypot(px - projX, py - projY) };
+}
+
+/**
+ * Safely resolves where `CameraRig` should focus when the user clicks any stop in `JourneyTimeline`
+ * or switches to Station View:
+ * 1. Direct/aliased station in `corridorStations` -> focuses that 3D station (`outsideCorridorMap: false`).
+ * 2. Un-modeled / close-in stop along the active corridor span (e.g. `BNC` 3.7 km from `SBC` on 12627,
+ *    `DDCC` 75.3 km from `PUNE` on 11437, or `NYP` between `SPE` and `GDR`) -> interpolates its exact
+ *    `focusDistanceKm` along the active 3D route polyline (`interpolatedOnTrack: true`, `outsideCorridorMap: false`)
+ *    so the camera focuses right on the track with zero "outside the 3D yard map" banner.
+ * 3. Truly off-corridor stop with no matching route span or track coordinate (e.g. `TBM`/`MS`/`MSB` on
+ *    un-stitched `#4 HYB-MAS`) -> anchors to nearest shared station with `outsideCorridorMap: true`.
  */
 export function resolveCorridorStationFocus(
   requestedCode: string,
-  corridorStations: readonly Pick<Station, 'code' | 'distanceKm'>[],
-  trainStops?: readonly { stationCode: string }[]
+  corridorStations: readonly Pick<Station, 'code' | 'distanceKm' | 'lat' | 'lng'>[],
+  trainStops?: readonly {
+    stationCode: string;
+    distanceKm?: number;
+    lat?: number;
+    lng?: number;
+  }[],
+  options?: {
+    readonly totalDistanceKm?: number;
+    readonly stationIndex?: Readonly<Record<string, RealStationIndexEntry>> | null;
+  }
 ): StationFocusResolution {
   const cleanReq = requestedCode.trim().toUpperCase();
   if (corridorStations.length === 0) {
     return { focusStationCode: null, outsideCorridorMap: true, requestedCode: cleanReq };
   }
 
-  const corridorSet = new Set(corridorStations.map((s) => s.code));
-  const directAnchor = resolveCorridorAnchorCode(cleanReq, (c) => corridorSet.has(c));
+  const corridorByCode = new Map<string, Pick<Station, 'code' | 'distanceKm' | 'lat' | 'lng'>>();
+  for (const s of corridorStations) {
+    corridorByCode.set(s.code.trim().toUpperCase(), s);
+  }
+  const directAnchor = resolveCorridorAnchorCode(cleanReq, (c) => corridorByCode.has(c));
   if (directAnchor) {
-    return { focusStationCode: directAnchor, outsideCorridorMap: false, requestedCode: cleanReq };
+    const matchedSt = corridorByCode.get(directAnchor);
+    return {
+      focusStationCode: matchedSt?.code ?? directAnchor,
+      outsideCorridorMap: false,
+      requestedCode: cleanReq,
+    };
   }
 
+  const sortedCorridor = [...corridorStations].sort((a, b) => a.distanceKm - b.distanceKm);
+  const minCorridorKm = sortedCorridor[0]!.distanceKm;
+  const maxCorridorKm = Math.max(
+    options?.totalDistanceKm ?? sortedCorridor[sortedCorridor.length - 1]!.distanceKm,
+    sortedCorridor[sortedCorridor.length - 1]!.distanceKm
+  );
+
+  const resolveStopLatLng = (
+    code: string,
+    stop?: { lat?: number; lng?: number }
+  ): { lat: number; lng: number } | null => {
+    if (
+      stop &&
+      typeof stop.lat === 'number' &&
+      Number.isFinite(stop.lat) &&
+      typeof stop.lng === 'number' &&
+      Number.isFinite(stop.lng)
+    ) {
+      return { lat: stop.lat, lng: stop.lng };
+    }
+    const idxEntry = options?.stationIndex?.[code];
+    if (
+      idxEntry &&
+      typeof idxEntry.lat === 'number' &&
+      Number.isFinite(idxEntry.lat) &&
+      typeof idxEntry.lng === 'number' &&
+      Number.isFinite(idxEntry.lng)
+    ) {
+      return { lat: idxEntry.lat, lng: idxEntry.lng };
+    }
+    const fb = FALLBACK_BRIDGE_STATION_COORDS[code];
+    if (fb) return { lat: fb.lat, lng: fb.lng };
+    return null;
+  };
+
+  let nearestAnchorCode: string | null = null;
+  let reqStopObj:
+    | { stationCode: string; distanceKm?: number; lat?: number; lng?: number }
+    | undefined;
+  let matchedTrainMinKm = minCorridorKm;
+  let matchedTrainMaxKm = maxCorridorKm;
+  let hasMatchedTrainSpan = false;
+
   if (trainStops && trainStops.length > 0) {
-    const reqIdx = trainStops.findIndex((s) => s.stationCode.toUpperCase() === cleanReq);
+    const reqIdx = trainStops.findIndex((s) => s.stationCode.trim().toUpperCase() === cleanReq);
+    reqStopObj = reqIdx >= 0 ? trainStops[reqIdx] : undefined;
     const anchorIdx = reqIdx >= 0 ? reqIdx : 0;
 
-    let bestCode: string | null = null;
+    let prevAnchorIdx = -1;
+    let prevAnchorStation: Pick<Station, 'code' | 'distanceKm' | 'lat' | 'lng'> | null = null;
+    let nextAnchorIdx = -1;
+    let nextAnchorStation: Pick<Station, 'code' | 'distanceKm' | 'lat' | 'lng'> | null = null;
+    let minSpanKm = Number.POSITIVE_INFINITY;
+    let maxSpanKm = Number.NEGATIVE_INFINITY;
+
     let bestStopDist = Number.POSITIVE_INFINITY;
     for (let i = 0; i < trainStops.length; i++) {
-      const code = trainStops[i]!.stationCode.toUpperCase();
-      const matchedCorridorCode = resolveCorridorAnchorCode(code, (c) => corridorSet.has(c));
-      if (!matchedCorridorCode) continue;
+      const code = trainStops[i]!.stationCode.trim().toUpperCase();
+      const matchedKey = resolveCorridorAnchorCode(code, (c) => corridorByCode.has(c));
+      if (!matchedKey) continue;
+      const st = corridorByCode.get(matchedKey)!;
+      if (st.distanceKm < minSpanKm) minSpanKm = st.distanceKm;
+      if (st.distanceKm > maxSpanKm) maxSpanKm = st.distanceKm;
+
       const dist = Math.abs(i - anchorIdx);
       if (dist < bestStopDist) {
         bestStopDist = dist;
-        bestCode = matchedCorridorCode;
+        nearestAnchorCode = st.code;
+      }
+      if (reqIdx >= 0) {
+        if (i < reqIdx) {
+          prevAnchorIdx = i;
+          prevAnchorStation = st;
+        } else if (i > reqIdx && nextAnchorIdx < 0) {
+          nextAnchorIdx = i;
+          nextAnchorStation = st;
+        }
       }
     }
-    if (bestCode) {
-      return { focusStationCode: bestCode, outsideCorridorMap: true, requestedCode: cleanReq };
+    if (Number.isFinite(minSpanKm) && Number.isFinite(maxSpanKm)) {
+      matchedTrainMinKm = minSpanKm;
+      matchedTrainMaxKm = maxSpanKm;
+      hasMatchedTrainSpan = true;
     }
+
+    // Bracketed between two corridor stations along the train's route (e.g. BNC 3.7 km from SBC
+    // on 12627, DDCC 75.3 km from PUNE on 11437, NYP between SPE & GDR, KVZ between NLR & OGL):
+    // interpolate its exact 3D track position and return outsideCorridorMap: false.
+    if (reqIdx >= 0 && prevAnchorIdx >= 0 && nextAnchorIdx >= 0 && prevAnchorStation && nextAnchorStation) {
+      const prevStop = trainStops[prevAnchorIdx]!;
+      const nextStop = trainStops[nextAnchorIdx]!;
+      const reqStop = trainStops[reqIdx]!;
+      let frac: number | null = null;
+
+      if (
+        typeof prevStop.distanceKm === 'number' &&
+        Number.isFinite(prevStop.distanceKm) &&
+        typeof reqStop.distanceKm === 'number' &&
+        Number.isFinite(reqStop.distanceKm) &&
+        typeof nextStop.distanceKm === 'number' &&
+        Number.isFinite(nextStop.distanceKm) &&
+        Math.abs(nextStop.distanceKm - prevStop.distanceKm) > 1e-4
+      ) {
+        const rawRatio =
+          (reqStop.distanceKm - prevStop.distanceKm) / (nextStop.distanceKm - prevStop.distanceKm);
+        if (rawRatio > 0 && rawRatio < 1) {
+          frac = rawRatio;
+        }
+      }
+
+      if (frac === null) {
+        const reqGeo = resolveStopLatLng(cleanReq, reqStop);
+        if (
+          reqGeo &&
+          typeof prevAnchorStation.lat === 'number' &&
+          typeof prevAnchorStation.lng === 'number' &&
+          typeof nextAnchorStation.lat === 'number' &&
+          typeof nextAnchorStation.lng === 'number'
+        ) {
+          frac = projectPointFractionAlongSegment(
+            reqGeo.lat,
+            reqGeo.lng,
+            prevAnchorStation.lat,
+            prevAnchorStation.lng,
+            nextAnchorStation.lat,
+            nextAnchorStation.lng
+          ).t;
+        }
+      }
+
+      if (frac === null) {
+        frac = (reqIdx - prevAnchorIdx) / Math.max(1, nextAnchorIdx - prevAnchorIdx);
+      }
+
+      const rawInterpKm =
+        prevAnchorStation.distanceKm +
+        frac * (nextAnchorStation.distanceKm - prevAnchorStation.distanceKm);
+      const focusDistanceKm =
+        Math.round(Math.max(minCorridorKm, Math.min(maxCorridorKm, rawInterpKm)) * 10) / 10;
+      const closerCode =
+        Math.abs(focusDistanceKm - prevAnchorStation.distanceKm) <=
+        Math.abs(focusDistanceKm - nextAnchorStation.distanceKm)
+          ? prevAnchorStation.code
+          : nextAnchorStation.code;
+
+      return {
+        focusStationCode: closerCode,
+        focusDistanceKm,
+        interpolatedOnTrack: true,
+        outsideCorridorMap: false,
+        requestedCode: cleanReq,
+      };
+    }
+  }
+
+  // Unbracketed stop with geographic coordinates lying directly on the train's active modeled
+  // corridor span (<= 15 km): project onto that track segment cleanly rather than surfacing an
+  // outside-corridor warning, while rejecting stops that fall only near an unused corridor tail
+  // (e.g. TBM/MS/MSB south of SPE on un-stitched #4 HYB-MAS).
+  const reqGeo = resolveStopLatLng(cleanReq, reqStopObj);
+  if (reqGeo && sortedCorridor.length >= 2) {
+    let bestPerpKm = Number.POSITIVE_INFINITY;
+    let bestKm: number | null = null;
+    let bestCode: string | null = null;
+    for (let i = 0; i < sortedCorridor.length - 1; i++) {
+      const a = sortedCorridor[i]!;
+      const b = sortedCorridor[i + 1]!;
+      if (
+        hasMatchedTrainSpan &&
+        (a.distanceKm < matchedTrainMinKm - 0.1 || b.distanceKm > matchedTrainMaxKm + 0.1)
+      ) {
+        continue;
+      }
+      if (
+        typeof a.lat !== 'number' ||
+        typeof a.lng !== 'number' ||
+        typeof b.lat !== 'number' ||
+        typeof b.lng !== 'number'
+      ) {
+        continue;
+      }
+      const proj = projectPointFractionAlongSegment(reqGeo.lat, reqGeo.lng, a.lat, a.lng, b.lat, b.lng);
+      if (proj.perpKm < bestPerpKm) {
+        bestPerpKm = proj.perpKm;
+        bestKm = a.distanceKm + proj.t * (b.distanceKm - a.distanceKm);
+        bestCode = proj.t <= 0.5 ? a.code : b.code;
+      }
+    }
+    if (bestKm !== null && bestPerpKm <= 15) {
+      return {
+        focusStationCode: bestCode ?? nearestAnchorCode,
+        focusDistanceKm: Math.round(Math.max(minCorridorKm, Math.min(maxCorridorKm, bestKm)) * 10) / 10,
+        interpolatedOnTrack: true,
+        outsideCorridorMap: false,
+        requestedCode: cleanReq,
+      };
+    }
+  }
+
+  if (nearestAnchorCode) {
+    return { focusStationCode: nearestAnchorCode, outsideCorridorMap: true, requestedCode: cleanReq };
   }
 
   return {
